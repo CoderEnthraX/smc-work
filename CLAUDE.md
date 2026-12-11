@@ -7,6 +7,9 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
+- **NEW SEPARATE STRATEGY (Dec 2026): `SMC_OB_FVG_Strategy_v1.0.txt`** = 'SMC Order Block + FVG Strategy' (TradingView only, no EA,
+  no notes) built on the indicator `SMC_Market_Structure_EMA_v3.3.txt` - the user said 'forget the previous one' (v15.2 not used).
+  See Versions 'OB + FVG Strategy v1.0'.
 - **Latest version: v15.2** = `SMC_Structure_Strategy_v15.2.txt` (the complete TradingView file only - the user asked for "the
   strategy and the EA"; no noRSI_EMA copy, the C6 set needs the RSI) + `SMC_Structure_EA_v15.2.mq5`; NO notes. v15.2 = v15.1 + kill zones
   (section 9) + the C5 / C6 + RSI sets (section 4) - see Versions.
@@ -515,6 +518,47 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   6/6 to the cent; restarts 484 = none 2/2; Pine (pine2py) kill zone flag = core 1.9 M bars, C5 / C6 values = Derive 3,000 cases,
   f_xc text = v15.1 text 5,000 states, 2 planted bugs caught; declared-before-use OK; no name clashes; parser PARSED OK.
 
+- **OB + FVG Strategy v1.0** (Dec 2026; user: 'create a strategy on the indicator v3.3 ... order block strategy', answered every
+  question, 'go ahead and create', 'no errors / bugs / warnings', + mid-build: a TP accuracy table, the text file, the HTF sweep rule
+  'optional', the strong BOS / CHOCH rule 'optional'). File = the v3.3 indicator turned into a strategy by a build script (scratchpad
+  ob/build.py + p_inputs.pine / p_pre.pine / p_tail.pine - gone in a new session): its alert system REMOVED (alertcondition not
+  usable in strategies; inputs gA / gArm / almGate / slots / inner alerts / emaXOn, the retracement trackers, queues, sender),
+  barstate.islast -> bar_index == last_bar_index, killzone defaults moved to the NEW YORK clock (vpTz 'America/New_York', Asia
+  2000-0000, London 0200-0500, New York 0700-1000, London Close 1000-1200; kzShift = the user's +/-1 h), strategy settings FIRST
+  (7 groups 'STRATEGY 1..7', 44 inputs; 382 in all). strategy(): 10,000, cash_per_contract 0.13 (= 13 per lot per side), margin 0,
+  pyramiding 100, close_entries_rule ANY, max_boxes 500.
+  RULES: OB = candle 1 of a 3-candle FVG (bull: candle 1 RED, low[0] > high[2]; bear: GREEN, high[0] < low[2]); candle 3 not inside
+  candle 2; candle 2 not beyond candle 1's low (high) always; swing (default ON) = the candle before too; 'equal lows / highs still
+  count' (ON); min FVG size (0); expiry N candles (0). Entry limit: OB near edge (default) / FVG near edge / FVG 50%; stop: OB far
+  edge (default) / FVG far edge (= OB near edge, needs FVG entry or a buffer) + buffer in Price / Pips / % (pip auto gold 0.1).
+  TP1..TP4 = 0.5 / 1 / 1.5 / 2R (boxes), final TP dropdown (TP4), close % at TP1 / TP2 / TP3 (0) = SEPARATE entries per part (ids
+  L12a / b / c / f, each its own exit and TheConnector tag tag-<3 base36 of uid><part>), break-even after TP1 / 2 / 3 (Off; stop of the
+  open parts -> planned entry once vMax reached that TP). An OB is USED the first time price touches its entry (an order there =
+  the fill), also with no order there (outside a kill zone, slot full); dies past expiry; 150 kept. Structure (main ON, internal /
+  inner OFF, 'every OB without structure' OFF): per tier a leg = engine break (hooks f_lgSet after f_retExtInc in the 6 break spots:
+  start bar / price, break candle, broken level, strong = that level's idmHit), OB counts when same direction, b1 >= leg start and
+  (b1 <= break candle or 'also after the break' ON = until that tier's next counted break); legs are NOT reset by parent events;
+  retracement filter (OFF, 50%): entry at or beyond X% measured back from the leg's extreme (moves with new highs; extreme = max
+  high from the leg's first candle, f_retExtInc(sb - 1)); oldest OB only (OFF) = the oldest still-waiting OB of the leg, picked once;
+  strong only (OFF) = a break counts only if its IDM was swept first (BOS and CHOCH, all tiers); HTF sweep check (ON, Auto 1m->5m,
+  5m->15m, 15m->1h, 1h->4h, 4h->1D) = a break waits for its HTF candle (time_close(tf)): HTF close beyond the level = real, back
+  inside = ignored (old leg stays); while waiting that tier places no orders; decided with this candle's close when time_close >=
+  end, with the previous close when time >= end (missing candles). Orders: slots = max open (1) - open OB trades; with a position
+  only its direction; flat = the direction of the candidate nearest to close; the nearest candidates up to the slots; others
+  cancelled; kill zones (all OFF) = an order waits only while the NEXT candle overlaps a ticked zone (indicator session strings +
+  shift, New York clock), so a zone's end cancels waiting orders, open trades run on. Risk fixed 50 / % of equity, lots = floor to
+  the lot step (0.01 x contract 100). TheConnector JSON on every order (default ON, tag obfvg). TP ACCURACY table (bottom right):
+  per filled trade the best price before the ORIGINAL stop along TradingView's candle path (open, nearer of high / low, other,
+  close) -> TP1..4 reached / stopped first, accuracy vs break-even 1 / (1 + R), running trades counted when already reached.
+  CHECKS: parser PARSED OK (not the TradingView compiler); tokens 27,784 (est. compiled ~97,600 of 100,256; v15.2 29,805 compiled),
+  main body 18,159, largest function 82 external elements (estimator = 207 for v15.2 f_stTab4 as measured before); declared before
+  use; no duplicate names; ASCII. TEST BENCH (scratchpad ob/: prun.py runs the file's OWN Pine translated by p2p.py (pine2py +
+  single quotes, '==' fix) with a TradingView broker emulator; indep.py = the rules written again; compare.py / suite.py): 25 setting
+  combinations x 20,000 candles (2021) and x 40,000 (2024-25) on 1m / 5m / 15m all IDENTICAL every candle (OBs, orders, fills,
+  exits, legs, waiting breaks, TP counters); 8 / 8 planted bugs caught. Two slips FOUND AND FIXED by it: the leg extreme skipped the
+  leg's first candle; the HTF decision used the next candle's close when candles were missing. Test numbers (not a profit test, no
+  costs): 5m default 2024-25 TP1 58%, TP2 45%, TP3 37%, TP4 30% (break-even 67 / 50 / 40 / 33%).
+
 ## How the v11.1 code works (key points)
 - 118 inputs (v11.2: 122, + group 38 stop buffer unit). Groups: 20 strategy, 21 risk / loss recovery, 24 safety, 25 daily blocking windows,
   33 direction, 34 v9 ideas, 35 floor, 36 loss pause, 37 equilibrium.
@@ -846,10 +890,9 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
-0000. **NEW strategy from the indicator SMC_Market_Structure_EMA_v3.3.txt (11 Dec 2026)**: the user wants a brand-new
-   TradingView strategy built on the v3.3 indicator ('forget the previous one' = do NOT extend v15.2). Collecting the rules
-   one by one (signals, entry, stop / target, timeframe, filters, risk, hours, alerts / MT5); restate each with numbers,
-   then list all and get WRITTEN permission before creating the file. File name not chosen yet.
+0000. **OB + FVG Strategy v1.0 delivered (Dec 2026)**: the user adds it to TradingView as a NEW script and reports compile errors /
+   warnings (the parser is not the TradingView compiler). Offered: save the build + test scripts into tools/ (needs the user's OK -
+   new files). Not profit-tested beyond the bench numbers. No MT5 EA for it yet.
 000. **Early CHOCH rule (28 Oct 2026)**: the user says my reading is still partly wrong and will send screenshots of the
    exact rules later. Wait for them, restate the rule with numbers, then re-test (the study scripts were in the session
    scratchpad ec/ - gone in a new session; rebuild from the 'Early CHOCH' notes above). Likely gaps: which leg the 50% is
