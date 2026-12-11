@@ -558,6 +558,17 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   exits, legs, waiting breaks, TP counters); 8 / 8 planted bugs caught. Two slips FOUND AND FIXED by it: the leg extreme skipped the
   leg's first candle; the HTF decision used the next candle's close when candles were missing. Test numbers (not a profit test, no
   costs): 5m default 2024-25 TP1 58%, TP2 45%, TP3 37%, TP4 30% (break-even 67 / 50 / 40 / 33%).
+  AFTER DELIVERY (user, 11 Dec 2026): TradingView compiled it - 0 errors, 128 warnings 'The inputs with the `inline` argument X
+  might not align correctly ... specify a title for only the first input on each line'. TradingView's rule = per inline id over
+  the WHOLE script (the same id in two groups counts as one row: every killzone 'ka' after the first was flagged), every input
+  after the first with a non-empty title = 1 warning. Fixed (same file name): value rows -> one joined label on the first input
+  ('TP1 / TP2  (in R)', 'Line / text colour', 'Line style / width', ...), the others ""; rows with checkboxes SPLIT (kill zone
+  ticks, 1m..1M table rows 'Show the 1m row', 'Text size' + 'Show text', EVENT / INTERNAL columns); killzone box groups own ids
+  kaA..kdC; one v3.3 tooltip fixed ('Bullish cell' -> 'TREND bullish' rows). Build step 7 (scratchpad ob/fixinl.py: apply(),
+  check() = TradingView's rule - reproduced the user's 128 warnings exactly (line, column, order) -> 0; same_inputs() = only
+  title / inline / that tooltip changed: 220 input lines, 382 inputs same order / defaults / options / limits / groups).
+  Tokens 27,784 -> 27,608. The v3.3 / v17.3 indicators have the same warnings (127 / 161; v15.2 0) - offered to fix them.
+  RULE FOR FUTURE PINE FILES: only the first input of each inline id has a title (check with fixinl.check before delivering).
 
 ## How the v11.1 code works (key points)
 - 118 inputs (v11.2: 122, + group 38 stop buffer unit). Groups: 20 strategy, 21 risk / loss recovery, 24 safety, 25 daily blocking windows,
@@ -890,9 +901,10 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
-0000. **OB + FVG Strategy v1.0 delivered (Dec 2026)**: the user adds it to TradingView as a NEW script and reports compile errors /
-   warnings (the parser is not the TradingView compiler). Offered: save the build + test scripts into tools/ (needs the user's OK -
-   new files). Not profit-tested beyond the bench numbers. No MT5 EA for it yet.
+0000. **OB + FVG Strategy v1.0 delivered (Dec 2026)**: TradingView compiled it (0 errors); the 128 inline warnings were fixed
+   (see Versions) - the user re-adds the file and confirms 0 warnings. Offered: save the build + test scripts into tools/ (needs
+   the user's OK - new files); fix the same inline warnings in the v3.3 / v17.3 indicators (127 / 161). Not profit-tested beyond
+   the bench numbers. No MT5 EA for it yet.
 000. **Early CHOCH rule (28 Oct 2026)**: the user says my reading is still partly wrong and will send screenshots of the
    exact rules later. Wait for them, restate the rule with numbers, then re-test (the study scripts were in the session
    scratchpad ec/ - gone in a new session; rebuild from the 'Early CHOCH' notes above). Likely gaps: which leg the 50% is
