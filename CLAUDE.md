@@ -846,6 +846,10 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
+0000. **NEW strategy from the indicator SMC_Market_Structure_EMA_v3.3.txt (11 Dec 2026)**: the user wants a brand-new
+   TradingView strategy built on the v3.3 indicator ('forget the previous one' = do NOT extend v15.2). Collecting the rules
+   one by one (signals, entry, stop / target, timeframe, filters, risk, hours, alerts / MT5); restate each with numbers,
+   then list all and get WRITTEN permission before creating the file. File name not chosen yet.
 000. **Early CHOCH rule (28 Oct 2026)**: the user says my reading is still partly wrong and will send screenshots of the
    exact rules later. Wait for them, restate the rule with numbers, then re-test (the study scripts were in the session
    scratchpad ec/ - gone in a new session; rebuild from the 'Early CHOCH' notes above). Likely gaps: which leg the 50% is
