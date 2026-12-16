@@ -594,6 +594,11 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   fxLvlAlerts, fxStratAlerts; tables still created in the main body). Checks: parser PARSED OK, declared before use, 0 inline
   warnings, main body 20,383, largest function 180 ext. elements. RISK: 35,303 outline tokens (files ~30k compiled) -> CE10117
   possible; if so the user sends the number and chooses what to trim. Scripts: scratchpad merge/build.py (gone in a new session).
+  AFTER DELIVERY: TradingView CE10117 124,410 tokens (f_tfReq did NOT stop the 8 copies of f_tfPack - a function holding a
+  request is expanded per call). Fix (same file name): ONE request.security inside a for loop (dynamic requests) for the 8 table
+  rows (f_mtFetch; rows switched off are not requested - their values were never shown) and ONE for the 17 fractal timeframes
+  (fxFetch -> arrays fxO1..fxC3; fxTF(k, ...) runs processFVGs as before). Outline 35,977, main body 20,884, parser OK.
+  Expected ~85k if the loop is compiled once (not proven - the TradingView number will tell).
 
 ## How the v11.1 code works (key points)
 - 118 inputs (v11.2: 122, + group 38 stop buffer unit). Groups: 20 strategy, 21 risk / loss recovery, 24 safety, 25 daily blocking windows,

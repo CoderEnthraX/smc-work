@@ -1,5 +1,5 @@
 //@version=6
-// SMC Structure + Fractal FVG + OB by EnthraX - v1.0 = SMC Market Structure v3.3 (EMA removed, inline warnings fixed, one MTF engine call site) + Fractal FVG + OB by EnthraX V3.1 (drawing budget shared)
+// SMC Structure + Fractal FVG + OB by EnthraX - v1.0 = SMC Market Structure v3.3 (EMA removed, inline warnings fixed, MTF engine compiled once) + Fractal FVG + OB by EnthraX V3.1 (drawing budget shared)
 // Part 2 (Fractal FVG + OB): This Pine Script(TM) source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/  -  (c) Multi-Timeframe Fair Value Gap Indicator
 indicator("SMC Structure + Fractal FVG + OB by EnthraX", "SMC + FVG OB", overlay = true,
      max_bars_back = 2000, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500, dynamic_requests = true)
@@ -2003,19 +2003,57 @@ bool _uD   = tblOn and tblMaster and tbTD   and _sD   >= _chartSec and _sD   <= 
 bool _uW   = tblOn and tblMaster and tbTW   and _sW   >= _chartSec and _sW   <= _capSec
 bool _uM   = tblOn and tblMaster and tbTM   and _sM   >= _chartSec and _sM   <= _capSec
 
-// One call site for the multi-timeframe engine: the same request as before for each row.
-f_tfReq(bool u, string tf) =>
-    [a, b, c, d] = request.security(syminfo.tickerid, u ? tf : timeframe.period, f_tfPack(u))
-    [a, b, c, d]
-
-[_t1,   _e1  , _i1, _n1] = f_tfReq(_u1,   "1")
-[_t5,   _e5  , _i5, _n5] = f_tfReq(_u5,   "5")
-[_t15,  _e15 , _i15, _n15] = f_tfReq(_u15,  "15")
-[_t60,  _e60 , _i60, _n60] = f_tfReq(_u60,  "60")
-[_t240, _e240, _i240, _n240] = f_tfReq(_u240, "240")
-[_tD,   _eD  , _iD, _nD] = f_tfReq(_uD,   "1D")
-[_tW,   _eW  , _iW, _nW] = f_tfReq(_uW,   "1W")
-[_tM,   _eM  , _iM, _nM] = f_tfReq(_uM,   "1M")
+// The multi-timeframe engine is compiled ONCE: one request inside a loop (dynamic requests)
+// instead of 8 separate request calls, each of which compiled its own copy of f_tfPack.
+// A row that is switched off is not requested (it was requested with the engine off before; its values were never shown).
+string[] _mtS = array.from("1", "5", "15", "60", "240", "1D", "1W", "1M")
+bool[]   _mtU = array.from(_u1, _u5, _u15, _u60, _u240, _uD, _uW, _uM)
+int[]    _mtT = array.new_int(8, 0)
+int[]    _mtE = array.new_int(8, 0)
+int[]    _mtI = array.new_int(8, 0)
+int[]    _mtN = array.new_int(8, 0)
+f_mtFetch() =>
+    for _k = 0 to 7
+        if array.get(_mtU, _k)
+            [_a, _b, _c, _d] = request.security(syminfo.tickerid, array.get(_mtS, _k), f_tfPack(true))
+            array.set(_mtT, _k, _a)
+            array.set(_mtE, _k, _b)
+            array.set(_mtI, _k, _c)
+            array.set(_mtN, _k, _d)
+    true
+f_mtFetch()
+int _t1   = array.get(_mtT, 0)
+int _e1   = array.get(_mtE, 0)
+int _i1   = array.get(_mtI, 0)
+int _n1   = array.get(_mtN, 0)
+int _t5 = array.get(_mtT, 1)
+int _e5 = array.get(_mtE, 1)
+int _i5 = array.get(_mtI, 1)
+int _n5 = array.get(_mtN, 1)
+int _t15 = array.get(_mtT, 2)
+int _e15 = array.get(_mtE, 2)
+int _i15 = array.get(_mtI, 2)
+int _n15 = array.get(_mtN, 2)
+int _t60 = array.get(_mtT, 3)
+int _e60 = array.get(_mtE, 3)
+int _i60 = array.get(_mtI, 3)
+int _n60 = array.get(_mtN, 3)
+int _t240 = array.get(_mtT, 4)
+int _e240 = array.get(_mtE, 4)
+int _i240 = array.get(_mtI, 4)
+int _n240 = array.get(_mtN, 4)
+int _tD = array.get(_mtT, 5)
+int _eD = array.get(_mtE, 5)
+int _iD = array.get(_mtI, 5)
+int _nD = array.get(_mtN, 5)
+int _tW = array.get(_mtT, 6)
+int _eW = array.get(_mtE, 6)
+int _iW = array.get(_mtI, 6)
+int _nW = array.get(_mtN, 6)
+int _tM = array.get(_mtT, 7)
+int _eM = array.get(_mtE, 7)
+int _iM = array.get(_mtI, 7)
+int _nM = array.get(_mtN, 7)
 
 almT1  = input.string("Price crosses level", "  - Slot 1 trigger", options = ["Price crosses level", "Price at N% of BOS*/CHOCH* range", "Price at N% of internal range", "BOS", "CHOCH", "iBOS", "iCHOCH", "Any structure event", "Any internal structure event", "Price at N% of inner nBOS/nCHOCH range", "nBOS", "nCHOCH", "Any inner structure event"], group = gA, tooltip = "What arms slot 1. Slot 1's own on/off switch, price and direction are the three boxes above this one.")
 
@@ -3574,30 +3612,57 @@ fetchTF(tf) =>
     else
         request.security(syminfo.tickerid, tf, [open[1], high[1], low[1], close[1], high[3], low[3], open[3], close[3]], lookahead = barmerge.lookahead_on, gaps = barmerge.gaps_off)
 
-// One timeframe: fetch its last closed candles and run the FVG / OB processor.
-fxTF(float m, bool en, string tf, string lbl) =>
+// All 17 timeframes are fetched by ONE request inside a loop (dynamic requests), so the
+// request code is compiled once. Each timeframe then runs its own FVG / OB processor.
+string[] FX_TF = array.from("1", "2", "3", "5", "10", "15", "30", "60", "120", "180", "240", "360", "480", "720", "D", "W", "M")
+float[]  FX_M  = array.from(1.0, 2.0, 3.0, 5.0, 10.0, 15.0, 30.0, 60.0, 120.0, 180.0, 240.0, 360.0, 480.0, 720.0, 1440.0, 10080.0, 43200.0)
+bool[]   FX_EN = array.from(i_tf_1m, i_tf_2m, i_tf_3m, i_tf_5m, i_tf_10m, i_tf_15m, i_tf_30m, i_tf_1h, i_tf_2h, i_tf_3h, i_tf_4h, i_tf_6h, i_tf_8h, i_tf_12h, i_tf_1d, i_tf_1w, i_tf_1M)
+float[] fxO1 = array.new_float(17, na)
+float[] fxH1 = array.new_float(17, na)
+float[] fxL1 = array.new_float(17, na)
+float[] fxC1 = array.new_float(17, na)
+float[] fxH3 = array.new_float(17, na)
+float[] fxL3 = array.new_float(17, na)
+float[] fxO3 = array.new_float(17, na)
+float[] fxC3 = array.new_float(17, na)
+fxFetch() =>
+    for k = 0 to 16
+        if tfActive(array.get(FX_M, k), array.get(FX_EN, k))
+            [o1, h1, l1, c1, h3, l3, o3, c3] = fetchTF(array.get(FX_TF, k))
+            array.set(fxO1, k, o1)
+            array.set(fxH1, k, h1)
+            array.set(fxL1, k, l1)
+            array.set(fxC1, k, c1)
+            array.set(fxH3, k, h3)
+            array.set(fxL3, k, l3)
+            array.set(fxO3, k, o3)
+            array.set(fxC3, k, c3)
+    true
+fxFetch()
+
+// One timeframe: run the FVG / OB processor on its last closed candles.
+fxTF(int k, float m, bool en, string tf, string lbl) =>
     if tfActive(m, en)
-        [o1, h1, l1, c1, h3, l3, o3, c3] = fetchTF(tf)
-        processFVGs(tf, lbl, o1, h1, l1, c1, h3, l3, o3, c3)
+        processFVGs(tf, lbl, array.get(fxO1, k), array.get(fxH1, k), array.get(fxL1, k), array.get(fxC1, k), array.get(fxH3, k), array.get(fxL3, k), array.get(fxO3, k), array.get(fxC3, k))
     true
 
-fxTF(1, i_tf_1m, "1", "1m")
-fxTF(2, i_tf_2m, "2", "2m")
-fxTF(3, i_tf_3m, "3", "3m")
-fxTF(5, i_tf_5m, "5", "5m")
-fxTF(10, i_tf_10m, "10", "10m")
-fxTF(15, i_tf_15m, "15", "15m")
-fxTF(30, i_tf_30m, "30", "30m")
-fxTF(60, i_tf_1h, "60", "1H")
-fxTF(120, i_tf_2h, "120", "2H")
-fxTF(180, i_tf_3h, "180", "3H")
-fxTF(240, i_tf_4h, "240", "4H")
-fxTF(360, i_tf_6h, "360", "6H")
-fxTF(480, i_tf_8h, "480", "8H")
-fxTF(720, i_tf_12h, "720", "12H")
-fxTF(1440, i_tf_1d, "D", "1D")
-fxTF(10080, i_tf_1w, "W", "1W")
-fxTF(43200, i_tf_1M, "M", "1M")
+fxTF(0, 1, i_tf_1m, "1", "1m")
+fxTF(1, 2, i_tf_2m, "2", "2m")
+fxTF(2, 3, i_tf_3m, "3", "3m")
+fxTF(3, 5, i_tf_5m, "5", "5m")
+fxTF(4, 10, i_tf_10m, "10", "10m")
+fxTF(5, 15, i_tf_15m, "15", "15m")
+fxTF(6, 30, i_tf_30m, "30", "30m")
+fxTF(7, 60, i_tf_1h, "60", "1H")
+fxTF(8, 120, i_tf_2h, "120", "2H")
+fxTF(9, 180, i_tf_3h, "180", "3H")
+fxTF(10, 240, i_tf_4h, "240", "4H")
+fxTF(11, 360, i_tf_6h, "360", "6H")
+fxTF(12, 480, i_tf_8h, "480", "8H")
+fxTF(13, 720, i_tf_12h, "720", "12H")
+fxTF(14, 1440, i_tf_1d, "D", "1D")
+fxTF(15, 10080, i_tf_1w, "W", "1W")
+fxTF(16, 43200, i_tf_1M, "M", "1M")
 
 // ════════════════════════════════════════════════════════════════════════════
 // 8 · VOLUMETRIC ORDER BLOCKS
