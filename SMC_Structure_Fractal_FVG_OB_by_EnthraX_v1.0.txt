@@ -1,11 +1,11 @@
 //@version=6
-// SMC Structure + Fractal FVG + OB by EnthraX - v1.0 = SMC Market Structure v3.3 (EMA removed, inline warnings fixed, MTF engine compiled once) + Fractal FVG + OB by EnthraX V3.1 (drawing budget shared)
+// SMC Structure + Fractal FVG + OB by EnthraX - v1.0 = SMC Market Structure v3.3 (EMA removed, inline warnings fixed) + Fractal FVG + OB by EnthraX V3.1 (drawing budget shared); 312 look-only settings (colours, line styles / widths, label texts, text sizes / positions) are fixed values at their old defaults to fit TradingView's token limit
 // Part 2 (Fractal FVG + OB): This Pine Script(TM) source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/  -  (c) Multi-Timeframe Fair Value Gap Indicator
 indicator("SMC Structure + Fractal FVG + OB by EnthraX", "SMC + FVG OB", overlay = true,
      max_bars_back = 2000, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500, dynamic_requests = true)
 
 gStr = "Structure colour"
-whiteStruct = input.bool(false, "White BOS / CHOCH lines and text", group = gStr, tooltip = "One switch for the readability of the main structure marks on a dark or light chart.\n\nON  = every BOS, CHOCH, BOS* and CHOCH* line and label is drawn WHITE, whatever the individual colour pickers say.\nOFF = each one goes straight back to its own colour picker in groups 1 to 6 below. Nothing is overwritten; the switch only overrides while it is on.\n\nIt covers the six main style groups only. iBOS / iCHOCH and nBOS / nCHOCH keep their own colours, because they are meant to be distinguishable from main structure rather than matched to it.")
+whiteStruct = input.bool(false, "White BOS / CHOCH lines and text", group = gStr, tooltip = "One switch for the readability of the main structure marks on a dark or light chart.\n\nON  = every BOS, CHOCH, BOS* and CHOCH* line and label is drawn WHITE, whatever the individual colour pickers say.\nOFF = each one is drawn in its normal colour (black, for a white chart).\n\nIt covers the six main marks only. iBOS / iCHOCH and nBOS / nCHOCH keep their own colours, because they are meant to be distinguishable from main structure rather than matched to it.")
 
 gTog = "0. Master Visibility Toggles"
 mstB  = input.bool(false, "> MASTER B - all four killzone boxes", group = gTog, tooltip = "Master switch for the four killzone BOXES: Asia, London, New York and London Close.\n\nON  = all four are shown and their individual checkboxes are IGNORED.\nOFF = the four boxes take over and work on their own.\n\nThis indicator draws killzone BOXES only - the session volume profiles live in the companion Volume Profiles + VWAP file, so nothing here can switch a profile on.\n\nPair it with the Killzone boxes - top and bottom line only switch to get the four sessions as plain high/low levels with their names on them.\n\nPine cannot hide inputs, so switches that are not in charge stay visible - they simply have no effect.")
@@ -33,105 +33,105 @@ intDefOn = input.bool(true, "Internal marking - DEFAULT rule", tooltip = "Marks 
 intAltOn = input.bool(true, "Internal marking - ALTERNATE rule", tooltip = "The same internal iBOS/iCHOCH engine with the exact same rules, applied while the ALTERNATE rule is ON.", group = gInt)
 inPivK   = input.int(1, "Internal pivot strength - candles before the swing", minval = 1, maxval = 5, group = gInt, tooltip = "How many candles immediately BEFORE a confirmed pivot must stay inside it for that pivot to be usable as an internal level: for a swing high, the previous N candles must not print a higher high.\n\nWhy it exists: the 3-candle rule confirms the leg OUT of an extreme, not the leg INTO it, and the tracker re-arms on the bar after each confirmation - so one sustained impulse also confirms several candles in the MIDDLE of that leg. Those are the marks that used to land on a single candle with no pivot there. Requiring N candles on the left rejects them, because a mid-impulse candle always has a higher one (a lower one for lows) right next to it.\n\n1 (default) = OFF. Since v13.0 the swing detector alternates high/low/high, so a candle in the middle of a leg can no longer be confirmed as a pivot at all - the job this filter was invented for in v10.5 is done properly at the source, and leaving it on could only ever throw away a swing the 3-candle rule legitimately confirmed. 2-5 = re-enable it, progressively stricter: only well-separated swings become levels, so fewer iBOS/iCHOCH marks - raise this if you want internal structure thinned out inside ranges and bases. The right-hand side of a pivot needs no setting: the 3-candle rule already guarantees it.")
 inHist   = input.bool(false, "Keep previous iBOS / iCHOCH  (untick = current BOS*/CHOCH* range only)", group = gInt, tooltip ="DISPLAY ONLY - the internal engine and every iBOS/iCHOCH classification are identical either way.\n\nTICKED (default): internal history stays on the chart like the main BOS/CHOCH marks, so the first iBOS of an older range is still visible after the next main event confirms. Limited by 'Max history to draw', and the newest 150 lines / 300 labels are kept so internal marks cannot exhaust TradingView's drawing budget.\n\nUNTICKED: only the CURRENT possible BOS*/CHOCH* range is marked - every confirmed main BOS/CHOCH erases the previous range's iBOS / iCHOCH / # marks and the new range starts clean.")
-inBosTxt = input.string("iBOS", "iBOS / iCHOCH text", inline = "ii", group = gInt)
-inChoTxt = input.string("iCHOCH", "", inline = "ii", group = gInt)
-inLc   = input.color(color.new(color.blue, 0), "Line / text colour", inline = "ij", group = gInt)
-inTc   = input.color(color.new(color.blue, 0), "", inline = "ij", group = gInt)
-inLs   = input.string("Solid", "Line style / width", options = ["Solid", "Dashed", "Dotted"], inline = "ik", group = gInt)
-inW    = input.int(1, "", minval = 1, maxval = 5, inline = "ik", group = gInt)
-inTs   = input.string("Small", "Text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = gInt)
+string inBosTxt = "iBOS"
+string inChoTxt = "iCHOCH"
+color inLc   = color.new(color.blue, 0)
+color inTc   = color.new(color.blue, 0)
+string inLs   = "Solid"
+int inW    = 1
+string inTs   = "Small"
 inShow = input.bool(true, "Show text", group = gInt)
-inStrOn  = input.bool(true, "Mark strong low / high after iBOS", inline = "im", group = gInt, tooltip = "The main engine's 'Mark strong low / high after BOS' rule, term for term, applied to internal breaks. On an internal iBOS the retracement swing that made the break possible - the swing the opposite internal level re-anchors to - is stamped: strong LOW under a bullish iBOS, strong HIGH above a bearish one.\n\nThree conditions, all shared with the main marker: the break must be an iBOS (an iCHOCH never stamps); the broken level's INDUCEMENT must have been taken, i.e. price traded through the last minor swing sitting just before that level's pivot candle - so a break whose pivot had no identifiable inducement stamps nothing, exactly as on the main engine; and the retracement swing must exist. The draw window is the main engine's too ('Max history to draw', measured on the break bar).\n\nText and size stay separate settings from the main marker, so you can style them independently.")
-inStrTxt = input.string("+", "", inline = "im", group = gInt)
-inStrSz  = input.string("Small", "", options = ["Tiny", "Small", "Normal", "Large", "Huge"], inline = "im", group = gInt)
+inStrOn  = input.bool(true, "Mark strong low / high after iBOS", group = gInt, tooltip = "The main engine's 'Mark strong low / high after BOS' rule, term for term, applied to internal breaks. On an internal iBOS the retracement swing that made the break possible - the swing the opposite internal level re-anchors to - is stamped: strong LOW under a bullish iBOS, strong HIGH above a bearish one.\n\nThree conditions, all shared with the main marker: the break must be an iBOS (an iCHOCH never stamps); the broken level's INDUCEMENT must have been taken, i.e. price traded through the last minor swing sitting just before that level's pivot candle - so a break whose pivot had no identifiable inducement stamps nothing, exactly as on the main engine; and the retracement swing must exist. The draw window is the main engine's too ('Max history to draw', measured on the break bar).\n\nIts mark is '+' (the main marker uses '#').")
+string inStrTxt = "+"
+string inStrSz  = "Small"
 
 gMS = "Market structure - mode & inducement (IDM)"
 altMode = input.bool(false, "ALTERNATE rule: BOS is valid only AFTER IDM", tooltip = "OFF = complete default structure. ON = a body close beyond the trend-side line only prints a valid BOS if that pivot's inducement (IDM) has been taken first; without IDM the break is ignored and the engine waits for the IDM, then the next body close beyond the pivot is the valid BOS. CHOCH flips are never gated.", group = gMS)
-showIdm = input.bool(false, "Mark IDM (inducement)", inline = "id", group = gMS)
-idmTxt  = input.string("IDM", "", inline = "id", group = gMS)
-idmSz   = input.string("Small", "", options = ["Tiny", "Small", "Normal", "Large", "Huge"], inline = "id", group = gMS)
-idmUpC  = input.color(color.new(#26a69a, 0), "IDM colour - bullish / bearish / text", inline = "ic", group = gMS)
-idmDnC  = input.color(color.new(#ef5350, 0), "", inline = "ic", group = gMS)
-idmTc   = input.color(color.white, "", inline = "ic", group = gMS)
-showStr = input.bool(true, "Mark strong low / high after BOS", inline = "st", group = gMS)
-strTxt  = input.string("#", "", inline = "st", group = gMS)
-strSz   = input.string("Small", "", options = ["Tiny", "Small", "Normal", "Large", "Huge"], inline = "st", group = gMS)
+showIdm = input.bool(false, "Mark IDM (inducement)", group = gMS)
+string idmTxt  = "IDM"
+string idmSz   = "Small"
+color idmUpC  = color.new(#26a69a, 0)
+color idmDnC  = color.new(#ef5350, 0)
+color idmTc   = color.white
+showStr = input.bool(true, "Mark strong low / high after BOS", group = gMS)
+string strTxt  = "#"
+string strSz   = "Small"
 
 grpE = "Engine"
 onClose   = input.bool(true,  "Evaluate on bar close only (no intrabar repaint)", tooltip = "If true, market structure events (BOS/CHOCH) are only confirmed when the candle fully closes. If false, they trigger immediately in real-time but might repaint if the price drops back before closing.", group = grpE)
 histBars  = input.int(5000, "Max history to draw (bars back from last)", minval = 500, maxval = 20000, tooltip = "TradingView keeps only ~500 drawings per script, so this focuses the drawing budget on the most recent N bars: structure older than this is computed but not drawn. The engine itself always runs on every bar of history.", group = grpE)
-showPiv   = input.bool(false, "Mark confirmed pivots (.)", inline = "pv", group = grpE)
-colPivHi  = input.color(color.new(color.red, 30),  "", inline = "pv", group = grpE)
-colPivLo  = input.color(color.new(color.teal, 30), "", inline = "pv", group = grpE)
-showSweep = input.bool(false, "Mark liquidity sweeps (x)", inline = "sw", group = grpE)
-colSweep  = input.color(color.gray, "", inline = "sw", group = grpE)
+showPiv   = input.bool(false, "Mark confirmed pivots (.)", group = grpE)
+color colPivHi  = color.new(color.red, 30)
+color colPivLo  = color.new(color.teal, 30)
+showSweep = input.bool(false, "Mark liquidity sweeps (x)", group = grpE)
+color colSweep  = color.gray
 paintBg   = input.bool(false, "Tint background by trend", group = grpE)
 
 g1 = "(1) Bullish BOS"
-b1_lc   = input.color(color.black, "Line / text colour", inline = "1a", group = g1)
-b1_tc   = input.color(color.black, "", inline = "1a", group = g1)
-b1_ls   = input.string("Solid", "Line style / width", options = ["Solid", "Dashed", "Dotted"], inline = "1b", group = g1)
-b1_w    = input.int(1, "", minval = 1, maxval = 5, inline = "1b", group = g1)
-b1_txt  = input.string("BOS", "Label text", group = g1)
-b1_ts   = input.string("Small", "Text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = g1)
+color b1_lc   = color.black
+color b1_tc   = color.black
+string b1_ls   = "Solid"
+int b1_w    = 1
+string b1_txt  = "BOS"
+string b1_ts   = "Small"
 b1_show = input.bool(true, "Show text", group = g1)
-b1_tv   = input.string("Middle", "Text position - vertical / horizontal", options = ["Above", "Middle", "Below"], inline = "1d", group = g1)
-b1_th   = input.string("Center", "", options = ["Left", "Center", "Right"], inline = "1d", group = g1)
+string b1_tv   = "Middle"
+string b1_th   = "Center"
 
 g2 = "(2) Bearish BOS"
-b2_lc   = input.color(color.black, "Line / text colour", inline = "2a", group = g2)
-b2_tc   = input.color(color.black, "", inline = "2a", group = g2)
-b2_ls   = input.string("Solid", "Line style / width", options = ["Solid", "Dashed", "Dotted"], inline = "2b", group = g2)
-b2_w    = input.int(1, "", minval = 1, maxval = 5, inline = "2b", group = g2)
-b2_txt  = input.string("BOS", "Label text", group = g2)
-b2_ts   = input.string("Small", "Text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = g2)
+color b2_lc   = color.black
+color b2_tc   = color.black
+string b2_ls   = "Solid"
+int b2_w    = 1
+string b2_txt  = "BOS"
+string b2_ts   = "Small"
 b2_show = input.bool(true, "Show text", group = g2)
-b2_tv   = input.string("Middle", "Text position - vertical / horizontal", options = ["Above", "Middle", "Below"], inline = "2d", group = g2)
-b2_th   = input.string("Center", "", options = ["Left", "Center", "Right"], inline = "2d", group = g2)
+string b2_tv   = "Middle"
+string b2_th   = "Center"
 
 g3 = "(3) Bullish CHOCH"
-c1_lc   = input.color(color.black, "Line / text colour", inline = "3a", group = g3)
-c1_tc   = input.color(color.black, "", inline = "3a", group = g3)
-c1_ls   = input.string("Solid", "Line style / width", options = ["Solid", "Dashed", "Dotted"], inline = "3b", group = g3)
-c1_w    = input.int(1, "", minval = 1, maxval = 5, inline = "3b", group = g3)
-c1_txt  = input.string("CHOCH", "Label text", group = g3)
-c1_ts   = input.string("Small", "Text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = g3)
+color c1_lc   = color.black
+color c1_tc   = color.black
+string c1_ls   = "Solid"
+int c1_w    = 1
+string c1_txt  = "CHOCH"
+string c1_ts   = "Small"
 c1_show = input.bool(true, "Show text", group = g3)
-c1_tv   = input.string("Middle", "Text position - vertical / horizontal", options = ["Above", "Middle", "Below"], inline = "3d", group = g3)
-c1_th   = input.string("Center", "", options = ["Left", "Center", "Right"], inline = "3d", group = g3)
+string c1_tv   = "Middle"
+string c1_th   = "Center"
 
 g4 = "(4) Bearish CHOCH"
-c2_lc   = input.color(color.black, "Line / text colour", inline = "4a", group = g4)
-c2_tc   = input.color(color.black, "", inline = "4a", group = g4)
-c2_ls   = input.string("Solid", "Line style / width", options = ["Solid", "Dashed", "Dotted"], inline = "4b", group = g4)
-c2_w    = input.int(1, "", minval = 1, maxval = 5, inline = "4b", group = g4)
-c2_txt  = input.string("CHOCH", "Label text", group = g4)
-c2_ts   = input.string("Small", "Text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = g4)
+color c2_lc   = color.black
+color c2_tc   = color.black
+string c2_ls   = "Solid"
+int c2_w    = 1
+string c2_txt  = "CHOCH"
+string c2_ts   = "Small"
 c2_show = input.bool(true, "Show text", group = g4)
-c2_tv   = input.string("Middle", "Text position - vertical / horizontal", options = ["Above", "Middle", "Below"], inline = "4d", group = g4)
-c2_th   = input.string("Center", "", options = ["Left", "Center", "Right"], inline = "4d", group = g4)
+string c2_tv   = "Middle"
+string c2_th   = "Center"
 
 g5 = "(5) Possible BOS (active extended line)"
-p1_lc   = input.color(color.black, "Line / text colour", inline = "5a", group = g5)
-p1_tc   = input.color(color.black, "", inline = "5a", group = g5)
-p1_ls   = input.string("Dotted", "Line style / width", options = ["Solid", "Dashed", "Dotted"], inline = "5b", group = g5)
-p1_w    = input.int(1, "", minval = 1, maxval = 5, inline = "5b", group = g5)
-p1_txt  = input.string("BOS*", "Label text", group = g5)
-p1_ts   = input.string("Small", "Text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = g5)
+color p1_lc   = color.black
+color p1_tc   = color.black
+string p1_ls   = "Dotted"
+int p1_w    = 1
+string p1_txt  = "BOS*"
+string p1_ts   = "Small"
 p1_show = input.bool(true, "Show text", group = g5)
-p1_tv   = input.string("Middle", "Text position - vertical / horizontal", options = ["Above", "Middle", "Below"], inline = "5d", group = g5)
-p1_th   = input.string("Center", "", options = ["Left", "Center", "Right"], inline = "5d", group = g5)
+string p1_tv   = "Middle"
+string p1_th   = "Center"
 
 g6 = "(6) Possible CHOCH (active extended line)"
-p2_lc   = input.color(color.black, "Line / text colour", inline = "6a", group = g6)
-p2_tc   = input.color(color.black, "", inline = "6a", group = g6)
-p2_ls   = input.string("Dotted", "Line style / width", options = ["Solid", "Dashed", "Dotted"], inline = "6b", group = g6)
-p2_w    = input.int(1, "", minval = 1, maxval = 5, inline = "6b", group = g6)
-p2_txt  = input.string("CHOCH*", "Label text", group = g6)
-p2_ts   = input.string("Small", "Text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = g6)
+color p2_lc   = color.black
+color p2_tc   = color.black
+string p2_ls   = "Dotted"
+int p2_w    = 1
+string p2_txt  = "CHOCH*"
+string p2_ts   = "Small"
 p2_show = input.bool(true, "Show text", group = g6)
-p2_tv   = input.string("Middle", "Text position - vertical / horizontal", options = ["Above", "Middle", "Below"], inline = "6d", group = g6)
-p2_th   = input.string("Center", "", options = ["Left", "Center", "Right"], inline = "6d", group = g6)
+string p2_tv   = "Middle"
+string p2_th   = "Center"
 
 aSB = input.bool(true,  "Bearish BOS alert",   group = gA)
 aBC = input.bool(true,  "Bullish CHOCH alert", group = gA)
@@ -161,52 +161,52 @@ gPC = "[C] London Close killzone - session window"
 cSes  = input.session("1400-1600", "London Close session (in profile timezone)", group = gPC)
 
 gKA = "Killzone box - Asia"
-kaF  = input.color(color.new(color.teal, 90), "Fill / border colour", inline = "kaA", group = gKA)
-kaB  = input.color(color.new(color.teal, 40), "", inline = "kaA", group = gKA)
-kaBs = input.string("Dashed", "Border style / width", options = ["Solid", "Dashed", "Dotted"], inline = "kbA", group = gKA)
-kaBw = input.int(1, "", minval = 1, maxval = 4, inline = "kbA", group = gKA)
-kaT  = input.string("ASIA", "Text / size / colour", inline = "kcA", group = gKA)
-kaTs = input.string("Small", "", options = ["Tiny", "Small", "Normal", "Large", "Huge"], inline = "kcA", group = gKA)
-kaTc = input.color(color.new(color.teal, 30), "", inline = "kcA", group = gKA)
+color kaF  = color.new(color.teal, 90)
+color kaB  = color.new(color.teal, 40)
+string kaBs = "Dashed"
+int kaBw = 1
+string kaT  = "ASIA"
+string kaTs = "Small"
+color kaTc = color.new(color.teal, 30)
 kaTz = input.string("", "Timezone override (blank = use global)", group = gKA)
-kaTv = input.string("Top", "Text position - vertical / horizontal", options = ["Top", "Middle", "Bottom", "Outside Top", "Outside Bottom"], inline = "kdA", group = gKA)
-kaTh = input.string("Center", "", options = ["Left", "Center", "Right"], inline = "kdA", group = gKA)
+string kaTv = "Top"
+string kaTh = "Center"
 
 gKL = "Killzone box - London"
-klF  = input.color(color.new(color.blue, 90), "Fill / border colour", inline = "kaL", group = gKL)
-klB  = input.color(color.new(color.blue, 40), "", inline = "kaL", group = gKL)
-klBs = input.string("Dashed", "Border style / width", options = ["Solid", "Dashed", "Dotted"], inline = "kbL", group = gKL)
-klBw = input.int(1, "", minval = 1, maxval = 4, inline = "kbL", group = gKL)
-klT  = input.string("LONDON", "Text / size / colour", inline = "kcL", group = gKL)
-klTs = input.string("Small", "", options = ["Tiny", "Small", "Normal", "Large", "Huge"], inline = "kcL", group = gKL)
-klTc = input.color(color.new(color.blue, 30), "", inline = "kcL", group = gKL)
+color klF  = color.new(color.blue, 90)
+color klB  = color.new(color.blue, 40)
+string klBs = "Dashed"
+int klBw = 1
+string klT  = "LONDON"
+string klTs = "Small"
+color klTc = color.new(color.blue, 30)
 klTz = input.string("", "Timezone override (blank = use global)", group = gKL)
-klTv = input.string("Top", "Text position - vertical / horizontal", options = ["Top", "Middle", "Bottom", "Outside Top", "Outside Bottom"], inline = "kdL", group = gKL)
-klTh = input.string("Center", "", options = ["Left", "Center", "Right"], inline = "kdL", group = gKL)
+string klTv = "Top"
+string klTh = "Center"
 
 gKN = "Killzone box - New York"
-knF  = input.color(color.new(color.purple, 90), "Fill / border colour", inline = "kaN", group = gKN)
-knB  = input.color(color.new(color.purple, 40), "", inline = "kaN", group = gKN)
-knBs = input.string("Dashed", "Border style / width", options = ["Solid", "Dashed", "Dotted"], inline = "kbN", group = gKN)
-knBw = input.int(1, "", minval = 1, maxval = 4, inline = "kbN", group = gKN)
-knT  = input.string("NEW YORK", "Text / size / colour", inline = "kcN", group = gKN)
-knTs = input.string("Small", "", options = ["Tiny", "Small", "Normal", "Large", "Huge"], inline = "kcN", group = gKN)
-knTc = input.color(color.new(color.purple, 30), "", inline = "kcN", group = gKN)
+color knF  = color.new(color.purple, 90)
+color knB  = color.new(color.purple, 40)
+string knBs = "Dashed"
+int knBw = 1
+string knT  = "NEW YORK"
+string knTs = "Small"
+color knTc = color.new(color.purple, 30)
 knTz = input.string("", "Timezone override (blank = use global)", group = gKN)
-knTv = input.string("Top", "Text position - vertical / horizontal", options = ["Top", "Middle", "Bottom", "Outside Top", "Outside Bottom"], inline = "kdN", group = gKN)
-knTh = input.string("Center", "", options = ["Left", "Center", "Right"], inline = "kdN", group = gKN)
+string knTv = "Top"
+string knTh = "Center"
 
 gKC = "Killzone box - London Close"
-kcF  = input.color(color.new(color.maroon, 90), "Fill / border colour", inline = "kaC", group = gKC)
-kcB  = input.color(color.new(color.maroon, 40), "", inline = "kaC", group = gKC)
-kcBs = input.string("Dashed", "Border style / width", options = ["Solid", "Dashed", "Dotted"], inline = "kbC", group = gKC)
-kcBw = input.int(1, "", minval = 1, maxval = 4, inline = "kbC", group = gKC)
-kcT  = input.string("LDN CLOSE", "Text / size / colour", inline = "kcC", group = gKC)
-kcTs = input.string("Small", "", options = ["Tiny", "Small", "Normal", "Large", "Huge"], inline = "kcC", group = gKC)
-kcTc = input.color(color.new(color.maroon, 30), "", inline = "kcC", group = gKC)
+color kcF  = color.new(color.maroon, 90)
+color kcB  = color.new(color.maroon, 40)
+string kcBs = "Dashed"
+int kcBw = 1
+string kcT  = "LDN CLOSE"
+string kcTs = "Small"
+color kcTc = color.new(color.maroon, 30)
 kcTz = input.string("", "Timezone override (blank = use global)", group = gKC)
-kcTv = input.string("Top", "Text position - vertical / horizontal", options = ["Top", "Middle", "Bottom", "Outside Top", "Outside Bottom"], inline = "kdC", group = gKC)
-kcTh = input.string("Center", "", options = ["Left", "Center", "Right"], inline = "kdC", group = gKC)
+string kcTv = "Top"
+string kcTh = "Center"
 
 kzShift = input.int(0, "Killzone hour shift (+/-)", minval = -23, maxval = 23, group = gVP, tooltip = "Moves ALL FOUR killzones by whole hours, so you can realign the whole set to your broker's clock or to daylight saving without editing four session strings.\n\n-1 shifts every killzone one hour EARLIER: Asia 0000-0400 becomes 2300-0300.\n+1 shifts them one hour LATER: Asia 0000-0400 becomes 0100-0500.\n 0 leaves them exactly as typed.\n\nIt wraps around midnight, and it drives the killzone BOXES and the session VOLUME PROFILES together, because both read the same windows.\n\nIt shifts the WINDOW, not the timezone - the per-killzone timezone overrides and the global profile timezone still behave exactly as before.")
 
@@ -1657,39 +1657,39 @@ gTbl      = "8. Multi-timeframe table"
 tblOn     = input.bool(true, "Show table", group = gTbl, tooltip = "Master switch for the whole table. While it is off no timeframe is requested at all, so the table costs nothing.")
 tblPos    = input.string("Top right", "Position", options = ["Top left", "Top center", "Top right", "Middle left", "Middle center", "Middle right", "Bottom left", "Bottom center", "Bottom right"], group = gTbl)
 
-tblC1     = input.string("TF",    "Column titles", inline = "tbc", group = gTbl)
-tblC2     = input.string("TREND", "", inline = "tbc", group = gTbl)
-tblC3     = input.string("EVENT", "", inline = "tbc", group = gTbl)
+string tblC1     = "TF"
+string tblC2     = "TREND"
+string tblC3     = "EVENT"
 
-tblHdrTc  = input.color(color.white, "Column titles - text colour / size / background", inline = "tbh", group = gTbl)
-tblHdrSz  = input.string("Small", "", options = ["Tiny", "Small", "Normal", "Large", "Huge"], inline = "tbh", group = gTbl)
-tblHdrBg  = input.color(#2a2e39, "", inline = "tbh", group = gTbl)
+color tblHdrTc  = color.white
+tblHdrSz  = input.string("Small", "Column titles - text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = gTbl)
+color tblHdrBg  = #2a2e39
 
-tblRowTc  = input.color(color.white, "TF cells - text colour / size / background", inline = "tbr", group = gTbl)
-tblRowSz  = input.string("Small", "", options = ["Tiny", "Small", "Normal", "Large", "Huge"], inline = "tbr", group = gTbl)
-tblRowBg  = input.color(#1e222d, "", inline = "tbr", group = gTbl, tooltip = "Text colour and background of the TF column's cells - the timeframe names down the left.")
+color tblRowTc  = color.white
+tblRowSz  = input.string("Small", "TF cells - text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = gTbl)
+color tblRowBg  = #1e222d
 
-tblBullBg = input.color(color.new(color.black, 0), "TREND bullish - background / text", inline = "tbt", group = gTbl)
-tblBullTc = input.color(color.new(color.green, 0), "", inline = "tbt", group = gTbl)
-tblBearBg = input.color(color.new(color.black, 0), "TREND bearish - background / text", inline = "tbn", group = gTbl)
-tblBearTc = input.color(color.new(color.red, 0), "", inline = "tbn", group = gTbl)
-tblEvBg   = input.color(#1e222d, "EVENT active - background / text", inline = "tbv", group = gTbl)
-tblEvTc   = input.color(#b2b5be, "", inline = "tbv", group = gTbl)
-tblBgAll  = input.color(color.new(color.black, 100), "Table background", group = gTbl, tooltip = "Shows through anywhere a cell has no colour of its own.")
+color tblBullBg = color.new(color.black, 0)
+color tblBullTc = color.new(color.green, 0)
+color tblBearBg = color.new(color.black, 0)
+color tblBearTc = color.new(color.red, 0)
+color tblEvBg   = #1e222d
+color tblEvTc   = #b2b5be
+color tblBgAll  = color.new(color.black, 100)
 
-tblFrmC   = input.color(color.gray, "Table border - colour / width", inline = "tbf", group = gTbl)
-tblFrmW   = input.int(1, "", minval = 0, maxval = 5, inline = "tbf", group = gTbl)
-tblCelC   = input.color(color.gray, "Cell border - colour / width", inline = "tbb", group = gTbl)
-tblCelW   = input.int(1, "", minval = 0, maxval = 5, inline = "tbb", group = gTbl, tooltip = "The lines between the columns and rows. 0 removes them.")
+color tblFrmC   = color.gray
+int tblFrmW   = 1
+color tblCelC   = color.gray
+int tblCelW   = 1
 
-tblBullTx = input.string("BULLISH", "Trend text", inline = "tbx", group = gTbl)
-tblBearTx = input.string("BEARISH", "", inline = "tbx", group = gTbl)
-tblFlatTx = input.string("-", "", inline = "tbx", group = gTbl, tooltip = "Bullish - Bearish - and the text used before that timeframe has produced its first BOS/CHOCH.")
-tblSwHiTx = input.string("SWEPT HIGH", "Event text", inline = "tbe1", group = gTbl)
-tblSwLoTx = input.string("SWEPT LOW",  "", inline = "tbe1", group = gTbl)
-tblFvgBTx = input.string("BULL FVG",   "", inline = "tbe2", group = gTbl)
-tblFvgSTx = input.string("BEAR FVG",   "", inline = "tbe2", group = gTbl)
-tblNoneTx = input.string("***", "No event", group = gTbl, tooltip = "Shown when that timeframe's candle has neither swept the previous candle nor reacted out of a fair value gap.")
+string tblBullTx = "BULLISH"
+string tblBearTx = "BEARISH"
+string tblFlatTx = "-"
+string tblSwHiTx = "SWEPT HIGH"
+string tblSwLoTx = "SWEPT LOW"
+string tblFvgBTx = "BULL FVG"
+string tblFvgSTx = "BEAR FVG"
+string tblNoneTx = "***"
 
 tbT1   = input.bool(true,  "Show the 1m row", group = gTbl)
 tbT5   = input.bool(true,  "Show the 5m row", group = gTbl)
@@ -1701,20 +1701,19 @@ tbTW   = input.bool(true,  "Show the 1W row", group = gTbl)
 tbTM   = input.bool(true,  "Show the 1M row", group = gTbl)
 
 tblMaster = input.bool(true, "> Show multi-timeframe table (TF - TREND - EVENT - INTERNAL)", group = gTog, tooltip = "Quick on/off for the whole table from the toggle list at the top of the settings. The table also has its own 'Show table' switch in group 8 - BOTH must be on for it to appear, which lets you park the table with either one and turn it back on from whichever panel you happen to be in.")
-tblC4     = input.string("INTERNAL", "Column 4 title", group = gTbl)
-tblEvOn   = input.bool(false, "EVENT column - retired, see notes", group = gTbl, tooltip = "RETIRED, and the box no longer does anything.\n\nThe per-timeframe engine is compiled once for EVERY timeframe the table requests - eighteen copies - so anything inside it costs eighteen times what it reads. The sweep-and-FVG code behind this column was about six thousand compiled tokens on its own, and the script had run into TradingView's hard limit of 100,256.\n\nIt was the cheapest thing to give up: it was off by default, and the sweep marks and structure the rest of the indicator draws are unaffected. The box is left in place only so that every setting after it keeps its saved value.")
+string tblC4     = "INTERNAL"
 tblInOn   = input.bool(true, "Show INTERNAL column", group = gTbl, tooltip = "Turn either column off and the table narrows to the remaining ones - TF and TREND are always shown. INTERNAL reports the internal (iBOS/iCHOCH) trend of each timeframe.")
 
-tblTrNeuTc  = input.color(color.white, "TREND no trend - text / background", inline = "tcn", group = gTbl)
-tblTrNeuBg  = input.color(#1e222d, "", inline = "tcn", group = gTbl, tooltip = "The TREND cell before that timeframe has produced its first BOS/CHOCH. Bullish and bearish TREND colours are the two 'Bullish cell' / 'Bearish cell' pickers above.")
-tblInBullTc = input.color(color.new(color.black, 0), "INTERNAL bullish - text / background", inline = "tci1", group = gTbl)
-tblInBullBg = input.color(#b2b5be, "", inline = "tci1", group = gTbl)
-tblInBearTc = input.color(#b2b5be, "INTERNAL bearish - text / background", inline = "tci2", group = gTbl)
-tblInBearBg = input.color(color.new(color.black, 0), "", inline = "tci2", group = gTbl)
-tblInNeuTc  = input.color(color.white, "INTERNAL no trend - text / background", inline = "tci3", group = gTbl)
-tblInNeuBg  = input.color(#1e222d, "", inline = "tci3", group = gTbl, tooltip = "The INTERNAL cell before that timeframe's range has produced its first iCHOCH.")
-tblEvNoneTc = input.color(color.new(color.gray, 0), "EVENT no event - text / background", inline = "tcev", group = gTbl)
-tblEvNoneBg = input.color(#1e222d, "", inline = "tcev", group = gTbl, tooltip = "Styles the EVENT cell while it shows the 'no event' placeholder, so quiet timeframes can be dimmed and the ones that are actually doing something stand out. The 'Event cell' pickers above style it when a sweep or FVG reading IS present.")
+color tblTrNeuTc  = color.white
+color tblTrNeuBg  = #1e222d
+color tblInBullTc = color.new(color.black, 0)
+color tblInBullBg = #b2b5be
+color tblInBearTc = #b2b5be
+color tblInBearBg = color.new(color.black, 0)
+color tblInNeuTc  = color.white
+color tblInNeuBg  = #1e222d
+color tblEvNoneTc = color.new(color.gray, 0)
+color tblEvNoneBg = #1e222d
 
 f_tfPack(bool on) =>
     int trOut = 0
@@ -2079,17 +2078,17 @@ almD5  = input.string("Either", "", options = ["Touches from below", "Touches fr
 
 nnOn     = input.bool(true, "Show inner structure", group = gInt, tooltip = "A third level of the same rulebook. Internal structure lives inside the main BOS*/CHOCH* range; INNER structure lives inside the internal iBOS/iCHOCH range.\n\nANCHOR: the pivot candle the internal trend-side level stands on - the internal ceiling while the internal trend is bullish, the internal floor while it is bearish. While that side is empty, between an internal break and its refill, the inner engine stands down, exactly as internal stands down while the main trend-side line is empty.\n\nNEW RANGE: every confirmed iBOS or iCHOCH clears both inner levels and returns the inner trend to neutral, so each internal leg hunts its own first nCHOCH. An inner mark never prints on a bar that already confirmed an internal or main event.\n\nWHAT IT CAN AND CANNOT SEE: all three engines read pivots the same 3-candle rule confirmed on the CHART's timeframe. There is no finer pivot source, so inner structure is those same swings scoped to a narrower range rather than a genuinely smaller degree of trend. Inside a tight internal leg there are often only one or two qualifying pivots, so inner marks are sparse by nature. That is the honest limit of a third level built on one timeframe.")
 nnHist   = input.bool(false, "Keep previous nBOS / nCHOCH  (untick = current internal range only)", group = gInt, tooltip = "TICKED: inner history stays on the chart. UNTICKED: every confirmed internal event erases the previous inner range's marks. Display only - the engine and every classification are identical either way.")
-nnBosTxt = input.string("nBOS", "nBOS / nCHOCH text", inline = "nn1", group = gInt)
-nnChoTxt = input.string("nCHOCH", "", inline = "nn1", group = gInt)
-nnLc     = input.color(color.new(color.yellow, 0), "Line / text colour", inline = "nn2", group = gInt)
-nnTc     = input.color(color.new(color.yellow, 0), "", inline = "nn2", group = gInt)
-nnLs     = input.string("Solid", "Line style / width", options = ["Solid", "Dashed", "Dotted"], inline = "nn3", group = gInt)
-nnW      = input.int(1, "", minval = 1, maxval = 5, inline = "nn3", group = gInt)
-nnTs     = input.string("Small", "Text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = gInt)
+string nnBosTxt = "nBOS"
+string nnChoTxt = "nCHOCH"
+color nnLc     = color.new(color.yellow, 0)
+color nnTc     = color.new(color.yellow, 0)
+string nnLs     = "Solid"
+int nnW      = 1
+string nnTs     = "Small"
 nnShow   = input.bool(true, "Show text", group = gInt)
-nnStrOn  = input.bool(false, "Mark strong low / high after nBOS", inline = "nn5", group = gInt, tooltip = "The same rule as the main and internal stamps: on an inner nBOS the retracement swing that made the break possible is stamped, and only when that level's inducement had been taken. An nCHOCH never stamps.")
-nnStrTxt = input.string(".", "", inline = "nn5", group = gInt)
-nnStrSz  = input.string("Small", "", options = ["Tiny", "Small", "Normal", "Large", "Huge"], inline = "nn5", group = gInt)
+nnStrOn  = input.bool(false, "Mark strong low / high after nBOS", group = gInt, tooltip = "The same rule as the main and internal stamps: on an inner nBOS the retracement swing that made the break possible is stamped, and only when that level's inducement had been taken. An nCHOCH never stamps.")
+string nnStrTxt = "."
+string nnStrSz  = "Small"
 aNBB = input.bool(false, "Bullish nBOS alert", group = gInt)
 aNSB = input.bool(false, "Bearish nBOS alert", group = gInt)
 aNBC = input.bool(false, "Bullish nCHOCH alert", group = gInt)
@@ -2097,28 +2096,28 @@ aNSC = input.bool(false, "Bearish nCHOCH alert", group = gInt)
 aANE = input.bool(false, "Any inner structure event alert", group = gInt)
 
 tblInnOn    = input.bool(true, "Show INNER column", group = gTbl, tooltip = "The inner (nBOS/nCHOCH) trend of each timeframe, computed by the same per-timeframe engine one level further down: anchored on that timeframe's internal trend-side level, reset by every internal break, neutral until its own first break.\n\nThe row matching the chart's own timeframe reports the chart engine's nTrend, so this column can never contradict the marks on screen.")
-tblC5       = input.string("INNER", "Column 5 title", group = gTbl)
-tblInnBullTc = input.color(color.new(color.black, 0), "INNER bullish - text / background", inline = "tcw1", group = gTbl)
-tblInnBullBg = input.color(#6f737a, "", inline = "tcw1", group = gTbl)
-tblInnBearTc = input.color(#6f737a, "INNER bearish - text / background", inline = "tcw2", group = gTbl)
-tblInnBearBg = input.color(color.new(color.black, 0), "", inline = "tcw2", group = gTbl)
-tblInnNeuTc  = input.color(color.white, "INNER no trend - text / background", inline = "tcw3", group = gTbl)
-tblInnNeuBg  = input.color(#1e222d, "", inline = "tcw3", group = gTbl, tooltip = "Bullish - bearish - no trend, for the INNER column. Same three pairs the INTERNAL column has.")
+string tblC5       = "INNER"
+color tblInnBullTc = color.new(color.black, 0)
+color tblInnBullBg = #6f737a
+color tblInnBearTc = #6f737a
+color tblInnBearBg = color.new(color.black, 0)
+color tblInnNeuTc  = color.white
+color tblInnNeuBg  = #1e222d
 
 gArm = "Arm status readout"
 armShow  = input.bool(true, "Show the ARMED / WAITING readout", group = gArm, tooltip = "A two-cell panel reporting the state of the alert arming gate, because otherwise it has no feedback at all and silence is indistinguishable from a broken alert.\n\nNO GATE  = no arm slot is enabled, so every ticked alert fires freely.\nWAITING  = a gate is set and price has not reached it. Alerts are held back.\nARMED    = price touched the level. The latch is open for good and every ticked event now fires, every time it happens.\n\nIT ALWAYS READS WAITING ON HISTORICAL BARS. The latch can only be tripped by a bar arriving LIVE (that is the v13.6.1 fix which stopped a historical touch from pre-opening the gate), so there is nothing for it to show on history. Watch it live and it flips the moment price touches your level.\n\nReading only: it changes no rule and no alert behaviour.")
 armPos   = input.string("Bottom right", "Position", options = ["Top left", "Top center", "Top right", "Middle left", "Middle right", "Bottom left", "Bottom center", "Bottom right"], group = gArm)
 armSize  = input.string("Small", "Text size", options = ["Tiny", "Small", "Normal", "Large"], group = gArm)
 armShowP = input.bool(true, "List what every armed slot is waiting for", group = gArm, tooltip = "Appends every ENABLED slot to the WAITING text, so you can confirm at a glance that the script is holding the values you typed.\n\nA slot on the 'Price crosses level' trigger shows its price. A slot on any other trigger shows that trigger's name: BOS, CHOCH, iBOS, iCHOCH, nBOS, nCHOCH, ANY (any structure event), iANY (any internal event), nANY (any inner event), RET%, iRET% or nRET%.\n\nA price slot showing '-' is ticked but has no level typed into it, so it can never fire.\n\nThe five slots are OR-ed: whichever one arrives first opens the gate for good.")
-armTitle = input.string("ARM", "Panel label", group = gArm)
-armTxtA  = input.string("ARMED", "Armed / waiting / no gate text", inline = "ar1", group = gArm)
-armTxtW  = input.string("WAITING", "", inline = "ar1", group = gArm)
-armTxtN  = input.string("NO GATE", "", inline = "ar1", group = gArm)
-armColA  = input.color(color.new(color.lime, 0), "Armed / waiting / no gate colour", inline = "ar2", group = gArm)
-armColW  = input.color(color.new(color.orange, 0), "", inline = "ar2", group = gArm)
-armColN  = input.color(color.new(color.gray, 0), "", inline = "ar2", group = gArm)
-armTitTc = input.color(color.silver, "Label text / background", inline = "ar3", group = gArm)
-armBg    = input.color(color.new(color.black, 20), "", inline = "ar3", group = gArm)
+string armTitle = "ARM"
+string armTxtA  = "ARMED"
+string armTxtW  = "WAITING"
+string armTxtN  = "NO GATE"
+color armColA  = color.new(color.lime, 0)
+color armColW  = color.new(color.orange, 0)
+color armColN  = color.new(color.gray, 0)
+color armTitTc = color.silver
+color armBg    = color.new(color.black, 20)
 
 aNnRet   = input.bool(false, "Price at N% of inner nBOS/nCHOCH range alert", group = gA, tooltip = "The third tier of the same retracement rule, on the INNER nBOS/nCHOCH leg.\n\nFires the moment price gives back the set percentage of the leg that began at the last inner event - measured BACK FROM THAT LEG'S EXTREME, on the tick it happens rather than at the close.\n\nInner legs are the shortest of the three, so this is the most frequent and the twitchiest of the retracement alerts. It also depends on inner structure having a trend: between an internal event and the inner range's first nCHOCH there is no inner leg, and this stays silent.\n\nIt does not require 'Show inner structure' to be ticked - that switch only controls the drawing. The engine always runs.")
 
@@ -2396,13 +2395,13 @@ if barstate.islast and armShow
         armTbl := table.new(f_armPos(armPos), 2, 1, bgcolor = armBg, border_width = 0)
     f_armPanel(armTbl)
 
-kzLnOn = input.bool(false, "> Killzone boxes - top and bottom line only", group = gTog, tooltip = "ONE switch for the look of all four killzone boxes. It overrides them; it does not overwrite anything.\n\nON  = every killzone box is drawn as just TWO SOLID HORIZONTAL LINES, one on the session high and one on the session low. The shaded fill and the left and right edges are suppressed, so the box becomes a clean pair of session levels. The ASIA / LONDON / NEW YORK / LDN CLOSE text stays exactly where you put it.\nOFF = every box goes straight back to its own Fill, Border, Border style and Border width settings in the four Killzone box groups further down. Nothing of yours is changed underneath - the switch only overrides while it is on.\n\nIt covers all four killzones together, including London Close. Which boxes are actually on the chart is still decided by MASTER B and the individual Show ... box checkboxes above.\n\nThe lines take the box geometry exactly, so they always span the same bars as the session window they came from.\n\nDRAWING BUDGET: two lines per visible box, capped at 120 lines in total. With Days of sessions to keep set to 1 that is at most 16; at 15 days the cap trims it. TradingView allows 500 drawings per script and silently deletes the oldest when a script goes over, so the cap is there to stop killzone lines from pushing your BOS/CHOCH lines off the chart.")
-kzLnC  = input.color(color.new(color.gray, 0), "  - Line colour / width", inline = "kzln", group = gTog)
-kzLnW  = input.int(1, "", minval = 1, maxval = 5, inline = "kzln", group = gTog, tooltip = "Colour and thickness of the top and bottom lines drawn by the switch above. They apply to all four killzones at once; the per-killzone Border colour pickers are left untouched and come back the moment the switch is turned off.")
-kzLnTv = input.string("Above the top line", "  - Text position", options = ["Above the top line", "Under the bottom line"], group = gTog, tooltip = "Where the killzone name sits once the top-and-bottom-line switch is on.\n\nAbove the top line (default) = the name sits just above the session high line.\nUnder the bottom line = it sits just below the session low line.\n\nThis one setting drives all four killzones together. While the switch is on it replaces each killzone own Text vert. setting; turn the switch off and those come straight back.")
-kzLnTh = input.string("Center", "  - Text align", options = ["Left", "Center", "Right"], group = gTog, tooltip = "Where along the session the name sits.\n\nLeft = at the bar the session opened.\nCenter (default) = the middle of the session.\nRight = at the bar it closed.\n\nAll four killzones at once, replacing their individual Text horiz. settings while the switch is on.")
-kzLnTc = input.color(color.new(color.gray, 0), "  - Text colour / size", inline = "kzlt", group = gTog)
-kzLnTs = input.string("Small", "", options = ["Tiny", "Small", "Normal", "Large", "Huge"], inline = "kzlt", group = gTog, tooltip = "Text colour and size for all four killzone names in one place, so you are not editing four groups to change one look. The per-killzone Colour and Size pickers are left untouched and return the moment the top-and-bottom-line switch is turned off.\n\nThe name itself still comes from each killzone own Text field further down, so you can rename them individually - set the London Close one to LONDON CLOSE if you prefer it spelled out. Clear a Text field and that killzone simply gets no label.")
+kzLnOn = input.bool(false, "> Killzone boxes - top and bottom line only", group = gTog, tooltip = "ONE switch for the look of all four killzone boxes. It overrides them; it does not overwrite anything.\n\nON  = every killzone box is drawn as just TWO SOLID HORIZONTAL LINES, one on the session high and one on the session low. The shaded fill and the left and right edges are suppressed, so the box becomes a clean pair of session levels. The ASIA / LONDON / NEW YORK / LDN CLOSE text stays where it was.\nOFF = every box is drawn normally (shaded fill and dashed border).\n\nIt covers all four killzones together, including London Close. Which boxes are actually on the chart is still decided by MASTER B and the individual Show ... box checkboxes above.\n\nThe lines take the box geometry exactly, so they always span the same bars as the session window they came from.\n\nDRAWING BUDGET: two lines per visible box, capped at 120 lines in total. With Days of sessions to keep set to 1 that is at most 16; at 15 days the cap trims it. TradingView allows 500 drawings per script and silently deletes the oldest when a script goes over, so the cap is there to stop killzone lines from pushing your BOS/CHOCH lines off the chart.")
+color kzLnC  = color.new(color.gray, 0)
+int kzLnW  = 1
+string kzLnTv = "Above the top line"
+string kzLnTh = "Center"
+color kzLnTc = color.new(color.gray, 0)
+string kzLnTs = "Small"
 
 var array<line> kzLnQ = array.new<line>()
 var array<label> kzLbQ = array.new<label>()
@@ -2450,93 +2449,93 @@ f_kzLines() =>
 f_kzLines()
 
 g7  = "(7) Possible iBOS (internal active extended line)"
-ipOn     = input.bool(true, "Show the iBOS* / iCHOCH* lines", group = g7, tooltip = "Draws the two LIVE internal levels - the ones the internal engine is measuring price against right now - as extended lines, exactly the way the main engine draws BOS* and CHOCH*.\n\nWHICH LINE IS WHICH: the level whose break would print an iBOS carries the iBOS* style from this group; the level whose break would print an iCHOCH carries the iCHOCH* style from the group below. While the internal trend is bullish that means the internal ceiling is iBOS* and the internal floor is iCHOCH*; while it is bearish they swap; and while the internal trend is still neutral - every range starts that way, before its first iCHOCH - BOTH sides are iCHOCH*, because the first break either way is an iCHOCH.\n\nThey follow the level, not the bar: a pivot-2 promotion or a re-anchor moves the line the moment the engine moves the level.\n\nIt also obeys the 'Internal marking' switch for the rule in force. With internal marking off there are no internal marks and no internal lines either.\n\nCOST: one line and one label per side, rewritten on the last bar, so this can never eat the drawing budget the iBOS/iCHOCH history needs.")
-ip1_lc   = input.color(color.new(color.blue, 0), "Line / text colour", inline = "7a", group = g7)
-ip1_tc   = input.color(color.new(color.blue, 0), "", inline = "7a", group = g7)
-ip1_ls   = input.string("Dotted", "Line style / width", options = ["Solid", "Dashed", "Dotted"], inline = "7b", group = g7)
-ip1_w    = input.int(1, "", minval = 1, maxval = 5, inline = "7b", group = g7)
-ip1_txt  = input.string("iBOS*", "Label text", group = g7)
-ip1_ts   = input.string("Small", "Text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = g7)
+ipOn     = input.bool(true, "Show the iBOS* / iCHOCH* lines", group = g7, tooltip = "Draws the two LIVE internal levels - the ones the internal engine is measuring price against right now - as extended lines, exactly the way the main engine draws BOS* and CHOCH*.\n\nWHICH LINE IS WHICH: the level whose break would print an iBOS is drawn as iBOS*; the level whose break would print an iCHOCH is drawn as iCHOCH*. While the internal trend is bullish that means the internal ceiling is iBOS* and the internal floor is iCHOCH*; while it is bearish they swap; and while the internal trend is still neutral - every range starts that way, before its first iCHOCH - BOTH sides are iCHOCH*, because the first break either way is an iCHOCH.\n\nThey follow the level, not the bar: a pivot-2 promotion or a re-anchor moves the line the moment the engine moves the level.\n\nIt also obeys the 'Internal marking' switch for the rule in force. With internal marking off there are no internal marks and no internal lines either.\n\nCOST: one line and one label per side, rewritten on the last bar, so this can never eat the drawing budget the iBOS/iCHOCH history needs.")
+color ip1_lc   = color.new(color.blue, 0)
+color ip1_tc   = color.new(color.blue, 0)
+string ip1_ls   = "Dotted"
+int ip1_w    = 1
+string ip1_txt  = "iBOS*"
+string ip1_ts   = "Small"
 ip1_show = input.bool(true, "Show text", group = g7)
-ip1_tv   = input.string("Middle", "Text position - vertical / horizontal", options = ["Above", "Middle", "Below"], inline = "7d", group = g7)
-ip1_th   = input.string("Center", "", options = ["Left", "Center", "Right"], inline = "7d", group = g7)
+string ip1_tv   = "Middle"
+string ip1_th   = "Center"
 
 g8  = "(8) Possible iCHOCH (internal active extended line)"
-ip2_lc   = input.color(color.new(color.blue, 40), "Line / text colour", inline = "8a", group = g8)
-ip2_tc   = input.color(color.new(color.blue, 40), "", inline = "8a", group = g8)
-ip2_ls   = input.string("Dotted", "Line style / width", options = ["Solid", "Dashed", "Dotted"], inline = "8b", group = g8)
-ip2_w    = input.int(1, "", minval = 1, maxval = 5, inline = "8b", group = g8)
-ip2_txt  = input.string("iCHOCH*", "Label text", group = g8)
-ip2_ts   = input.string("Small", "Text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = g8)
+color ip2_lc   = color.new(color.blue, 40)
+color ip2_tc   = color.new(color.blue, 40)
+string ip2_ls   = "Dotted"
+int ip2_w    = 1
+string ip2_txt  = "iCHOCH*"
+string ip2_ts   = "Small"
 ip2_show = input.bool(true, "Show text", group = g8)
-ip2_tv   = input.string("Middle", "Text position - vertical / horizontal", options = ["Above", "Middle", "Below"], inline = "8d", group = g8)
-ip2_th   = input.string("Center", "", options = ["Left", "Center", "Right"], inline = "8d", group = g8)
+string ip2_tv   = "Middle"
+string ip2_th   = "Center"
 
 g9  = "(9) Possible nBOS (inner active extended line)"
-npOn     = input.bool(true, "Show the nBOS* / nCHOCH* lines", group = g9, tooltip = "The same thing one tier further down: the two LIVE inner levels drawn as extended lines.\n\nThe level whose break would print an nBOS takes the nBOS* style from this group, the one whose break would print an nCHOCH takes the nCHOCH* style from the group below, and while the inner trend is neutral both sides are nCHOCH* because the first inner break either way is an nCHOCH.\n\nIt obeys 'Show inner structure' as well as this switch, so turning the inner module off takes its lines with it.\n\nInner levels are cleared by every confirmed internal or main event, so expect these two lines to vanish and re-form far more often than the internal pair - that is the inner engine restarting inside a fresh internal leg, exactly as the rulebook says it should.")
-np1_lc   = input.color(color.new(color.yellow, 0), "Line / text colour", inline = "9a", group = g9)
-np1_tc   = input.color(color.new(color.yellow, 0), "", inline = "9a", group = g9)
-np1_ls   = input.string("Dotted", "Line style / width", options = ["Solid", "Dashed", "Dotted"], inline = "9b", group = g9)
-np1_w    = input.int(1, "", minval = 1, maxval = 5, inline = "9b", group = g9)
-np1_txt  = input.string("nBOS*", "Label text", group = g9)
-np1_ts   = input.string("Small", "Text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = g9)
+npOn     = input.bool(true, "Show the nBOS* / nCHOCH* lines", group = g9, tooltip = "The same thing one tier further down: the two LIVE inner levels drawn as extended lines.\n\nThe level whose break would print an nBOS is drawn as nBOS*, the one whose break would print an nCHOCH is drawn as nCHOCH*, and while the inner trend is neutral both sides are nCHOCH* because the first inner break either way is an nCHOCH.\n\nIt obeys 'Show inner structure' as well as this switch, so turning the inner module off takes its lines with it.\n\nInner levels are cleared by every confirmed internal or main event, so expect these two lines to vanish and re-form far more often than the internal pair - that is the inner engine restarting inside a fresh internal leg, exactly as the rulebook says it should.")
+color np1_lc   = color.new(color.yellow, 0)
+color np1_tc   = color.new(color.yellow, 0)
+string np1_ls   = "Dotted"
+int np1_w    = 1
+string np1_txt  = "nBOS*"
+string np1_ts   = "Small"
 np1_show = input.bool(true, "Show text", group = g9)
-np1_tv   = input.string("Middle", "Text position - vertical / horizontal", options = ["Above", "Middle", "Below"], inline = "9d", group = g9)
-np1_th   = input.string("Center", "", options = ["Left", "Center", "Right"], inline = "9d", group = g9)
+string np1_tv   = "Middle"
+string np1_th   = "Center"
 
 g10 = "(10) Possible nCHOCH (inner active extended line)"
-np2_lc   = input.color(color.new(color.yellow, 40), "Line / text colour", inline = "10a", group = g10)
-np2_tc   = input.color(color.new(color.yellow, 40), "", inline = "10a", group = g10)
-np2_ls   = input.string("Dotted", "Line style / width", options = ["Solid", "Dashed", "Dotted"], inline = "10b", group = g10)
-np2_w    = input.int(1, "", minval = 1, maxval = 5, inline = "10b", group = g10)
-np2_txt  = input.string("nCHOCH*", "Label text", group = g10)
-np2_ts   = input.string("Small", "Text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = g10)
+color np2_lc   = color.new(color.yellow, 40)
+color np2_tc   = color.new(color.yellow, 40)
+string np2_ls   = "Dotted"
+int np2_w    = 1
+string np2_txt  = "nCHOCH*"
+string np2_ts   = "Small"
 np2_show = input.bool(true, "Show text", group = g10)
-np2_tv   = input.string("Middle", "Text position - vertical / horizontal", options = ["Above", "Middle", "Below"], inline = "10d", group = g10)
-np2_th   = input.string("Center", "", options = ["Left", "Center", "Right"], inline = "10d", group = g10)
+string np2_tv   = "Middle"
+string np2_th   = "Center"
 
 gEqM = "(11) 50% line - main BOS* / CHOCH* range"
 eqMOn    = input.bool(true, "Show the 50% line of the BOS* / CHOCH* range", group = gEqM, tooltip = "The equilibrium of the range the main engine is currently working inside: halfway between the live BOS* line and the live CHOCH* line.\n\nIT NEEDS BOTH LINES. A confirmed BOS or CHOCH empties the broken side and it stays empty until the 3-candle rule confirms the next pivot - there is no complete range in between, so the line is not drawn until the pair is whole again. Nothing is wrong when it disappears for a few candles after a break; that is the same gap the BOS*/CHOCH* pair itself has.\n\nIt is a level, not a signal: no alert is attached to it. The retracement alerts in the alert group measure a different thing - the give-back from the leg's running extreme - and are unaffected by anything in this group.")
 eqMPct   = input.float(50.0, "Level, % of the range", minval = 0.1, maxval = 99.9, step = 0.1, group = gEqM, tooltip = "Where the line sits inside the range, MEASURED UP FROM THE LOWER of the two lines.\n\n50 = the midpoint, which is what equilibrium means and why it is the default. It reads the same whichever way the trend is running.\n\nOther values are not symmetrical: 25 is a quarter of the way up from the bottom of the range whether the trend is bullish or bearish, so pick the number by where you want the line on the chart, not by which side the trend is on. Set 61.8 or 38.2 if you want the range's fib levels instead.\n\nEach of the three tiers has its own percentage, so the main range can sit at 50 while the internal one sits at 61.8.")
 eqAnch   = input.string("Older level", "All three 50% lines start at", options = ["Older level", "Newer level", "Current bar"], group = gEqM, tooltip = "Where the left end of the 50% line is planted. It is one setting shared by the main, internal and inner lines, because mixing anchors between tiers only makes the chart harder to read.\n\nOLDER LEVEL (default) = the earlier of the two pivots that bound the range, so the line spans the whole range and lines up with the older of the two extended lines.\nNEWER LEVEL = the later pivot, so the line starts where the range became complete.\nCURRENT BAR = no left-hand tail at all; the line is only the forward extension.\n\nEvery option extends to the right, so the level itself is identical in all three - this changes nothing but the length of the tail.")
-eqM_lc   = input.color(color.new(color.gray, 0), "Line / text colour", inline = "11a", group = gEqM)
-eqM_tc   = input.color(color.new(color.gray, 0), "", inline = "11a", group = gEqM)
-eqM_ls   = input.string("Dashed", "Line style / width", options = ["Solid", "Dashed", "Dotted"], inline = "11b", group = gEqM)
-eqM_w    = input.int(1, "", minval = 1, maxval = 5, inline = "11b", group = gEqM)
-eqM_txt  = input.string("EQ", "Label text", group = gEqM)
-eqM_pc   = input.bool(true, "Append the percentage to the label text", group = gEqM, tooltip = "Writes the percentage after your text, so the label reads 'EQ 50%' and cannot go stale when you change the number above. Untick it to keep exactly the text you typed.")
-eqM_ts   = input.string("Small", "Text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = gEqM)
+color eqM_lc   = color.new(color.gray, 0)
+color eqM_tc   = color.new(color.gray, 0)
+string eqM_ls   = "Dashed"
+int eqM_w    = 1
+string eqM_txt  = "EQ"
+bool eqM_pc   = true
+string eqM_ts   = "Small"
 eqM_show = input.bool(true, "Show text", group = gEqM)
-eqM_tv   = input.string("Middle", "Text position - vertical / horizontal", options = ["Above", "Middle", "Below"], inline = "11d", group = gEqM)
-eqM_th   = input.string("Center", "", options = ["Left", "Center", "Right"], inline = "11d", group = gEqM)
+string eqM_tv   = "Middle"
+string eqM_th   = "Center"
 
 gEqI = "(12) 50% line - internal iBOS* / iCHOCH* range"
 eqIOn    = input.bool(false, "Show the 50% line of the iBOS* / iCHOCH* range", group = gEqI, tooltip = "The same equilibrium one tier down: halfway between the two live INTERNAL levels, the pair the iBOS* / iCHOCH* lines are drawn on.\n\nOFF by default only because three equilibrium lines at once is a busy chart - the rule and the settings are identical to the main one.\n\nIt needs both internal levels, so it is absent between an internal break and the refill that follows it, and absent again for the whole stretch of a new main range before its first internal pivots are confirmed. It also obeys the 'Internal marking' switch for the rule in force.")
 eqIPct   = input.float(50.0, "Level, % of the range", minval = 0.1, maxval = 99.9, step = 0.1, group = gEqI, tooltip = "Where the line sits inside the internal range, measured up from the lower of the two internal levels. 50 = the midpoint. Independent of the main and inner percentages.")
-eqI_lc   = input.color(color.new(color.blue, 25), "Line / text colour", inline = "12a", group = gEqI)
-eqI_tc   = input.color(color.new(color.blue, 25), "", inline = "12a", group = gEqI)
-eqI_ls   = input.string("Dashed", "Line style / width", options = ["Solid", "Dashed", "Dotted"], inline = "12b", group = gEqI)
-eqI_w    = input.int(1, "", minval = 1, maxval = 5, inline = "12b", group = gEqI)
-eqI_txt  = input.string("iEQ", "Label text", group = gEqI)
-eqI_pc   = input.bool(true, "Append the percentage to the label text", group = gEqI)
-eqI_ts   = input.string("Small", "Text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = gEqI)
+color eqI_lc   = color.new(color.blue, 25)
+color eqI_tc   = color.new(color.blue, 25)
+string eqI_ls   = "Dashed"
+int eqI_w    = 1
+string eqI_txt  = "iEQ"
+bool eqI_pc   = true
+string eqI_ts   = "Small"
 eqI_show = input.bool(true, "Show text", group = gEqI)
-eqI_tv   = input.string("Middle", "Text position - vertical / horizontal", options = ["Above", "Middle", "Below"], inline = "12d", group = gEqI)
-eqI_th   = input.string("Center", "", options = ["Left", "Center", "Right"], inline = "12d", group = gEqI)
+string eqI_tv   = "Middle"
+string eqI_th   = "Center"
 
 gEqN = "(13) 50% line - inner nBOS* / nCHOCH* range"
 eqNOn    = input.bool(false, "Show the 50% line of the nBOS* / nCHOCH* range", group = gEqN, tooltip = "The equilibrium of the INNER range - halfway between the two live inner levels, the pair the nBOS* / nCHOCH* lines are drawn on.\n\nOFF by default. Inner levels are cleared by every internal and every main event, so this is the shortest-lived of the three lines by a wide margin: expect it to appear and vanish repeatedly inside one internal leg. It obeys 'Show inner structure' as well as this switch.")
 eqNPct   = input.float(50.0, "Level, % of the range", minval = 0.1, maxval = 99.9, step = 0.1, group = gEqN, tooltip = "Where the line sits inside the inner range, measured up from the lower of the two inner levels. 50 = the midpoint. Independent of the main and internal percentages.")
-eqN_lc   = input.color(color.new(color.yellow, 25), "Line / text colour", inline = "13a", group = gEqN)
-eqN_tc   = input.color(color.new(color.yellow, 25), "", inline = "13a", group = gEqN)
-eqN_ls   = input.string("Dashed", "Line style / width", options = ["Solid", "Dashed", "Dotted"], inline = "13b", group = gEqN)
-eqN_w    = input.int(1, "", minval = 1, maxval = 5, inline = "13b", group = gEqN)
-eqN_txt  = input.string("nEQ", "Label text", group = gEqN)
-eqN_pc   = input.bool(true, "Append the percentage to the label text", group = gEqN)
-eqN_ts   = input.string("Small", "Text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = gEqN)
+color eqN_lc   = color.new(color.yellow, 25)
+color eqN_tc   = color.new(color.yellow, 25)
+string eqN_ls   = "Dashed"
+int eqN_w    = 1
+string eqN_txt  = "nEQ"
+bool eqN_pc   = true
+string eqN_ts   = "Small"
 eqN_show = input.bool(true, "Show text", group = gEqN)
-eqN_tv   = input.string("Middle", "Text position - vertical / horizontal", options = ["Above", "Middle", "Below"], inline = "13d", group = gEqN)
-eqN_th   = input.string("Center", "", options = ["Left", "Center", "Right"], inline = "13d", group = gEqN)
+string eqN_tv   = "Middle"
+string eqN_th   = "Center"
 
 mainKeep = input.int(0, "Max BOS / CHOCH marks to keep on the chart  (0 = no limit)", minval = 0, maxval = 500, group = grpE, tooltip = "How many of the most recent CONFIRMED main structure marks stay on the chart. 0, the default, is the behaviour every earlier version had: nothing is deleted on purpose and TradingView's own 500-drawing budget decides when the oldest ones fall off.\n\nSet a number and the script keeps that many BOS / CHOCH lines, deleting the oldest first, together with their labels and their # strong-point stamps. 3 gives you the last three breaks and nothing else; 20 gives you a working history without the wall of lines a long chart otherwise draws.\n\nDISPLAY ONLY. The engine still computes every break on every bar, every alert still fires, and the trend, the levels and the internal and inner engines are all completely unaffected. It only decides what is left on screen.\n\nThe live BOS* / CHOCH* pair is NOT counted or deleted by this - those two are the current levels, not history.\n\nIt is also the cheapest way to make room in the drawing budget: capping main marks frees drawings for the internal and inner tiers on a long chart.")
 intKeep  = input.int(0, "Max iBOS / iCHOCH marks to keep on the chart  (0 = no limit)", minval = 0, maxval = 150, group = gInt, tooltip = "The same cap for INTERNAL marks. 0 keeps the old behaviour, where the newest 150 internal lines and 300 internal labels are kept so the tier can never exhaust the drawing budget.\n\nAny other number keeps that many of the most recent iBOS / iCHOCH lines and deletes the rest oldest-first, along with their text and their + stamps. 150 is the ceiling because that is the internal tier's share of TradingView's 500-drawing budget.\n\nThis works WITH 'Keep previous iBOS / iCHOCH', not instead of it: that switch decides whether older RANGES are erased when a main event confirms, this one decides how many marks survive in total. Untick that box and this one rarely has anything left to do.\n\nDisplay only - every classification and every alert is identical either way.")
@@ -2975,7 +2974,7 @@ G_PM  = "⑭ 📅 PREVIOUS MONTH"
 // OFF picks the "white chart" colour. Fills keep their own colours.
 i_dark   = input.bool(true, "🌙 Dark mode (dark chart background)", group = G_THM, tooltip = "ON = every label text and liquidity line uses its 'dark chart' colour. OFF = they use their 'white chart' colour, so everything stays readable on a white background.")
 i_font   = input.string("Default", "Font", options = ["Default", "Monospace"], group = G_THM, tooltip = "Font of the FVG / order block box texts and the liquidity line labels. The volumetric order block volume text stays monospace.")
-i_th_fvg = input.bool(false, "🌙 FVG colour preset (green→cyan, red→white)", group = G_THM, tooltip = "Optional extra for dark charts. Recolours every FVG and FVG order block on every timeframe, mitigated and unmitigated, plus their label text. Opacity is preserved from your own colour settings.")
+i_th_fvg = input.bool(false, "🌙 FVG colour preset (green→cyan, red→white)", group = G_THM, tooltip = "Optional extra for dark charts. Recolours every FVG and FVG order block on every timeframe, mitigated and unmitigated, plus their label text. Opacity is preserved.")
 i_th_vob = input.bool(false, "🌙 Volumetric OB colour preset", group = G_THM, tooltip = "Optional extra for dark charts. Bright green / bright red, chosen to stay distinct from the FVG preset on a dark chart. Opacity is preserved.")
 
 // ── ① MASTER ────────────────────────────────────────────────────────────────
@@ -3020,61 +3019,61 @@ i_auto_budget = input.bool(true,  "Auto-Balance Drawing Budget",     group = G_F
 // ── ⑤ CHART TF · UNMITIGATED ────────────────────────────────────────────────
 i_cu_en     = input.bool(true, "Enable", group = G_CU)
 i_cu_max    = input.int(3, "Visible Zones", group = G_CU, minval = 1, maxval = 50)
-i_cu_bull   = input.color(color.new(#089981, 90), "Bull fill / border", group = G_CU, inline = "cu1")
-i_cu_b_bull = input.color(color.new(#089981, 50), "",                   group = G_CU, inline = "cu1")
-i_cu_bear   = input.color(color.new(#f23645, 90), "Bear fill / border", group = G_CU, inline = "cu2")
-i_cu_b_bear = input.color(color.new(#f23645, 50), "",                   group = G_CU, inline = "cu2")
-i_cu_bw     = input.int(1, "Border Width", group = G_CU, minval = 0, maxval = 5)
-i_cu_lcol   = input.color(color.black, "Label colour (white chart / dark chart)", group = G_CU, inline = "cu3")
-i_cu_lcolD  = input.color(#d1d4dc,     "",                                        group = G_CU, inline = "cu3")
-i_cu_lsz    = input.string("small", "Label size / position", options = ["tiny", "small", "normal", "large", "huge"], group = G_CU, inline = "cu4")
-i_cu_lpos   = input.string("Center Right", "", options = ["Center Right", "Center Left", "Top Right", "Top Left", "Bottom Right", "Bottom Left", "Bottom Center", "Top Center", "Center"], group = G_CU, inline = "cu4")
+color i_cu_bull   = color.new(#089981, 90)
+color i_cu_b_bull = color.new(#089981, 50)
+color i_cu_bear   = color.new(#f23645, 90)
+color i_cu_b_bear = color.new(#f23645, 50)
+int i_cu_bw     = 1
+color i_cu_lcol   = color.black
+color i_cu_lcolD  = #d1d4dc
+string i_cu_lsz    = "small"
+string i_cu_lpos   = "Center Right"
 
 // ── ⑥ CHART TF · MITIGATED ──────────────────────────────────────────────────
 i_cm_en     = input.bool(true, "Enable", group = G_CM)
 i_cm_max    = input.int(1, "Visible Zones", group = G_CM, minval = 1, maxval = 50)
-i_cm_bull   = input.color(color.new(#089981, 90), "Bull fill / border", group = G_CM, inline = "cm1")
-i_cm_b_bull = input.color(color.new(#089981, 0),  "",                   group = G_CM, inline = "cm1")
-i_cm_bear   = input.color(color.new(#f23645, 90), "Bear fill / border", group = G_CM, inline = "cm2")
-i_cm_b_bear = input.color(color.new(#f23645, 0),  "",                   group = G_CM, inline = "cm2")
-i_cm_b_sty  = input.string("Dotted", "Border style / width", options = ["Solid", "Dotted", "Dashed"], group = G_CM, inline = "cm3")
-i_cm_bw     = input.int(2, "", group = G_CM, minval = 0, maxval = 5, inline = "cm3")
-i_cm_lcol   = input.color(color.gray, "Label colour (white chart / dark chart)", group = G_CM, inline = "cm4")
-i_cm_lcolD  = input.color(#b2b5be,    "",                                        group = G_CM, inline = "cm4")
-i_cm_lsz    = input.string("small", "Label size / position", options = ["tiny", "small", "normal", "large", "huge"], group = G_CM, inline = "cm5")
-i_cm_lpos   = input.string("Center Left", "", options = ["Center Right", "Center Left", "Top Right", "Top Left", "Bottom Right", "Bottom Left", "Bottom Center", "Top Center", "Center"], group = G_CM, inline = "cm5")
+color i_cm_bull   = color.new(#089981, 90)
+color i_cm_b_bull = color.new(#089981, 0)
+color i_cm_bear   = color.new(#f23645, 90)
+color i_cm_b_bear = color.new(#f23645, 0)
+string i_cm_b_sty  = "Dotted"
+int i_cm_bw     = 2
+color i_cm_lcol   = color.gray
+color i_cm_lcolD  = #b2b5be
+string i_cm_lsz    = "small"
+string i_cm_lpos   = "Center Left"
 
 // ── ⑦ HIGHER TF · UNMITIGATED ───────────────────────────────────────────────
 i_hu_en     = input.bool(true, "Enable", group = G_HU)
 i_hu_max    = input.int(3, "Visible Zones", group = G_HU, minval = 1, maxval = 50)
-i_hu_bull   = input.color(color.new(#089981, 90), "Bull fill / border", group = G_HU, inline = "hu1")
-i_hu_b_bull = input.color(color.new(#089981, 50), "",                   group = G_HU, inline = "hu1")
-i_hu_bear   = input.color(color.new(#f23645, 90), "Bear fill / border", group = G_HU, inline = "hu2")
-i_hu_b_bear = input.color(color.new(#f23645, 50), "",                   group = G_HU, inline = "hu2")
-i_hu_bw     = input.int(2, "Border Width", group = G_HU, minval = 0, maxval = 5)
-i_hu_lcol   = input.color(color.black, "Label colour (white chart / dark chart)", group = G_HU, inline = "hu3")
-i_hu_lcolD  = input.color(#d1d4dc,     "",                                        group = G_HU, inline = "hu3")
-i_hu_lsz    = input.string("normal", "Label size / position", options = ["tiny", "small", "normal", "large", "huge"], group = G_HU, inline = "hu4")
-i_hu_lpos   = input.string("Center", "", options = ["Center", "Center Right", "Center Left", "Top Right", "Top Left", "Bottom Right", "Bottom Left", "Bottom Center", "Top Center"], group = G_HU, inline = "hu4")
+color i_hu_bull   = color.new(#089981, 90)
+color i_hu_b_bull = color.new(#089981, 50)
+color i_hu_bear   = color.new(#f23645, 90)
+color i_hu_b_bear = color.new(#f23645, 50)
+int i_hu_bw     = 2
+color i_hu_lcol   = color.black
+color i_hu_lcolD  = #d1d4dc
+string i_hu_lsz    = "normal"
+string i_hu_lpos   = "Center"
 
 // ── ⑧ HIGHER TF · MITIGATED ─────────────────────────────────────────────────
 i_hm_en     = input.bool(true, "Enable", group = G_HM)
 i_hm_max    = input.int(1, "Visible Zones", group = G_HM, minval = 1, maxval = 50)
-i_hm_bull   = input.color(color.new(#089981, 90), "Bull fill / border", group = G_HM, inline = "hm1")
-i_hm_b_bull = input.color(color.new(#089981, 50), "",                   group = G_HM, inline = "hm1")
-i_hm_bear   = input.color(color.new(#f23645, 90), "Bear fill / border", group = G_HM, inline = "hm2")
-i_hm_b_bear = input.color(color.new(#f23645, 50), "",                   group = G_HM, inline = "hm2")
-i_hm_b_sty  = input.string("Dotted", "Border style / width", options = ["Solid", "Dotted", "Dashed"], group = G_HM, inline = "hm3")
-i_hm_bw     = input.int(2, "", group = G_HM, minval = 0, maxval = 5, inline = "hm3")
-i_hm_lcol   = input.color(color.gray, "Label colour (white chart / dark chart)", group = G_HM, inline = "hm4")
-i_hm_lcolD  = input.color(#b2b5be,    "",                                        group = G_HM, inline = "hm4")
-i_hm_lsz    = input.string("normal", "Label size / position", options = ["tiny", "small", "normal", "large", "huge"], group = G_HM, inline = "hm5")
-i_hm_lpos   = input.string("Center Left", "", options = ["Center Right", "Center Left", "Top Right", "Top Left", "Bottom Right", "Bottom Left", "Bottom Center", "Top Center", "Center"], group = G_HM, inline = "hm5")
+color i_hm_bull   = color.new(#089981, 90)
+color i_hm_b_bull = color.new(#089981, 50)
+color i_hm_bear   = color.new(#f23645, 90)
+color i_hm_b_bear = color.new(#f23645, 50)
+string i_hm_b_sty  = "Dotted"
+int i_hm_bw     = 2
+color i_hm_lcol   = color.gray
+color i_hm_lcolD  = #b2b5be
+string i_hm_lsz    = "normal"
+string i_hm_lpos   = "Center Left"
 
 // ── ⑨ REMOVED ZONES ─────────────────────────────────────────────────────────
 i_show_inv  = input.bool(false, "Show Removed Zones", group = G_INV)
 i_inv_max   = input.int(3, "Max Removed (per set)", group = G_INV, minval = 1, maxval = 50)
-i_inv_style = input.string("Dotted", "Border Style", options = ["Solid", "Dotted", "Dashed"], group = G_INV)
+string i_inv_style = "Dotted"
 
 // ── ⑩ VOLUMETRIC ORDER BLOCKS ───────────────────────────────────────────────
 vob_lookback       = input.int(5, "Pivot lookback / mode", group = G_VOB, inline = "v1", minval = 2)
@@ -3088,16 +3087,16 @@ use_overlap        = input.bool(true, "Hide Overlap · keep", group = G_VOB, inl
 use_overlap_method = input.string("Previous", "", options = ["Recent", "Previous"], group = G_VOB, inline = "v4")
 use_middle_line    = input.bool(true, "Mid-Line", group = G_VOB)
 use_grayscale      = input.bool(false, "Grayscale", group = G_VOB)
-ob_bull_css        = input.color(color.new(#089981, 90), "Bull / bear colour", group = G_VOB, inline = "v6")
-ob_bear_css        = input.color(color.new(#f23645, 90), "", group = G_VOB, inline = "v6")
-ob_metrics_show    = input.bool(true, "Buy / Sell Split (white chart colours)", group = G_VOB, inline = "v7")
-css_metric_up      = input.color(color.new(color.black, 90), "", group = G_VOB, inline = "v7")
-css_metric_dn      = input.color(color.new(color.black, 90), "", group = G_VOB, inline = "v7")
-css_metric_upD     = input.color(color.new(color.white, 90), "Buy / Sell Split (dark chart colours)", group = G_VOB, inline = "v7d")
-css_metric_dnD     = input.color(color.new(color.white, 90), "", group = G_VOB, inline = "v7d")
-use_show_metric    = input.bool(true, "Volume Text · size · transparency", group = G_VOB, inline = "v8")
-ob_metrics_size    = input.string("auto", "", options = ["tiny", "small", "normal", "large", "auto"], group = G_VOB, inline = "v8")
-ob_metrics_transp  = input.int(0, "", group = G_VOB, inline = "v8", minval = 0, maxval = 100)
+color ob_bull_css        = color.new(#089981, 90)
+color ob_bear_css        = color.new(#f23645, 90)
+ob_metrics_show    = input.bool(true, "Buy / Sell Split", group = G_VOB)
+color css_metric_up      = color.new(color.black, 90)
+color css_metric_dn      = color.new(color.black, 90)
+color css_metric_upD     = color.new(color.white, 90)
+color css_metric_dnD     = color.new(color.white, 90)
+use_show_metric    = input.bool(true, "Volume Text", group = G_VOB)
+string ob_metrics_size    = "auto"
+int ob_metrics_transp  = 0
 
 // ── ⑪ LIQUIDITY LINES · GENERAL ─────────────────────────────────────────────
 // Each line covers the last N candles and reaches M candles into the future.
@@ -3111,63 +3110,63 @@ i_lq_fwd  = input.int(5, "Candles into the future",              group = G_LQ, m
 LQ_TIP = "Row order: on/off · colour on a WHITE chart · colour on a DARK chart (used when Dark mode is ON) · line style · line width."
 
 // ── ⑫ PREVIOUS DAY ──────────────────────────────────────────────────────────
-i_pdh_en   = input.bool(true, "PD High", group = G_PD, inline = "d1", tooltip = LQ_TIP)
-i_pdh_col  = input.color(#7b1fa2, "", group = G_PD, inline = "d1")
-i_pdh_colD = input.color(#ce93d8, "", group = G_PD, inline = "d1")
-i_pdh_sty  = input.string("Dashed", "", options = ["Solid", "Dotted", "Dashed"], group = G_PD, inline = "d1")
-i_pdh_wid  = input.int(1, "", group = G_PD, inline = "d1", minval = 1, maxval = 4)
-i_pdh_l_en = input.bool(true, "PD High label", group = G_PD, inline = "d1b")
-i_pdh_l_sz = input.string("small", "", options = ["tiny", "small", "normal", "large", "huge"], group = G_PD, inline = "d1b")
+i_pdh_en   = input.bool(true, "PD High", group = G_PD, tooltip = LQ_TIP)
+color i_pdh_col  = #7b1fa2
+color i_pdh_colD = #ce93d8
+string i_pdh_sty  = "Dashed"
+int i_pdh_wid  = 1
+i_pdh_l_en = input.bool(true, "PD High label", group = G_PD)
+string i_pdh_l_sz = "small"
 
-i_pdl_en   = input.bool(true, "PD Low", group = G_PD, inline = "d2", tooltip = LQ_TIP)
-i_pdl_col  = input.color(#7b1fa2, "", group = G_PD, inline = "d2")
-i_pdl_colD = input.color(#ce93d8, "", group = G_PD, inline = "d2")
-i_pdl_sty  = input.string("Dashed", "", options = ["Solid", "Dotted", "Dashed"], group = G_PD, inline = "d2")
-i_pdl_wid  = input.int(1, "", group = G_PD, inline = "d2", minval = 1, maxval = 4)
-i_pdl_l_en = input.bool(true, "PD Low label", group = G_PD, inline = "d2b")
-i_pdl_l_sz = input.string("small", "", options = ["tiny", "small", "normal", "large", "huge"], group = G_PD, inline = "d2b")
+i_pdl_en   = input.bool(true, "PD Low", group = G_PD, tooltip = LQ_TIP)
+color i_pdl_col  = #7b1fa2
+color i_pdl_colD = #ce93d8
+string i_pdl_sty  = "Dashed"
+int i_pdl_wid  = 1
+i_pdl_l_en = input.bool(true, "PD Low label", group = G_PD)
+string i_pdl_l_sz = "small"
 
-i_pd50_en   = input.bool(true, "PD 50%", group = G_PD, inline = "d3", tooltip = LQ_TIP)
-i_pd50_col  = input.color(#787b86, "", group = G_PD, inline = "d3")
-i_pd50_colD = input.color(#9598a1, "", group = G_PD, inline = "d3")
-i_pd50_sty  = input.string("Dotted", "", options = ["Solid", "Dotted", "Dashed"], group = G_PD, inline = "d3")
-i_pd50_wid  = input.int(1, "", group = G_PD, inline = "d3", minval = 1, maxval = 4)
-i_pd50_l_en = input.bool(true, "PD 50% label", group = G_PD, inline = "d3b")
-i_pd50_l_sz = input.string("small", "", options = ["tiny", "small", "normal", "large", "huge"], group = G_PD, inline = "d3b")
+i_pd50_en   = input.bool(true, "PD 50%", group = G_PD, tooltip = LQ_TIP)
+color i_pd50_col  = #787b86
+color i_pd50_colD = #9598a1
+string i_pd50_sty  = "Dotted"
+int i_pd50_wid  = 1
+i_pd50_l_en = input.bool(true, "PD 50% label", group = G_PD)
+string i_pd50_l_sz = "small"
 
 // ── ⑬ PREVIOUS WEEK ─────────────────────────────────────────────────────────
-i_pwh_en   = input.bool(true, "PW High", group = G_PW, inline = "w1", tooltip = LQ_TIP)
-i_pwh_col  = input.color(#e65100, "", group = G_PW, inline = "w1")
-i_pwh_colD = input.color(#ff9800, "", group = G_PW, inline = "w1")
-i_pwh_sty  = input.string("Dashed", "", options = ["Solid", "Dotted", "Dashed"], group = G_PW, inline = "w1")
-i_pwh_wid  = input.int(1, "", group = G_PW, inline = "w1", minval = 1, maxval = 4)
-i_pwh_l_en = input.bool(true, "PW High label", group = G_PW, inline = "w1b")
-i_pwh_l_sz = input.string("small", "", options = ["tiny", "small", "normal", "large", "huge"], group = G_PW, inline = "w1b")
+i_pwh_en   = input.bool(true, "PW High", group = G_PW, tooltip = LQ_TIP)
+color i_pwh_col  = #e65100
+color i_pwh_colD = #ff9800
+string i_pwh_sty  = "Dashed"
+int i_pwh_wid  = 1
+i_pwh_l_en = input.bool(true, "PW High label", group = G_PW)
+string i_pwh_l_sz = "small"
 
-i_pwl_en   = input.bool(true, "PW Low", group = G_PW, inline = "w2", tooltip = LQ_TIP)
-i_pwl_col  = input.color(#e65100, "", group = G_PW, inline = "w2")
-i_pwl_colD = input.color(#ff9800, "", group = G_PW, inline = "w2")
-i_pwl_sty  = input.string("Dashed", "", options = ["Solid", "Dotted", "Dashed"], group = G_PW, inline = "w2")
-i_pwl_wid  = input.int(1, "", group = G_PW, inline = "w2", minval = 1, maxval = 4)
-i_pwl_l_en = input.bool(true, "PW Low label", group = G_PW, inline = "w2b")
-i_pwl_l_sz = input.string("small", "", options = ["tiny", "small", "normal", "large", "huge"], group = G_PW, inline = "w2b")
+i_pwl_en   = input.bool(true, "PW Low", group = G_PW, tooltip = LQ_TIP)
+color i_pwl_col  = #e65100
+color i_pwl_colD = #ff9800
+string i_pwl_sty  = "Dashed"
+int i_pwl_wid  = 1
+i_pwl_l_en = input.bool(true, "PW Low label", group = G_PW)
+string i_pwl_l_sz = "small"
 
 // ── ⑭ PREVIOUS MONTH ────────────────────────────────────────────────────────
-i_pmh_en   = input.bool(true, "PM High", group = G_PM, inline = "o1", tooltip = LQ_TIP)
-i_pmh_col  = input.color(#00838f, "", group = G_PM, inline = "o1")
-i_pmh_colD = input.color(#00bcd4, "", group = G_PM, inline = "o1")
-i_pmh_sty  = input.string("Dashed", "", options = ["Solid", "Dotted", "Dashed"], group = G_PM, inline = "o1")
-i_pmh_wid  = input.int(1, "", group = G_PM, inline = "o1", minval = 1, maxval = 4)
-i_pmh_l_en = input.bool(true, "PM High label", group = G_PM, inline = "o1b")
-i_pmh_l_sz = input.string("small", "", options = ["tiny", "small", "normal", "large", "huge"], group = G_PM, inline = "o1b")
+i_pmh_en   = input.bool(true, "PM High", group = G_PM, tooltip = LQ_TIP)
+color i_pmh_col  = #00838f
+color i_pmh_colD = #00bcd4
+string i_pmh_sty  = "Dashed"
+int i_pmh_wid  = 1
+i_pmh_l_en = input.bool(true, "PM High label", group = G_PM)
+string i_pmh_l_sz = "small"
 
-i_pml_en   = input.bool(true, "PM Low", group = G_PM, inline = "o2", tooltip = LQ_TIP)
-i_pml_col  = input.color(#00838f, "", group = G_PM, inline = "o2")
-i_pml_colD = input.color(#00bcd4, "", group = G_PM, inline = "o2")
-i_pml_sty  = input.string("Dashed", "", options = ["Solid", "Dotted", "Dashed"], group = G_PM, inline = "o2")
-i_pml_wid  = input.int(1, "", group = G_PM, inline = "o2", minval = 1, maxval = 4)
-i_pml_l_en = input.bool(true, "PM Low label", group = G_PM, inline = "o2b")
-i_pml_l_sz = input.string("small", "", options = ["tiny", "small", "normal", "large", "huge"], group = G_PM, inline = "o2b")
+i_pml_en   = input.bool(true, "PM Low", group = G_PM, tooltip = LQ_TIP)
+color i_pml_col  = #00838f
+color i_pml_colD = #00bcd4
+string i_pml_sty  = "Dashed"
+int i_pml_wid  = 1
+i_pml_l_en = input.bool(true, "PM Low label", group = G_PM)
+string i_pml_l_sz = "small"
 
 
 // ════════════════════════════════════════════════════════════════════════════

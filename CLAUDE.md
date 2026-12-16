@@ -594,11 +594,25 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   fxLvlAlerts, fxStratAlerts; tables still created in the main body). Checks: parser PARSED OK, declared before use, 0 inline
   warnings, main body 20,383, largest function 180 ext. elements. RISK: 35,303 outline tokens (files ~30k compiled) -> CE10117
   possible; if so the user sends the number and chooses what to trim. Scripts: scratchpad merge/build.py (gone in a new session).
-  AFTER DELIVERY: TradingView CE10117 124,410 tokens (f_tfReq did NOT stop the 8 copies of f_tfPack - a function holding a
-  request is expanded per call). Fix (same file name): ONE request.security inside a for loop (dynamic requests) for the 8 table
-  rows (f_mtFetch; rows switched off are not requested - their values were never shown) and ONE for the 17 fractal timeframes
-  (fxFetch -> arrays fxO1..fxC3; fxTF(k, ...) runs processFVGs as before). Outline 35,977, main body 20,884, parser OK.
-  Expected ~85k if the loop is compiled once (not proven - the TradingView number will tell).
+  AFTER DELIVERY 1: TradingView CE10117 124,410 tokens. Fix 1 (same file name): ONE request.security inside a for loop
+  (dynamic requests) for the 8 table rows (f_mtFetch; rows switched off are not requested - their values were never shown) and
+  ONE for the 17 fractal timeframes (fxFetch -> arrays fxO1..fxC3; fxTF(k, ...) runs processFVGs as before).
+  AFTER DELIVERY 2: CE10117 124,891 (UP by 481; user angry). My idea 'f_tfPack is copied once per call' was WRONG: functions
+  are NOT inlined per call; the loops kept (harmless). Fix 2 (same file name, 16 Dec 2026; user: 'hide the settings that are
+  never changed as constants, lose no function'): 312 look-only inputs -> typed fixed values at their exact old defaults (128
+  colours; style / width / text / size / position of the 13 line groups b1..eqN and of the internal / inner / IDM / strong marks;
+  killzone box + line looks; table colours / texts / column titles; ARM panel texts / colours; FVG box colours / borders / label
+  size + position; removed-zone border style; PD/PW/PM colour / style / width / label size; VOB colours, text size,
+  transparency), the retired tblEvOn removed, 29 visible inputs re-titled / lone inline dropped, 6 tooltips no longer name the
+  hidden pickers. 206 inputs left (every switch, mode, number, timeframe, session, alert, table / panel position + text size;
+  'Show text' toggles kept). Checks: parser PARSED OK, declared before use, 0 inline warnings, main body 15,608, largest function
+  180 ext. elements, structural check (only input lines changed; every fixed value = the old default text).
+  TOKEN MODEL (scratchpad cal2/: feat3.py, lp.py, robust.py, robust2.py - gone in a new session): linear programme on the 4
+  exact counts (v13.1 fix2 104,405, v14.0 100,771, merged 124,410 / 124,891) + 7 files that compiled (v3.3, Fractal V3.1,
+  OB strategy, v15.0 / 15.1 / 15.2, v13.1 fix3): one INPUT costs ~60-160 compiled tokens (its title / tooltip / options text
+  ~0 per byte); a string in code ~1.5-3.8 per byte; code ~0.4-0.8 per token (dotted names split); 'inputs are free' fits only
+  if an alertcondition costs > 300. Fix 2 estimate ~70-90k (exact-fit models), adversarial worst ~97-99k. RULE: before
+  delivering a Pine file, count its inputs (~100 tokens each) and run this model (pinetools' per-byte model ignores inputs).
 
 ## How the v11.1 code works (key points)
 - 118 inputs (v11.2: 122, + group 38 stop buffer unit). Groups: 20 strategy, 21 risk / loss recovery, 24 safety, 25 daily blocking windows,
@@ -931,6 +945,10 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
+00000. **SMC Structure + Fractal FVG + OB by EnthraX v1.0, fix 2 (16 Dec 2026)**: the user compiles it. If CE10117 again, the
+   number is a 5th exact point for the token model (rebuild cal2/ from the notes above); next room without losing a function:
+   the 15 'Show text' toggles (~1-2k), then tooltips (only if named arguments cost). Offered: save the token-model scripts in
+   tools/ (needs the user's OK - new files).
 0000. **OB + FVG Strategy v1.0 delivered (Dec 2026)**: TradingView compiled it (0 errors); the 128 inline warnings were fixed
    (see Versions) - the user re-adds the file and confirms 0 warnings. Offered: save the build + test scripts into tools/ (needs
    the user's OK - new files); fix the same inline warnings in the v3.3 / v17.3 indicators (127 / 161). Not profit-tested beyond
