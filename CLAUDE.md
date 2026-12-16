@@ -584,6 +584,17 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   elements; Python model of the old vs new engine 180/180 identical (3 periods x chart / 15m / 1h sources x 4 settings x 3
   modes, planted bug caught); Dynamic: FVGs = FVG only, every OB made on its own FVG's tap candle, never tested that candle.
 
+- **SMC Structure + Fractal FVG + OB by EnthraX v1.0** (Dec 2026; user: combine `SMC_Market_Structure_EMA_v3.3.txt` + the
+  Fractal V3.1 into ONE indicator, nothing lost, faster, no errors / warnings; then 'remove the EMA'). File
+  `SMC_Structure_Fractal_FVG_OB_by_EnthraX_v1.0.txt` (title 'SMC Structure + Fractal FVG + OB by EnthraX'). Part 1 = v3.3 minus
+  the EMA section (inputs, cross alerts, 3 alertconditions), every inline warning fixed (126 + 38 -> 0), the 8 MTF requests
+  through one f_tfReq call site; part 2 = V3.1 (cnt -> fxCnt, the 17 tf blocks -> fxTF(), VOB mid-lines + liquidity lines
+  re-made on LIVE so the shared 500-object limit cannot delete them; boxes: 70 kept for killzones, fractal BOX_FREE 400).
+  Main-body blocks moved into functions (f_almQ1..3, f_smcTbl, f_lastDraw tuple, f_kzLive, f_kzLines, f_armPanel, fxLqDraw,
+  fxLvlAlerts, fxStratAlerts; tables still created in the main body). Checks: parser PARSED OK, declared before use, 0 inline
+  warnings, main body 20,383, largest function 180 ext. elements. RISK: 35,303 outline tokens (files ~30k compiled) -> CE10117
+  possible; if so the user sends the number and chooses what to trim. Scripts: scratchpad merge/build.py (gone in a new session).
+
 ## How the v11.1 code works (key points)
 - 118 inputs (v11.2: 122, + group 38 stop buffer unit). Groups: 20 strategy, 21 risk / loss recovery, 24 safety, 25 daily blocking windows,
   33 direction, 34 v9 ideas, 35 floor, 36 loss pause, 37 equilibrium.
