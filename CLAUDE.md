@@ -570,6 +570,20 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   Tokens 27,784 -> 27,608. The v3.3 / v17.3 indicators have the same warnings (127 / 161; v15.2 0) - offered to fix them.
   RULE FOR FUTURE PINE FILES: only the first input of each inline id has a title (check with fixinl.check before delivering).
 
+- **Fractal FVG + OB by EnthraX V3.1** (Dec 2026; the user's own indicator, was "EnthraX SMC V3.0"; file
+  `Fractal_FVG_OB_by_EnthraX_V3.1.txt`, indicator title = the file name 'Fractal FVG + OB by EnthraX'; emoji group names kept
+  on the user's OK). Fixed: the user's 38 TradingView inline warnings (scratchpad ob/fixinl.check reproduced all 38 exactly ->
+  0), VOB 'Precise' bearish used the wrong candle (iU -> iD), level-touch alerts now only for lines switched on AND shown on the
+  chart tf, barstate.islast -> LIVE (bar_index >= last_bar_index). Speed: box right edges, mitigated-set edges, VOB panels and
+  liquidity lines are moved only on LIVE; VOB memory capped at the newest 100. New: 'Display Mode' Dynamic (default) / FVG + OB
+  / FVG only / OB only (Dynamic = FVGs; a tapped FVG releases ITS OB (map by the FVG's left time, <= 60 kept) as unmitigated
+  '1H OB', first tested on the next candle; OB label now 'lbl OB' in every mode); Dark mode (top, ON) picks the 'dark chart'
+  colour of each label / liquidity line pair, OFF the 'white chart' one; Font Default / Monospace; liquidity lines = last N
+  candles (5) + M into the future (5), redrawn on every new candle, label at the right end in the line colour; daily on charts
+  <= 1D, weekly 1H..1W, monthly 4H..1M. Checks: parser OK, declared before use, 10,832 tokens, largest function 95 external
+  elements; Python model of the old vs new engine 180/180 identical (3 periods x chart / 15m / 1h sources x 4 settings x 3
+  modes, planted bug caught); Dynamic: FVGs = FVG only, every OB made on its own FVG's tap candle, never tested that candle.
+
 ## How the v11.1 code works (key points)
 - 118 inputs (v11.2: 122, + group 38 stop buffer unit). Groups: 20 strategy, 21 risk / loss recovery, 24 safety, 25 daily blocking windows,
   33 direction, 34 v9 ideas, 35 floor, 36 loss pause, 37 equilibrium.
