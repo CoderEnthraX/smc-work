@@ -1,5 +1,5 @@
 //@version=6
-// SMC Structure + Fractal FVG + OB by EnthraX - v1.0 = SMC Market Structure v3.3 (EMA removed, inline warnings fixed) + Fractal FVG + OB by EnthraX V3.1 (drawing budget shared); 312 look-only settings (colours, line styles / widths, label texts, text sizes / positions) are fixed values at their old defaults; fix 3 = the same rules in shorter code (one routine for the internal + inner tiers, short title "SMC+FVG OB")
+// SMC Structure + Fractal FVG + OB by EnthraX - v1.0 (fix 4: no border on higher-timeframe unmitigated FVG / OB boxes, strong marks = strong arm / diamond / firecracker emojis, plain-English titles) = SMC Market Structure v3.3 (EMA removed, inline warnings fixed) + Fractal FVG + OB by EnthraX V3.1 (drawing budget shared); 312 look-only settings (colours, line styles / widths, label texts, text sizes / positions) are fixed values at their old defaults; fix 3 = the same rules in shorter code (one routine for the internal + inner tiers, short title "SMC+FVG OB")
 // Part 2 (Fractal FVG + OB): This Pine Script(TM) source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/  -  (c) Multi-Timeframe Fair Value Gap Indicator
 indicator("SMC Structure + Fractal FVG + OB by EnthraX", "SMC+FVG OB", overlay = true,
      max_bars_back = 2000, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500, dynamic_requests = true)
@@ -34,7 +34,7 @@ intAltOn = input.bool(true, "Internal marking - ALTERNATE rule", tooltip = "The 
 inPivK   = input.int(1, "Internal pivot strength - candles before the swing", minval = 1, maxval = 5, group = gInt, tooltip = "How many candles immediately BEFORE a confirmed pivot must stay inside it for that pivot to be usable as an internal level: for a swing high, the previous N candles must not print a higher high.\n\nWhy it exists: the 3-candle rule confirms the leg OUT of an extreme, not the leg INTO it, and the tracker re-arms on the bar after each confirmation - so one sustained impulse also confirms several candles in the MIDDLE of that leg. Those are the marks that used to land on a single candle with no pivot there. Requiring N candles on the left rejects them, because a mid-impulse candle always has a higher one (a lower one for lows) right next to it.\n\n1 (default) = OFF. Since v13.0 the swing detector alternates high/low/high, so a candle in the middle of a leg can no longer be confirmed as a pivot at all - the job this filter was invented for in v10.5 is done properly at the source, and leaving it on could only ever throw away a swing the 3-candle rule legitimately confirmed. 2-5 = re-enable it, progressively stricter: only well-separated swings become levels, so fewer iBOS/iCHOCH marks - raise this if you want internal structure thinned out inside ranges and bases. The right-hand side of a pivot needs no setting: the 3-candle rule already guarantees it.")
 inHist   = input.bool(false, "Keep previous iBOS / iCHOCH  (untick = current BOS*/CHOCH* range only)", group = gInt, tooltip ="DISPLAY ONLY - the internal engine and every iBOS/iCHOCH classification are identical either way.\n\nTICKED (default): internal history stays on the chart like the main BOS/CHOCH marks, so the first iBOS of an older range is still visible after the next main event confirms. Limited by 'Max history to draw', and the newest 150 lines / 300 labels are kept so internal marks cannot exhaust TradingView's drawing budget.\n\nUNTICKED: only the CURRENT possible BOS*/CHOCH* range is marked - every confirmed main BOS/CHOCH erases the previous range's iBOS / iCHOCH / # marks and the new range starts clean.")
 inShow = input.bool(true, "Show text", group = gInt)
-inStrOn  = input.bool(true, "Mark strong low / high after iBOS", group = gInt, tooltip = "The main engine's 'Mark strong low / high after BOS' rule, term for term, applied to internal breaks. On an internal iBOS the retracement swing that made the break possible - the swing the opposite internal level re-anchors to - is stamped: strong LOW under a bullish iBOS, strong HIGH above a bearish one.\n\nThree conditions, all shared with the main marker: the break must be an iBOS (an iCHOCH never stamps); the broken level's INDUCEMENT must have been taken, i.e. price traded through the last minor swing sitting just before that level's pivot candle - so a break whose pivot had no identifiable inducement stamps nothing, exactly as on the main engine; and the retracement swing must exist. The draw window is the main engine's too ('Max history to draw', measured on the break bar).\n\nIts mark is '+' (the main marker uses '#').")
+inStrOn  = input.bool(true, "Mark strong low / high after iBOS", group = gInt, tooltip = "The main engine's 'Mark strong low / high after BOS' rule, term for term, applied to internal breaks. On an internal iBOS the retracement swing that made the break possible - the swing the opposite internal level re-anchors to - is stamped: strong LOW under a bullish iBOS, strong HIGH above a bearish one.\n\nThree conditions, all shared with the main marker: the break must be an iBOS (an iCHOCH never stamps); the broken level's INDUCEMENT must have been taken, i.e. price traded through the last minor swing sitting just before that level's pivot candle - so a break whose pivot had no identifiable inducement stamps nothing, exactly as on the main engine; and the retracement swing must exist. The draw window is the main engine's too ('Max history to draw', measured on the break bar).\n\nIts mark is a diamond (the main marker uses a strong arm, inner a firecracker).")
 
 gMS = "Market structure - mode & inducement (IDM)"
 altMode = input.bool(false, "ALTERNATE rule: BOS is valid only AFTER IDM", tooltip = "OFF = complete default structure. ON = a body close beyond the trend-side line only prints a valid BOS if that pivot's inducement (IDM) has been taken first; without IDM the break is ignored and the engine waits for the IDM, then the next body close beyond the pivot is the valid BOS. CHOCH flips are never gated.", group = gMS)
@@ -595,7 +595,7 @@ f_mSide(SLine s0, SLine o0, int d, bool drawOk) =>
                 o := mkSLine(rp, rb, d == 1 ? 3 : 2, drawOk)
                 o.armIdm()
             if showStr and not isCho and s.idmHit and not na(rp) and drawOk and f_xNear(rb)
-                f_addLb(mainLb, mainCnt, label.new(rb, na, "#", yloc = d == 1 ? yloc.belowbar : yloc.abovebar, style = label.style_none, textcolor = color.gray, size = size.small))
+                f_addLb(mainLb, mainCnt, label.new(rb, na, "💪", yloc = d == 1 ? yloc.belowbar : yloc.abovebar, style = label.style_none, textcolor = color.gray, size = size.small))
             td := d
             s := na
         else
@@ -630,8 +630,8 @@ f_mSide(SLine s0, SLine o0, int d, bool drawOk) =>
                     s.armIdm()
     [s, o, td, cho, bos, swp]
 
-var Tier tI = Tier.new(0, na, TLvl.new(), TLvl.new(), 0, 0, na, na, altMode ? intAltOn : intDefOn, inShow, inStrOn, color.blue, "i", "+", 150, array.new<line>(), array.new<label>(), array.new<int>())
-var Tier tN = Tier.new(0, na, TLvl.new(), TLvl.new(), 0, 0, na, na, nnOn, nnShow, nnStrOn, color.yellow, "n", ".", 100, array.new<line>(), array.new<label>(), array.new<int>())
+var Tier tI = Tier.new(0, na, TLvl.new(), TLvl.new(), 0, 0, na, na, altMode ? intAltOn : intDefOn, inShow, inStrOn, color.blue, "i", "💎", 150, array.new<line>(), array.new<label>(), array.new<int>())
+var Tier tN = Tier.new(0, na, TLvl.new(), TLvl.new(), 0, 0, na, na, nnOn, nnShow, nnStrOn, color.yellow, "n", "🧨", 100, array.new<line>(), array.new<label>(), array.new<int>())
 
 if not onClose or barstate.isconfirmed
 
@@ -1381,7 +1381,7 @@ eqNOn    = input.bool(false, "Show the 50% line of the nBOS* / nCHOCH* range", g
 eqNPct   = input.float(50.0, "Level, % of the range", minval = 0.1, maxval = 99.9, step = 0.1, group = gEqN, tooltip = "Where the line sits inside the inner range, measured up from the lower of the two inner levels. 50 = the midpoint. Independent of the main and internal percentages.")
 eqN_show = input.bool(true, "Show text", group = gEqN)
 
-mainKeep = input.int(0, "Max BOS / CHOCH marks to keep on the chart  (0 = no limit)", minval = 0, maxval = 500, group = grpE, tooltip = "How many of the most recent CONFIRMED main structure marks stay on the chart. 0, the default, is the behaviour every earlier version had: nothing is deleted on purpose and TradingView's own 500-drawing budget decides when the oldest ones fall off.\n\nSet a number and the script keeps that many BOS / CHOCH lines, deleting the oldest first, together with their labels and their # strong-point stamps. 3 gives you the last three breaks and nothing else; 20 gives you a working history without the wall of lines a long chart otherwise draws.\n\nDISPLAY ONLY. The engine still computes every break on every bar, every alert still fires, and the trend, the levels and the internal and inner engines are all completely unaffected. It only decides what is left on screen.\n\nThe live BOS* / CHOCH* pair is NOT counted or deleted by this - those two are the current levels, not history.\n\nIt is also the cheapest way to make room in the drawing budget: capping main marks frees drawings for the internal and inner tiers on a long chart.")
+mainKeep = input.int(0, "Max BOS / CHOCH marks to keep on the chart  (0 = no limit)", minval = 0, maxval = 500, group = grpE, tooltip = "How many of the most recent CONFIRMED main structure marks stay on the chart. 0, the default, is the behaviour every earlier version had: nothing is deleted on purpose and TradingView's own 500-drawing budget decides when the oldest ones fall off.\n\nSet a number and the script keeps that many BOS / CHOCH lines, deleting the oldest first, together with their labels and their strong-point stamps. 3 gives you the last three breaks and nothing else; 20 gives you a working history without the wall of lines a long chart otherwise draws.\n\nDISPLAY ONLY. The engine still computes every break on every bar, every alert still fires, and the trend, the levels and the internal and inner engines are all completely unaffected. It only decides what is left on screen.\n\nThe live BOS* / CHOCH* pair is NOT counted or deleted by this - those two are the current levels, not history.\n\nIt is also the cheapest way to make room in the drawing budget: capping main marks frees drawings for the internal and inner tiers on a long chart.")
 intKeep  = input.int(0, "Max iBOS / iCHOCH marks to keep on the chart  (0 = no limit)", minval = 0, maxval = 150, group = gInt, tooltip = "The same cap for INTERNAL marks. 0 keeps the old behaviour, where the newest 150 internal lines and 300 internal labels are kept so the tier can never exhaust the drawing budget.\n\nAny other number keeps that many of the most recent iBOS / iCHOCH lines and deletes the rest oldest-first, along with their text and their + stamps. 150 is the ceiling because that is the internal tier's share of TradingView's 500-drawing budget.\n\nThis works WITH 'Keep previous iBOS / iCHOCH', not instead of it: that switch decides whether older RANGES are erased when a main event confirms, this one decides how many marks survive in total. Untick that box and this one rarely has anything left to do.\n\nDisplay only - every classification and every alert is identical either way.")
 nnKeep   = input.int(0, "Max nBOS / nCHOCH marks to keep on the chart  (0 = no limit)", minval = 0, maxval = 100, group = gInt, tooltip = "The same cap for INNER marks, whose own default budget is the newest 100 lines and 200 labels and the same display-only guarantee.\n\nThe inner tier prints the most marks of the three by some distance, so this is usually the first of the three caps worth setting. Its companion switch is 'Keep previous nBOS / nCHOCH'.")
 
@@ -1551,9 +1551,9 @@ while array.size(almQB) > 0
 // ============================================================================
 // PART 2 - FRACTAL FVG + OB by EnthraX (V3.1)
 // ============================================================================
-// ════════════════════════════════════════════════════════════════════════════
-// 1 · TYPES
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
+// 1 - TYPES
+// ============================================================================
 
 // Pre-resolved style pack for one zone direction. Built once per timeframe.
 type ZStyle
@@ -1613,9 +1613,9 @@ type ObDraw
     box [] brB
     line[] mL
 
-// ════════════════════════════════════════════════════════════════════════════
-// 2 · HELPERS
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
+// 2 - HELPERS
+// ============================================================================
 
 tfMinutes(t) =>
     switch t
@@ -1641,50 +1641,50 @@ tfMinutes(t) =>
 tfOrd(m) =>
     m <= 1 ? 0 : m <= 2 ? 1 : m <= 3 ? 2 : m <= 5 ? 3 : m <= 10 ? 4 : m <= 15 ? 5 : m <= 30 ? 6 : m <= 60 ? 7 : m <= 120 ? 8 : m <= 180 ? 9 : m <= 240 ? 10 : m <= 360 ? 11 : m <= 480 ? 12 : m <= 720 ? 13 : m <= 1440 ? 14 : m <= 10080 ? 15 : m <= 43200 ? 16 : m <= 129600 ? 17 : m <= 259200 ? 18 : 19
 
-// Chart timeframe resolved once — every TF comparison in the script reads these.
+// Chart timeframe resolved once - every TF comparison in the script reads these.
 float CH_MIN = timeframe.isseconds ? timeframe.multiplier / 60.0 : timeframe.isminutes ? timeframe.multiplier * 1.0 : timeframe.isdaily ? 1440.0 * timeframe.multiplier : timeframe.isweekly ? 10080.0 * timeframe.multiplier : timeframe.ismonthly ? 43200.0 * timeframe.multiplier : 1.0
 int   CH_ORD = tfOrd(CH_MIN)
 
-// ════════════════════════════════════════════════════════════════════════════
-// 3 · SETTINGS
-// ════════════════════════════════════════════════════════════════════════════
-G_THM = "⓪ 🌙 DARK MODE · THEME"
-G_MST = "① ⚡ MASTER SWITCHES"
-G_ALR = "② 🔔 ALERTS"
-G_TFS = "③ 📊 FVG · TIMEFRAMES"
-G_FGN = "④ 📊 FVG · BEHAVIOUR"
-G_CU  = "⑤ 🎨 FVG · CHART TF — UNMITIGATED"
-G_CM  = "⑥ 🎨 FVG · CHART TF — MITIGATED"
-G_HU  = "⑦ 🎨 FVG · HIGHER TF — UNMITIGATED"
-G_HM  = "⑧ 🎨 FVG · HIGHER TF — MITIGATED"
-G_INV = "⑨ 🎨 FVG · REMOVED (INVALIDATED)"
-G_VOB = "⑩ 🧱 VOLUMETRIC ORDER BLOCKS"
-G_LQ  = "⑪ 💧 LIQUIDITY LINES · GENERAL"
-G_PD  = "⑫ 📅 PREVIOUS DAY"
-G_PW  = "⑬ 📅 PREVIOUS WEEK"
-G_PM  = "⑭ 📅 PREVIOUS MONTH"
+// ============================================================================
+// 3 - SETTINGS
+// ============================================================================
+G_THM = "0. DARK MODE - THEME"
+G_MST = "1. MASTER SWITCHES"
+G_ALR = "2. ALERTS"
+G_TFS = "3. FVG - TIMEFRAMES"
+G_FGN = "4. FVG - BEHAVIOUR"
+G_CU  = "5. FVG - CHART TF - UNMITIGATED"
+G_CM  = "6. FVG - CHART TF - MITIGATED"
+G_HU  = "7. FVG - HIGHER TF - UNMITIGATED"
+G_HM  = "8. FVG - HIGHER TF - MITIGATED"
+G_INV = "9. FVG - REMOVED (INVALIDATED)"
+G_VOB = "10. VOLUMETRIC ORDER BLOCKS"
+G_LQ  = "11. LIQUIDITY LINES - GENERAL"
+G_PD  = "12. PREVIOUS DAY"
+G_PW  = "13. PREVIOUS WEEK"
+G_PM  = "14. PREVIOUS MONTH"
 
-// ── ⓪ DARK MODE · THEME ─────────────────────────────────────────────────────
+// -- 0. DARK MODE - THEME -----------------------------------------------------
 // Dark mode picks the "dark chart" colour of every text and line pair below;
 // OFF picks the "white chart" colour. Fills keep their own colours.
-i_dark   = input.bool(true, "🌙 Dark mode (dark chart background)", group = G_THM, tooltip = "ON = every label text and liquidity line uses its 'dark chart' colour. OFF = they use their 'white chart' colour, so everything stays readable on a white background.")
+i_dark   = input.bool(true, "Dark mode (dark chart background)", group = G_THM, tooltip = "ON = every label text and liquidity line uses its 'dark chart' colour. OFF = they use their 'white chart' colour, so everything stays readable on a white background.")
 i_font   = input.string("Default", "Font", options = ["Default", "Monospace"], group = G_THM, tooltip = "Font of the FVG / order block box texts and the liquidity line labels. The volumetric order block volume text stays monospace.")
-i_th_fvg = input.bool(false, "🌙 FVG colour preset (green→cyan, red→white)", group = G_THM, tooltip = "Optional extra for dark charts. Recolours every FVG and FVG order block on every timeframe, mitigated and unmitigated, plus their label text. Opacity is preserved.")
-i_th_vob = input.bool(false, "🌙 Volumetric OB colour preset", group = G_THM, tooltip = "Optional extra for dark charts. Bright green / bright red, chosen to stay distinct from the FVG preset on a dark chart. Opacity is preserved.")
+i_th_fvg = input.bool(false, "FVG colour preset (green->cyan, red->white)", group = G_THM, tooltip = "Optional extra for dark charts. Recolours every FVG and FVG order block on every timeframe, mitigated and unmitigated, plus their label text. Opacity is preserved.")
+i_th_vob = input.bool(false, "Volumetric OB colour preset", group = G_THM, tooltip = "Optional extra for dark charts. Bright green / bright red, chosen to stay distinct from the FVG preset on a dark chart. Opacity is preserved.")
 
-// ── ① MASTER ────────────────────────────────────────────────────────────────
+// -- 1. MASTER ----------------------------------------------------------------
 i_m_fvg = input.bool(true, "Fair Value Gaps",       group = G_MST)
 i_m_vob = input.bool(true, "Volumetric OBs",        group = G_MST)
 i_m_htf = input.bool(true, "HTF Levels (PD/PW/PM)", group = G_MST)
 
-// ── ② ALERTS ────────────────────────────────────────────────────────────────
+// -- 2. ALERTS ----------------------------------------------------------------
 i_alert_fvg      = input.bool(true, "New FVG",       group = G_ALR)
 i_alert_fvg_mit  = input.bool(true, "FVG Mitigated", group = G_ALR)
 i_alert_vob      = input.bool(true, "Volumetric OB", group = G_ALR)
 i_alert_levels   = input.bool(true, "Level Touch",   group = G_ALR, tooltip = "Only for liquidity lines that are switched on AND shown on this chart timeframe.")
 i_alert_strategy = input.bool(true, "Strategy Setup (FVG at a level)", group = G_ALR)
 
-// ── ③ FVG TIMEFRAMES ────────────────────────────────────────────────────────
+// -- 3. FVG TIMEFRAMES --------------------------------------------------------
 i_tf_1m  = input.bool(false, "1m",  group = G_TFS)
 i_tf_2m  = input.bool(false, "2m",  group = G_TFS)
 i_tf_3m  = input.bool(false, "3m",  group = G_TFS)
@@ -1703,43 +1703,43 @@ i_tf_1d  = input.bool(true,  "1D",  group = G_TFS)
 i_tf_1w  = input.bool(false, "1W",  group = G_TFS)
 i_tf_1M  = input.bool(false, "1M",  group = G_TFS)
 
-// ── ④ FVG BEHAVIOUR ─────────────────────────────────────────────────────────
+// -- 4. FVG BEHAVIOUR ---------------------------------------------------------
 i_disp        = input.string("Dynamic", "Display Mode", options = ["Dynamic", "FVG + OB", "FVG only", "OB only"], group = G_FGN, tooltip = "Dynamic = FVGs only; once an FVG is tapped (mitigated) the order block of THAT FVG appears as an unmitigated box, e.g. '1H OB'. Order blocks of FVGs that were not tapped stay hidden. Works on every timeframe.\nFVG + OB = both, as before.\nFVG only / OB only = one kind.")
 i_auto_tf     = input.bool(true,  "Auto Hide Lower Timeframes",      group = G_FGN, tooltip = "Ignore any timeframe below the chart timeframe.")
 i_m_short_fvg = input.bool(false, "Short Boxes (3 forming candles)", group = G_FGN)
 i_extend_bars = input.int(0,      "Extend Boxes (bars)",             group = G_FGN, minval = 0, maxval = 500)
 i_depth       = input.int(8,      "Zone Memory Depth",               group = G_FGN, minval = 1, maxval = 20, tooltip = "How many zones stay tracked in memory behind the visible ones, per direction, per timeframe. Higher = older zones reappear when newer ones are consumed, but each unit costs 8 boxes per enabled timeframe.")
-i_auto_budget = input.bool(true,  "Auto-Balance Drawing Budget",     group = G_FGN, tooltip = "TradingView allows a script only 500 boxes. Past that it silently deletes the OLDEST objects — which are the higher-timeframe zones, because they form rarely and persist. This scales memory depth down as you enable more timeframes so that never happens.")
+i_auto_budget = input.bool(true,  "Auto-Balance Drawing Budget",     group = G_FGN, tooltip = "TradingView allows a script only 500 boxes. Past that it silently deletes the OLDEST objects - which are the higher-timeframe zones, because they form rarely and persist. This scales memory depth down as you enable more timeframes so that never happens.")
 
-// ── ⑤ CHART TF · UNMITIGATED ────────────────────────────────────────────────
+// -- 5. CHART TF - UNMITIGATED ------------------------------------------------
 i_cu_en     = input.bool(true, "Enable", group = G_CU)
 i_cu_max    = input.int(3, "Visible Zones", group = G_CU, minval = 1, maxval = 50)
 
-// ── ⑥ CHART TF · MITIGATED ──────────────────────────────────────────────────
+// -- 6. CHART TF - MITIGATED --------------------------------------------------
 i_cm_en     = input.bool(true, "Enable", group = G_CM)
 i_cm_max    = input.int(1, "Visible Zones", group = G_CM, minval = 1, maxval = 50)
 
-// ── ⑦ HIGHER TF · UNMITIGATED ───────────────────────────────────────────────
+// -- 7. HIGHER TF - UNMITIGATED -----------------------------------------------
 i_hu_en     = input.bool(true, "Enable", group = G_HU)
 i_hu_max    = input.int(3, "Visible Zones", group = G_HU, minval = 1, maxval = 50)
 
-// ── ⑧ HIGHER TF · MITIGATED ─────────────────────────────────────────────────
+// -- 8. HIGHER TF - MITIGATED -------------------------------------------------
 i_hm_en     = input.bool(true, "Enable", group = G_HM)
 i_hm_max    = input.int(1, "Visible Zones", group = G_HM, minval = 1, maxval = 50)
 
-// ── ⑨ REMOVED ZONES ─────────────────────────────────────────────────────────
+// -- 9. REMOVED ZONES ---------------------------------------------------------
 i_show_inv  = input.bool(false, "Show Removed Zones", group = G_INV)
 i_inv_max   = input.int(3, "Max Removed (per set)", group = G_INV, minval = 1, maxval = 50)
 
-// ── ⑩ VOLUMETRIC ORDER BLOCKS ───────────────────────────────────────────────
+// -- 10. VOLUMETRIC ORDER BLOCKS -----------------------------------------------
 vob_lookback       = input.int(5, "Pivot lookback / mode", group = G_VOB, inline = "v1", minval = 2)
-vob_mode           = input.string("Manual", "", options = ["Manual", "Dynamic"], group = G_VOB, inline = "v1", tooltip = "[Manual] fixed lookback  ·  [Dynamic] shortens the lookback as momentum (z-score) rises")
+vob_mode           = input.string("Manual", "", options = ["Manual", "Dynamic"], group = G_VOB, inline = "v1", tooltip = "[Manual] fixed lookback  -  [Dynamic] shortens the lookback as momentum (z-score) rises")
 ob_show            = input.bool(true, "Show Last", group = G_VOB, inline = "v2")
 ob_num             = input.int(5, "", group = G_VOB, inline = "v2", minval = 1, maxval = 10)
-vob_vol_mult       = input.float(0.0, "Volume Spike Filter (× avg)", group = G_VOB, step = 0.5, minval = 0, tooltip = "Only build a block when breakout volume exceeds this multiple of the 20-bar average. 0 disables the filter.")
+vob_vol_mult       = input.float(0.0, "Volume Spike Filter (x avg)", group = G_VOB, step = 0.5, minval = 0, tooltip = "Only build a block when breakout volume exceeds this multiple of the 20-bar average. 0 disables the filter.")
 ob_mitigation      = input.string("Absolute", "Mitigation / positioning", options = ["Absolute", "Middle"], group = G_VOB, inline = "v3")
 ob_pos             = input.string("Precise", "", options = ["Full", "Middle", "Accurate", "Precise"], group = G_VOB, inline = "v3")
-use_overlap        = input.bool(true, "Hide Overlap · keep", group = G_VOB, inline = "v4")
+use_overlap        = input.bool(true, "Hide Overlap - keep", group = G_VOB, inline = "v4")
 use_overlap_method = input.string("Previous", "", options = ["Recent", "Previous"], group = G_VOB, inline = "v4")
 use_middle_line    = input.bool(true, "Mid-Line", group = G_VOB)
 use_grayscale      = input.bool(false, "Grayscale", group = G_VOB)
@@ -1748,18 +1748,18 @@ color ob_bear_css        = color.new(#f23645, 90)
 ob_metrics_show    = input.bool(true, "Buy / Sell Split", group = G_VOB)
 use_show_metric    = input.bool(true, "Volume Text", group = G_VOB)
 
-// ── ⑪ LIQUIDITY LINES · GENERAL ─────────────────────────────────────────────
+// -- 11. LIQUIDITY LINES - GENERAL ---------------------------------------------
 // Each line covers the last N candles and reaches M candles into the future.
 // It moves with every new candle. Daily lines show on charts up to 1D, weekly
 // lines on 1H .. 1W, monthly lines on 4H .. 1M.
 i_lq_back = input.int(5, "Candles back (incl. the forming one)", group = G_LQ, minval = 1, maxval = 100, tooltip = "Example: 5 = the line starts 4 candles before the forming candle.")
 i_lq_fwd  = input.int(5, "Candles into the future",              group = G_LQ, minval = 0, maxval = 100, tooltip = "Example: 5 = the line ends 5 candles to the right of the forming candle; the label sits at that end.")
 
-// Each line row: on/off · colour on a white chart · colour on a dark chart · style · width.
-// Each label row: on/off · text size. The label text uses the line colour.
-LQ_TIP = "Row order: on/off · colour on a WHITE chart · colour on a DARK chart (used when Dark mode is ON) · line style · line width."
+// Each line row: on/off - colour on a white chart - colour on a dark chart - style - width.
+// Each label row: on/off - text size. The label text uses the line colour.
+LQ_TIP = "Row order: on/off - colour on a WHITE chart - colour on a DARK chart (used when Dark mode is ON) - line style - line width."
 
-// ── ⑫ PREVIOUS DAY ──────────────────────────────────────────────────────────
+// -- 12. PREVIOUS DAY ----------------------------------------------------------
 i_pdh_en   = input.bool(true, "PD High", group = G_PD, tooltip = LQ_TIP)
 i_pdh_l_en = input.bool(true, "PD High label", group = G_PD)
 
@@ -1769,14 +1769,14 @@ i_pdl_l_en = input.bool(true, "PD Low label", group = G_PD)
 i_pd50_en   = input.bool(true, "PD 50%", group = G_PD, tooltip = LQ_TIP)
 i_pd50_l_en = input.bool(true, "PD 50% label", group = G_PD)
 
-// ── ⑬ PREVIOUS WEEK ─────────────────────────────────────────────────────────
+// -- 13. PREVIOUS WEEK ---------------------------------------------------------
 i_pwh_en   = input.bool(true, "PW High", group = G_PW, tooltip = LQ_TIP)
 i_pwh_l_en = input.bool(true, "PW High label", group = G_PW)
 
 i_pwl_en   = input.bool(true, "PW Low", group = G_PW, tooltip = LQ_TIP)
 i_pwl_l_en = input.bool(true, "PW Low label", group = G_PW)
 
-// ── ⑭ PREVIOUS MONTH ────────────────────────────────────────────────────────
+// -- 14. PREVIOUS MONTH --------------------------------------------------------
 i_pmh_en   = input.bool(true, "PM High", group = G_PM, tooltip = LQ_TIP)
 i_pmh_l_en = input.bool(true, "PM High label", group = G_PM)
 
@@ -1784,9 +1784,9 @@ i_pml_en   = input.bool(true, "PM Low", group = G_PM, tooltip = LQ_TIP)
 i_pml_l_en = input.bool(true, "PM Low label", group = G_PM)
 
 
-// ════════════════════════════════════════════════════════════════════════════
-// 4 · SHARED STATE
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
+// 4 - SHARED STATE
+// ============================================================================
 var Flags FLAGS = Flags.new()
 int EXT_MS = math.round(i_extend_bars * CH_MIN * 60000.0)
 
@@ -1807,7 +1807,7 @@ bool DYN      = i_disp == "Dynamic"
 bool SHOW_FVG = i_disp != "OB only"
 bool SHOW_OB  = i_disp != "FVG only"
 
-// ── theme resolution ────────────────────────────────────────────────────────
+// -- theme resolution --------------------------------------------------------
 // A preset replaces the hue and keeps whatever opacity you set, so the 10%/50%
 // fill-and-border balance survives switching themes.
 
@@ -1818,12 +1818,12 @@ fvgTxt(color c, bool isBull) =>
     i_th_fvg ? color.new(isBull ? #00e5ff : #ffffff, 0) : c
 
 // One style per side: the chart-timeframe and higher-timeframe colours are the same,
-// only the mitigated border differs (chart: solid colour, higher timeframes: 50%).
+// higher-timeframe unmitigated zones have NO border; mitigated border: chart solid, HTF 50%.
 // Dark mode picks the 'dark chart' label colour, OFF the 'white chart' one.
 f_zSty(bool isChart, bool bull) =>
     color k  = bull ? #089981 : #f23645
     color bd = fvgCol(color.new(k, 50), bull)
-    ZStyle.new(fvgCol(color.new(k, 90), bull), bd, isChart ? fvgCol(k, bull) : bd, fvgTxt(i_dark ? #d1d4dc : color.black, bull), fvgTxt(i_dark ? #b2b5be : color.gray, bull), isChart ? 1 : 2, isChart ? size.small : size.normal, isChart ? text.align_right : text.align_center, isChart ? i_cu_max : i_hu_max, isChart ? i_cm_max : i_hm_max)
+    ZStyle.new(fvgCol(color.new(k, 90), bull), isChart ? bd : color(na), isChart ? fvgCol(k, bull) : bd, fvgTxt(i_dark ? #d1d4dc : color.black, bull), fvgTxt(i_dark ? #b2b5be : color.gray, bull), isChart ? 1 : 0, isChart ? size.small : size.normal, isChart ? text.align_right : text.align_center, isChart ? i_cu_max : i_hu_max, isChart ? i_cm_max : i_hm_max)
 
 type ZSet
     array<box>   uB
@@ -1883,9 +1883,9 @@ color VOB_BEAR = i_th_vob ? color.new(#ff5252, color.t(ob_bear_css)) : ob_bear_c
 
 color MET_C = color.new(i_dark ? color.white : color.black, 90)
 
-// ── drawing budget allocator ────────────────────────────────────────────────
+// -- drawing budget allocator ------------------------------------------------
 // Each enabled FVG timeframe costs 8 boxes per unit of memory depth
-// (4 zone sets × unmitigated + mitigated). 470 rather than 500 leaves room for
+// (4 zone sets x unmitigated + mitigated). 470 rather than 500 leaves room for
 // the volumetric blocks and integer-division rounding.
 // A timeframe contributes drawings only if it is ticked AND survives the
 // lower-timeframe filter. Used both here and by the fetch section.
@@ -1906,15 +1906,15 @@ int BOX_FREE = 400 - (ob_num * 8)
 int DEPTH    = i_auto_budget ? math.max(1, math.min(i_depth, int(BOX_FREE / math.max(1, TF_ON * 8)))) : i_depth
 
 
-// ════════════════════════════════════════════════════════════════════════════
-// 5 · ZONE ENGINE
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
+// 5 - ZONE ENGINE
+// ============================================================================
 // One routine drives every rectangular zone in the script: chart-TF FVGs,
 // higher-TF FVGs and both order-block variants. The caller owns the arrays,
-// so each timeframe × direction × kind keeps its own independent state.
+// so each timeframe x direction x kind keeps its own independent state.
 //
-// Lifecycle:  create → extend → mitigate (price touches near edge)
-//             → invalidate (next source-TF candle closes against it) → drop.
+// Lifecycle:  create -> extend -> mitigate (price touches near edge)
+//             -> invalidate (next source-TF candle closes against it) -> drop.
 // Only the newest `uMax` zones are painted; the rest stay in memory colourless
 // so they can surface again once the visible ones are consumed.
 //
@@ -1948,7 +1948,7 @@ zoneEngine(ZSet z, ZStyle st, ZCtx cx, bool bull, bool on, bool mEn, bool testNe
     if on
         bool dirty = false
 
-        // ── invalidate mitigated zones on a fresh source-TF candle
+        // -- invalidate mitigated zones on a fresh source-TF candle
         if cx.newBar and array.size(mB) > 0
             for i = array.size(mB) - 1 to 0
                 float lvl = bull ? array.get(mL, i) : array.get(mT, i)
@@ -1972,7 +1972,7 @@ zoneEngine(ZSet z, ZStyle st, ZCtx cx, bool bull, bool on, bool mEn, bool testNe
         while array.size(xB) > cx.invMax
             box.delete(array.shift(xB))
 
-        // ── create every queued zone
+        // -- create every queued zone
         int nNew = array.size(cT)
         if nNew > 0
             for k = 0 to nNew - 1
@@ -1987,7 +1987,7 @@ zoneEngine(ZSet z, ZStyle st, ZCtx cx, bool bull, bool on, bool mEn, bool testNe
             array.clear(cL)
             dirty := true
 
-        // ── extend right edge (last candle only) + test for mitigation
+        // -- extend right edge (last candle only) + test for mitigation
         int lim = array.size(uB) - (testNew ? 0 : nNew)
         if not cx.shortMode and cx.live and array.size(uB) > lim
             for i = lim to array.size(uB) - 1
@@ -2022,13 +2022,13 @@ zoneEngine(ZSet z, ZStyle st, ZCtx cx, bool bull, bool on, bool mEn, bool testNe
                 else if not cx.shortMode and cx.live
                     box.set_right(bx, time + cx.extMs)
 
-        // ── trim to memory depth, then repaint only when the set changed
+        // -- trim to memory depth, then repaint only when the set changed
         dirty := f_zTrim(uB, uT, uL, math.max(st.uMax, cx.depth)) or dirty
 
         if dirty and array.size(uB) > 0
             f_zPaint(uB, st.uMax, st.zFill, st.uBdr, st.uBw, line.style_solid, st.uTxt)
 
-        // ── mitigated set: extend (last candle only), trim, repaint
+        // -- mitigated set: extend (last candle only), trim, repaint
         if mEn and array.size(mB) > 0
             if not cx.htfStop and not cx.shortMode and cx.live
                 for i = 0 to array.size(mB) - 1
@@ -2056,20 +2056,20 @@ dynRelease(int[] mit, map<int, float> mT, map<int, float> mB, ZSet z) =>
         map.remove(mB, old)
     true
 
-// ════════════════════════════════════════════════════════════════════════════
-// 6 · FVG PROCESSOR (one instance per timeframe)
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
+// 6 - FVG PROCESSOR (one instance per timeframe)
+// ============================================================================
 // c1 = last closed source candle, c3 = three back. A gap exists when candle 1
-// and candle 3 do not overlap. The order block is candle 3 — always on the
+// and candle 3 do not overlap. The order block is candle 3 - always on the
 // first gap of a move, and on continuation gaps only when candle 3 is the
 // opposite colour to the move.
 
 
-// ════════════════════════════════════════════════════════════════════════════
-// 7 · DATA FETCH
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
+// 7 - DATA FETCH
+// ============================================================================
 // Chart TF reads native history. Higher TFs use lookahead_on against already
-// offset [1]..[3] values — the standard non-repainting HTF pattern.
+// offset [1]..[3] values - the standard non-repainting HTF pattern.
 
 fetchTF(tf) =>
     if tfOrd(tfMinutes(tf)) == CH_ORD
@@ -2134,11 +2134,11 @@ fxTF(int k, float m, bool en, string tf, string lbl) =>
         if bullFvg
             FLAGS.bullFvg := true
             if i_alert_fvg
-                alert("⬆ Bull FVG " + lbl + " | " + syminfo.ticker + " @ " + str.tostring(close), alert.freq_once_per_bar)
+                alert("UP Bull FVG " + lbl + " | " + syminfo.ticker + " @ " + str.tostring(close), alert.freq_once_per_bar)
         if bearFvg
             FLAGS.bearFvg := true
             if i_alert_fvg
-                alert("⬇ Bear FVG " + lbl + " | " + syminfo.ticker + " @ " + str.tostring(close), alert.freq_once_per_bar)
+                alert("DOWN Bear FVG " + lbl + " | " + syminfo.ticker + " @ " + str.tostring(close), alert.freq_once_per_bar)
 
         var bool prevBull = false
         var bool prevBear = false
@@ -2154,8 +2154,8 @@ fxTF(int k, float m, bool en, string tf, string lbl) =>
         bool onO = active and SHOW_OB and uEn
 
         var string obLbl   = lbl + " OB"
-        var string msgBull = "✓ Bull FVG Mitigated " + lbl + " | " + syminfo.ticker
-        var string msgBear = "✓ Bear FVG Mitigated " + lbl + " | " + syminfo.ticker
+        var string msgBull = "Bull FVG Mitigated " + lbl + " | " + syminfo.ticker
+        var string msgBear = "Bear FVG Mitigated " + lbl + " | " + syminfo.ticker
 
         // zone sets: FVG bullish / bearish, OB bullish / bearish
         var ZSet zFb = f_zSet()
@@ -2220,9 +2220,9 @@ fxTF(14, 1440, i_tf_1d, "D", "1D")
 fxTF(15, 10080, i_tf_1w, "W", "1W")
 fxTF(16, 43200, i_tf_1M, "M", "1M")
 
-// ════════════════════════════════════════════════════════════════════════════
-// 8 · VOLUMETRIC ORDER BLOCKS
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
+// 8 - VOLUMETRIC ORDER BLOCKS
+// ============================================================================
 var int iLen = vob_lookback
 float vSrc = ((close - close[iLen]) / close[iLen]) * 100
 float vv = (vSrc - ta.sma(vSrc, iLen)) / ta.stdev(vSrc, iLen)
@@ -2296,7 +2296,7 @@ method drawVOB(bool cdn, bool bull, color css, int loc) =>
         if obj.avg.size() > 100
             obj.dropVOB(obj.avg.size() - 1)
 
-    // Mitigation — single reverse pass so removals never skip an entry.
+    // Mitigation - single reverse pass so removals never skip an entry.
     if barstate.isconfirmed and obj.avg.size() > 0
         for i = obj.avg.size() - 1 to 0
             float pt = ob_mitigation == "Middle" ? obj.avg.get(i) : (bull ? obj.btm.get(i) : obj.top.get(i))
@@ -2395,11 +2395,11 @@ if vbDn.p.size() > 0 and vbUpN > 1 and close < vbDn.p.first() and close[1] >= vb
 if bull_ob
     FLAGS.bullVob := true
     if i_alert_vob
-        alert("⬆ Bullish VOB | " + syminfo.ticker + " @ " + str.tostring(close), alert.freq_once_per_bar)
+        alert("UP Bullish VOB | " + syminfo.ticker + " @ " + str.tostring(close), alert.freq_once_per_bar)
 if bear_ob
     FLAGS.bearVob := true
     if i_alert_vob
-        alert("⬇ Bearish VOB | " + syminfo.ticker + " @ " + str.tostring(close), alert.freq_once_per_bar)
+        alert("DOWN Bearish VOB | " + syminfo.ticker + " @ " + str.tostring(close), alert.freq_once_per_bar)
 
 var int vobHiBar = bar_index
 var int vobLoBar = bar_index
@@ -2412,9 +2412,9 @@ if ob_show and i_m_vob
     bull_ob.drawVOB(true, VOB_BULL, vobHiBar)
     bear_ob.drawVOB(false, VOB_BEAR, vobLoBar)
 
-// ════════════════════════════════════════════════════════════════════════════
-// 9 · LIQUIDITY LINES — PDH/PDL/PD50, PWH/PWL, PMH/PML
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
+// 9 - LIQUIDITY LINES - PDH/PDL/PD50, PWH/PWL, PMH/PML
+// ============================================================================
 // Values come from the last CLOSED day / week / month (no repaint). Each line
 // covers the last `i_lq_back` candles and reaches `i_lq_fwd` candles into the
 // future; it is redrawn only on the last candle, so it moves with every new one.
@@ -2500,13 +2500,13 @@ bool STRAT_BEAR = FLAGS.bearFvg and RESIST
 
 if i_alert_strategy
     if STRAT_BULL
-        alert("🚀 BULLISH SETUP: FVG at Support | " + syminfo.ticker, alert.freq_once_per_bar)
+        alert("BULLISH SETUP: FVG at Support | " + syminfo.ticker, alert.freq_once_per_bar)
     if STRAT_BEAR
-        alert("🩸 BEARISH SETUP: FVG at Resistance | " + syminfo.ticker, alert.freq_once_per_bar)
+        alert("BEARISH SETUP: FVG at Resistance | " + syminfo.ticker, alert.freq_once_per_bar)
 
-// ════════════════════════════════════════════════════════════════════════════
-// 10 · ALERT CONDITIONS
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
+// 10 - ALERT CONDITIONS
+// ============================================================================
 alertcondition(FLAGS.bullFvg, title = "Bullish FVG (Any TF)",     message = "Bullish FVG Detected")
 alertcondition(FLAGS.bearFvg, title = "Bearish FVG (Any TF)",     message = "Bearish FVG Detected")
 alertcondition(FLAGS.bullMit, title = "Bullish FVG Mitigated",    message = "Bullish FVG Mitigated")
@@ -2518,7 +2518,7 @@ alertcondition(SUPPORT,       title = "Support Level Touched",    message = "Pri
 alertcondition(STRAT_BULL,    title = "Strategy: Bullish Setup",  message = "Bullish FVG formed near Key Support")
 alertcondition(STRAT_BEAR,    title = "Strategy: Bearish Setup",  message = "Bearish FVG formed near Key Resistance")
 
-// Signals are one-bar events — clear them after the conditions have sampled.
+// Signals are one-bar events - clear them after the conditions have sampled.
 FLAGS.bullFvg := false
 FLAGS.bearFvg := false
 FLAGS.bullMit := false

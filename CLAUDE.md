@@ -641,6 +641,10 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   ~0 per byte); a string in code ~1.5-3.8 per byte; code ~0.4-0.8 per token (dotted names split); 'inputs are free' fits only
   if an alertcondition costs > 300. Fix 2 estimate ~70-90k (exact-fit models), adversarial worst ~97-99k. RULE: before
   delivering a Pine file, count its inputs (~100 tokens each) and run this model (pinetools' per-byte model ignores inputs).
+  FIX 4 (18 Dec 2026, user: fix 3 compiled and works): higher-timeframe UNMITIGATED FVG / OB boxes have no border (f_zSty uBdr na,
+  width 0; chart tf unchanged); strong marks main / internal / inner = U+1F4AA / U+1F48E / U+1F9E8 emojis (were # / + / .); every
+  other non-ASCII character -> plain ASCII (group names '0. DARK MODE - THEME', alert texts UP / DOWN, comments). Parser OK, order OK;
+  no bench run (the user said no test needed).
   RULES from fix 3: the short title has at most 10 characters (TradingView warning SHORT_TITLE_TOO_LONG); fold a helper
   function that is called once into its caller (a cost per function is possible); run the OLD vs NEW bench before delivering.
 
