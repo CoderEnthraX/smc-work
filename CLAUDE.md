@@ -685,6 +685,30 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   18; per-condition alert boxes replaced by ONE codes text box (alList); min score 10 (max 28 with defaults). 217 inputs.
   Checks: parser PARSED OK, declared before use, inline 0, no shadowing, main body 12,861, largest function ~1,326 tokens; token
   models (m6/lp7) at most ~71,700. NOT simulated in Python (no separate check of B / C / D, no signal-rate check).
+  v1.1 FIX 1 (18 Dec 2026, same file name; user: 'I don't see the B, C, D settings ... make sure this works as an indicator
+  (not volume under the chart) ... check every feature ... perfect indicator ... under the token limit'). The B / C / D settings
+  WERE in v1.1 - the user was most likely still on the v1.0 script (TradingView keeps the old script; add v1.1 as a NEW indicator
+  and remove the old one). Changes: title 'OrderFlow Signals by EnthraX v1.1' / short 'OF v1.1', overlay = true (NO lower pane:
+  delta / CVD bars + line + hline removed, numbers in the table, every force_overlay removed; the 14 price plots end with display
+  = display.all - display.status_line; optional bcOn candle colours stay); per-condition alert boxes back (30 boxes al22 .. alD4,
+  K50 wish; the codes text box alList removed); SMC IDM rule (IDM = the last idLen-pivot BEFORE the swing (mnLP / mnHP rings,
+  f_mnr), taken in the confirmation window or later; strong = BOS only, emojis main / internal / inner); D1 window swWin 5; D2 on
+  the NEW YORK day (17:00; was TradingView D / W candles and fired once per history) with dCnt / wCnt / plF; EQH / EQL only when
+  no higher high / lower low lies between the two pivots; per-level mark rings (mkKeep 50) + liquidity ring; a candle sweeping
+  both sides counts both (swB / swS); zone box ring fixed (could delete live zones' boxes), breakers capped (f_cap(2)), ended
+  zones deleted unless zEnd (keeps the last 100); TP values sorted; bDay on bar 0; risk >= 1 tick; VWAP band needs std > 0; stale
+  50% line deleted; every ring deletes before it pushes (labels at defaults = exactly 500).
+  CHECKS (scratchpad of12/ - gone in a new session: ofrun.py = the file's OWN Pine run by the m3 bench + ob/p2p.py with test
+  rewrites; of_indep.py = the rules written again in plain Python; of_compare.py / suite.py / marks.py / planted*.py / rates.py):
+  every bar, every condition b0..b29 / s0..s29, scores, must-haves, signals, 3 structure tiers (all fields), zones, PDH / PDL /
+  PWH / PWL, EQH / EQL lists, value area, VWAP, anchored VWAP, filters H, HTF values, signal boxes (TP hits / stop / right edge),
+  delta / CVD / ATR / MFI / OBV / RSI: 1m 17 setting sets x 6,000 bars (2021 / 2023 / 2025 / 2026) + 20,000 bars, 5m 7 sets,
+  15m 5 sets = 0 differences (varied test volume: the npz tick volume is capped 94..597, spikes almost never happen); every drawn
+  BOS / CHOCH / SWEEP / IDM / EQH / EQL label = the separate list (756-1,672 per run), strong only on BOS, rings 3 x mkKeep +
+  liquidity; live mode (every bar last) no error, never over 500 objects; 14 of 16 planted bugs caught (the 2 others only change
+  results on exact-equal prices, absent in the data). Parser PARSED OK (not the compiler), declared before use, 0 inline warnings,
+  no new shadowing, largest function 15 external elements, token models (37) at most ~73,800 (limit 100,256). Signals a day on
+  this data (min score 10 / 12 / 14): 1m 27 / 10 / 2.2, 5m 3.6 / 1.1 / 0.2, 15m 0.9 / 0.2 / 0.1 - told the user.
 
 ## How the v11.1 code works (key points)
 - 118 inputs (v11.2: 122, + group 38 stop buffer unit). Groups: 20 strategy, 21 risk / loss recovery, 24 safety, 25 daily blocking windows,
@@ -1017,6 +1041,10 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
+000000. **OrderFlow Signals by EnthraX v1.1 fix 1 (18 Dec 2026)**: the user adds it as a NEW indicator (Pine Editor -> new
+   blank indicator -> paste -> Save -> Add to chart) and removes v1.0; checks the B / C / D sections and the table title 'v1.1'.
+   Not compiled here: request.footprint names (F33, OFF by default) and syminfo.volumetype unverified on TradingView. If the user
+   wants fewer signals: min score 12 (1m ~10 a day) or 14 (~2 a day) - their choice, default kept at 10.
 00000. **SMC Structure + Fractal FVG + OB by EnthraX v1.0, fix 3 (18 Dec 2026)**: the user compiles it (fix 2 = CE10117
    108,489 + the short title warning; both fixed, see Versions). If CE10117 again, that number is a 6th exact point (rebuild
    the models from the notes); next room without losing a function: look-only inputs still visible (the 15 'Show text'

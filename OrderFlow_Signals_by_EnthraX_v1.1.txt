@@ -1,6 +1,6 @@
 //@version=6
-// OrderFlow Signals by EnthraX - v1.1 (Dec 2026): v1.0 (data engine A, order flow E / F, divergences G, filters H, score I, signal box J, display / alerts K) + B structure (main / internal / inner BOS / CHOCH, strong marks, HTF bias from structure or EMA, timeframes agree, premium / discount), C zones (volumetric order blocks, FVG, OB + FVG, breakers, previous day POC / value area, VWAP bands, anchored VWAP), D liquidity (swing sweeps, PDH / PDL / PWH / PWL sweeps, equal highs / lows, inducement). Every feature has its own ON / OFF box and score points.
-indicator("OrderFlow Signals by EnthraX", "OF Signals", overlay = false, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 500, max_bars_back = 500, dynamic_requests = true)
+// OrderFlow Signals by EnthraX - v1.1 fix 1 (Dec 2026): everything on the PRICE CHART (no lower pane: delta / CVD are in the table), v1.0 (data engine A, order flow E / F, divergences G, filters H, score I, signal box J, display / alerts K) + B structure (main / internal / inner BOS / CHOCH, strong BOS marks with the IDM rule of the SMC indicator, HTF bias from structure or EMA, timeframes agree, premium / discount), C zones (volumetric order blocks, FVG, OB + FVG, breakers, previous day POC / value area, VWAP bands, anchored VWAP), D liquidity (swing sweeps, PDH / PDL / PWH / PWL sweeps on the New York day, equal highs / lows, inducement). Every feature has its own ON / OFF box, score points, must-have box and alert box.
+indicator("OrderFlow Signals by EnthraX v1.1", "OF v1.1", overlay = true, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 500, max_bars_back = 500, dynamic_requests = true)
 
 // =====================================================================
 // SETTINGS
@@ -21,15 +21,15 @@ mDr   = input.bool(true, "Draw main structure (solid)", group = gB)
 iLen  = input.int(5, "Internal swing size", minval = 1, maxval = 50, group = gB)
 iDr   = input.bool(true, "Draw internal structure (dashed)", group = gB)
 nLen  = input.int(2, "Inner swing size", minval = 1, maxval = 50, group = gB)
-nDr   = input.bool(false, "Draw inner structure (dotted)", group = gB)
-idLen = input.int(1, "Inducement (IDM) pivot size", minval = 1, maxval = 10, group = gB, tooltip = "IDM = the first small pullback low (pivot of this size) after a swing high is made (mirror for lows). A break is STRONG when its IDM was taken before the break: main 💪, internal 💎, inner 🧨. Example: swing high 4020, pullback low 4012 (IDM), price dips to 4011 (IDM taken), then closes 4021 -> strong BOS.")
-mkKeep = input.int(120, "Keep the last N structure / liquidity marks", minval = 10, maxval = 200, group = gB)
+nDr   = input.bool(true, "Draw inner structure (dotted)", group = gB)
+idLen = input.int(1, "Inducement (IDM) pivot size", minval = 1, maxval = 10, group = gB, tooltip = "Like your SMC indicator: the IDM of a swing high = the last small swing low BEFORE it (1 = a low with a higher low on each side); mirror for a swing low. A BOS is STRONG when its IDM was taken before the break: main 💪, internal 💎, inner 🧨 (a CHOCH is never marked, as in the SMC indicator). Example: the rally to the swing high 4020 started from the small low 4012 (IDM); price dips to 4011 (IDM taken), then closes at 4021 -> strong BOS.")
+mkKeep = input.int(50, "Keep the last N marks of each level", minval = 10, maxval = 100, group = gB, tooltip = "Main, internal, inner and the liquidity marks (D) each keep their own last N.")
 scT   = input.string("Internal", "Structure used by B1, B2, D1, D4", options = ["Main", "Internal", "Inner", "Any"], group = gB)
 bkOn  = input.bool(true, "B1. A BOS / CHOCH counts", group = gB, tooltip = "Up break -> buy side, down break -> sell side.")
 bkWh  = input.string("BOS + CHOCH", "Breaks that count", options = ["BOS + CHOCH", "CHOCH only", "BOS only"], group = gB)
 bkPt  = input.int(2, "B1 score points", minval = 0, maxval = 10, group = gB)
 bkMu  = input.bool(false, "B1 must have", group = gB)
-sgOn  = input.bool(true, "B2. A strong break (IDM taken first) counts", group = gB)
+sgOn  = input.bool(true, "B2. A strong BOS (IDM taken first) counts", group = gB)
 sgPt  = input.int(1, "B2 score points", minval = 0, maxval = 10, group = gB)
 sgMu  = input.bool(false, "B2 must have", group = gB)
 
@@ -75,10 +75,11 @@ brOn = input.bool(false, "C4. Breaker / mitigation block touched", group = gC, t
 brPt = input.int(1, "C4 score points", minval = 0, maxval = 10, group = gC)
 brMu = input.bool(false, "C4 must have", group = gC)
 zKeep = input.int(5, "Live zones kept per type and side", minval = 1, maxval = 20, group = gC)
+zEnd = input.bool(false, "Keep ended zones on the chart", group = gC, tooltip = "A zone ends when an FVG is filled, an order block / breaker is broken, or newer zones push it out (see the box above). OFF: its box is deleted. ON: the box stays, cut at the candle where it ended (the newest 100 are kept).")
 zIn  = input.bool(false, "Absorption (E23) and delta flip (F31) count only in a zone", group = gC)
 
 gC5 = "C5. Previous day POC / value area"
-vaOn = input.bool(false, "POC / value area", group = gC5, tooltip = "Yesterday's volume profile (New York day, from this chart's candles and the order-flow volume). Buy side when a candle dips to the VAL or the POC from above and closes above it; sell side at the VAH / POC from below. Example: POC 4025, VAL 4012: low 4011.5, close 4013 -> buy side.")
+vaOn = input.bool(false, "POC / value area", group = gC5, tooltip = "Yesterday's volume profile (New York day, from this chart's candles and the order-flow volume). Buy side: the low reaches the VAL and the candle closes above it, or the candle opens above the POC, dips to it and closes above it. Sell side: the mirror at the VAH / POC. Example: POC 4025, VAL 4012: low 4011.5, close 4013 -> buy side.")
 vaP  = input.float(70, "Value area %", minval = 10, maxval = 99, group = gC5)
 vaRows = input.int(50, "Profile rows", minval = 10, maxval = 200, group = gC5)
 vaDr = input.bool(true, "Draw POC / VAH / VAL", group = gC5)
@@ -100,18 +101,19 @@ avMu = input.bool(false, "Must have (no signal without it)", group = gC7)
 
 gD = "D1-D4. Liquidity"
 swOn = input.bool(true, "D1. Swing sweep (wick beyond, close back)", group = gD, tooltip = "Uses the structure chosen in B. Example: swing low 4000, wick 3998.5, close 4002 -> buy side. Each swing counts once.")
+swWin = input.int(5, "D1 counts for N candles (this one included)", minval = 1, maxval = 50, group = gD, tooltip = "The other conditions use the window of section I.")
 swPt = input.int(2, "D1 score points", minval = 0, maxval = 10, group = gD)
 swMu = input.bool(false, "D1 must have", group = gD)
-plOn = input.bool(true, "D2. Previous day / week high / low sweep", group = gD, tooltip = "Wick beyond yesterday's (or last week's) low and close back above -> buy side; mirror at the highs. Each level counts once.")
+plOn = input.bool(true, "D2. Previous day / week high / low sweep", group = gD, tooltip = "Day = the New York trading day (new day at 17:00 New York, like the CVD); week = from Sunday 17:00 New York. Wick beyond yesterday's (or last week's) low and close back above -> buy side; mirror at the highs. Each level counts once.")
 plW  = input.bool(true, "D2 also last week's high / low", group = gD)
 plDr = input.bool(true, "D2 draw PDH / PDL / PWH / PWL", group = gD)
 plPt = input.int(1, "D2 score points", minval = 0, maxval = 10, group = gD)
 plMu = input.bool(false, "D2 must have", group = gD)
-eqOn = input.bool(true, "D3. Equal highs / lows sweep", group = gD, tooltip = "Two internal swing highs within X times the ATR = equal highs (EQH). A wick above them with a close back below -> sell side (mirror for EQL). Example: ATR 3, 0.1 -> highs 4030.2 and 4030.4 are equal.")
+eqOn = input.bool(true, "D3. Equal highs / lows sweep", group = gD, tooltip = "Two internal swing highs in a row within X times the ATR, and no higher high between them = equal highs (EQH). A wick above them with a close back below -> sell side (mirror for EQL). Example: ATR 3, 0.1 -> highs 4030.2 and 4030.4 are equal.")
 eqTol = input.float(0.1, "D3 equal = within x ATR", minval = 0.01, step = 0.01, group = gD)
 eqPt = input.int(1, "D3 score points", minval = 0, maxval = 10, group = gD)
 eqMu = input.bool(false, "D3 must have", group = gD)
-idOn = input.bool(true, "D4. Inducement taken (with the trend)", group = gD, tooltip = "In an up trend (structure chosen in B) price takes the IDM low -> buy side (mirror for down trends).")
+idOn = input.bool(true, "D4. Inducement taken (with the trend)", group = gD, tooltip = "In an up trend (structure chosen in B) price takes the IDM low of the current swing high (the last small swing low before it, see B) -> buy side; mirror in down trends. Counts on the candle that takes it, once the swing is confirmed.")
 idPt = input.int(1, "D4 score points", minval = 0, maxval = 10, group = gD)
 idMu = input.bool(false, "D4 must have", group = gD)
 lqDr = input.bool(true, "Draw sweeps, EQH / EQL and IDM", group = gD)
@@ -123,7 +125,7 @@ spPt = input.int(1, "Score points", minval = 0, maxval = 10, group = g22)
 spMu = input.bool(false, "Must have (no signal without it)", group = g22)
 
 g23 = "E23. Absorption"
-abOn = input.bool(true, "Absorption (big volume, small candle)", group = g23, tooltip = "Volume >= X times the average AND candle range <= Y times the ATR. Example: volume 2,000 (2x), range 1.2 with ATR 3.0 (0.4x) -> absorption. Close in the upper half = buy side, lower half = sell side. For now on ANY candle (zones come in part C).")
+abOn = input.bool(true, "Absorption (big volume, small candle)", group = g23, tooltip = "Volume >= X times the average AND candle range <= Y times the ATR. Example: volume 2,000 (2x), range 1.2 with ATR 3.0 (0.4x) -> absorption. Close in the upper half = buy side, lower half = sell side. On any candle, or only inside a zone (section C, last box).")
 abX  = input.float(1.8, "Volume at least x the average", minval = 1.0, step = 0.1, group = g23)
 abR  = input.float(0.6, "Range at most x the ATR", minval = 0.05, step = 0.05, group = g23)
 abPt = input.int(2, "Score points", minval = 0, maxval = 10, group = g23)
@@ -143,8 +145,7 @@ sdOn  = input.bool(true, "Strong delta candle", group = g25, tooltip = "Delta = 
 sdP   = input.float(30, "Strong = delta at least % of volume", minval = 1, maxval = 100, group = g25)
 sdPt  = input.int(1, "Score points", minval = 0, maxval = 10, group = g25)
 sdMu  = input.bool(false, "Must have (no signal without it)", group = g25)
-bcOn  = input.bool(false, "Colour the price candles by delta", group = g25)
-pnMod = input.string("Delta bars", "This pane shows", options = ["Delta bars", "CVD line", "Delta bars + CVD line"], group = g25, tooltip = "Delta and CVD share one scale in this pane, so with both the delta bars look tiny. Add the indicator twice to see both at full size.")
+bcOn  = input.bool(false, "Colour the price candles by delta", group = g25, tooltip = "Bright green / red = strong buy / sell delta (at least the % above), pale = weak. The delta and CVD numbers of the last candle are in the table.")
 
 g26 = "E26. Cumulative delta (CVD)"
 cvR = input.string("Day (17:00 New York)", "CVD starts again every", options = ["Day (17:00 New York)", "Session", "Week", "Never"], group = g26, tooltip = "CVD = running sum of the candle deltas. Example: deltas +150, -80, +200 -> CVD +270. Day = the gold / forex trading day (new day at 17:00 New York = 02:30 / 03:30 IST). Session = TradingView's session start.")
@@ -179,7 +180,7 @@ nsPt = input.int(1, "Score points", minval = 0, maxval = 10, group = g30)
 nsMu = input.bool(false, "Must have (no signal without it)", group = g30)
 
 g31 = "F31. Delta flip"
-flOn = input.bool(true, "Delta flip", group = g31, tooltip = "A strong sell-delta candle followed by a strong buy-delta candle -> buy side (mirror for sell). Example with 30%: candle 1 delta -40%, candle 2 delta +35%. For now on ANY candle.")
+flOn = input.bool(true, "Delta flip", group = g31, tooltip = "A strong sell-delta candle followed by a strong buy-delta candle -> buy side (mirror for sell). Example with 30%: candle 1 delta -40%, candle 2 delta +35%. On any candle, or only inside a zone (section C, last box).")
 flP  = input.float(30, "Both candles: delta at least % of volume", minval = 1, maxval = 100, group = g31)
 flPt = input.int(1, "Score points", minval = 0, maxval = 10, group = g31)
 flMu = input.bool(false, "Must have (no signal without it)", group = g31)
@@ -278,13 +279,42 @@ tlTxt  = input.bool(true, "Show the SL / TP prices on the box", group = gJ)
 tlKeep = input.int(20, "Keep the last N boxes", minval = 1, maxval = 50, group = gJ)
 
 gK = "K48-50. Display and alerts"
-tbOn   = input.bool(true, "Table", group = gK, tooltip = "The table sits in this indicator's pane (TradingView cannot move a table to the price chart). Make the pane taller if rows are cut.")
+tbOn   = input.bool(true, "Table", group = gK, tooltip = "On the price chart: data, HTF bias, structure, timeframes, range, the last candle's delta and the CVD, the last signal and the points of each side now.")
 tbPos  = input.string("Top right", "Table position", options = ["Top right", "Top center", "Top left", "Middle right", "Middle center", "Middle left", "Bottom right", "Bottom center", "Bottom left"], group = gK)
 tbSz   = input.string("Small", "Table text size", options = ["Tiny", "Small", "Normal", "Large"], group = gK)
 lbOn   = input.bool(true, "BUY / SELL labels on the price chart", group = gK, tooltip = "Hover a label: entry, stop, targets and every condition that fired with its points.")
 lbKeep = input.int(200, "Keep the last N labels", minval = 1, maxval = 250, group = gK)
-alSig  = input.bool(true, "Alert: BUY / SELL signals", group = gK, tooltip = "Create ONE alert with the condition 'Any alert() function call' and these boxes pick what it sends. The two simple alerts 'OF Buy' / 'OF Sell' also exist.")
-alList = input.string("", "Alerts for single conditions (codes, comma separated)", group = gK, tooltip = "Example: C1, D1, E23. Codes: E22 spike, E23 absorption, E24 exhaustion, E25 strong delta, E27 delta divergence, F28 stopping volume, F29 effort vs result, F30 no supply / demand, F31 delta flip, F32 stacking, F33 footprint, G34 MFI, G35 OBV, G36 RSI, B1 BOS / CHOCH, B2 strong break, B3 HTF bias change, B4 timeframes agree, B5 premium / discount, C1 order block, C2 FVG, C3 OB + FVG, C4 breaker, C5 POC / value area, C6 VWAP band, C7 anchored VWAP, D1 swing sweep, D2 PDH / PDL sweep, D3 EQH / EQL sweep, D4 IDM taken. Uses the same 'Any alert() function call' alert.")
+alSig  = input.bool(true, "Alert: BUY / SELL signals", group = gK, tooltip = "Create ONE alert with the condition 'Any alert() function call'. These boxes pick what it sends: the BUY / SELL signals, and each condition when it fires (with buy or sell side). The two simple alerts 'OF Buy' / 'OF Sell' also exist.")
+al22 = input.bool(false, "Alert: E22 volume spike", group = gK)
+al23 = input.bool(false, "Alert: E23 absorption", group = gK)
+al24 = input.bool(false, "Alert: E24 exhaustion", group = gK)
+al25 = input.bool(false, "Alert: E25 strong delta", group = gK)
+al27 = input.bool(false, "Alert: E27 delta divergence", group = gK)
+al28 = input.bool(false, "Alert: F28 stopping volume", group = gK)
+al29 = input.bool(false, "Alert: F29 effort vs result", group = gK)
+al30 = input.bool(false, "Alert: F30 no supply / no demand", group = gK)
+al31 = input.bool(false, "Alert: F31 delta flip", group = gK)
+al32 = input.bool(false, "Alert: F32 imbalance stacking", group = gK)
+al33 = input.bool(false, "Alert: F33 footprint imbalance", group = gK)
+al34 = input.bool(false, "Alert: G34 MFI divergence", group = gK)
+al35 = input.bool(false, "Alert: G35 OBV divergence", group = gK)
+al36 = input.bool(false, "Alert: G36 RSI divergence", group = gK)
+alB3 = input.bool(false, "Alert: B3 HTF bias turns", group = gK)
+alB1 = input.bool(false, "Alert: B1 BOS / CHOCH", group = gK)
+alB2 = input.bool(false, "Alert: B2 strong BOS", group = gK)
+alB4 = input.bool(false, "Alert: B4 timeframes start to agree", group = gK)
+alB5 = input.bool(false, "Alert: B5 price enters premium / discount", group = gK)
+alC1 = input.bool(false, "Alert: C1 order block touched", group = gK)
+alC2 = input.bool(false, "Alert: C2 FVG touched", group = gK)
+alC3 = input.bool(false, "Alert: C3 OB + FVG touched", group = gK)
+alC4 = input.bool(false, "Alert: C4 breaker touched", group = gK)
+alC5 = input.bool(false, "Alert: C5 POC / value area", group = gK)
+alC6 = input.bool(false, "Alert: C6 VWAP band", group = gK)
+alC7 = input.bool(false, "Alert: C7 anchored VWAP", group = gK)
+alD1 = input.bool(false, "Alert: D1 swing sweep", group = gK)
+alD2 = input.bool(false, "Alert: D2 PDH / PDL / PWH / PWL sweep", group = gK)
+alD3 = input.bool(false, "Alert: D3 EQH / EQL sweep", group = gK)
+alD4 = input.bool(false, "Alert: D4 IDM taken", group = gK)
 
 // =====================================================================
 // A. DATA ENGINE
@@ -343,11 +373,12 @@ float avR = ta.sma(rng, aLen)[1]
 float atrV = ta.atr(atLen)
 float atrAvg = ta.sma(atrV, 100)
 
-// CVD
+// New York trading day (new day at 17:00 New York) and week (from Sunday 17:00); CVD
 int dKD = dayofmonth(time + 25200000, NY)
-bool dNw = dKD != dKD[1]
-int dKey = cvR == "Week" ? weekofyear(time + 25200000, NY) : dKD
-bool cvRst = cvR == "Session" ? session.isfirstbar : cvR == "Never" ? false : dKey != dKey[1]
+bool dNw = bar_index > 0 and dKD != dKD[1]
+int wdM = (dayofweek(time + 25200000, NY) + 5) % 7
+bool wNw = bar_index > 0 and (wdM < wdM[1] or time - time[1] >= 604800000)
+bool cvRst = cvR == "Session" ? session.isfirstbar : cvR == "Never" ? false : cvR == "Week" ? wNw : dNw
 var float cvd = 0.0
 var int cvId = 0
 if cvRst
@@ -578,18 +609,21 @@ bool s17 = mtOn and mDn >= mtN
 // =====================================================================
 // B. STRUCTURE (main / internal / inner) + IDM, sweeps (D1, D4)
 // =====================================================================
-var line[] mkL = array.new<line>()
-var label[] mkB = array.new<label>()
-f_mk(int _x1, float _y, int _x2, string _tx, color _c, string _st, bool _up) =>
-    mkL.push(line.new(_x1, _y, _x2, _y, color = _c, style = _st, force_overlay = true))
-    mkB.push(label.new(math.round((_x1 + _x2) / 2), _y, _tx, style = _up ? label.style_label_down : label.style_label_up, color = color(na), textcolor = _c, size = size.tiny, force_overlay = true))
-    if mkL.size() > mkKeep
-        line.delete(mkL.shift())
-        label.delete(mkB.shift())
+// a mark = a line from the level's candle to this candle + a small text; each level keeps its own last N marks
+f_mk(line[] _L, label[] _B, int _x1, float _y, int _x2, string _tx, color _c, string _st, bool _up) =>
+    if _L.size() >= mkKeep
+        line.delete(_L.shift())
+        label.delete(_B.shift())
+    _L.push(line.new(_x1, _y, _x2, _y, color = _c, style = _st))
+    _B.push(label.new(math.round((_x1 + _x2) / 2), _y, _tx, style = _up ? label.style_label_down : label.style_label_up, color = color(na), textcolor = _c, size = size.tiny))
     true
+var line[] lqL = array.new<line>()
+var label[] lqB = array.new<label>()
 
 type ST
     int len
+    line[] mL
+    label[] mB
     float hi
     int hiB
     float lo
@@ -607,68 +641,107 @@ type ST
     bool iHs = false
     int ev = 0
     bool sg = false
-    int sw = 0
+    bool swB = false
+    bool swS = false
     int id = 0
 
+// small swings (pivots of the IDM size), newest last
 float ph1 = ta.pivothigh(high, idLen, idLen)
 float pl1 = ta.pivotlow(low, idLen, idLen)
+var float[] mnLP = array.new<float>()
+var int[] mnLB = array.new<int>()
+var float[] mnHP = array.new<float>()
+var int[] mnHB = array.new<int>()
+if not na(pl1)
+    mnLP.push(pl1)
+    mnLB.push(bar_index - idLen)
+    if mnLP.size() > 300
+        mnLP.shift()
+        mnLB.shift()
+if not na(ph1)
+    mnHP.push(ph1)
+    mnHB.push(bar_index - idLen)
+    if mnHP.size() > 300
+        mnHP.shift()
+        mnHB.shift()
+// the last small swing before candle _x: [price, candle]
+f_mnr(float[] _p, int[] _b, int _x) =>
+    float p = na
+    int b = na
+    if _b.size() > 0
+        for j = _b.size() - 1 to 0
+            if _b.get(j) < _x
+                p := _p.get(j)
+                b := _b.get(j)
+                break
+    [p, b]
+
+// one structure level: swings, IDM (the last small swing before the swing, like the SMC indicator), sweeps, BOS / CHOCH
 f_stp(ST s, float ph, float pl, bool dr, string sty, string em) =>
     s.ev := 0
     s.sg := false
-    s.sw := 0
+    s.swB := false
+    s.swS := false
     s.id := 0
     if not na(ph)
         s.hi := ph
         s.hiB := bar_index - s.len
         s.hiX := false
         s.hiSw := false
-        s.iL := na
+        [ip, ib] = f_mnr(mnLP, mnLB, s.hiB)
+        s.iL := ip
+        s.iLb := ib
         s.iLs := false
+        if not na(ip) and s.len > 1
+            for k = 1 to s.len - 1
+                if low[k] < ip
+                    s.iLs := true
+                    break
     if not na(pl)
         s.lo := pl
         s.loB := bar_index - s.len
         s.loX := false
         s.loSw := false
-        s.iH := na
+        [ip, ib] = f_mnr(mnHP, mnHB, s.loB)
+        s.iH := ip
+        s.iHb := ib
         s.iHs := false
-    int pb = bar_index - idLen
-    if not na(pl1) and na(s.iL) and not s.hiX and pb > s.hiB
-        s.iL := pl1
-        s.iLb := pb
-    if not na(ph1) and na(s.iH) and not s.loX and pb > s.loB
-        s.iH := ph1
-        s.iHb := pb
-    if not na(s.iL) and not s.iLs and low < s.iL
+        if not na(ip) and s.len > 1
+            for k = 1 to s.len - 1
+                if high[k] > ip
+                    s.iHs := true
+                    break
+    if not s.hiX and not na(s.iL) and not s.iLs and low < s.iL
         s.iLs := true
         s.id := s.tr == 1 ? 1 : 0
-    if not na(s.iH) and not s.iHs and high > s.iH
+    if not s.loX and not na(s.iH) and not s.iHs and high > s.iH
         s.iHs := true
         s.id := s.tr == -1 ? -1 : s.id
     if not s.loX and not s.loSw and low < s.lo and close >= s.lo
         s.loSw := true
-        s.sw := 1
+        s.swB := true
     if not s.hiX and not s.hiSw and high > s.hi and close <= s.hi
         s.hiSw := true
-        s.sw := -1
+        s.swS := true
     if not s.hiX and close > s.hi
         s.hiX := true
         s.ev := s.tr == -1 ? 2 : 1
-        s.sg := s.iLs
+        s.sg := s.ev == 1 and s.iLs
         s.tr := 1
         if dr
-            f_mk(s.hiB, s.hi, bar_index, (s.ev == 2 ? "CHOCH" : "BOS") + (s.sg ? " " + em : ""), color.green, sty, true)
+            f_mk(s.mL, s.mB, s.hiB, s.hi, bar_index, (s.ev == 2 ? "CHOCH" : "BOS") + (s.sg ? " " + em : ""), color.green, sty, true)
     if not s.loX and close < s.lo
         s.loX := true
         s.ev := s.tr == 1 ? -2 : -1
-        s.sg := s.iHs
+        s.sg := s.ev == -1 and s.iHs
         s.tr := -1
         if dr
-            f_mk(s.loB, s.lo, bar_index, (s.ev == -2 ? "CHOCH" : "BOS") + (s.sg ? " " + em : ""), color.red, sty, false)
+            f_mk(s.mL, s.mB, s.loB, s.lo, bar_index, (s.ev == -2 ? "CHOCH" : "BOS") + (s.sg ? " " + em : ""), color.red, sty, false)
     true
 
-var ST tM = ST.new(mLen)
-var ST tI = ST.new(iLen)
-var ST tN = ST.new(nLen)
+var ST tM = ST.new(mLen, array.new<line>(), array.new<label>())
+var ST tI = ST.new(iLen, array.new<line>(), array.new<label>())
+var ST tN = ST.new(nLen, array.new<line>(), array.new<label>())
 var ST[] TT = array.from(tM, tI, tN)
 float phI = ta.pivothigh(high, iLen, iLen)
 float plI = ta.pivotlow(low, iLen, iLen)
@@ -693,16 +766,20 @@ for k = 0 to 2
         if eOk
             b15 := b15 or e > 0
             s15 := s15 or e < 0
-            b16 := b16 or (e > 0 and t.sg)
-            s16 := s16 or (e < 0 and t.sg)
-        b26 := b26 or t.sw == 1
-        s26 := s26 or t.sw == -1
+        b16 := b16 or (e > 0 and t.sg)
+        s16 := s16 or (e < 0 and t.sg)
+        if lqDr and t.swB and not b26
+            f_mk(lqL, lqB, t.loB, t.lo, bar_index, "SWEEP", color.green, line.style_dotted, false)
+        if lqDr and t.swS and not s26
+            f_mk(lqL, lqB, t.hiB, t.hi, bar_index, "SWEEP", color.red, line.style_dotted, true)
+        if lqDr and t.id == 1 and not b29
+            f_mk(lqL, lqB, t.iLb, t.iL, bar_index, "IDM", color.gray, line.style_dotted, false)
+        if lqDr and t.id == -1 and not s29
+            f_mk(lqL, lqB, t.iHb, t.iH, bar_index, "IDM", color.gray, line.style_dotted, true)
+        b26 := b26 or t.swB
+        s26 := s26 or t.swS
         b29 := b29 or t.id == 1
         s29 := s29 or t.id == -1
-        if lqDr and t.sw != 0
-            f_mk(t.sw > 0 ? t.loB : t.hiB, t.sw > 0 ? t.lo : t.hi, bar_index, "SWEEP", t.sw > 0 ? color.green : color.red, line.style_dotted, t.sw < 0)
-        if lqDr and t.id != 0
-            f_mk(t.id > 0 ? t.iLb : t.iHb, t.id > 0 ? t.iL : t.iH, bar_index, "IDM", color.gray, line.style_dotted, t.id < 0)
 b15 := b15 and bkOn
 s15 := s15 and bkOn
 b16 := b16 and sgOn
@@ -722,10 +799,13 @@ if pdOn and pdDr and pdR > 0 and bar_index >= last_bar_index
     float eq = tM.lo + pdR / 2
     int x0 = math.min(tM.hiB, tM.loB)
     if na(pdLn)
-        pdLn := line.new(x0, eq, bar_index, eq, color = color.gray, style = line.style_dashed, force_overlay = true)
+        pdLn := line.new(x0, eq, bar_index, eq, color = color.gray, style = line.style_dashed)
     else
         pdLn.set_xy1(x0, eq)
         pdLn.set_xy2(bar_index, eq)
+else if not na(pdLn) and bar_index >= last_bar_index
+    pdLn.delete()
+    pdLn := na
 
 // =====================================================================
 // C. ZONES: order blocks, FVGs, overlap, breakers (C1-C4)
@@ -743,8 +823,32 @@ var Z[] zA = array.new<Z>()
 var box[] zBx = array.new<box>()
 f_zCol(int _k, int _d) =>
     _k == 0 ? (_d > 0 ? color.new(color.green, 82) : color.new(color.red, 82)) : _k == 1 ? (_d > 0 ? color.new(color.teal, 86) : color.new(color.orange, 86)) : (_d > 0 ? color.new(color.blue, 82) : color.new(color.purple, 82))
+// a zone ended (filled / broken / pushed out by newer zones): delete its box, or keep it cut here (newest 100)
+f_zEndBox(box _b) =>
+    if zEnd
+        _b.set_right(bar_index)
+        zBx.push(_b)
+        if zBx.size() > 100
+            box.delete(zBx.shift())
+    else
+        box.delete(_b)
+    true
+// keep the newest zKeep live zones of kind _k on each side
+f_cap(int _k) =>
+    int nb = 0
+    int ns = 0
+    if zA.size() > 0
+        for j = zA.size() - 1 to 0
+            Z q = zA.get(j)
+            if q.k == _k
+                nb += q.d > 0 ? 1 : 0
+                ns += q.d < 0 ? 1 : 0
+                if (q.d > 0 ? nb : ns) > zKeep
+                    f_zEndBox(q.bx)
+                    zA.remove(j)
+    true
 f_zAdd(float _t, float _b, int _x1, int _d, int _k, string _tx) =>
-    Z z = Z.new(_t, _b, bar_index, _d, _k, false, box.new(_x1, _t, bar_index + 1, _b, border_color = color(na), bgcolor = f_zCol(_k, _d), text = _tx, text_size = size.tiny, text_color = color.gray, text_halign = text.align_left, force_overlay = true))
+    Z z = Z.new(_t, _b, bar_index, _d, _k, false, box.new(_x1, _t, bar_index + 1, _b, border_color = color(na), bgcolor = f_zCol(_k, _d), text = _tx, text_size = size.tiny, text_color = color.gray, text_halign = text.align_left))
     for q in zA
         if q.d == _d and q.k != _k and q.k < 2 and math.max(q.b, _b) < math.min(q.t, _t)
             if _k == 0
@@ -752,18 +856,7 @@ f_zAdd(float _t, float _b, int _x1, int _d, int _k, string _tx) =>
             else
                 q.ov := true
     zA.push(z)
-    zBx.push(z.bx)
-    if zBx.size() > 150
-        box.delete(zBx.shift())
-    int n = 0
-    for j = zA.size() - 1 to 0
-        Z q = zA.get(j)
-        if q.k == _k and q.d == _d
-            n += 1
-            if n > zKeep
-                q.bx.set_right(bar_index)
-                zA.remove(j)
-    true
+    f_cap(_k)
 
 // new order block on a break (the opposite candle with the most extreme low / high since the swing)
 ST zt = ozT == "Main" ? tM : tI
@@ -796,6 +889,7 @@ bool b21 = false
 bool s21 = false
 bool b22 = false
 bool s22 = false
+bool brCv = false
 if zA.size() > 0
     for j = zA.size() - 1 to 0
         Z z = zA.get(j)
@@ -822,13 +916,16 @@ if zA.size() > 0
                     z.cb := bar_index
                     z.bx.set_bgcolor(f_zCol(2, z.d))
                     z.bx.set_text("Breaker")
+                    brCv := true
                 else
                     kill := true
         if kill
-            z.bx.set_right(bar_index)
+            f_zEndBox(z.bx)
             zA.remove(j)
         else if bar_index >= last_bar_index
             z.bx.set_right(bar_index + 3)
+if brCv
+    f_cap(2)
 bool zB = b19 or b20 or b22
 bool zS = s19 or s20 or s22
 b19 := b19 and ozOn
@@ -884,8 +981,8 @@ bool s23 = vaOn and ((high >= vVah and close < vVah) or (high >= vPoc and close 
 // C6 VWAP bands, C7 anchored VWAP
 [vw, vwU1, vwL1] = ta.vwap(hlc3, dNw, 1.0)
 float vSd = vwU1 - vw
-bool b24 = vwOn and low <= vw - vwB * vSd and close > vw - vwB * vSd
-bool s24 = vwOn and high >= vw + vwB * vSd and close < vw + vwB * vSd
+bool b24 = vwOn and vSd > 0 and low <= vw - vwB * vSd and close > vw - vwB * vSd
+bool s24 = vwOn and vSd > 0 and high >= vw + vwB * vSd and close < vw + vwB * vSd
 var float aPV = 0.0
 var float aVo = 0.0
 if avOn and tM.ev != 0
@@ -906,25 +1003,52 @@ bool s25 = avOn and tM.tr == -1 and high >= avw and close < avw
 // =====================================================================
 // D2 previous day / week high / low sweeps, D3 equal highs / lows
 // =====================================================================
-[pdh, pdl] = request.security(syminfo.tickerid, "D", [high[1], low[1]], lookahead = barmerge.lookahead_on)
-[pwh, pwl] = request.security(syminfo.tickerid, "W", [high[1], low[1]], lookahead = barmerge.lookahead_on)
+// the day / week high and low are built from the chart's own candles (no extra request)
+var float dHi = na
+var float dLo = na
+var float wHi = na
+var float wLo = na
+var float pdh = na
+var float pdl = na
+var float pwh = na
+var float pwl = na
+var int dCnt = 0
+var int wCnt = 0
 var bool[] plF = array.new_bool(4, false)
-var float[] plP = array.new_float(4, na)
-float[] plV = array.from(pdh, pdl, pwh, pwl)
+if dNw
+    pdh := dCnt > 0 ? dHi : na
+    pdl := dCnt > 0 ? dLo : na
+    dCnt += 1
+    dHi := high
+    dLo := low
+    plF.set(0, false)
+    plF.set(1, false)
+else
+    dHi := math.max(nz(dHi, high), high)
+    dLo := math.min(nz(dLo, low), low)
+if wNw
+    pwh := wCnt > 0 ? wHi : na
+    pwl := wCnt > 0 ? wLo : na
+    wCnt += 1
+    wHi := high
+    wLo := low
+    plF.set(2, false)
+    plF.set(3, false)
+else
+    wHi := math.max(nz(wHi, high), high)
+    wLo := math.min(nz(wLo, low), low)
 bool b27 = false
 bool s27 = false
-for k = 0 to (plW ? 3 : 1)
-    float v = plV.get(k)
-    if v != plP.get(k)
-        plF.set(k, false)
-        plP.set(k, v)
-    if plOn and not plF.get(k) and not na(v)
-        if k % 2 == 1 and low < v and close > v
-            plF.set(k, true)
-            b27 := true
-        if k % 2 == 0 and high > v and close < v
-            plF.set(k, true)
-            s27 := true
+if plOn
+    for k = 0 to (plW ? 3 : 1)
+        float v = k == 0 ? pdh : k == 1 ? pdl : k == 2 ? pwh : pwl
+        if not plF.get(k) and not na(v)
+            if k % 2 == 1 and low < v and close > v
+                plF.set(k, true)
+                b27 := true
+            if k % 2 == 0 and high > v and close < v
+                plF.set(k, true)
+                s27 := true
 
 var float[] eqH = array.new<float>()
 var float[] eqL = array.new<float>()
@@ -935,21 +1059,39 @@ var int pPLb = na
 if not na(phI)
     int bb = bar_index - iLen
     if eqOn and not na(pPH) and math.abs(phI - pPH) <= eqTol * atrV
-        eqH.push(math.max(phI, pPH))
-        if eqH.size() > 5
-            eqH.shift()
-        if lqDr
-            f_mk(pPHb, math.max(phI, pPH), bb, "EQH", color.red, line.style_dotted, true)
+        float v = math.max(phI, pPH)
+        bool ok = true
+        int n = math.min(bb - pPHb - 1, 300)
+        if n >= 1
+            for k = 1 to n
+                if high[iLen + k] > v
+                    ok := false
+                    break
+        if ok
+            eqH.push(v)
+            if eqH.size() > 5
+                eqH.shift()
+            if lqDr
+                f_mk(lqL, lqB, pPHb, v, bb, "EQH", color.red, line.style_dotted, true)
     pPH := phI
     pPHb := bb
 if not na(plI)
     int bb = bar_index - iLen
     if eqOn and not na(pPL) and math.abs(plI - pPL) <= eqTol * atrV
-        eqL.push(math.min(plI, pPL))
-        if eqL.size() > 5
-            eqL.shift()
-        if lqDr
-            f_mk(pPLb, math.min(plI, pPL), bb, "EQL", color.green, line.style_dotted, false)
+        float v = math.min(plI, pPL)
+        bool ok = true
+        int n = math.min(bb - pPLb - 1, 300)
+        if n >= 1
+            for k = 1 to n
+                if low[iLen + k] < v
+                    ok := false
+                    break
+        if ok
+            eqL.push(v)
+            if eqL.size() > 5
+                eqL.shift()
+            if lqDr
+                f_mk(lqL, lqB, pPLb, v, bb, "EQL", color.green, line.style_dotted, false)
     pPL := plI
     pPLb := bb
 bool b28 = false
@@ -975,14 +1117,14 @@ bool inL = not na(time(timeframe.period, "0200-0500:1234567", NY))
 bool inN = not na(time(timeframe.period, "0700-1000:1234567", NY))
 bool inC = not na(time(timeframe.period, "1000-1200:1234567", NY))
 bool kzOk = not kzOn or (kzA and inA) or (kzL and inL) or (kzN and inN) or (kzC and inC)
-bgcolor(kzDraw ? (kzA and inA ? color.new(color.purple, 92) : kzL and inL ? color.new(color.blue, 92) : kzN and inN ? color.new(color.orange, 92) : kzC and inC ? color.new(color.teal, 92) : na) : na, force_overlay = true)
+bgcolor(kzDraw ? (kzA and inA ? color.new(color.purple, 92) : kzL and inL ? color.new(color.blue, 92) : kzN and inN ? color.new(color.orange, 92) : kzC and inC ? color.new(color.teal, 92) : na) : na)
 
 int nyY = year(time, NY)
 int nyM = month(time, NY)
 int nyD = dayofmonth(time, NY)
 int nyW = dayofweek(time, NY)
 var int bDay = 0
-if nyD != nyD[1]
+if bar_index == 0 or nyD != nyD[1]
     bDay := 0
     for k = 1 to nyD
         int w = dayofweek(timestamp(NY, nyY, nyM, k, 12, 0), NY)
@@ -1005,12 +1147,11 @@ bool fOk = kzOk and not newsBlk and not atBlk and not ssBlk
 // =====================================================================
 // I. SCORE AND SIGNALS
 // =====================================================================
-var string[] NM = array.from("Volume spike", "Absorption", "Exhaustion", "Strong delta", "Delta divergence", "Stopping volume", "Effort vs result", "No supply / demand", "Delta flip", "Imbalance stacking", "Footprint imbalance", "MFI divergence", "OBV divergence", "RSI divergence", "HTF bias", "BOS / CHOCH", "Strong break", "Timeframes agree", "Premium / discount", "Order block", "FVG", "OB + FVG", "Breaker", "POC / value area", "VWAP band", "Anchored VWAP", "Swing sweep", "PDH / PDL sweep", "EQH / EQL sweep", "IDM taken")
-var string[] CD = array.from("E22", "E23", "E24", "E25", "E27", "F28", "F29", "F30", "F31", "F32", "F33", "G34", "G35", "G36", "B3", "B1", "B2", "B4", "B5", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "D1", "D2", "D3", "D4")
+var string[] NM = array.from("Volume spike", "Absorption", "Exhaustion", "Strong delta", "Delta divergence", "Stopping volume", "Effort vs result", "No supply / demand", "Delta flip", "Imbalance stacking", "Footprint imbalance", "MFI divergence", "OBV divergence", "RSI divergence", "HTF bias", "BOS / CHOCH", "Strong BOS", "Timeframes agree", "Premium / discount", "Order block", "FVG", "OB + FVG", "Breaker", "POC / value area", "VWAP band", "Anchored VWAP", "Swing sweep", "PDH / PDL sweep", "EQH / EQL sweep", "IDM taken")
 var bool[] ON = array.from(spOn, abOn, exOn, sdOn, dvOn, stOn, evOn, nsOn, flOn, skOn, fpOn, mfOn, obOn, rsOn, hbOn, bkOn, sgOn, mtOn, pdOn, ozOn, fvOn, ovOn, brOn, vaOn, vwOn, avOn, swOn, plOn, eqOn, idOn)
 var int[] PT = array.from(spPt, abPt, exPt, sdPt, dvPt, stPt, evPt, nsPt, flPt, skPt, fpPt, mfPt, obPt, rsPt, hbPt, bkPt, sgPt, mtPt, pdPt, ozPt, fvPt, ovPt, brPt, vaPt, vwPt, avPt, swPt, plPt, eqPt, idPt)
 var bool[] MU = array.from(spMu, abMu, exMu, sdMu, dvMu, stMu, evMu, nsMu, flMu, skMu, fpMu, mfMu, obMu, rsMu, hbMu, bkMu, sgMu, mtMu, pdMu, ozMu, fvMu, ovMu, brMu, vaMu, vwMu, avMu, swMu, plMu, eqMu, idMu)
-var string[] alC = str.split(str.upper(str.replace_all(alList, " ", "")), ",")
+var bool[] AL = array.from(al22, al23, al24, al25, al27, al28, al29, al30, al31, al32, al33, al34, al35, al36, alB3, alB1, alB2, alB4, alB5, alC1, alC2, alC3, alC4, alC5, alC6, alC7, alD1, alD2, alD3, alD4)
 var int[] lastB = array.new_int(30, -100000)
 var int[] lastS = array.new_int(30, -100000)
 bool[] bA = array.from(b0, zIn ? b1 and zB : b1, b2, b3, b4, b5, b6, b7, zIn ? b8 and zB : b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20, b21, b22, b23, b24, b25, b26, b27, b28, b29)
@@ -1034,8 +1175,9 @@ for i = 0 to 29
     if ON.get(i)
         int p = PT.get(i)
         scMx += p
-        bool aB = isSt ? bA.get(i) : bar_index - lastB.get(i) < scWin
-        bool aS = isSt ? sA.get(i) : bar_index - lastS.get(i) < scWin
+        int win = i == 26 ? swWin : scWin
+        bool aB = isSt ? bA.get(i) : bar_index - lastB.get(i) < win
+        bool aS = isSt ? sA.get(i) : bar_index - lastS.get(i) < win
         bool need = MU.get(i) or allM
         if aB
             scB += p
@@ -1087,6 +1229,9 @@ var label[] lbA = array.new<label>()
 var string lastTx = "none yet"
 float pipSz = pipIn > 0 ? pipIn : syminfo.mintick * 10
 float[] tpR = array.from(tp1R, tp2R, tp3R, tp4R)
+while tpR.size() > tpN
+    tpR.pop()
+tpR.sort()
 // update the open boxes (cut at the stop / final TP candle)
 if osA.size() > 0
     for o in osA
@@ -1120,7 +1265,7 @@ if sigB or sigS
     float en = close
     float bf = bfU == "Pips" ? bfV * pipSz : bfU == "% of price" ? close * bfV / 100 : bfV
     float sl = isB ? low - bf : high + bf
-    float rk = math.abs(en - sl)
+    float rk = math.max(math.abs(en - sl), syminfo.mintick)
     float dr = isB ? 1.0 : -1.0
     string nm = (isB ? "BUY" : "SELL") + (scStr ? " " + str.tostring(sc) + "/" + str.tostring(scMx) : "")
     float[] tps = array.new<float>()
@@ -1131,21 +1276,11 @@ if sigB or sigS
     string tt = nm + "\nEntry " + str.tostring(en, format.mintick) + " | Stop " + str.tostring(sl, format.mintick) + " | Risk " + str.tostring(rk, format.mintick) + "\n" + str.substring(tpT, 3) + "\nFired:" + (isB ? txB : txS)
     lastTx := nm + "  " + str.format_time(time, "dd MMM HH:mm", IST) + " IST"
     if lbOn
-        lbA.push(label.new(bar_index, isB ? low : high, nm, yloc = isB ? yloc.belowbar : yloc.abovebar, style = isB ? label.style_label_up : label.style_label_down, color = isB ? color.new(color.green, 0) : color.new(color.red, 0), textcolor = color.white, size = size.small, tooltip = tt, force_overlay = true))
-        if lbA.size() > lbKeep
+        if lbA.size() >= lbKeep
             label.delete(lbA.shift())
+        lbA.push(label.new(bar_index, isB ? low : high, nm, yloc = isB ? yloc.belowbar : yloc.abovebar, style = isB ? label.style_label_up : label.style_label_down, color = isB ? color.new(color.green, 0) : color.new(color.red, 0), textcolor = color.white, size = size.small, tooltip = tt))
     if tlOn
-        int x2 = bar_index + 1
-        OS o = OS.new(bar_index, dr, sl, tps, box.new(bar_index, en, x2, sl, border_color = color(na), bgcolor = color.new(color.red, 80), force_overlay = true), box.new(bar_index, en, x2, tps.last(), border_color = color(na), bgcolor = color.new(color.green, 80), force_overlay = true), array.new<line>(), array.new<label>())
-        o.ln.push(line.new(bar_index, en, x2, en, color = color.gray, style = line.style_dashed, force_overlay = true))
-        for k = 0 to tpN - 1
-            o.ln.push(line.new(bar_index, tps.get(k), x2, tps.get(k), color = color.green, style = line.style_dotted, force_overlay = true))
-        if tlTxt
-            o.lb.push(label.new(x2, sl, "SL " + str.tostring(sl, format.mintick), style = label.style_label_left, color = color(na), textcolor = color.red, size = size.small, force_overlay = true))
-            for k = 0 to tpN - 1
-                o.lb.push(label.new(x2, tps.get(k), "TP" + str.tostring(k + 1) + " " + str.tostring(tps.get(k), format.mintick), style = label.style_label_left, color = color(na), textcolor = color.green, size = size.small, force_overlay = true))
-        osA.push(o)
-        if osA.size() > tlKeep
+        if osA.size() >= tlKeep
             OS d = osA.shift()
             d.bS.delete()
             d.bT.delete()
@@ -1153,6 +1288,16 @@ if sigB or sigS
                 l.delete()
             for l in d.lb
                 l.delete()
+        int x2 = bar_index + 1
+        OS o = OS.new(bar_index, dr, sl, tps, box.new(bar_index, en, x2, sl, border_color = color(na), bgcolor = color.new(color.red, 80)), box.new(bar_index, en, x2, tps.last(), border_color = color(na), bgcolor = color.new(color.green, 80)), array.new<line>(), array.new<label>())
+        o.ln.push(line.new(bar_index, en, x2, en, color = color.gray, style = line.style_dashed))
+        for k = 0 to tpN - 1
+            o.ln.push(line.new(bar_index, tps.get(k), x2, tps.get(k), color = color.green, style = line.style_dotted))
+        if tlTxt
+            o.lb.push(label.new(x2, sl, "SL " + str.tostring(sl, format.mintick), style = label.style_label_left, color = color(na), textcolor = color.red, size = size.small))
+            for k = 0 to tpN - 1
+                o.lb.push(label.new(x2, tps.get(k), "TP" + str.tostring(k + 1) + " " + str.tostring(tps.get(k), format.mintick), style = label.style_label_left, color = color(na), textcolor = color.green, size = size.small))
+        osA.push(o)
     if alSig
         alert(syminfo.ticker + " " + nm + " | entry " + str.tostring(en, format.mintick) + " stop " + str.tostring(sl, format.mintick), alert.freq_once_per_bar_close)
 
@@ -1165,33 +1310,30 @@ if conf
         bool fs = sA.get(i) and not (isSt and pvS.get(i))
         pvB.set(i, bA.get(i))
         pvS.set(i, sA.get(i))
-        if ON.get(i) and alC.includes(CD.get(i)) and (fb or fs)
-            alert(syminfo.ticker + " " + CD.get(i) + " " + NM.get(i) + (fb ? " - buy side" : " - sell side"), alert.freq_once_per_bar_close)
+        if ON.get(i) and AL.get(i) and (fb or fs)
+            alert(syminfo.ticker + " " + NM.get(i) + (fb ? " - buy side" : " - sell side"), alert.freq_once_per_bar_close)
 
 alertcondition(sigB, "OF Buy", "OF Signals: BUY")
 alertcondition(sigS, "OF Sell", "OF Signals: SELL")
 
-// pane: delta bars / CVD line
+// candle colour by delta (optional), lines on the price chart (values in the Data Window, not in the status line)
 color dCol = na(pct) ? na : pct >= 0 ? (pct >= sdP / 100 ? color.new(color.green, 0) : color.new(color.green, 60)) : (pct <= -sdP / 100 ? color.new(color.red, 0) : color.new(color.red, 60))
-plot(pnMod != "CVD line" ? dl : na, "Delta", dCol, style = plot.style_columns)
-plot(pnMod != "Delta bars" ? cvd : na, "CVD", color.orange, 2)
-hline(0, "Zero", color.new(color.gray, 50))
-plot(fpOn and fpPoc ? pocP : na, "POC", color.yellow, 2, plot.style_circles, force_overlay = true)
+plot(fpOn and fpPoc ? pocP : na, "POC", color.yellow, 2, plot.style_circles, display = display.all - display.status_line)
 barcolor(bcOn and not na(pct) ? dCol : na)
-plot(vaOn and vaDr and vPoc == vPoc[1] ? vPoc : na, "Prev POC", color.yellow, 1, plot.style_linebr, force_overlay = true)
-plot(vaOn and vaDr and vVah == vVah[1] ? vVah : na, "Prev VAH", color.new(color.yellow, 50), 1, plot.style_linebr, force_overlay = true)
-plot(vaOn and vaDr and vVal == vVal[1] ? vVal : na, "Prev VAL", color.new(color.yellow, 50), 1, plot.style_linebr, force_overlay = true)
+plot(vaOn and vaDr and vPoc == vPoc[1] ? vPoc : na, "Prev POC", color.yellow, 1, plot.style_linebr, display = display.all - display.status_line)
+plot(vaOn and vaDr and vVah == vVah[1] ? vVah : na, "Prev VAH", color.new(color.yellow, 50), 1, plot.style_linebr, display = display.all - display.status_line)
+plot(vaOn and vaDr and vVal == vVal[1] ? vVal : na, "Prev VAL", color.new(color.yellow, 50), 1, plot.style_linebr, display = display.all - display.status_line)
 bool vwS = vwOn and vwDr and not dNw
-plot(vwS ? vw : na, "VWAP", color.fuchsia, 1, plot.style_linebr, force_overlay = true)
-plot(vwS ? vw + vSd : na, "VWAP +1", color.new(color.fuchsia, 60), 1, plot.style_linebr, force_overlay = true)
-plot(vwS ? vw - vSd : na, "VWAP -1", color.new(color.fuchsia, 60), 1, plot.style_linebr, force_overlay = true)
-plot(vwS ? vw + 2 * vSd : na, "VWAP +2", color.new(color.fuchsia, 80), 1, plot.style_linebr, force_overlay = true)
-plot(vwS ? vw - 2 * vSd : na, "VWAP -2", color.new(color.fuchsia, 80), 1, plot.style_linebr, force_overlay = true)
-plot(avOn and avDr and tM.ev == 0 ? avw : na, "Anchored VWAP", color.aqua, 2, plot.style_linebr, force_overlay = true)
-plot(plOn and plDr and pdh == pdh[1] ? pdh : na, "PDH", color.new(color.red, 30), 1, plot.style_linebr, force_overlay = true)
-plot(plOn and plDr and pdl == pdl[1] ? pdl : na, "PDL", color.new(color.green, 30), 1, plot.style_linebr, force_overlay = true)
-plot(plOn and plDr and plW and pwh == pwh[1] ? pwh : na, "PWH", color.new(color.red, 0), 2, plot.style_linebr, force_overlay = true)
-plot(plOn and plDr and plW and pwl == pwl[1] ? pwl : na, "PWL", color.new(color.green, 0), 2, plot.style_linebr, force_overlay = true)
+plot(vwS ? vw : na, "VWAP", color.fuchsia, 1, plot.style_linebr, display = display.all - display.status_line)
+plot(vwS ? vw + vSd : na, "VWAP +1", color.new(color.fuchsia, 60), 1, plot.style_linebr, display = display.all - display.status_line)
+plot(vwS ? vw - vSd : na, "VWAP -1", color.new(color.fuchsia, 60), 1, plot.style_linebr, display = display.all - display.status_line)
+plot(vwS ? vw + 2 * vSd : na, "VWAP +2", color.new(color.fuchsia, 80), 1, plot.style_linebr, display = display.all - display.status_line)
+plot(vwS ? vw - 2 * vSd : na, "VWAP -2", color.new(color.fuchsia, 80), 1, plot.style_linebr, display = display.all - display.status_line)
+plot(avOn and avDr and tM.ev == 0 ? avw : na, "Anchored VWAP", color.aqua, 2, plot.style_linebr, display = display.all - display.status_line)
+plot(plOn and plDr and pdh == pdh[1] ? pdh : na, "PDH", color.new(color.red, 30), 1, plot.style_linebr, display = display.all - display.status_line)
+plot(plOn and plDr and pdl == pdl[1] ? pdl : na, "PDL", color.new(color.green, 30), 1, plot.style_linebr, display = display.all - display.status_line)
+plot(plOn and plDr and plW and pwh == pwh[1] ? pwh : na, "PWH", color.new(color.red, 0), 2, plot.style_linebr, display = display.all - display.status_line)
+plot(plOn and plDr and plW and pwl == pwl[1] ? pwl : na, "PWL", color.new(color.green, 0), 2, plot.style_linebr, display = display.all - display.status_line)
 
 // table
 f_ud(int _t) =>
@@ -1232,7 +1374,7 @@ if tbOn and bar_index >= last_bar_index
     table.cell(tb, 1, r, lastTx, text_color = tc, text_size = tsz)
     r += 1
     table.cell(tb, 0, r, "Buy " + str.tostring(scB) + "/" + str.tostring(scMx), text_color = color.lime, text_size = tsz)
-    table.cell(tb, 1, r, txB == "" ? "-" : str.replace_all(str.substring(txB, 1), "\n", ", "), text_color = tc, text_size = tsz)
+    table.cell(tb, 1, r, txB == "" ? "-" : str.substring(txB, 1), text_color = tc, text_size = tsz, text_halign = text.align_left)
     r += 1
     table.cell(tb, 0, r, "Sell " + str.tostring(scS) + "/" + str.tostring(scMx), text_color = color.red, text_size = tsz)
-    table.cell(tb, 1, r, txS == "" ? "-" : str.replace_all(str.substring(txS, 1), "\n", ", "), text_color = tc, text_size = tsz)
+    table.cell(tb, 1, r, txS == "" ? "-" : str.substring(txS, 1), text_color = tc, text_size = tsz, text_halign = text.align_left)
