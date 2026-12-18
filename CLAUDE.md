@@ -648,6 +648,25 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   RULES from fix 3: the short title has at most 10 characters (TradingView warning SHORT_TITLE_TOO_LONG); fold a helper
   function that is called once into its caller (a cost per function is possible); run the OLD vs NEW bench before delivering.
 
+- **OrderFlow Signals by EnthraX v1.0** (18 Dec 2026; plan agreed in a side chat, pasted here; user: 'go with your suggestions
+  for all three, build it'). File `OrderFlow_Signals_by_EnthraX_v1.0.txt`, indicator in its OWN PANE (delta bars / CVD line), labels,
+  entry / stop / R lines, kill-zone shading and the footprint POC on the price chart (force_overlay); table in the pane (table.new
+  has no force_overlay). Parts built: A data engine (Auto / Futures / Estimated / Off from syminfo.type + syminfo.volumetype, other
+  symbol e.g. COMEX:GC1!, delta from request.security_lower_tf candles split by close position in range or close vs open; Auto LTF:
+  1m chart = the candle itself, <=30m 1m, <=2h 5m, <=4h 15m, else 1h), E22-27, F28-33 (F33 request.footprint OFF, ticks 0 when OFF,
+  only when data = REAL), G34-36 divergences on shared price pivots (5 / 2, 60 apart; CVD only within one CVD period), H37-40 (kill
+  zones NY clock, news auto NFP / claims / ISM M + S + 3 manual windows, ATR, IST hours + days), I41-45 (score, Must have per
+  condition, Score / All must agree, BUY 6/14, wait 10 candles, opposite ends the wait; a condition counts for 3 candles), J46-47
+  (entry = close, stop beyond the signal candle + buffer Price / Pips / %, 1-3R lines), K48-50 (table, labels with tooltip, alert()
+  boxes per condition + alertcondition OF Buy / OF Sell). Signals only on CONFIRMED candles. 149 inputs, every feature its own box.
+  LATER: B structure (BOS / CHOCH, strong marks), C zones, D liquidity - the user will say which features / settings to keep first.
+  Checks: parser PARSED OK (not the compiler), declared before use, 0 inline warnings, no shadowing / duplicates, main body 7,104,
+  largest function 11 ext. elements, token models at most ~65,000 (limit 100,256). NOT checked: the footprint API names (from the
+  PineTS PR #303 list: footprint.poc / rows, volume_row.up_price / down_price / has_buy_imbalance / has_sell_imbalance) and
+  syminfo.volumetype on TradingView itself. Sanity run (scratchpad of/model.py, Python copy of E22-25 / F28-32 + score, FxPro tick
+  volume): 5m 2025-26 0.1 signals a day without G / HTF; 1m Jul-Oct 2026 3 a day; strong delta 30% fires on ~38% of 1m candles
+  (single-candle estimate) - a calibration point for the user.
+
 ## How the v11.1 code works (key points)
 - 118 inputs (v11.2: 122, + group 38 stop buffer unit). Groups: 20 strategy, 21 risk / loss recovery, 24 safety, 25 daily blocking windows,
   33 direction, 34 v9 ideas, 35 floor, 36 loss pause, 37 equilibrium.
