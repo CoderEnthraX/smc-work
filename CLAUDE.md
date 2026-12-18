@@ -673,7 +673,18 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   AUTO DATA FIX (same day): Auto read the chart symbol's syminfo through request.security and GC1! came out ESTIMATED / OFF;
   now the chart symbol is read directly, REAL = '!' in the ticker or CME / COMEX / NYMEX / CBOT / ICE / EUREX prefix or type
   futures (stock / fund / dr / crypto with base / quote volume), OFF only until the first volume is seen (vSeen).
-  NEXT: B / C / D detailed list sent - waiting for written permission (and the v1.1 file name).
+  v1.1 BUILT (18 Dec 2026; user: 'go with your suggestions for all four, build v1.1'): NEW file
+  `OrderFlow_Signals_by_EnthraX_v1.1.txt` (v1.0 kept). B: 3 structure tiers (type ST, f_stp; swing 10 / 5 / 2, close breaks,
+  BOS / CHOCH lines + tiny labels via f_mk ring mkKeep 120), IDM = first idLen-pivot after the swing, strong = IDM taken before
+  the break (emojis main / internal / inner); scT tier for B1 / B2 / D1 / D4 (Internal); B3 HTF bias Structure / EMA / Both
+  (f_tr in request.security, last CLOSED candle); B4 3 timeframes 15 / 60 / 240 at least 2; B5 premium / discount on the main
+  range (state). C: zones type Z (OB = most extreme opposite candle since the swing at a break of ozT tier, text volume + buy %;
+  FVG; overlap flag; breaker flip; zKeep 5 per type / side; box ring 150); C5 previous NY day POC / VA (50 rows, 70%); C6 daily
+  VWAP band; C7 anchored VWAP at the swing of the last main break. D: swing sweeps, PDH / PDL / PWH / PWL sweeps (once per
+  level), EQH / EQL from internal pivots within 0.1 ATR, IDM taken with the trend. 30 conditions (codes CD), state ones 14 / 17 /
+  18; per-condition alert boxes replaced by ONE codes text box (alList); min score 10 (max 28 with defaults). 217 inputs.
+  Checks: parser PARSED OK, declared before use, inline 0, no shadowing, main body 12,861, largest function ~1,326 tokens; token
+  models (m6/lp7) at most ~71,700. NOT simulated in Python (no separate check of B / C / D, no signal-rate check).
 
 ## How the v11.1 code works (key points)
 - 118 inputs (v11.2: 122, + group 38 stop buffer unit). Groups: 20 strategy, 21 risk / loss recovery, 24 safety, 25 daily blocking windows,

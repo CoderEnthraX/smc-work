@@ -1,0 +1,1238 @@
+//@version=6
+// OrderFlow Signals by EnthraX - v1.1 (Dec 2026): v1.0 (data engine A, order flow E / F, divergences G, filters H, score I, signal box J, display / alerts K) + B structure (main / internal / inner BOS / CHOCH, strong marks, HTF bias from structure or EMA, timeframes agree, premium / discount), C zones (volumetric order blocks, FVG, OB + FVG, breakers, previous day POC / value area, VWAP bands, anchored VWAP), D liquidity (swing sweeps, PDH / PDL / PWH / PWL sweeps, equal highs / lows, inducement). Every feature has its own ON / OFF box and score points.
+indicator("OrderFlow Signals by EnthraX", "OF Signals", overlay = false, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 500, max_bars_back = 500, dynamic_requests = true)
+
+// =====================================================================
+// SETTINGS
+// =====================================================================
+gA = "A. Data engine"
+dMode   = input.string("Auto", "Data type", options = ["Auto", "Futures (real volume)", "Estimated (tick volume)", "Off"], group = gA, tooltip = "Auto: futures (a '!' in the ticker like COMEX:GC1!, or CME / COMEX / NYMEX / CBOT / ICE / EUREX) and stock / crypto exchange volume = REAL; CFD / forex with tick volume (XAUUSD OANDA) = ESTIMATED; no volume = order flow OFF. The other choices force one type. The maths is the same for REAL and ESTIMATED (delta from lower-timeframe candles); only the label and the footprint (F33) depend on it.")
+oSymOn  = input.bool(false, "Read order flow from another symbol", group = gA, tooltip = "Example: trade XAUUSD, read delta / CVD / volume from COMEX:GC1! (real futures volume). Candles are matched by time. Prices, ranges and divergences still use the chart's own candles. Note: GC1! is 10 minutes late on live charts without TradingView's CME data add-on.")
+oSym    = input.symbol("COMEX:GC1!", "Other symbol", group = gA)
+ltfIn   = input.string("Auto", "Lower timeframe for delta", options = ["Auto", "1S", "5S", "10S", "15S", "30S", "1m", "5m", "15m"], group = gA, tooltip = "Delta of a candle = sum of the deltas of its smaller candles. Auto: 1m chart = the 1m candle itself, up to 30m = 1m, up to 2h = 5m, up to 4h = 15m, above = 1h. Seconds need a TradingView plan with seconds data. A choice not below the chart = the chart candle itself. TradingView gives limited lower-timeframe history: the oldest candles may have no delta.")
+splitIn = input.string("Close position in range", "How a small candle is split", options = ["Close position in range", "Close vs open"], group = gA, tooltip = "Close position in range: buyers = volume x (close - low) / (high - low). Example: volume 300, low 4000, high 4002, close 4001.5 -> buyers 225, sellers 75, delta +150.\nClose vs open: a green candle = all buying, red = all selling, doji = half / half.")
+aLen    = input.int(20, "Average length (candles) for volume and range", minval = 2, maxval = 500, group = gA, tooltip = "Used by every 'x the average' setting below (volume and candle range). The average is of the candles BEFORE the current one.")
+atLen   = input.int(14, "ATR length", minval = 1, maxval = 500, group = gA, tooltip = "Used by absorption (E23) and the ATR filter (H39).")
+qRowOn  = input.bool(true, "Table row: data quality", group = gA)
+
+gB = "B1-B2. Structure (BOS / CHOCH)"
+mLen  = input.int(10, "Main swing size (candles each side)", minval = 1, maxval = 50, group = gB, tooltip = "A swing high = a high with N lower highs on each side. BOS = a close beyond the last swing WITH the trend, CHOCH = against it (trend change). Example (main 10): swing high 4020, a later close 4021 in an up trend -> BOS. Shown when the swing is confirmed (N candles later).")
+mDr   = input.bool(true, "Draw main structure (solid)", group = gB)
+iLen  = input.int(5, "Internal swing size", minval = 1, maxval = 50, group = gB)
+iDr   = input.bool(true, "Draw internal structure (dashed)", group = gB)
+nLen  = input.int(2, "Inner swing size", minval = 1, maxval = 50, group = gB)
+nDr   = input.bool(false, "Draw inner structure (dotted)", group = gB)
+idLen = input.int(1, "Inducement (IDM) pivot size", minval = 1, maxval = 10, group = gB, tooltip = "IDM = the first small pullback low (pivot of this size) after a swing high is made (mirror for lows). A break is STRONG when its IDM was taken before the break: main 💪, internal 💎, inner 🧨. Example: swing high 4020, pullback low 4012 (IDM), price dips to 4011 (IDM taken), then closes 4021 -> strong BOS.")
+mkKeep = input.int(120, "Keep the last N structure / liquidity marks", minval = 10, maxval = 200, group = gB)
+scT   = input.string("Internal", "Structure used by B1, B2, D1, D4", options = ["Main", "Internal", "Inner", "Any"], group = gB)
+bkOn  = input.bool(true, "B1. A BOS / CHOCH counts", group = gB, tooltip = "Up break -> buy side, down break -> sell side.")
+bkWh  = input.string("BOS + CHOCH", "Breaks that count", options = ["BOS + CHOCH", "CHOCH only", "BOS only"], group = gB)
+bkPt  = input.int(2, "B1 score points", minval = 0, maxval = 10, group = gB)
+bkMu  = input.bool(false, "B1 must have", group = gB)
+sgOn  = input.bool(true, "B2. A strong break (IDM taken first) counts", group = gB)
+sgPt  = input.int(1, "B2 score points", minval = 0, maxval = 10, group = gB)
+sgMu  = input.bool(false, "B2 must have", group = gB)
+
+gH = "B3. HTF bias"
+hbOn  = input.bool(true, "HTF bias", group = gH, tooltip = "From the last CLOSED higher-timeframe candle (never repaints). Structure = the HTF trend of its last BOS / CHOCH (swing size below). EMA = close above / below the HTF EMA. Both agree = both must point the same way. Auto: 1m -> 15m, 5m -> 1h, 15m -> 4h, 1h -> 1D, 4h -> 1W, above -> 1M.")
+hbSrc = input.string("Structure", "Bias from", options = ["Structure", "EMA", "Both agree"], group = gH)
+hbTf  = input.timeframe("", "Higher timeframe (Chart = auto)", group = gH)
+hbSw  = input.int(5, "HTF swing size", minval = 1, maxval = 50, group = gH)
+hbLen = input.int(50, "EMA length", minval = 1, maxval = 500, group = gH)
+hbPt  = input.int(1, "Score points", minval = 0, maxval = 10, group = gH)
+hbMu  = input.bool(false, "Must have (no signal without it)", group = gH)
+
+gB4 = "B4. Several timeframes agree"
+mtOn = input.bool(true, "Timeframes agree", group = gB4, tooltip = "Structure trend (last BOS / CHOCH) of 3 timeframes, last CLOSED candle each. Example: 15m UP, 1h UP, 4h DOWN with 'at least 2' -> buy side.")
+mt1  = input.timeframe("15", "Timeframes 1 / 2 / 3", inline = "mt", group = gB4)
+mt2  = input.timeframe("60", "", inline = "mt", group = gB4)
+mt3  = input.timeframe("240", "", inline = "mt", group = gB4)
+mtN  = input.int(2, "At least N agree", minval = 1, maxval = 3, group = gB4)
+mtSw = input.int(5, "Swing size", minval = 1, maxval = 50, group = gB4)
+mtPt = input.int(1, "Score points", minval = 0, maxval = 10, group = gB4)
+mtMu = input.bool(false, "Must have (no signal without it)", group = gB4)
+
+gB5 = "B5. Premium / discount"
+pdOn = input.bool(true, "Premium / discount", group = gB5, tooltip = "Range = the last main swing low to the last main swing high. Buy side when the close is in the lower X% (discount), sell side in the upper X% (premium). Example: range 4000-4040, 50% -> buys below 4020.")
+pdP  = input.float(50, "Discount / premium = the lower / upper % of the range", minval = 5, maxval = 100, group = gB5)
+pdDr = input.bool(true, "Draw the 50% line", group = gB5)
+pdPt = input.int(1, "Score points", minval = 0, maxval = 10, group = gB5)
+pdMu = input.bool(false, "Must have (no signal without it)", group = gB5)
+
+gC = "C1-C4. Zones"
+ozOn = input.bool(true, "C1. Volumetric order block touched", group = gC, tooltip = "Bull OB = the down candle with the lowest low between the swing low and an up BOS / CHOCH (mirror for bear). Its text shows the candle's volume and buy %. Buy side when price trades into a bull OB and closes inside / above it. A close beyond its far side ends it.")
+ozT  = input.string("Internal", "Order blocks from breaks of", options = ["Main", "Internal"], group = gC)
+ozPt = input.int(2, "C1 score points", minval = 0, maxval = 10, group = gC)
+ozMu = input.bool(false, "C1 must have", group = gC)
+fvOn = input.bool(true, "C2. FVG touched", group = gC, tooltip = "Bull FVG = gap between candle 1's high and candle 3's low. Ends when a wick fills it to its far edge. Example: high 4010, two candles later low 4013 -> FVG 4010-4013.")
+fvMin = input.float(0, "Minimum FVG size (x ATR, 0 = any)", minval = 0, step = 0.05, group = gC)
+fvPt = input.int(1, "C2 score points", minval = 0, maxval = 10, group = gC)
+fvMu = input.bool(false, "C2 must have", group = gC)
+ovOn = input.bool(true, "C3. OB + FVG overlap touched (extra points)", group = gC)
+ovPt = input.int(1, "C3 score points", minval = 0, maxval = 10, group = gC)
+ovMu = input.bool(false, "C3 must have", group = gC)
+brOn = input.bool(false, "C4. Breaker / mitigation block touched", group = gC, tooltip = "An order block that price closes through flips: a broken bull OB becomes a sell zone, a broken bear OB a buy zone.")
+brPt = input.int(1, "C4 score points", minval = 0, maxval = 10, group = gC)
+brMu = input.bool(false, "C4 must have", group = gC)
+zKeep = input.int(5, "Live zones kept per type and side", minval = 1, maxval = 20, group = gC)
+zIn  = input.bool(false, "Absorption (E23) and delta flip (F31) count only in a zone", group = gC)
+
+gC5 = "C5. Previous day POC / value area"
+vaOn = input.bool(false, "POC / value area", group = gC5, tooltip = "Yesterday's volume profile (New York day, from this chart's candles and the order-flow volume). Buy side when a candle dips to the VAL or the POC from above and closes above it; sell side at the VAH / POC from below. Example: POC 4025, VAL 4012: low 4011.5, close 4013 -> buy side.")
+vaP  = input.float(70, "Value area %", minval = 10, maxval = 99, group = gC5)
+vaRows = input.int(50, "Profile rows", minval = 10, maxval = 200, group = gC5)
+vaDr = input.bool(true, "Draw POC / VAH / VAL", group = gC5)
+vaPt = input.int(1, "Score points", minval = 0, maxval = 10, group = gC5)
+vaMu = input.bool(false, "Must have (no signal without it)", group = gC5)
+
+gC6 = "C6. VWAP bands"
+vwOn = input.bool(false, "VWAP band touch", group = gC6, tooltip = "Daily VWAP (new day 17:00 New York). Buy side when a candle dips to the lower band and closes above it; sell side at the upper band. Example: VWAP 4020, 1 std = 6 -> lower band 4014.")
+vwB  = input.float(1.0, "Signal band (standard deviations)", minval = 0.1, step = 0.1, group = gC6)
+vwDr = input.bool(true, "Draw VWAP and the 1 / 2 std bands", group = gC6)
+vwPt = input.int(1, "Score points", minval = 0, maxval = 10, group = gC6)
+vwMu = input.bool(false, "Must have (no signal without it)", group = gC6)
+
+gC7 = "C7. Anchored VWAP"
+avOn = input.bool(false, "Anchored VWAP retest", group = gC7, tooltip = "VWAP anchored at the swing that started the last MAIN BOS / CHOCH. Buy side in a main up trend when a candle dips to it and closes above; sell side mirror.")
+avDr = input.bool(true, "Draw it", group = gC7)
+avPt = input.int(1, "Score points", minval = 0, maxval = 10, group = gC7)
+avMu = input.bool(false, "Must have (no signal without it)", group = gC7)
+
+gD = "D1-D4. Liquidity"
+swOn = input.bool(true, "D1. Swing sweep (wick beyond, close back)", group = gD, tooltip = "Uses the structure chosen in B. Example: swing low 4000, wick 3998.5, close 4002 -> buy side. Each swing counts once.")
+swPt = input.int(2, "D1 score points", minval = 0, maxval = 10, group = gD)
+swMu = input.bool(false, "D1 must have", group = gD)
+plOn = input.bool(true, "D2. Previous day / week high / low sweep", group = gD, tooltip = "Wick beyond yesterday's (or last week's) low and close back above -> buy side; mirror at the highs. Each level counts once.")
+plW  = input.bool(true, "D2 also last week's high / low", group = gD)
+plDr = input.bool(true, "D2 draw PDH / PDL / PWH / PWL", group = gD)
+plPt = input.int(1, "D2 score points", minval = 0, maxval = 10, group = gD)
+plMu = input.bool(false, "D2 must have", group = gD)
+eqOn = input.bool(true, "D3. Equal highs / lows sweep", group = gD, tooltip = "Two internal swing highs within X times the ATR = equal highs (EQH). A wick above them with a close back below -> sell side (mirror for EQL). Example: ATR 3, 0.1 -> highs 4030.2 and 4030.4 are equal.")
+eqTol = input.float(0.1, "D3 equal = within x ATR", minval = 0.01, step = 0.01, group = gD)
+eqPt = input.int(1, "D3 score points", minval = 0, maxval = 10, group = gD)
+eqMu = input.bool(false, "D3 must have", group = gD)
+idOn = input.bool(true, "D4. Inducement taken (with the trend)", group = gD, tooltip = "In an up trend (structure chosen in B) price takes the IDM low -> buy side (mirror for down trends).")
+idPt = input.int(1, "D4 score points", minval = 0, maxval = 10, group = gD)
+idMu = input.bool(false, "D4 must have", group = gD)
+lqDr = input.bool(true, "Draw sweeps, EQH / EQL and IDM", group = gD)
+
+g22 = "E22. Volume spike"
+spOn = input.bool(true, "Volume spike", group = g22, tooltip = "Volume >= X times the average. Example: average 1,000, candle 2,300 -> spike (2.3x). Buy side when the candle's delta is positive, sell side when negative.")
+spX  = input.float(2.0, "Spike = volume at least x the average", minval = 1.0, step = 0.1, group = g22)
+spPt = input.int(1, "Score points", minval = 0, maxval = 10, group = g22)
+spMu = input.bool(false, "Must have (no signal without it)", group = g22)
+
+g23 = "E23. Absorption"
+abOn = input.bool(true, "Absorption (big volume, small candle)", group = g23, tooltip = "Volume >= X times the average AND candle range <= Y times the ATR. Example: volume 2,000 (2x), range 1.2 with ATR 3.0 (0.4x) -> absorption. Close in the upper half = buy side, lower half = sell side. For now on ANY candle (zones come in part C).")
+abX  = input.float(1.8, "Volume at least x the average", minval = 1.0, step = 0.1, group = g23)
+abR  = input.float(0.6, "Range at most x the ATR", minval = 0.05, step = 0.05, group = g23)
+abPt = input.int(2, "Score points", minval = 0, maxval = 10, group = g23)
+abMu = input.bool(false, "Must have (no signal without it)", group = g23)
+
+g24 = "E24. Exhaustion"
+exOn   = input.bool(true, "Exhaustion (new lows / highs with less and less force)", group = g24, tooltip = "A push = a candle making a new low below the last N candles. Buy side when the last P pushes show falling volume and / or falling sell delta. Example (3 pushes): sell delta -900, -600, -300 -> sellers tiring -> buy side. Mirror for highs.")
+exN    = input.int(3, "Pushes", minval = 2, maxval = 10, group = g24)
+exLook = input.int(10, "New low / high = beyond the last N candles", minval = 2, maxval = 200, group = g24)
+exGap  = input.int(20, "A push more than N candles after the last one starts a new run", minval = 2, maxval = 500, group = g24)
+exCmp  = input.string("Both", "Compare", options = ["Both", "Volume", "Delta"], group = g24)
+exPt   = input.int(2, "Score points", minval = 0, maxval = 10, group = g24)
+exMu   = input.bool(false, "Must have (no signal without it)", group = g24)
+
+g25 = "E25. Delta per candle"
+sdOn  = input.bool(true, "Strong delta candle", group = g25, tooltip = "Delta = buying - selling volume of the candle. Strong = delta at least X% of the candle's volume. Example: volume 1,000, delta +350 = 35% -> strong buy candle (with 30%).")
+sdP   = input.float(30, "Strong = delta at least % of volume", minval = 1, maxval = 100, group = g25)
+sdPt  = input.int(1, "Score points", minval = 0, maxval = 10, group = g25)
+sdMu  = input.bool(false, "Must have (no signal without it)", group = g25)
+bcOn  = input.bool(false, "Colour the price candles by delta", group = g25)
+pnMod = input.string("Delta bars", "This pane shows", options = ["Delta bars", "CVD line", "Delta bars + CVD line"], group = g25, tooltip = "Delta and CVD share one scale in this pane, so with both the delta bars look tiny. Add the indicator twice to see both at full size.")
+
+g26 = "E26. Cumulative delta (CVD)"
+cvR = input.string("Day (17:00 New York)", "CVD starts again every", options = ["Day (17:00 New York)", "Session", "Week", "Never"], group = g26, tooltip = "CVD = running sum of the candle deltas. Example: deltas +150, -80, +200 -> CVD +270. Day = the gold / forex trading day (new day at 17:00 New York = 02:30 / 03:30 IST). Session = TradingView's session start.")
+
+g27 = "E27. Delta divergence (pivots also used by G34-36)"
+dvOn  = input.bool(true, "Delta (CVD) divergence", group = g27, tooltip = "Price makes a lower low but CVD a higher low -> buy side (mirror: higher high + lower CVD high -> sell side). Example: low 4000 with CVD -5,000, later low 3995 with CVD -3,000. Only lows inside the same CVD period are compared. Shown when the low is confirmed (N candles to the right).")
+pvL   = input.int(5, "Pivot: candles to the left", minval = 1, maxval = 50, group = g27)
+pvR   = input.int(2, "Pivot: candles to the right (signal delay)", minval = 1, maxval = 50, group = g27)
+pvMax = input.int(60, "Two pivots at most N candles apart", minval = 5, maxval = 500, group = g27)
+dvPt  = input.int(2, "Score points", minval = 0, maxval = 10, group = g27)
+dvMu  = input.bool(false, "Must have (no signal without it)", group = g27)
+
+g28 = "F28. Stopping volume"
+stOn   = input.bool(true, "Stopping volume", group = g28, tooltip = "A candle with volume >= X times the average at the lowest low of the last N candles, then M candles with no lower low -> buy side on the M-th candle. Example: huge down candle at 3990, the next 3 candles stay above 3990. Mirror for highs.")
+stX    = input.float(2.5, "Volume at least x the average", minval = 1.0, step = 0.1, group = g28)
+stLook = input.int(20, "At the lowest low / highest high of N candles", minval = 2, maxval = 500, group = g28)
+stC    = input.int(3, "Candles with no new low / high after it", minval = 1, maxval = 50, group = g28)
+stPt   = input.int(2, "Score points", minval = 0, maxval = 10, group = g28)
+stMu   = input.bool(false, "Must have (no signal without it)", group = g28)
+
+g29 = "F29. Effort vs result (VSA)"
+evOn = input.bool(true, "Effort vs result", group = g29, tooltip = "Big effort (volume >= X times the average) with a small result (range <= Y times the average range). On a red candle the sellers failed -> buy side; on a green candle the buyers failed -> sell side. Example: volume 1.6x, range 0.5x on a green candle -> sell side.")
+evX  = input.float(1.5, "Volume at least x the average", minval = 1.0, step = 0.1, group = g29)
+evR  = input.float(0.7, "Range at most x the average range", minval = 0.05, step = 0.05, group = g29)
+evPt = input.int(1, "Score points", minval = 0, maxval = 10, group = g29)
+evMu = input.bool(false, "Must have (no signal without it)", group = g29)
+
+g30 = "F30. No supply / no demand"
+nsOn = input.bool(true, "No supply / no demand candles", group = g30, tooltip = "No supply: a narrow red candle (range <= X times the average range) with volume lower than each of the last 2 candles -> buy side. No demand: the same on a green candle -> sell side.")
+nsR  = input.float(0.7, "Narrow = range at most x the average range", minval = 0.05, step = 0.05, group = g30)
+nsPt = input.int(1, "Score points", minval = 0, maxval = 10, group = g30)
+nsMu = input.bool(false, "Must have (no signal without it)", group = g30)
+
+g31 = "F31. Delta flip"
+flOn = input.bool(true, "Delta flip", group = g31, tooltip = "A strong sell-delta candle followed by a strong buy-delta candle -> buy side (mirror for sell). Example with 30%: candle 1 delta -40%, candle 2 delta +35%. For now on ANY candle.")
+flP  = input.float(30, "Both candles: delta at least % of volume", minval = 1, maxval = 100, group = g31)
+flPt = input.int(1, "Score points", minval = 0, maxval = 10, group = g31)
+flMu = input.bool(false, "Must have (no signal without it)", group = g31)
+
+g32 = "F32. Imbalance stacking"
+skOn = input.bool(true, "Imbalance stacking", group = g32, tooltip = "N candles in a row, each with delta at least X% of its volume the same way. Example (3, 25%): +30%, +28%, +40% -> buy side on the 3rd candle.")
+skN  = input.int(3, "Candles in a row", minval = 2, maxval = 20, group = g32)
+skP  = input.float(25, "Each with delta at least % of volume", minval = 1, maxval = 100, group = g32)
+skPt = input.int(1, "Score points", minval = 0, maxval = 10, group = g32)
+skMu = input.bool(false, "Must have (no signal without it)", group = g32)
+
+g33 = "F33. Footprint (Premium plan + real volume)"
+fpOn  = input.bool(false, "Footprint imbalances / POC", group = g33, tooltip = "Uses TradingView's request.footprint() on the CHART symbol (not the other symbol of section A). Needs a Premium plan or higher and a symbol with real volume. Buy side when at least N price rows in a row of the candle have a buy imbalance (buyers >= X% of the sellers one row lower). Example: at 4001.0 buyers 900 vs 250 sellers one row lower (360%).")
+fpTk  = input.int(10, "Ticks per row", minval = 1, maxval = 1000, group = g33)
+fpImb = input.int(300, "Imbalance ratio %", minval = 100, maxval = 1000, group = g33)
+fpN   = input.int(3, "Stacked imbalance rows", minval = 1, maxval = 20, group = g33)
+fpPoc = input.bool(true, "Show each candle's POC (dot on the price chart)", group = g33)
+fpPt  = input.int(1, "Score points", minval = 0, maxval = 10, group = g33)
+fpMu  = input.bool(false, "Must have (no signal without it)", group = g33)
+
+g34 = "G34. MFI divergence"
+mfOn  = input.bool(true, "MFI divergence", group = g34, tooltip = "Money Flow Index on the order-flow volume, same pivots as E27. Price lower low with MFI higher low -> buy side. Example: MFI 22 then 31.")
+mfLen = input.int(14, "MFI length", minval = 2, maxval = 200, group = g34)
+mfPt  = input.int(1, "Score points", minval = 0, maxval = 10, group = g34)
+mfMu  = input.bool(false, "Must have (no signal without it)", group = g34)
+
+g35 = "G35. OBV divergence"
+obOn = input.bool(true, "OBV divergence", group = g35, tooltip = "On Balance Volume on the order-flow volume, same pivots as E27. Price lower low with OBV higher low -> buy side.")
+obPt = input.int(1, "Score points", minval = 0, maxval = 10, group = g35)
+obMu = input.bool(false, "Must have (no signal without it)", group = g35)
+
+g36 = "G36. RSI divergence"
+rsOn  = input.bool(true, "RSI divergence", group = g36, tooltip = "Same pivots as E27. Price higher high with RSI lower high (example: 71 then 64) -> sell side. Works without volume.")
+rsLen = input.int(14, "RSI length", minval = 2, maxval = 200, group = g36)
+rsPt  = input.int(1, "Score points", minval = 0, maxval = 10, group = g36)
+rsMu  = input.bool(false, "Must have (no signal without it)", group = g36)
+
+g37 = "H37. Kill zones (New York clock)"
+kzOn   = input.bool(false, "Signals only inside the ticked kill zones", group = g37, tooltip = "New York times, so they follow US summer / winter time. IST in brackets = US summer time; add 1 hour in US winter.")
+kzA    = input.bool(false, "Asia 20:00-24:00 NY (05:30-09:30 IST)", group = g37)
+kzL    = input.bool(true, "London 02:00-05:00 NY (11:30-14:30 IST)", group = g37)
+kzN    = input.bool(true, "New York 07:00-10:00 NY (16:30-19:30 IST)", group = g37)
+kzC    = input.bool(false, "London close 10:00-12:00 NY (19:30-21:30 IST)", group = g37)
+kzDraw = input.bool(false, "Shade the ticked kill zones on the price chart", group = g37)
+
+g38 = "H38. News filter (US high-impact)"
+nwOn   = input.bool(false, "No signals around news", group = g38, tooltip = "Pine has no news calendar. Automatic list (New York time): NFP first Friday 08:30, jobless claims every Thursday 08:30, ISM manufacturing 1st business day 10:00, ISM services 3rd business day 10:00 (holidays not moved). CPI / FOMC etc.: use the manual windows. Example: NFP 08:30, 10 / 20 -> no signals 08:20-08:50.")
+nwB    = input.int(10, "Minutes before", minval = 0, maxval = 600, group = g38)
+nwAft  = input.int(20, "Minutes after", minval = 0, maxval = 600, group = g38)
+nwAuto = input.bool(true, "Automatic US news list", group = g38)
+nw1On  = input.bool(false, "Manual window 1", group = g38)
+nw1T   = input.time(timestamp("2027-01-01T13:30:00"), "Window 1 news time", group = g38)
+nw2On  = input.bool(false, "Manual window 2", group = g38)
+nw2T   = input.time(timestamp("2027-01-01T13:30:00"), "Window 2 news time", group = g38)
+nw3On  = input.bool(false, "Manual window 3", group = g38)
+nw3T   = input.time(timestamp("2027-01-01T13:30:00"), "Window 3 news time", group = g38)
+
+g39 = "H39. ATR filter"
+atOn   = input.bool(false, "ATR filter", group = g39, tooltip = "Skip a signal candle bigger than X times the ATR (spike), and skip a dead market (ATR below Y times its 100-candle average). Example: ATR 2.0, signal candle 7.0 with X = 3 -> skipped. 0 = that part off.")
+atBig  = input.float(3.0, "Skip a candle bigger than x the ATR (0 = off)", minval = 0, step = 0.1, group = g39)
+atDead = input.float(0.5, "Dead market: ATR below x its 100-candle average (0 = off)", minval = 0, step = 0.05, group = g39)
+
+g40 = "H40. Session / day filter (IST)"
+ssOn  = input.bool(false, "Signals only in these hours and days", group = g40)
+ssWin = input.session("0600-2300", "Hours (IST)", group = g40)
+dMon  = input.bool(true, "Monday", group = g40)
+dTue  = input.bool(true, "Tuesday", group = g40)
+dWed  = input.bool(true, "Wednesday", group = g40)
+dThu  = input.bool(true, "Thursday", group = g40)
+dFri  = input.bool(true, "Friday", group = g40)
+dSat  = input.bool(false, "Saturday", group = g40)
+dSun  = input.bool(false, "Sunday", group = g40)
+
+gI = "I41-45. Signal logic"
+scMode = input.string("Score", "Mode", options = ["Score", "All must agree"], group = gI, tooltip = "Score: a signal when the points reach the minimum and every 'Must have' condition is there. All must agree: every switched-on condition must be there (very strict).")
+scMin  = input.int(10, "Minimum points for a signal", minval = 1, maxval = 100, group = gI, tooltip = "Example: order block 2 + swing sweep 2 + absorption 2 + BOS 2 + HTF bias 1 + delta flip 1 = 10 -> BUY.")
+scWin  = input.int(3, "A condition counts for N candles (this one included)", minval = 1, maxval = 50, group = gI, tooltip = "Conditions rarely fire on the same candle. 3 = it counts on its own candle and the next 2.")
+scStr  = input.bool(true, "Show strength (BUY 12/28)", group = gI, tooltip = "12 = points now, 28 = the most possible with the switched-on conditions.")
+nrOn   = input.bool(true, "No repeats: wait N candles after a signal", group = gI)
+nrN    = input.int(10, "Candles to wait", minval = 1, maxval = 500, group = gI)
+nrOpp  = input.bool(true, "An opposite signal ends the wait", group = gI)
+
+gJ = "J46-47. Signal box: entry / stop / TP1-TP4 (drawing only)"
+tlOn   = input.bool(true, "Draw the signal box", group = gJ, tooltip = "Red box = entry to stop, green box = entry to the final TP, a line + price at each TP. Entry = the signal candle's close. Stop = beyond the signal candle's low (buy) / high (sell) + buffer. Example: close 4005, low 4001, buffer 1.0 -> stop 4000, risk 5 -> TP1 4010, TP2 4015, TP3 4020, TP4 4025. The box grows candle by candle and is CUT at the candle that hits the stop or the final TP ('hit' is added to that price). Stop and TP in the same candle = stop (the safe side). Checked at each candle's close. Nothing is traded.")
+bfU    = input.string("Price", "Stop buffer unit", options = ["Price", "Pips", "% of price"], group = gJ)
+bfV    = input.float(1.0, "Stop buffer", minval = 0, step = 0.05, group = gJ)
+pipIn  = input.float(0, "Pip size (0 = auto: 10 x tick, gold 0.10)", minval = 0, group = gJ)
+tpN    = input.int(4, "Number of targets (the last one = final TP)", minval = 1, maxval = 4, group = gJ, tooltip = "Example: 2 -> only TP1 and TP2 are drawn and the box ends at TP2.")
+tp1R   = input.float(1.0, "TP1 / TP2 / TP3 / TP4 (in R)", minval = 0.1, step = 0.1, inline = "tpR", group = gJ)
+tp2R   = input.float(2.0, "", minval = 0.1, step = 0.1, inline = "tpR", group = gJ)
+tp3R   = input.float(3.0, "", minval = 0.1, step = 0.1, inline = "tpR", group = gJ)
+tp4R   = input.float(4.0, "", minval = 0.1, step = 0.1, inline = "tpR", group = gJ)
+tlNew  = input.bool(false, "A new signal ends the open box", group = gJ, tooltip = "ON: the old box is cut at the candle of the next BUY / SELL signal, even if no stop / TP was hit.")
+tlLen  = input.int(300, "Longest box if no stop / final TP is hit (candles)", minval = 1, maxval = 5000, group = gJ)
+tlTxt  = input.bool(true, "Show the SL / TP prices on the box", group = gJ)
+tlKeep = input.int(20, "Keep the last N boxes", minval = 1, maxval = 50, group = gJ)
+
+gK = "K48-50. Display and alerts"
+tbOn   = input.bool(true, "Table", group = gK, tooltip = "The table sits in this indicator's pane (TradingView cannot move a table to the price chart). Make the pane taller if rows are cut.")
+tbPos  = input.string("Top right", "Table position", options = ["Top right", "Top center", "Top left", "Middle right", "Middle center", "Middle left", "Bottom right", "Bottom center", "Bottom left"], group = gK)
+tbSz   = input.string("Small", "Table text size", options = ["Tiny", "Small", "Normal", "Large"], group = gK)
+lbOn   = input.bool(true, "BUY / SELL labels on the price chart", group = gK, tooltip = "Hover a label: entry, stop, targets and every condition that fired with its points.")
+lbKeep = input.int(200, "Keep the last N labels", minval = 1, maxval = 250, group = gK)
+alSig  = input.bool(true, "Alert: BUY / SELL signals", group = gK, tooltip = "Create ONE alert with the condition 'Any alert() function call' and these boxes pick what it sends. The two simple alerts 'OF Buy' / 'OF Sell' also exist.")
+alList = input.string("", "Alerts for single conditions (codes, comma separated)", group = gK, tooltip = "Example: C1, D1, E23. Codes: E22 spike, E23 absorption, E24 exhaustion, E25 strong delta, E27 delta divergence, F28 stopping volume, F29 effort vs result, F30 no supply / demand, F31 delta flip, F32 stacking, F33 footprint, G34 MFI, G35 OBV, G36 RSI, B1 BOS / CHOCH, B2 strong break, B3 HTF bias change, B4 timeframes agree, B5 premium / discount, C1 order block, C2 FVG, C3 OB + FVG, C4 breaker, C5 POC / value area, C6 VWAP band, C7 anchored VWAP, D1 swing sweep, D2 PDH / PDL sweep, D3 EQH / EQL sweep, D4 IDM taken. Uses the same 'Any alert() function call' alert.")
+
+// =====================================================================
+// A. DATA ENGINE
+// =====================================================================
+NY  = "America/New_York"
+IST = "Asia/Kolkata"
+int cs = timeframe.in_seconds()
+string sym = oSymOn ? oSym : syminfo.tickerid
+string ltfSel = ltfIn == "Auto" ? (cs <= 60 ? "" : cs <= 1800 ? "1" : cs <= 7200 ? "5" : cs <= 14400 ? "15" : "60") : ltfIn == "1m" ? "1" : ltfIn == "5m" ? "5" : ltfIn == "15m" ? "15" : ltfIn
+bool sameTf = ltfSel == "" or timeframe.in_seconds(ltfSel) >= cs
+
+
+// delta of one candle from its open / high / low / close / volume
+f_dl(float _o, float _h, float _l, float _c, float _v) =>
+    float _b = splitIn == "Close vs open" ? (_c > _o ? _v : _c < _o ? 0.0 : _v * 0.5) : (_h > _l ? _v * (_c - _l) / (_h - _l) : _v * 0.5)
+    2.0 * _b - _v
+
+[sO, sH, sL, sC, sV] = request.security(sym, "", [open, high, low, close, volume], gaps = barmerge.gaps_on)
+// Auto: REAL = a futures contract ('!' in the ticker, e.g. COMEX:GC1!, or a futures exchange) or TradingView says futures /
+// stock / fund / crypto with base or quote volume; ESTIMATED = everything else with volume (CFD / forex tick volume);
+// OFF = no volume seen yet on the source. The chart symbol is read directly (no request needed).
+[vTypeO, sTypeO] = request.security(sym, "", [syminfo.volumetype, syminfo.type])
+string vType = oSymOn ? vTypeO : syminfo.volumetype
+string sType = oSymOn ? sTypeO : syminfo.type
+string symU = str.upper(sym)
+bool futA = str.contains(symU, "!") or str.startswith(symU, "CME") or str.startswith(symU, "COMEX") or str.startswith(symU, "NYMEX") or str.startswith(symU, "CBOT") or str.startswith(symU, "ICE") or str.startswith(symU, "EUREX")
+bool realA = futA or sType == "futures" or ((sType == "stock" or sType == "fund" or sType == "dr" or sType == "crypto") and (vType == "base" or vType == "quote"))
+var float vSeen = 0.0
+vSeen += nz(sV)
+int dq = dMode == "Off" ? 0 : dMode == "Futures (real volume)" ? 2 : dMode == "Estimated (tick volume)" ? 1 : vSeen <= 0 ? 0 : realA ? 2 : 1
+float dlL = na
+float vvL = na
+if not sameTf
+    [aO, aH, aL, aC, aV] = request.security_lower_tf(sym, ltfSel, [open, high, low, close, volume])
+    int nA = array.size(aC)
+    if nA > 0
+        dlL := 0.0
+        vvL := 0.0
+        for k = 0 to nA - 1
+            float v1 = nz(array.get(aV, k))
+            dlL += f_dl(array.get(aO, k), array.get(aH, k), array.get(aL, k), array.get(aC, k), v1)
+            vvL += v1
+
+float dl = dq == 0 ? na : sameTf ? f_dl(sO, sH, sL, sC, nz(sV)) : dlL
+float vv = dq == 0 ? na : sameTf ? sV : vvL
+bool hasF = not na(dl) and vv > 0
+float pct = hasF ? dl / vv : na
+bool conf = barstate.isconfirmed
+
+// =====================================================================
+// SHARED VALUES
+// =====================================================================
+float rng = high - low
+float avV = ta.sma(vv, aLen)[1]
+float avR = ta.sma(rng, aLen)[1]
+float atrV = ta.atr(atLen)
+float atrAvg = ta.sma(atrV, 100)
+
+// CVD
+int dKD = dayofmonth(time + 25200000, NY)
+bool dNw = dKD != dKD[1]
+int dKey = cvR == "Week" ? weekofyear(time + 25200000, NY) : dKD
+bool cvRst = cvR == "Session" ? session.isfirstbar : cvR == "Never" ? false : dKey != dKey[1]
+var float cvd = 0.0
+var int cvId = 0
+if cvRst
+    cvd := 0.0
+    cvId += 1
+cvd += nz(dl)
+
+// MFI / OBV on the order-flow volume, RSI on price
+float vz = nz(vv)
+float mfUp = math.sum(hlc3 > hlc3[1] ? hlc3 * vz : 0.0, mfLen)
+float mfDn = math.sum(hlc3 < hlc3[1] ? hlc3 * vz : 0.0, mfLen)
+float mfi = mfDn > 0 ? 100.0 - 100.0 / (1.0 + mfUp / mfDn) : mfUp > 0 ? 100.0 : na
+float obv = ta.cum(math.sign(nz(ta.change(close))) * vz)
+float rsi = ta.rsi(close, rsLen)
+
+// =====================================================================
+// E / F / G. CONDITIONS (b = buy side, s = sell side)
+// =====================================================================
+// E22 volume spike
+bool c0 = spOn and hasF and vv >= spX * avV
+bool b0 = c0 and dl > 0
+bool s0 = c0 and dl < 0
+// E23 absorption
+bool c1 = abOn and hasF and vv >= abX * avV and rng <= abR * atrV[1]
+bool b1 = c1 and close >= hl2
+bool s1 = c1 and close < hl2
+// E24 exhaustion
+bool nLo = low < ta.lowest(low, exLook)[1]
+bool nHi = high > ta.highest(high, exLook)[1]
+var float[] eLv = array.new<float>()
+var float[] eLd = array.new<float>()
+var float[] eHv = array.new<float>()
+var float[] eHd = array.new<float>()
+var int eLb = na
+var int eHb = na
+f_push(float[] _av, float[] _ad, float _v, float _d) =>
+    array.push(_av, _v)
+    array.push(_ad, _d)
+    if array.size(_av) > exN
+        array.shift(_av)
+        array.shift(_ad)
+    true
+f_fall(float[] _a) =>
+    bool _ok = array.size(_a) >= exN
+    if _ok
+        for j = 1 to array.size(_a) - 1
+            if array.get(_a, j) >= array.get(_a, j - 1)
+                _ok := false
+    _ok
+bool b2 = false
+bool s2 = false
+if exOn and hasF and nLo
+    if bar_index - eLb > exGap
+        array.clear(eLv)
+        array.clear(eLd)
+    f_push(eLv, eLd, vv, -dl)
+    eLb := bar_index
+    b2 := (exCmp == "Delta" or f_fall(eLv)) and (exCmp == "Volume" or f_fall(eLd))
+if exOn and hasF and nHi
+    if bar_index - eHb > exGap
+        array.clear(eHv)
+        array.clear(eHd)
+    f_push(eHv, eHd, vv, dl)
+    eHb := bar_index
+    s2 := (exCmp == "Delta" or f_fall(eHv)) and (exCmp == "Volume" or f_fall(eHd))
+// E25 strong delta
+bool b3 = sdOn and hasF and pct >= sdP / 100
+bool s3 = sdOn and hasF and pct <= -sdP / 100
+// E27 / G34-36 divergences on price pivots
+float pLo = ta.pivotlow(low, pvL, pvR)
+float pHi = ta.pivothigh(high, pvL, pvR)
+float cvP = cvd[pvR]
+int idP = cvId[pvR]
+bool hfP = hasF[pvR]
+float mfP = mfi[pvR]
+float obP = obv[pvR]
+float rsP = rsi[pvR]
+var float lP = na
+var int lB = na
+var float lCv = na
+var int lId = na
+var bool lHf = false
+var float lMf = na
+var float lOb = na
+var float lRs = na
+var float hP = na
+var int hB = na
+var float hCv = na
+var int hId = na
+var bool hHf = false
+var float hMf = na
+var float hOb = na
+var float hRs = na
+bool b4 = false
+bool s4 = false
+bool b11 = false
+bool s11 = false
+bool b12 = false
+bool s12 = false
+bool b13 = false
+bool s13 = false
+if not na(pLo)
+    int bb = bar_index - pvR
+    if not na(lB) and bb - lB <= pvMax and pLo < lP
+        bool vOk = hfP and lHf
+        b4 := dvOn and vOk and idP == lId and cvP > lCv
+        b11 := mfOn and vOk and mfP > lMf
+        b12 := obOn and vOk and obP > lOb
+        b13 := rsOn and rsP > lRs
+    lP := pLo
+    lB := bb
+    lCv := cvP
+    lId := idP
+    lHf := hfP
+    lMf := mfP
+    lOb := obP
+    lRs := rsP
+if not na(pHi)
+    int bb = bar_index - pvR
+    if not na(hB) and bb - hB <= pvMax and pHi > hP
+        bool vOk = hfP and hHf
+        s4 := dvOn and vOk and idP == hId and cvP < hCv
+        s11 := mfOn and vOk and mfP < hMf
+        s12 := obOn and vOk and obP < hOb
+        s13 := rsOn and rsP < hRs
+    hP := pHi
+    hB := bb
+    hCv := cvP
+    hId := idP
+    hHf := hfP
+    hMf := mfP
+    hOb := obP
+    hRs := rsP
+// F28 stopping volume
+float loC = ta.lowest(low, stC)
+float hiC = ta.highest(high, stC)
+float loS = ta.lowest(low, stLook)
+float hiS = ta.highest(high, stLook)
+var float svL = na
+var int svLb = na
+var float svH = na
+var int svHb = na
+bool b5 = false
+bool s5 = false
+if not na(svLb) and bar_index - svLb == stC
+    b5 := stOn and loC >= svL
+    svLb := na
+if not na(svHb) and bar_index - svHb == stC
+    s5 := stOn and hiC <= svH
+    svHb := na
+if stOn and hasF and vv >= stX * avV
+    if low <= loS
+        svL := low
+        svLb := bar_index
+    if high >= hiS
+        svH := high
+        svHb := bar_index
+// F29 effort vs result
+bool c6 = evOn and hasF and vv >= evX * avV and rng <= evR * avR
+bool b6 = c6 and close < open
+bool s6 = c6 and close > open
+// F30 no supply / no demand
+bool c7 = nsOn and hasF and rng <= nsR * avR and vv < vv[1] and vv < vv[2]
+bool b7 = c7 and close < open
+bool s7 = c7 and close > open
+// F31 delta flip
+bool b8 = flOn and hasF and pct[1] <= -flP / 100 and pct >= flP / 100
+bool s8 = flOn and hasF and pct[1] >= flP / 100 and pct <= -flP / 100
+// F32 imbalance stacking
+var int skB = 0
+var int skS = 0
+skB := hasF and pct >= skP / 100 ? skB + 1 : 0
+skS := hasF and pct <= -skP / 100 ? skS + 1 : 0
+bool b9 = skOn and skB == skN
+bool s9 = skOn and skS == skN
+// F33 footprint (ticks per row 0 = no request)
+fp = request.footprint(fpOn ? fpTk : 0, 70, fpImb)
+float pocP = na
+bool b10 = false
+bool s10 = false
+if fpOn and dq == 2 and not na(fp)
+    r0 = fp.poc()
+    pocP := (r0.up_price() + r0.down_price()) / 2
+    int rb = 0
+    int rs = 0
+    int mb = 0
+    int ms = 0
+    for row in fp.rows()
+        rb := row.has_buy_imbalance() ? rb + 1 : 0
+        rs := row.has_sell_imbalance() ? rs + 1 : 0
+        mb := math.max(mb, rb)
+        ms := math.max(ms, rs)
+    b10 := mb >= fpN
+    s10 := ms >= fpN
+// B3 HTF bias (last CLOSED HTF candle) + B4 timeframes agree: structure trend of a timeframe
+f_tr(int _n) =>
+    float _ph = ta.pivothigh(high, _n, _n)
+    float _pl = ta.pivotlow(low, _n, _n)
+    var float _h = na
+    var float _l = na
+    var int _t = 0
+    if not na(_ph)
+        _h := _ph
+    if not na(_pl)
+        _l := _pl
+    if not na(_h) and close > _h
+        _t := 1
+        _h := na
+    if not na(_l) and close < _l
+        _t := -1
+        _l := na
+    nz(_t[1])
+string htf = hbTf == "" ? (cs <= 60 ? "15" : cs <= 300 ? "60" : cs <= 900 ? "240" : cs <= 3600 ? "D" : cs <= 14400 ? "W" : "M") : hbTf
+float hE = request.security(syminfo.tickerid, htf, ta.ema(close, hbLen)[1], lookahead = barmerge.lookahead_on)
+int hTr = request.security(syminfo.tickerid, htf, f_tr(hbSw), lookahead = barmerge.lookahead_on)
+int eTr = na(hE) ? 0 : close > hE ? 1 : close < hE ? -1 : 0
+int hBias = hbSrc == "EMA" ? eTr : hbSrc == "Structure" ? hTr : eTr == hTr ? hTr : 0
+bool b14 = hbOn and hBias == 1
+bool s14 = hbOn and hBias == -1
+int m1 = request.security(syminfo.tickerid, mt1, f_tr(mtSw), lookahead = barmerge.lookahead_on)
+int m2 = request.security(syminfo.tickerid, mt2, f_tr(mtSw), lookahead = barmerge.lookahead_on)
+int m3 = request.security(syminfo.tickerid, mt3, f_tr(mtSw), lookahead = barmerge.lookahead_on)
+int mUp = (m1 == 1 ? 1 : 0) + (m2 == 1 ? 1 : 0) + (m3 == 1 ? 1 : 0)
+int mDn = (m1 == -1 ? 1 : 0) + (m2 == -1 ? 1 : 0) + (m3 == -1 ? 1 : 0)
+bool b17 = mtOn and mUp >= mtN
+bool s17 = mtOn and mDn >= mtN
+
+// =====================================================================
+// B. STRUCTURE (main / internal / inner) + IDM, sweeps (D1, D4)
+// =====================================================================
+var line[] mkL = array.new<line>()
+var label[] mkB = array.new<label>()
+f_mk(int _x1, float _y, int _x2, string _tx, color _c, string _st, bool _up) =>
+    mkL.push(line.new(_x1, _y, _x2, _y, color = _c, style = _st, force_overlay = true))
+    mkB.push(label.new(math.round((_x1 + _x2) / 2), _y, _tx, style = _up ? label.style_label_down : label.style_label_up, color = color(na), textcolor = _c, size = size.tiny, force_overlay = true))
+    if mkL.size() > mkKeep
+        line.delete(mkL.shift())
+        label.delete(mkB.shift())
+    true
+
+type ST
+    int len
+    float hi
+    int hiB
+    float lo
+    int loB
+    bool hiX = true
+    bool loX = true
+    bool hiSw = false
+    bool loSw = false
+    int tr = 0
+    float iL
+    int iLb
+    bool iLs = false
+    float iH
+    int iHb
+    bool iHs = false
+    int ev = 0
+    bool sg = false
+    int sw = 0
+    int id = 0
+
+float ph1 = ta.pivothigh(high, idLen, idLen)
+float pl1 = ta.pivotlow(low, idLen, idLen)
+f_stp(ST s, float ph, float pl, bool dr, string sty, string em) =>
+    s.ev := 0
+    s.sg := false
+    s.sw := 0
+    s.id := 0
+    if not na(ph)
+        s.hi := ph
+        s.hiB := bar_index - s.len
+        s.hiX := false
+        s.hiSw := false
+        s.iL := na
+        s.iLs := false
+    if not na(pl)
+        s.lo := pl
+        s.loB := bar_index - s.len
+        s.loX := false
+        s.loSw := false
+        s.iH := na
+        s.iHs := false
+    int pb = bar_index - idLen
+    if not na(pl1) and na(s.iL) and not s.hiX and pb > s.hiB
+        s.iL := pl1
+        s.iLb := pb
+    if not na(ph1) and na(s.iH) and not s.loX and pb > s.loB
+        s.iH := ph1
+        s.iHb := pb
+    if not na(s.iL) and not s.iLs and low < s.iL
+        s.iLs := true
+        s.id := s.tr == 1 ? 1 : 0
+    if not na(s.iH) and not s.iHs and high > s.iH
+        s.iHs := true
+        s.id := s.tr == -1 ? -1 : s.id
+    if not s.loX and not s.loSw and low < s.lo and close >= s.lo
+        s.loSw := true
+        s.sw := 1
+    if not s.hiX and not s.hiSw and high > s.hi and close <= s.hi
+        s.hiSw := true
+        s.sw := -1
+    if not s.hiX and close > s.hi
+        s.hiX := true
+        s.ev := s.tr == -1 ? 2 : 1
+        s.sg := s.iLs
+        s.tr := 1
+        if dr
+            f_mk(s.hiB, s.hi, bar_index, (s.ev == 2 ? "CHOCH" : "BOS") + (s.sg ? " " + em : ""), color.green, sty, true)
+    if not s.loX and close < s.lo
+        s.loX := true
+        s.ev := s.tr == 1 ? -2 : -1
+        s.sg := s.iHs
+        s.tr := -1
+        if dr
+            f_mk(s.loB, s.lo, bar_index, (s.ev == -2 ? "CHOCH" : "BOS") + (s.sg ? " " + em : ""), color.red, sty, false)
+    true
+
+var ST tM = ST.new(mLen)
+var ST tI = ST.new(iLen)
+var ST tN = ST.new(nLen)
+var ST[] TT = array.from(tM, tI, tN)
+float phI = ta.pivothigh(high, iLen, iLen)
+float plI = ta.pivotlow(low, iLen, iLen)
+f_stp(tM, ta.pivothigh(high, mLen, mLen), ta.pivotlow(low, mLen, mLen), mDr, line.style_solid, "💪")
+f_stp(tI, phI, plI, iDr, line.style_dashed, "💎")
+f_stp(tN, ta.pivothigh(high, nLen, nLen), ta.pivotlow(low, nLen, nLen), nDr, line.style_dotted, "🧨")
+
+int tSel = scT == "Main" ? 0 : scT == "Inner" ? 2 : scT == "Any" ? 3 : 1
+bool b15 = false
+bool s15 = false
+bool b16 = false
+bool s16 = false
+bool b26 = false
+bool s26 = false
+bool b29 = false
+bool s29 = false
+for k = 0 to 2
+    if tSel == 3 or tSel == k
+        ST t = TT.get(k)
+        int e = t.ev
+        bool eOk = bkWh == "CHOCH only" ? math.abs(e) == 2 : bkWh == "BOS only" ? math.abs(e) == 1 : e != 0
+        if eOk
+            b15 := b15 or e > 0
+            s15 := s15 or e < 0
+            b16 := b16 or (e > 0 and t.sg)
+            s16 := s16 or (e < 0 and t.sg)
+        b26 := b26 or t.sw == 1
+        s26 := s26 or t.sw == -1
+        b29 := b29 or t.id == 1
+        s29 := s29 or t.id == -1
+        if lqDr and t.sw != 0
+            f_mk(t.sw > 0 ? t.loB : t.hiB, t.sw > 0 ? t.lo : t.hi, bar_index, "SWEEP", t.sw > 0 ? color.green : color.red, line.style_dotted, t.sw < 0)
+        if lqDr and t.id != 0
+            f_mk(t.id > 0 ? t.iLb : t.iHb, t.id > 0 ? t.iL : t.iH, bar_index, "IDM", color.gray, line.style_dotted, t.id < 0)
+b15 := b15 and bkOn
+s15 := s15 and bkOn
+b16 := b16 and sgOn
+s16 := s16 and sgOn
+b26 := b26 and swOn
+s26 := s26 and swOn
+b29 := b29 and idOn
+s29 := s29 and idOn
+
+// B5 premium / discount (main range)
+float pdR = tM.hi - tM.lo
+float pdPos = pdR > 0 ? (close - tM.lo) / pdR : na
+bool b18 = pdOn and not na(pdPos) and pdPos <= pdP / 100
+bool s18 = pdOn and not na(pdPos) and pdPos >= 1 - pdP / 100
+var line pdLn = na
+if pdOn and pdDr and pdR > 0 and bar_index >= last_bar_index
+    float eq = tM.lo + pdR / 2
+    int x0 = math.min(tM.hiB, tM.loB)
+    if na(pdLn)
+        pdLn := line.new(x0, eq, bar_index, eq, color = color.gray, style = line.style_dashed, force_overlay = true)
+    else
+        pdLn.set_xy1(x0, eq)
+        pdLn.set_xy2(bar_index, eq)
+
+// =====================================================================
+// C. ZONES: order blocks, FVGs, overlap, breakers (C1-C4)
+// =====================================================================
+type Z
+    float t
+    float b
+    int cb
+    int d
+    int k
+    bool ov = false
+    box bx
+
+var Z[] zA = array.new<Z>()
+var box[] zBx = array.new<box>()
+f_zCol(int _k, int _d) =>
+    _k == 0 ? (_d > 0 ? color.new(color.green, 82) : color.new(color.red, 82)) : _k == 1 ? (_d > 0 ? color.new(color.teal, 86) : color.new(color.orange, 86)) : (_d > 0 ? color.new(color.blue, 82) : color.new(color.purple, 82))
+f_zAdd(float _t, float _b, int _x1, int _d, int _k, string _tx) =>
+    Z z = Z.new(_t, _b, bar_index, _d, _k, false, box.new(_x1, _t, bar_index + 1, _b, border_color = color(na), bgcolor = f_zCol(_k, _d), text = _tx, text_size = size.tiny, text_color = color.gray, text_halign = text.align_left, force_overlay = true))
+    for q in zA
+        if q.d == _d and q.k != _k and q.k < 2 and math.max(q.b, _b) < math.min(q.t, _t)
+            if _k == 0
+                z.ov := true
+            else
+                q.ov := true
+    zA.push(z)
+    zBx.push(z.bx)
+    if zBx.size() > 150
+        box.delete(zBx.shift())
+    int n = 0
+    for j = zA.size() - 1 to 0
+        Z q = zA.get(j)
+        if q.k == _k and q.d == _d
+            n += 1
+            if n > zKeep
+                q.bx.set_right(bar_index)
+                zA.remove(j)
+    true
+
+// new order block on a break (the opposite candle with the most extreme low / high since the swing)
+ST zt = ozT == "Main" ? tM : tI
+if (ozOn or ovOn or brOn) and zt.ev != 0
+    bool up = zt.ev > 0
+    int ab = up ? zt.loB : zt.hiB
+    if not na(ab) and bar_index - ab >= 1
+        int n = math.min(bar_index - ab, 300)
+        int bk = n
+        float best = na
+        for k = 1 to n
+            float ex = up ? low[k] : high[k]
+            if (up ? close[k] < open[k] : close[k] > open[k]) and (na(best) or (up ? ex < best : ex > best))
+                best := ex
+                bk := k
+        float v1 = vv[bk]
+        string tx = "OB" + (v1 > 0 ? " " + str.tostring(v1, format.volume) + " " + str.tostring(math.round((1 + dl[bk] / v1) * 50)) + "% buy" : "")
+        f_zAdd(high[bk], low[bk], bar_index - bk, up ? 1 : -1, 0, tx)
+if (fvOn or ovOn) and bar_index > 2
+    if low > high[2] and (fvMin == 0 or low - high[2] >= fvMin * atrV)
+        f_zAdd(low, high[2], bar_index - 2, 1, 1, "FVG")
+    if high < low[2] and (fvMin == 0 or low[2] - high >= fvMin * atrV)
+        f_zAdd(low[2], high, bar_index - 2, -1, 1, "FVG")
+
+bool b19 = false
+bool s19 = false
+bool b20 = false
+bool s20 = false
+bool b21 = false
+bool s21 = false
+bool b22 = false
+bool s22 = false
+if zA.size() > 0
+    for j = zA.size() - 1 to 0
+        Z z = zA.get(j)
+        bool kill = false
+        if bar_index > z.cb
+            bool tB = z.d > 0 and low <= z.t and close >= z.b
+            bool tS = z.d < 0 and high >= z.b and close <= z.t
+            if tB or tS
+                if z.k == 0
+                    b19 := b19 or tB
+                    s19 := s19 or tS
+                    b21 := b21 or (tB and z.ov)
+                    s21 := s21 or (tS and z.ov)
+                else if z.k == 1
+                    b20 := b20 or tB
+                    s20 := s20 or tS
+                else
+                    b22 := b22 or tB
+                    s22 := s22 or tS
+            if z.d > 0 ? (z.k == 1 ? low <= z.b : close < z.b) : (z.k == 1 ? high >= z.t : close > z.t)
+                if z.k == 0 and brOn
+                    z.k := 2
+                    z.d := -z.d
+                    z.cb := bar_index
+                    z.bx.set_bgcolor(f_zCol(2, z.d))
+                    z.bx.set_text("Breaker")
+                else
+                    kill := true
+        if kill
+            z.bx.set_right(bar_index)
+            zA.remove(j)
+        else if bar_index >= last_bar_index
+            z.bx.set_right(bar_index + 3)
+bool zB = b19 or b20 or b22
+bool zS = s19 or s20 or s22
+b19 := b19 and ozOn
+s19 := s19 and ozOn
+b20 := b20 and fvOn
+s20 := s20 and fvOn
+b21 := b21 and ovOn
+s21 := s21 and ovOn
+b22 := b22 and brOn
+s22 := s22 and brOn
+
+// C5 previous day POC / value area (New York day)
+var float[] vaPx = array.new<float>()
+var float[] vaV = array.new<float>()
+var float vPoc = na
+var float vVah = na
+var float vVal = na
+if vaOn and dNw and vaPx.size() > 1
+    float lo0 = vaPx.min()
+    float hi0 = vaPx.max()
+    if hi0 > lo0
+        float stp = (hi0 - lo0) / vaRows
+        float[] hs = array.new_float(vaRows, 0.0)
+        for j = 0 to vaPx.size() - 1
+            int r = math.min(vaRows - 1, math.floor((vaPx.get(j) - lo0) / stp))
+            hs.set(r, hs.get(r) + vaV.get(j))
+        int pc = hs.indexof(hs.max())
+        float tot = hs.sum()
+        float acc = hs.get(pc)
+        int a = pc
+        int z = pc
+        while acc < tot * vaP / 100 and (a > 0 or z < vaRows - 1)
+            float up = z < vaRows - 1 ? hs.get(z + 1) : -1.0
+            float dn = a > 0 ? hs.get(a - 1) : -1.0
+            if up >= dn
+                z += 1
+                acc += up
+            else
+                a -= 1
+                acc += dn
+        vPoc := lo0 + (pc + 0.5) * stp
+        vVah := lo0 + (z + 1) * stp
+        vVal := lo0 + a * stp
+if dNw
+    vaPx.clear()
+    vaV.clear()
+if vaOn
+    vaPx.push(hlc3)
+    vaV.push(nz(vv, nz(volume)))
+bool b23 = vaOn and ((low <= vVal and close > vVal) or (low <= vPoc and close > vPoc and open > vPoc))
+bool s23 = vaOn and ((high >= vVah and close < vVah) or (high >= vPoc and close < vPoc and open < vPoc))
+
+// C6 VWAP bands, C7 anchored VWAP
+[vw, vwU1, vwL1] = ta.vwap(hlc3, dNw, 1.0)
+float vSd = vwU1 - vw
+bool b24 = vwOn and low <= vw - vwB * vSd and close > vw - vwB * vSd
+bool s24 = vwOn and high >= vw + vwB * vSd and close < vw + vwB * vSd
+var float aPV = 0.0
+var float aVo = 0.0
+if avOn and tM.ev != 0
+    int ab = tM.ev > 0 ? tM.loB : tM.hiB
+    aPV := 0.0
+    aVo := 0.0
+    if not na(ab)
+        for k = 0 to math.min(bar_index - ab, 400)
+            aPV += hlc3[k] * nz(volume[k])
+            aVo += nz(volume[k])
+else if avOn
+    aPV += hlc3 * nz(volume)
+    aVo += nz(volume)
+float avw = aVo > 0 ? aPV / aVo : na
+bool b25 = avOn and tM.tr == 1 and low <= avw and close > avw
+bool s25 = avOn and tM.tr == -1 and high >= avw and close < avw
+
+// =====================================================================
+// D2 previous day / week high / low sweeps, D3 equal highs / lows
+// =====================================================================
+[pdh, pdl] = request.security(syminfo.tickerid, "D", [high[1], low[1]], lookahead = barmerge.lookahead_on)
+[pwh, pwl] = request.security(syminfo.tickerid, "W", [high[1], low[1]], lookahead = barmerge.lookahead_on)
+var bool[] plF = array.new_bool(4, false)
+var float[] plP = array.new_float(4, na)
+float[] plV = array.from(pdh, pdl, pwh, pwl)
+bool b27 = false
+bool s27 = false
+for k = 0 to (plW ? 3 : 1)
+    float v = plV.get(k)
+    if v != plP.get(k)
+        plF.set(k, false)
+        plP.set(k, v)
+    if plOn and not plF.get(k) and not na(v)
+        if k % 2 == 1 and low < v and close > v
+            plF.set(k, true)
+            b27 := true
+        if k % 2 == 0 and high > v and close < v
+            plF.set(k, true)
+            s27 := true
+
+var float[] eqH = array.new<float>()
+var float[] eqL = array.new<float>()
+var float pPH = na
+var int pPHb = na
+var float pPL = na
+var int pPLb = na
+if not na(phI)
+    int bb = bar_index - iLen
+    if eqOn and not na(pPH) and math.abs(phI - pPH) <= eqTol * atrV
+        eqH.push(math.max(phI, pPH))
+        if eqH.size() > 5
+            eqH.shift()
+        if lqDr
+            f_mk(pPHb, math.max(phI, pPH), bb, "EQH", color.red, line.style_dotted, true)
+    pPH := phI
+    pPHb := bb
+if not na(plI)
+    int bb = bar_index - iLen
+    if eqOn and not na(pPL) and math.abs(plI - pPL) <= eqTol * atrV
+        eqL.push(math.min(plI, pPL))
+        if eqL.size() > 5
+            eqL.shift()
+        if lqDr
+            f_mk(pPLb, math.min(plI, pPL), bb, "EQL", color.green, line.style_dotted, false)
+    pPL := plI
+    pPLb := bb
+bool b28 = false
+bool s28 = false
+if eqH.size() > 0
+    for j = eqH.size() - 1 to 0
+        float v = eqH.get(j)
+        if high > v
+            s28 := s28 or close < v
+            eqH.remove(j)
+if eqL.size() > 0
+    for j = eqL.size() - 1 to 0
+        float v = eqL.get(j)
+        if low < v
+            b28 := b28 or close > v
+            eqL.remove(j)
+
+// =====================================================================
+// H. FILTERS
+// =====================================================================
+bool inA = not na(time(timeframe.period, "2000-0000:1234567", NY))
+bool inL = not na(time(timeframe.period, "0200-0500:1234567", NY))
+bool inN = not na(time(timeframe.period, "0700-1000:1234567", NY))
+bool inC = not na(time(timeframe.period, "1000-1200:1234567", NY))
+bool kzOk = not kzOn or (kzA and inA) or (kzL and inL) or (kzN and inN) or (kzC and inC)
+bgcolor(kzDraw ? (kzA and inA ? color.new(color.purple, 92) : kzL and inL ? color.new(color.blue, 92) : kzN and inN ? color.new(color.orange, 92) : kzC and inC ? color.new(color.teal, 92) : na) : na, force_overlay = true)
+
+int nyY = year(time, NY)
+int nyM = month(time, NY)
+int nyD = dayofmonth(time, NY)
+int nyW = dayofweek(time, NY)
+var int bDay = 0
+if nyD != nyD[1]
+    bDay := 0
+    for k = 1 to nyD
+        int w = dayofweek(timestamp(NY, nyY, nyM, k, 12, 0), NY)
+        bDay += w != dayofweek.saturday and w != dayofweek.sunday ? 1 : 0
+f_hit(int _t) =>
+    time_close > _t - nwB * 60000 and time < _t + nwAft * 60000
+bool wkd = nyW != dayofweek.saturday and nyW != dayofweek.sunday
+int t830 = timestamp(NY, nyY, nyM, nyD, 8, 30)
+int t1000 = timestamp(NY, nyY, nyM, nyD, 10, 0)
+bool autoHit = nwAuto and wkd and (((nyW == dayofweek.thursday or (nyW == dayofweek.friday and nyD <= 7)) and f_hit(t830)) or ((bDay == 1 or bDay == 3) and f_hit(t1000)))
+bool newsBlk = nwOn and (autoHit or (nw1On and f_hit(nw1T)) or (nw2On and f_hit(nw2T)) or (nw3On and f_hit(nw3T)))
+
+bool atBlk = atOn and ((atBig > 0 and rng > atBig * atrV[1]) or (atDead > 0 and atrV < atDead * atrAvg))
+
+int dI = dayofweek(time, IST)
+bool dayOk = dI == dayofweek.monday ? dMon : dI == dayofweek.tuesday ? dTue : dI == dayofweek.wednesday ? dWed : dI == dayofweek.thursday ? dThu : dI == dayofweek.friday ? dFri : dI == dayofweek.saturday ? dSat : dSun
+bool ssBlk = ssOn and (na(time(timeframe.period, ssWin + ":1234567", IST)) or not dayOk)
+bool fOk = kzOk and not newsBlk and not atBlk and not ssBlk
+
+// =====================================================================
+// I. SCORE AND SIGNALS
+// =====================================================================
+var string[] NM = array.from("Volume spike", "Absorption", "Exhaustion", "Strong delta", "Delta divergence", "Stopping volume", "Effort vs result", "No supply / demand", "Delta flip", "Imbalance stacking", "Footprint imbalance", "MFI divergence", "OBV divergence", "RSI divergence", "HTF bias", "BOS / CHOCH", "Strong break", "Timeframes agree", "Premium / discount", "Order block", "FVG", "OB + FVG", "Breaker", "POC / value area", "VWAP band", "Anchored VWAP", "Swing sweep", "PDH / PDL sweep", "EQH / EQL sweep", "IDM taken")
+var string[] CD = array.from("E22", "E23", "E24", "E25", "E27", "F28", "F29", "F30", "F31", "F32", "F33", "G34", "G35", "G36", "B3", "B1", "B2", "B4", "B5", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "D1", "D2", "D3", "D4")
+var bool[] ON = array.from(spOn, abOn, exOn, sdOn, dvOn, stOn, evOn, nsOn, flOn, skOn, fpOn, mfOn, obOn, rsOn, hbOn, bkOn, sgOn, mtOn, pdOn, ozOn, fvOn, ovOn, brOn, vaOn, vwOn, avOn, swOn, plOn, eqOn, idOn)
+var int[] PT = array.from(spPt, abPt, exPt, sdPt, dvPt, stPt, evPt, nsPt, flPt, skPt, fpPt, mfPt, obPt, rsPt, hbPt, bkPt, sgPt, mtPt, pdPt, ozPt, fvPt, ovPt, brPt, vaPt, vwPt, avPt, swPt, plPt, eqPt, idPt)
+var bool[] MU = array.from(spMu, abMu, exMu, sdMu, dvMu, stMu, evMu, nsMu, flMu, skMu, fpMu, mfMu, obMu, rsMu, hbMu, bkMu, sgMu, mtMu, pdMu, ozMu, fvMu, ovMu, brMu, vaMu, vwMu, avMu, swMu, plMu, eqMu, idMu)
+var string[] alC = str.split(str.upper(str.replace_all(alList, " ", "")), ",")
+var int[] lastB = array.new_int(30, -100000)
+var int[] lastS = array.new_int(30, -100000)
+bool[] bA = array.from(b0, zIn ? b1 and zB : b1, b2, b3, b4, b5, b6, b7, zIn ? b8 and zB : b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20, b21, b22, b23, b24, b25, b26, b27, b28, b29)
+bool[] sA = array.from(s0, zIn ? s1 and zS : s1, s2, s3, s4, s5, s6, s7, zIn ? s8 and zS : s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, s29)
+bool allM = scMode == "All must agree"
+
+int scB = 0
+int scS = 0
+int scMx = 0
+bool okB = true
+bool okS = true
+string txB = ""
+string txS = ""
+for i = 0 to 29
+    bool isSt = i == 14 or i == 17 or i == 18
+    if conf and not isSt
+        if bA.get(i)
+            lastB.set(i, bar_index)
+        if sA.get(i)
+            lastS.set(i, bar_index)
+    if ON.get(i)
+        int p = PT.get(i)
+        scMx += p
+        bool aB = isSt ? bA.get(i) : bar_index - lastB.get(i) < scWin
+        bool aS = isSt ? sA.get(i) : bar_index - lastS.get(i) < scWin
+        bool need = MU.get(i) or allM
+        if aB
+            scB += p
+            txB += "\n+" + str.tostring(p) + "  " + NM.get(i)
+        else if need
+            okB := false
+        if aS
+            scS += p
+            txS += "\n+" + str.tostring(p) + "  " + NM.get(i)
+        else if need
+            okS := false
+
+bool sigB = conf and fOk and okB and scB > 0 and (allM or scB >= scMin)
+bool sigS = conf and fOk and okS and scS > 0 and (allM or scS >= scMin)
+if sigB and sigS
+    sigB := scB > scS
+    sigS := scS > scB
+var int lsB = -100000
+var int lsS = -100000
+if nrOn
+    sigB := sigB and bar_index - lsB >= nrN
+    sigS := sigS and bar_index - lsS >= nrN
+if sigB
+    lsB := bar_index
+    if nrOpp
+        lsS := -100000
+if sigS
+    lsS := bar_index
+    if nrOpp
+        lsB := -100000
+
+// =====================================================================
+// J / K. DRAWING
+// =====================================================================
+type OS
+    int sb
+    float dr
+    float sl
+    float[] tp
+    box bS
+    box bT
+    line[] ln
+    label[] lb
+    int hit = 0
+    bool done = false
+
+var OS[] osA = array.new<OS>()
+var label[] lbA = array.new<label>()
+var string lastTx = "none yet"
+float pipSz = pipIn > 0 ? pipIn : syminfo.mintick * 10
+float[] tpR = array.from(tp1R, tp2R, tp3R, tp4R)
+// update the open boxes (cut at the stop / final TP candle)
+if osA.size() > 0
+    for o in osA
+        if not o.done and bar_index > o.sb
+            int xe = bar_index
+            if conf
+                bool stp = o.dr > 0 ? low <= o.sl : high >= o.sl
+                if stp
+                    o.done := true
+                    if tlTxt
+                        o.lb.get(0).set_text("SL " + str.tostring(o.sl, format.mintick) + " hit")
+                else
+                    for k = o.hit to tpN - 1
+                        float y = o.tp.get(k)
+                        if (o.dr > 0 ? high >= y : low <= y)
+                            o.hit := k + 1
+                            if tlTxt
+                                label lk = o.lb.get(k + 1)
+                                lk.set_text(lk.get_text() + " hit")
+                    if o.hit >= tpN or (tlNew and (sigB or sigS)) or bar_index - o.sb >= tlLen
+                        o.done := true
+            o.bS.set_right(xe)
+            o.bT.set_right(xe)
+            for l in o.ln
+                l.set_x2(xe)
+            for l in o.lb
+                l.set_x(xe)
+if sigB or sigS
+    bool isB = sigB
+    int sc = isB ? scB : scS
+    float en = close
+    float bf = bfU == "Pips" ? bfV * pipSz : bfU == "% of price" ? close * bfV / 100 : bfV
+    float sl = isB ? low - bf : high + bf
+    float rk = math.abs(en - sl)
+    float dr = isB ? 1.0 : -1.0
+    string nm = (isB ? "BUY" : "SELL") + (scStr ? " " + str.tostring(sc) + "/" + str.tostring(scMx) : "")
+    float[] tps = array.new<float>()
+    string tpT = ""
+    for k = 0 to tpN - 1
+        tps.push(en + tpR.get(k) * dr * rk)
+        tpT += " | TP" + str.tostring(k + 1) + " " + str.tostring(tps.get(k), format.mintick)
+    string tt = nm + "\nEntry " + str.tostring(en, format.mintick) + " | Stop " + str.tostring(sl, format.mintick) + " | Risk " + str.tostring(rk, format.mintick) + "\n" + str.substring(tpT, 3) + "\nFired:" + (isB ? txB : txS)
+    lastTx := nm + "  " + str.format_time(time, "dd MMM HH:mm", IST) + " IST"
+    if lbOn
+        lbA.push(label.new(bar_index, isB ? low : high, nm, yloc = isB ? yloc.belowbar : yloc.abovebar, style = isB ? label.style_label_up : label.style_label_down, color = isB ? color.new(color.green, 0) : color.new(color.red, 0), textcolor = color.white, size = size.small, tooltip = tt, force_overlay = true))
+        if lbA.size() > lbKeep
+            label.delete(lbA.shift())
+    if tlOn
+        int x2 = bar_index + 1
+        OS o = OS.new(bar_index, dr, sl, tps, box.new(bar_index, en, x2, sl, border_color = color(na), bgcolor = color.new(color.red, 80), force_overlay = true), box.new(bar_index, en, x2, tps.last(), border_color = color(na), bgcolor = color.new(color.green, 80), force_overlay = true), array.new<line>(), array.new<label>())
+        o.ln.push(line.new(bar_index, en, x2, en, color = color.gray, style = line.style_dashed, force_overlay = true))
+        for k = 0 to tpN - 1
+            o.ln.push(line.new(bar_index, tps.get(k), x2, tps.get(k), color = color.green, style = line.style_dotted, force_overlay = true))
+        if tlTxt
+            o.lb.push(label.new(x2, sl, "SL " + str.tostring(sl, format.mintick), style = label.style_label_left, color = color(na), textcolor = color.red, size = size.small, force_overlay = true))
+            for k = 0 to tpN - 1
+                o.lb.push(label.new(x2, tps.get(k), "TP" + str.tostring(k + 1) + " " + str.tostring(tps.get(k), format.mintick), style = label.style_label_left, color = color(na), textcolor = color.green, size = size.small, force_overlay = true))
+        osA.push(o)
+        if osA.size() > tlKeep
+            OS d = osA.shift()
+            d.bS.delete()
+            d.bT.delete()
+            for l in d.ln
+                l.delete()
+            for l in d.lb
+                l.delete()
+    if alSig
+        alert(syminfo.ticker + " " + nm + " | entry " + str.tostring(en, format.mintick) + " stop " + str.tostring(sl, format.mintick), alert.freq_once_per_bar_close)
+
+var bool[] pvB = array.new_bool(30, false)
+var bool[] pvS = array.new_bool(30, false)
+if conf
+    for i = 0 to 29
+        bool isSt = i == 14 or i == 17 or i == 18
+        bool fb = bA.get(i) and not (isSt and pvB.get(i))
+        bool fs = sA.get(i) and not (isSt and pvS.get(i))
+        pvB.set(i, bA.get(i))
+        pvS.set(i, sA.get(i))
+        if ON.get(i) and alC.includes(CD.get(i)) and (fb or fs)
+            alert(syminfo.ticker + " " + CD.get(i) + " " + NM.get(i) + (fb ? " - buy side" : " - sell side"), alert.freq_once_per_bar_close)
+
+alertcondition(sigB, "OF Buy", "OF Signals: BUY")
+alertcondition(sigS, "OF Sell", "OF Signals: SELL")
+
+// pane: delta bars / CVD line
+color dCol = na(pct) ? na : pct >= 0 ? (pct >= sdP / 100 ? color.new(color.green, 0) : color.new(color.green, 60)) : (pct <= -sdP / 100 ? color.new(color.red, 0) : color.new(color.red, 60))
+plot(pnMod != "CVD line" ? dl : na, "Delta", dCol, style = plot.style_columns)
+plot(pnMod != "Delta bars" ? cvd : na, "CVD", color.orange, 2)
+hline(0, "Zero", color.new(color.gray, 50))
+plot(fpOn and fpPoc ? pocP : na, "POC", color.yellow, 2, plot.style_circles, force_overlay = true)
+barcolor(bcOn and not na(pct) ? dCol : na)
+plot(vaOn and vaDr and vPoc == vPoc[1] ? vPoc : na, "Prev POC", color.yellow, 1, plot.style_linebr, force_overlay = true)
+plot(vaOn and vaDr and vVah == vVah[1] ? vVah : na, "Prev VAH", color.new(color.yellow, 50), 1, plot.style_linebr, force_overlay = true)
+plot(vaOn and vaDr and vVal == vVal[1] ? vVal : na, "Prev VAL", color.new(color.yellow, 50), 1, plot.style_linebr, force_overlay = true)
+bool vwS = vwOn and vwDr and not dNw
+plot(vwS ? vw : na, "VWAP", color.fuchsia, 1, plot.style_linebr, force_overlay = true)
+plot(vwS ? vw + vSd : na, "VWAP +1", color.new(color.fuchsia, 60), 1, plot.style_linebr, force_overlay = true)
+plot(vwS ? vw - vSd : na, "VWAP -1", color.new(color.fuchsia, 60), 1, plot.style_linebr, force_overlay = true)
+plot(vwS ? vw + 2 * vSd : na, "VWAP +2", color.new(color.fuchsia, 80), 1, plot.style_linebr, force_overlay = true)
+plot(vwS ? vw - 2 * vSd : na, "VWAP -2", color.new(color.fuchsia, 80), 1, plot.style_linebr, force_overlay = true)
+plot(avOn and avDr and tM.ev == 0 ? avw : na, "Anchored VWAP", color.aqua, 2, plot.style_linebr, force_overlay = true)
+plot(plOn and plDr and pdh == pdh[1] ? pdh : na, "PDH", color.new(color.red, 30), 1, plot.style_linebr, force_overlay = true)
+plot(plOn and plDr and pdl == pdl[1] ? pdl : na, "PDL", color.new(color.green, 30), 1, plot.style_linebr, force_overlay = true)
+plot(plOn and plDr and plW and pwh == pwh[1] ? pwh : na, "PWH", color.new(color.red, 0), 2, plot.style_linebr, force_overlay = true)
+plot(plOn and plDr and plW and pwl == pwl[1] ? pwl : na, "PWL", color.new(color.green, 0), 2, plot.style_linebr, force_overlay = true)
+
+// table
+f_ud(int _t) =>
+    _t == 1 ? "UP" : _t == -1 ? "DN" : "-"
+if tbOn and bar_index >= last_bar_index
+    string tsz = tbSz == "Tiny" ? size.tiny : tbSz == "Normal" ? size.normal : tbSz == "Large" ? size.large : size.small
+    string tpos = tbPos == "Top center" ? position.top_center : tbPos == "Top left" ? position.top_left : tbPos == "Middle right" ? position.middle_right : tbPos == "Middle center" ? position.middle_center : tbPos == "Middle left" ? position.middle_left : tbPos == "Bottom right" ? position.bottom_right : tbPos == "Bottom center" ? position.bottom_center : tbPos == "Bottom left" ? position.bottom_left : position.top_right
+    var table tb = table.new(tpos, 2, 11, bgcolor = color.new(color.black, 20), border_width = 1, border_color = color.new(color.gray, 60))
+    color tc = color.white
+    string dqTx = (dq == 2 ? "REAL volume" : dq == 1 ? "ESTIMATED (tick volume)" : "OFF (no volume)") + (dq > 0 ? " | " + (oSymOn ? oSym + " " : "") + (sameTf ? "candle itself" : ltfSel + " candles") : "")
+    int r = 0
+    table.cell(tb, 0, r, "OF Signals", text_color = tc, text_size = tsz)
+    table.cell(tb, 1, r, "v1.1", text_color = tc, text_size = tsz)
+    r += 1
+    if qRowOn
+        table.cell(tb, 0, r, "Data", text_color = tc, text_size = tsz)
+        table.cell(tb, 1, r, dqTx, text_color = tc, text_size = tsz)
+        r += 1
+    table.cell(tb, 0, r, "HTF bias", text_color = tc, text_size = tsz)
+    table.cell(tb, 1, r, not hbOn ? "off" : (hBias == 1 ? "UP" : hBias == -1 ? "DOWN" : "-") + " (" + htf + " " + hbSrc + ")", text_color = hBias == 1 ? color.lime : hBias == -1 ? color.red : tc, text_size = tsz)
+    r += 1
+    table.cell(tb, 0, r, "Structure", text_color = tc, text_size = tsz)
+    table.cell(tb, 1, r, "Main " + f_ud(tM.tr) + " | Int " + f_ud(tI.tr) + " | Inner " + f_ud(tN.tr), text_color = tc, text_size = tsz)
+    r += 1
+    table.cell(tb, 0, r, "Timeframes", text_color = tc, text_size = tsz)
+    table.cell(tb, 1, r, not mtOn ? "off" : mt1 + " " + f_ud(m1) + " | " + mt2 + " " + f_ud(m2) + " | " + mt3 + " " + f_ud(m3), text_color = b17 ? color.lime : s17 ? color.red : tc, text_size = tsz)
+    r += 1
+    table.cell(tb, 0, r, "Range", text_color = tc, text_size = tsz)
+    table.cell(tb, 1, r, na(pdPos) ? "-" : (pdPos < 0.5 ? "DISCOUNT " : "PREMIUM ") + str.tostring(pdPos * 100, "0") + "%", text_color = tc, text_size = tsz)
+    r += 1
+    table.cell(tb, 0, r, "Delta", text_color = tc, text_size = tsz)
+    table.cell(tb, 1, r, na(dl) ? "-" : str.tostring(dl, "#,##0") + (na(pct) ? "" : " (" + str.tostring(pct * 100, "0") + "%)"), text_color = nz(dl) >= 0 ? color.lime : color.red, text_size = tsz)
+    r += 1
+    table.cell(tb, 0, r, "CVD", text_color = tc, text_size = tsz)
+    table.cell(tb, 1, r, str.tostring(cvd, "#,##0"), text_color = cvd >= 0 ? color.lime : color.red, text_size = tsz)
+    r += 1
+    table.cell(tb, 0, r, "Last signal", text_color = tc, text_size = tsz)
+    table.cell(tb, 1, r, lastTx, text_color = tc, text_size = tsz)
+    r += 1
+    table.cell(tb, 0, r, "Buy " + str.tostring(scB) + "/" + str.tostring(scMx), text_color = color.lime, text_size = tsz)
+    table.cell(tb, 1, r, txB == "" ? "-" : str.replace_all(str.substring(txB, 1), "\n", ", "), text_color = tc, text_size = tsz)
+    r += 1
+    table.cell(tb, 0, r, "Sell " + str.tostring(scS) + "/" + str.tostring(scMx), text_color = color.red, text_size = tsz)
+    table.cell(tb, 1, r, txS == "" ? "-" : str.replace_all(str.substring(txS, 1), "\n", ", "), text_color = tc, text_size = tsz)
