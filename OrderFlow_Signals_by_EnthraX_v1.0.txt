@@ -1,6 +1,6 @@
 //@version=6
-// OrderFlow Signals by EnthraX - v1.0 (Dec 2026): data engine (A), order flow (E, F), momentum divergences (G), timing filters (H), score signals (I), entry / stop / R targets (J), table, labels, alerts (K). Structure, zones and liquidity (B, C, D) come in later versions. Every feature has its own ON / OFF box.
-indicator("OrderFlow Signals by EnthraX", "OF Signals", overlay = false, max_labels_count = 500, max_lines_count = 500, dynamic_requests = true)
+// OrderFlow Signals by EnthraX - v1.0 (Dec 2026): data engine (A), order flow (E, F), momentum divergences (G), timing filters (H), score signals (I), signal box entry / stop / TP1-TP4 cut at the stop / final TP candle (J, v1.0 box update), table, labels, alerts (K). Structure, zones and liquidity (B, C, D) come in later versions. Every feature has its own ON / OFF box.
+indicator("OrderFlow Signals by EnthraX", "OF Signals", overlay = false, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 500, dynamic_requests = true)
 
 // =====================================================================
 // SETTINGS
@@ -168,23 +168,27 @@ hbLen = input.int(50, "EMA length", minval = 1, maxval = 500, group = gH)
 hbPt  = input.int(1, "Score points", minval = 0, maxval = 10, group = gH)
 hbMu  = input.bool(false, "Must have (no signal without it)", group = gH)
 
-gJ = "J46-47. Entry / stop / targets (drawing only)"
-tlOn   = input.bool(true, "Draw entry, stop and targets", group = gJ, tooltip = "Entry = the signal candle's close. Stop = beyond the signal candle's low (buy) / high (sell) + buffer. Example: close 4005, low 4001, buffer 1.0 -> stop 4000, risk 5 -> 1R 4010, 2R 4015, 3R 4020. Nothing is traded.")
+gJ = "J46-47. Signal box: entry / stop / TP1-TP4 (drawing only)"
+tlOn   = input.bool(true, "Draw the signal box", group = gJ, tooltip = "Red box = entry to stop, green box = entry to the final TP, a line + price at each TP. Entry = the signal candle's close. Stop = beyond the signal candle's low (buy) / high (sell) + buffer. Example: close 4005, low 4001, buffer 1.0 -> stop 4000, risk 5 -> TP1 4010, TP2 4015, TP3 4020, TP4 4025. The box grows candle by candle and is CUT at the candle that hits the stop or the final TP ('hit' is added to that price). Stop and TP in the same candle = stop (the safe side). Checked at each candle's close. Nothing is traded.")
 bfU    = input.string("Price", "Stop buffer unit", options = ["Price", "Pips", "% of price"], group = gJ)
 bfV    = input.float(1.0, "Stop buffer", minval = 0, step = 0.05, group = gJ)
 pipIn  = input.float(0, "Pip size (0 = auto: 10 x tick, gold 0.10)", minval = 0, group = gJ)
-t1On   = input.bool(true, "Target 1R", group = gJ)
-t2On   = input.bool(true, "Target 2R", group = gJ)
-t3On   = input.bool(true, "Target 3R", group = gJ)
-tlLen  = input.int(20, "Line length (candles)", minval = 1, maxval = 500, group = gJ)
-tlKeep = input.int(20, "Keep the last N signals' lines", minval = 1, maxval = 80, group = gJ)
+tpN    = input.int(4, "Number of targets (the last one = final TP)", minval = 1, maxval = 4, group = gJ, tooltip = "Example: 2 -> only TP1 and TP2 are drawn and the box ends at TP2.")
+tp1R   = input.float(1.0, "TP1 / TP2 / TP3 / TP4 (in R)", minval = 0.1, step = 0.1, inline = "tpR", group = gJ)
+tp2R   = input.float(2.0, "", minval = 0.1, step = 0.1, inline = "tpR", group = gJ)
+tp3R   = input.float(3.0, "", minval = 0.1, step = 0.1, inline = "tpR", group = gJ)
+tp4R   = input.float(4.0, "", minval = 0.1, step = 0.1, inline = "tpR", group = gJ)
+tlNew  = input.bool(false, "A new signal ends the open box", group = gJ, tooltip = "ON: the old box is cut at the candle of the next BUY / SELL signal, even if no stop / TP was hit.")
+tlLen  = input.int(300, "Longest box if no stop / final TP is hit (candles)", minval = 1, maxval = 5000, group = gJ)
+tlTxt  = input.bool(true, "Show the SL / TP prices on the box", group = gJ)
+tlKeep = input.int(20, "Keep the last N boxes", minval = 1, maxval = 50, group = gJ)
 
 gK = "K48-50. Display and alerts"
 tbOn   = input.bool(true, "Table", group = gK, tooltip = "The table sits in this indicator's pane (TradingView cannot move a table to the price chart). Make the pane taller if rows are cut.")
 tbPos  = input.string("Top right", "Table position", options = ["Top right", "Top center", "Top left", "Middle right", "Middle center", "Middle left", "Bottom right", "Bottom center", "Bottom left"], group = gK)
 tbSz   = input.string("Small", "Table text size", options = ["Tiny", "Small", "Normal", "Large"], group = gK)
 lbOn   = input.bool(true, "BUY / SELL labels on the price chart", group = gK, tooltip = "Hover a label: entry, stop, targets and every condition that fired with its points.")
-lbKeep = input.int(200, "Keep the last N labels", minval = 1, maxval = 450, group = gK)
+lbKeep = input.int(200, "Keep the last N labels", minval = 1, maxval = 250, group = gK)
 alSig  = input.bool(true, "Alert: BUY / SELL signals", group = gK, tooltip = "Create ONE alert with the condition 'Any alert() function call' and these boxes pick what it sends. The two simple alerts 'OF Buy' / 'OF Sell' also exist.")
 al0  = input.bool(false, "Alert: volume spike", group = gK)
 al1  = input.bool(false, "Alert: absorption", group = gK)
@@ -553,10 +557,50 @@ if sigS
 // =====================================================================
 // J / K. DRAWING
 // =====================================================================
-var line[] tlA = array.new<line>()
+type OS
+    int sb
+    float dr
+    float sl
+    float[] tp
+    box bS
+    box bT
+    line[] ln
+    label[] lb
+    int hit = 0
+    bool done = false
+
+var OS[] osA = array.new<OS>()
 var label[] lbA = array.new<label>()
 var string lastTx = "none yet"
 float pipSz = pipIn > 0 ? pipIn : syminfo.mintick * 10
+float[] tpR = array.from(tp1R, tp2R, tp3R, tp4R)
+// update the open boxes (cut at the stop / final TP candle)
+if osA.size() > 0
+    for o in osA
+        if not o.done and bar_index > o.sb
+            int xe = bar_index
+            if conf
+                bool stp = o.dr > 0 ? low <= o.sl : high >= o.sl
+                if stp
+                    o.done := true
+                    if tlTxt
+                        o.lb.get(0).set_text("SL " + str.tostring(o.sl, format.mintick) + " hit")
+                else
+                    for k = o.hit to tpN - 1
+                        float y = o.tp.get(k)
+                        if (o.dr > 0 ? high >= y : low <= y)
+                            o.hit := k + 1
+                            if tlTxt
+                                label lk = o.lb.get(k + 1)
+                                lk.set_text(lk.get_text() + " hit")
+                    if o.hit >= tpN or (tlNew and (sigB or sigS)) or bar_index - o.sb >= tlLen
+                        o.done := true
+            o.bS.set_right(xe)
+            o.bT.set_right(xe)
+            for l in o.ln
+                l.set_x2(xe)
+            for l in o.lb
+                l.set_x(xe)
 if sigB or sigS
     bool isB = sigB
     int sc = isB ? scB : scS
@@ -566,21 +610,36 @@ if sigB or sigS
     float rk = math.abs(en - sl)
     float dr = isB ? 1.0 : -1.0
     string nm = (isB ? "BUY" : "SELL") + (scStr ? " " + str.tostring(sc) + "/" + str.tostring(scMx) : "")
-    string tt = nm + "\nEntry " + str.tostring(en, format.mintick) + " | Stop " + str.tostring(sl, format.mintick) + " | Risk " + str.tostring(rk, format.mintick) + "\n1R " + str.tostring(en + dr * rk, format.mintick) + " | 2R " + str.tostring(en + 2 * dr * rk, format.mintick) + " | 3R " + str.tostring(en + 3 * dr * rk, format.mintick) + "\nFired:" + (isB ? txB : txS)
+    float[] tps = array.new<float>()
+    string tpT = ""
+    for k = 0 to tpN - 1
+        tps.push(en + tpR.get(k) * dr * rk)
+        tpT += " | TP" + str.tostring(k + 1) + " " + str.tostring(tps.get(k), format.mintick)
+    string tt = nm + "\nEntry " + str.tostring(en, format.mintick) + " | Stop " + str.tostring(sl, format.mintick) + " | Risk " + str.tostring(rk, format.mintick) + "\n" + str.substring(tpT, 3) + "\nFired:" + (isB ? txB : txS)
     lastTx := nm + "  " + str.format_time(time, "dd MMM HH:mm", IST) + " IST"
     if lbOn
         lbA.push(label.new(bar_index, isB ? low : high, nm, yloc = isB ? yloc.belowbar : yloc.abovebar, style = isB ? label.style_label_up : label.style_label_down, color = isB ? color.new(color.green, 0) : color.new(color.red, 0), textcolor = color.white, size = size.small, tooltip = tt, force_overlay = true))
         if lbA.size() > lbKeep
             label.delete(lbA.shift())
     if tlOn
-        for q = 0 to 4
-            bool sh = q == 0 or q == 1 or (q == 2 and t1On) or (q == 3 and t2On) or (q == 4 and t3On)
-            if sh
-                float y = q == 0 ? en : q == 1 ? sl : en + (q - 1) * dr * rk
-                color lc = q == 0 ? color.gray : q == 1 ? color.red : color.green
-                tlA.push(line.new(bar_index, y, bar_index + tlLen, y, color = lc, style = q == 0 ? line.style_dashed : line.style_solid, width = 1, force_overlay = true))
-        while tlA.size() > tlKeep * 5
-            line.delete(tlA.shift())
+        int x2 = bar_index + 1
+        OS o = OS.new(bar_index, dr, sl, tps, box.new(bar_index, en, x2, sl, border_color = color(na), bgcolor = color.new(color.red, 80), force_overlay = true), box.new(bar_index, en, x2, tps.last(), border_color = color(na), bgcolor = color.new(color.green, 80), force_overlay = true), array.new<line>(), array.new<label>())
+        o.ln.push(line.new(bar_index, en, x2, en, color = color.gray, style = line.style_dashed, force_overlay = true))
+        for k = 0 to tpN - 1
+            o.ln.push(line.new(bar_index, tps.get(k), x2, tps.get(k), color = color.green, style = line.style_dotted, force_overlay = true))
+        if tlTxt
+            o.lb.push(label.new(x2, sl, "SL " + str.tostring(sl, format.mintick), style = label.style_label_left, color = color(na), textcolor = color.red, size = size.small, force_overlay = true))
+            for k = 0 to tpN - 1
+                o.lb.push(label.new(x2, tps.get(k), "TP" + str.tostring(k + 1) + " " + str.tostring(tps.get(k), format.mintick), style = label.style_label_left, color = color(na), textcolor = color.green, size = size.small, force_overlay = true))
+        osA.push(o)
+        if osA.size() > tlKeep
+            OS d = osA.shift()
+            d.bS.delete()
+            d.bT.delete()
+            for l in d.ln
+                l.delete()
+            for l in d.lb
+                l.delete()
     if alSig
         alert(syminfo.ticker + " " + nm + " | entry " + str.tostring(en, format.mintick) + " stop " + str.tostring(sl, format.mintick), alert.freq_once_per_bar_close)
 

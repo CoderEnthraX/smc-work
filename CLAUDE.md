@@ -666,6 +666,11 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   syminfo.volumetype on TradingView itself. Sanity run (scratchpad of/model.py, Python copy of E22-25 / F28-32 + score, FxPro tick
   volume): 5m 2025-26 0.1 signals a day without G / HTF; 1m Jul-Oct 2026 3 a day; strong delta 30% fires on ~38% of 1m candles
   (single-candle estimate) - a calibration point for the user.
+  BOX UPDATE (18 Dec 2026, same file; user: 'show the signal as a box with TP1-4, cut at the stop / final TP candle'): J =
+  red box entry -> stop + green box entry -> final TP, dotted TP lines, 'SL / TPn price' labels at the right edge ('hit' added);
+  checked at each candle CLOSE, stop first in a tie; cut at the stop / final TP candle, or the next signal (tlNew, OFF), or tlLen
+  300 candles; tpN 1-4 + TP1..4 R 1 / 2 / 3 / 4; keep 20 boxes (type OS). Parser OK, order OK, inline 0, main body 7,736.
+  NEXT: B / C / D detailed list sent - waiting for written permission (and the v1.1 file name).
 
 ## How the v11.1 code works (key points)
 - 118 inputs (v11.2: 122, + group 38 stop buffer unit). Groups: 20 strategy, 21 risk / loss recovery, 24 safety, 25 daily blocking windows,
