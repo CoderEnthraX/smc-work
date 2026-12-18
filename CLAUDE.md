@@ -670,6 +670,9 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   red box entry -> stop + green box entry -> final TP, dotted TP lines, 'SL / TPn price' labels at the right edge ('hit' added);
   checked at each candle CLOSE, stop first in a tie; cut at the stop / final TP candle, or the next signal (tlNew, OFF), or tlLen
   300 candles; tpN 1-4 + TP1..4 R 1 / 2 / 3 / 4; keep 20 boxes (type OS). Parser OK, order OK, inline 0, main body 7,736.
+  AUTO DATA FIX (same day): Auto read the chart symbol's syminfo through request.security and GC1! came out ESTIMATED / OFF;
+  now the chart symbol is read directly, REAL = '!' in the ticker or CME / COMEX / NYMEX / CBOT / ICE / EUREX prefix or type
+  futures (stock / fund / dr / crypto with base / quote volume), OFF only until the first volume is seen (vSeen).
   NEXT: B / C / D detailed list sent - waiting for written permission (and the v1.1 file name).
 
 ## How the v11.1 code works (key points)

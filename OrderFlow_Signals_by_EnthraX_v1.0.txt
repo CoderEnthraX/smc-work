@@ -6,7 +6,7 @@ indicator("OrderFlow Signals by EnthraX", "OF Signals", overlay = false, max_lab
 // SETTINGS
 // =====================================================================
 gA = "A. Data engine"
-dMode   = input.string("Auto", "Data type", options = ["Auto", "Futures (real volume)", "Estimated (tick volume)", "Off"], group = gA, tooltip = "Auto: futures and exchange symbols with real volume = REAL; CFD / forex with tick volume (XAUUSD OANDA) = ESTIMATED; no volume = order flow OFF. The other choices force one type. The maths is the same for REAL and ESTIMATED (delta from lower-timeframe candles); only the label and the footprint (F33) depend on it.")
+dMode   = input.string("Auto", "Data type", options = ["Auto", "Futures (real volume)", "Estimated (tick volume)", "Off"], group = gA, tooltip = "Auto: futures (a '!' in the ticker like COMEX:GC1!, or CME / COMEX / NYMEX / CBOT / ICE / EUREX) and stock / crypto exchange volume = REAL; CFD / forex with tick volume (XAUUSD OANDA) = ESTIMATED; no volume = order flow OFF. The other choices force one type. The maths is the same for REAL and ESTIMATED (delta from lower-timeframe candles); only the label and the footprint (F33) depend on it.")
 oSymOn  = input.bool(false, "Read order flow from another symbol", group = gA, tooltip = "Example: trade XAUUSD, read delta / CVD / volume from COMEX:GC1! (real futures volume). Candles are matched by time. Prices, ranges and divergences still use the chart's own candles. Note: GC1! is 10 minutes late on live charts without TradingView's CME data add-on.")
 oSym    = input.symbol("COMEX:GC1!", "Other symbol", group = gA)
 ltfIn   = input.string("Auto", "Lower timeframe for delta", options = ["Auto", "1S", "5S", "10S", "15S", "30S", "1m", "5m", "15m"], group = gA, tooltip = "Delta of a candle = sum of the deltas of its smaller candles. Auto: 1m chart = the 1m candle itself, up to 30m = 1m, up to 2h = 5m, up to 4h = 15m, above = 1h. Seconds need a TradingView plan with seconds data. A choice not below the chart = the chart candle itself. TradingView gives limited lower-timeframe history: the oldest candles may have no delta.")
@@ -216,8 +216,6 @@ string sym = oSymOn ? oSym : syminfo.tickerid
 string ltfSel = ltfIn == "Auto" ? (cs <= 60 ? "" : cs <= 1800 ? "1" : cs <= 7200 ? "5" : cs <= 14400 ? "15" : "60") : ltfIn == "1m" ? "1" : ltfIn == "5m" ? "5" : ltfIn == "15m" ? "15" : ltfIn
 bool sameTf = ltfSel == "" or timeframe.in_seconds(ltfSel) >= cs
 
-[vType, sType] = request.security(sym, "", [syminfo.volumetype, syminfo.type])
-int dq = dMode == "Off" ? 0 : dMode == "Futures (real volume)" ? 2 : dMode == "Estimated (tick volume)" ? 1 : vType == "n/a" ? 0 : sType == "futures" or vType == "base" or vType == "quote" ? 2 : 1
 
 // delta of one candle from its open / high / low / close / volume
 f_dl(float _o, float _h, float _l, float _c, float _v) =>
@@ -225,6 +223,18 @@ f_dl(float _o, float _h, float _l, float _c, float _v) =>
     2.0 * _b - _v
 
 [sO, sH, sL, sC, sV] = request.security(sym, "", [open, high, low, close, volume], gaps = barmerge.gaps_on)
+// Auto: REAL = a futures contract ('!' in the ticker, e.g. COMEX:GC1!, or a futures exchange) or TradingView says futures /
+// stock / fund / crypto with base or quote volume; ESTIMATED = everything else with volume (CFD / forex tick volume);
+// OFF = no volume seen yet on the source. The chart symbol is read directly (no request needed).
+[vTypeO, sTypeO] = request.security(sym, "", [syminfo.volumetype, syminfo.type])
+string vType = oSymOn ? vTypeO : syminfo.volumetype
+string sType = oSymOn ? sTypeO : syminfo.type
+string symU = str.upper(sym)
+bool futA = str.contains(symU, "!") or str.startswith(symU, "CME") or str.startswith(symU, "COMEX") or str.startswith(symU, "NYMEX") or str.startswith(symU, "CBOT") or str.startswith(symU, "ICE") or str.startswith(symU, "EUREX")
+bool realA = futA or sType == "futures" or ((sType == "stock" or sType == "fund" or sType == "dr" or sType == "crypto") and (vType == "base" or vType == "quote"))
+var float vSeen = 0.0
+vSeen += nz(sV)
+int dq = dMode == "Off" ? 0 : dMode == "Futures (real volume)" ? 2 : dMode == "Estimated (tick volume)" ? 1 : vSeen <= 0 ? 0 : realA ? 2 : 1
 float dlL = na
 float vvL = na
 if not sameTf
