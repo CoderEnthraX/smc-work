@@ -607,12 +607,42 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   hidden pickers. 206 inputs left (every switch, mode, number, timeframe, session, alert, table / panel position + text size;
   'Show text' toggles kept). Checks: parser PARSED OK, declared before use, 0 inline warnings, main body 15,608, largest function
   180 ext. elements, structural check (only input lines changed; every fixed value = the old default text).
+  AFTER DELIVERY 3 (fix 2): CE10117 108,489 (my 70-90k estimate was WRONG) + warning SHORT_TITLE_TOO_LONG (short title
+  'SMC + FVG OB' = 12 characters; TradingView allows 10). Fix 3 (same file name, 18 Dec 2026; user: 'the perfect file, no
+  error, no warning'): short title 'SMC+FVG OB'; the SAME rules in shorter code, no input touched (206 inputs, same order /
+  defaults / options). Steps (scratchpad m3/build3.py + consts.py, m4/build4.py, m5/build5.py = parts A-G; gone in a new
+  session): internal + inner tiers = ONE routine (type TLvl / Tier, f_tAdopt / f_tSeed / f_tBrk / f_tier / f_tDraw); one
+  f_retExt; the 3 retracement trackers = f_ret; values nobody reads gone; fixed looks written once; table rows in one loop;
+  literal constants folded; mirrored ceiling / floor code written once (chart engine + f_tfPack pivot queues); f_tfPack's
+  main / internal / inner sub-tiers = one STier method set; killzones = a list of 4 (type KZ) + loops; FVG / OB zone engine
+  (ZStyle / ZSet / ZCtx + helpers); VOB block candle by one index + direct scan; swing tracker one reset (tReset); the 17
+  fetched timeframes in ONE array fxV (8 values each); structure alert texts in one list (ALM_TX) + loop; G = 6 unused
+  functions deleted and 30 once-called helpers folded into their only caller (processFVGs into fxTF - its var state stays one
+  per fxTF call site; zscore / chartMinutes / structure() / f_almQ1..3 / f_smcTbl / f_armPanel / f_kzLines / f_lastDraw /
+  f_kzLive / fxLqDraw / fxLvlAlerts / fxStratAlerts back into the main body); eqUpd's if-branch reordered so both branches
+  end with a float. Kept as functions: f_tfPack (inside request.security), fetchTF / fxFetch / f_mtFetch (as in fix 2).
+  Numbers fix 2 -> fix 3: csplit 33,679 -> 23,779; functions 96 -> 76; call sites 416 -> 260; external elements (sum) 972 ->
+  215; main body (my measure) 16,336 -> 10,356; largest function 180 -> 60 ext. elements (fxTF); string bytes 49,253 -> 48,119.
+  CHECKS: scratchpad m3/bench.py (OLD fix 2 vs NEW, both run as Python bar by bar on the real gold candles; after EVERY bar:
+  every line / label / box / table cell, alert() calls, alertconditions, plots, globals) via m3/suite.py = 36 setting sets x 6
+  runs (1m / 5m / 15m, history end + every bar live) = 216 / 216 identical; extra 'Newer level' 50% line 3 / 3 and touch-only alarm
+  slots 12 / 12 identical (levels inside each window's prices, live bars); m3/tfpack.py (f_tfPack on the HTF bars) 25 / 25 identical; 12 planted bugs all caught (scratchpad m7/planted.py + m7/touch.py; the touch one only on live bars with touch-only slots - history bars never arm the gate); parser PARSED OK (not the
+  TradingView compiler); declared before use; 0 inline warnings; no new shadowing / same-scope duplicates; every function that
+  ends in if / else / switch gives one type (m7/leaves.py; CE10235); ASCII: only the old emoji / dot texts (94 lines).
+  TOKEN ESTIMATE: scratchpad m6/lp7.py = 37 linear models fitted to the 5 exact counts (+-0.3%) with the 7 compiled files
+  below the limit: fix 3 at most 97,400 (median of the maxima 91,476); before the folding (G) 7 of the 37 allowed more than
+  100,256 (a fixed cost per function of ~300-450 fits the data; folding lowers every feature). Marginal costs seen: m1 -> m2
+  +803 csplit = +481 compiled; average ~3.2 compiled per csplit. tradingview.com is blocked from this sandbox (DNS); the docs
+  (search snippets) say the limit is on the compiled code AFTER optimisation, unused code is not counted, names are replaced
+  by short ids (long names cost nothing).
   TOKEN MODEL (scratchpad cal2/: feat3.py, lp.py, robust.py, robust2.py - gone in a new session): linear programme on the 4
   exact counts (v13.1 fix2 104,405, v14.0 100,771, merged 124,410 / 124,891) + 7 files that compiled (v3.3, Fractal V3.1,
   OB strategy, v15.0 / 15.1 / 15.2, v13.1 fix3): one INPUT costs ~60-160 compiled tokens (its title / tooltip / options text
   ~0 per byte); a string in code ~1.5-3.8 per byte; code ~0.4-0.8 per token (dotted names split); 'inputs are free' fits only
   if an alertcondition costs > 300. Fix 2 estimate ~70-90k (exact-fit models), adversarial worst ~97-99k. RULE: before
   delivering a Pine file, count its inputs (~100 tokens each) and run this model (pinetools' per-byte model ignores inputs).
+  RULES from fix 3: the short title has at most 10 characters (TradingView warning SHORT_TITLE_TOO_LONG); fold a helper
+  function that is called once into its caller (a cost per function is possible); run the OLD vs NEW bench before delivering.
 
 ## How the v11.1 code works (key points)
 - 118 inputs (v11.2: 122, + group 38 stop buffer unit). Groups: 20 strategy, 21 risk / loss recovery, 24 safety, 25 daily blocking windows,
@@ -945,10 +975,11 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
-00000. **SMC Structure + Fractal FVG + OB by EnthraX v1.0, fix 2 (16 Dec 2026)**: the user compiles it. If CE10117 again, the
-   number is a 5th exact point for the token model (rebuild cal2/ from the notes above); next room without losing a function:
-   the 15 'Show text' toggles (~1-2k), then tooltips (only if named arguments cost). Offered: save the token-model scripts in
-   tools/ (needs the user's OK - new files).
+00000. **SMC Structure + Fractal FVG + OB by EnthraX v1.0, fix 3 (18 Dec 2026)**: the user compiles it (fix 2 = CE10117
+   108,489 + the short title warning; both fixed, see Versions). If CE10117 again, that number is a 6th exact point (rebuild
+   the models from the notes); next room without losing a function: look-only inputs still visible (the 15 'Show text'
+   toggles, ~60-160 tokens each) - needs the user's OK. Offered: save the bench / suite / token-model scripts in tools/
+   (needs the user's OK - new files).
 0000. **OB + FVG Strategy v1.0 delivered (Dec 2026)**: TradingView compiled it (0 errors); the 128 inline warnings were fixed
    (see Versions) - the user re-adds the file and confirms 0 warnings. Offered: save the build + test scripts into tools/ (needs
    the user's OK - new files); fix the same inline warnings in the v3.3 / v17.3 indicators (127 / 161). Not profit-tested beyond
