@@ -111,5 +111,40 @@ for cs in A:
           [str(y) for y in range(2021, 2027)], rows, [24, 16, 10, 9, 8, 13, 13, 8] + [8] * 6)
 sheet('ATR best', ['Chart', 'Signal set', 'Stop type', 'k (x ATR14)', 'Target R', 'Trades', 'Avg R 2021-23', 'Avg R 2024-26', 'Win %'], best,
       [8, 24, 16, 10, 9, 8, 13, 13, 8])
+
+# 7 robustness / simple / combined / swap
+RB = {cs: pickle.load(open('robust_%d.pkl' % cs, 'rb')) for cs, _ in TF if os.path.exists('robust_%d.pkl' % cs)}
+rows = []
+for cs in RB:
+    for p in RB[cs].get('picks', []):
+        s_ = p['s']; nb = p['nb']
+        bpos = 100.0 * sum(1 for x in nb if x[2] > 0) / max(1, len(nb)); apos = 100.0 * sum(1 for x in nb if x[1] > 0) / max(1, len(nb))
+        rows.append([NAME[cs], 'tuned %sR / buffer %s' % (p['R'], p['bf']), s_['nA'], s_['a'], s_['nB'], s_['b'], s_['ciB'][0], s_['ciB'][1],
+                     len(nb), round(apos), round(bpos), 'HOLDS' if s_['b'] > 0 and bpos >= 80 else 'FAILS on 2024-26' if s_['b'] <= 0 or bpos < 50 else 'weak'])
+sheet('Robustness of tuned', ['Chart', 'Pick', 'Trades 21-23', 'Avg R 21-23', 'Trades 24-26', 'Avg R 24-26', '24-26 95% low', '24-26 95% high',
+      'Neighbours tested', '% neighbours + 21-23', '% neighbours + 24-26', 'Verdict'], rows, [8, 20, 10, 11, 10, 11, 11, 11, 10, 12, 12, 18])
+rows = []
+for cs in RB:
+    for p in RB[cs].get('simple', []):
+        s_ = p['s']
+        rows.append([NAME[cs], p['R'], p['bf'], p['scMin'], p['ofMin'], s_['nA'], s_['a'], s_['nB'], s_['b'], s_['ciB'][0], s_['ciB'][1],
+                     round(100 * s_['win'], 1), round(s_['perday'], 2)] + [round(s_['years'].get(y, float('nan')), 3) for y in range(2021, 2027)])
+sheet('Simple picks', ['Chart', 'Target R', 'Buffer $', 'MIN TOTAL SCORE', 'OF TRIGGER', 'Trades 21-23', 'Avg R 21-23', 'Trades 24-26', 'Avg R 24-26',
+      '24-26 95% low', '24-26 95% high', 'Win %', 'Signals a day'] + [str(y) for y in range(2021, 2027)], rows, [8, 8, 8, 10, 10, 9, 10, 9, 10, 10, 10, 7, 9] + [7] * 6)
+if os.path.exists('combo_rows.pkl'):
+    rows = []
+    for r in pickle.load(open('combo_rows.pkl', 'rb')):
+        rows.append([r['name'], r['n'], r['a'], r['b'], round(r['sumR'], 1), round(r['dd'], 1), str(r['parts'])] +
+                    ['%d tr %+.1fR' % r['years'][y] if y in r['years'] else '' for y in range(2021, 2027)])
+    sheet('Combined charts', ['Portfolio (1 trade = 1R risk)', 'Trades', 'Avg R 21-23', 'Avg R 24-26', 'Total R 2021-26', 'Worst drop R', 'Trades per chart'] +
+          [str(y) for y in range(2021, 2027)], rows, [36, 8, 11, 11, 12, 11, 40] + [14] * 6)
+if os.path.exists('swap.pkl'):
+    rows = [[k, v['n'], round(v['days_med'], 2), round(v['days_mean'], 2), v['swapR'], v['a0'], v['a'], v['b0'], v['b']] for k, v in pickle.load(open('swap.pkl', 'rb')).items()]
+    sheet('Swap estimate', ['Chart (simple 2R)', 'Trades', 'Days held median', 'Days held average', 'Swap cost R / trade', 'Avg R 21-23 before', 'after swap',
+          'Avg R 24-26 before', 'after swap'], rows, [16, 8, 12, 12, 14, 14, 11, 14, 11])
+if os.path.exists('final.txt'):
+    ws2 = wb.create_sheet('FINAL ANSWER', 1)
+    for line in open('final.txt').read().split('\n'): ws2.append([line])
+    ws2.column_dimensions['A'].width = 160; ws2['A1'].font = Font(bold=True, size=13)
 out = sys.argv[1] if len(sys.argv) > 1 else 'SMC_OrderFlow_Settings_Study.xlsx'
 wb.save(out); print('saved', out, 'charts', [NAME[c] for c in R], 'atr', [NAME[c] for c in A])
