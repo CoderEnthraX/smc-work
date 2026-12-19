@@ -30,3 +30,9 @@ FINDINGS SO FAR (15m fully, 1h / 4h / D / W / M defaults only; 1m / 5m recording
 NEXT: finish 1m (60_base_2023 lost to an out-of-memory kill - rerun runall.py with Pool(2)), run search.py per chart
 (minA ~150 for 1m-15m, ~60 1h, ~25 4h, small for D/W/M = not provable), combined portfolio of the per-chart picks, noise
 check, report page. Never promise profit; say clearly when a result is likely luck.
+
+15m SEARCH RESULT (6 structure variants x ~2,700 settings, chosen on 2021-23 only; search_900_*.pkl has every setting):
+top 10 by 2021-23: 2021-23 avg +0.12..+1.05R -> 2024-26 -0.11..+0.44R (big drop = selection luck). Held best in 2024-26:
+base, London-close kill zone (10-12 NY), 3R, buffer 3: A 662 tr +0.42R, B 797 tr +0.29R (1 a day); lv38 3R buffer 3 no kill
+zone: A +0.69 B +0.20 (0.5 a day); lv62 NY 4R: B +0.44 on 117 trades only. Common: buffer 3 (wide stop), 3-4R. NOT yet checked
+with noise / neighbours; 16,000 settings tried -> some of this is luck.
