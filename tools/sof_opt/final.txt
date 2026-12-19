@@ -3,7 +3,7 @@ NOTE: a 'SIMPLE' setting keeps the indicator's default points and only changes t
 It held up better on unseen years than the heavily tuned points (tuned points = overfitting, see 'Robustness of tuned').
 
 CHART | WHAT TO USE                                   | 2021-23     | 2024-26     | after swap 21-23 / 24-26 | VERDICT
-1m    | (see the 1m line below - added when its run finishes)
+1m    | nothing works: best simple min 20 / trigger 5, 2R | -0.04R (816) | 0.00R (774) | -0.05 / 0.00          | NO EDGE - do not trade 1m
 5m    | nothing works: best simple min 18 / trigger 2, 2R | -0.04R      | -0.02R      | -0.06 / -0.03          | NO EDGE - do not trade 5m
 15m   | nothing works: best simple min 13 / trigger 1, 2R | -0.01R      | -0.04R      | -0.03 / -0.07          | NO EDGE - do not trade 15m
 1h    | SIMPLE: min total 14, trigger 5, 2R, buffer 3     | +0.16R (85) | +0.26R (62) | +0.10 / +0.19          | BEST CHART - positive in 5 of 6 years; demo first
@@ -12,8 +12,8 @@ CHART | WHAT TO USE                                   | 2021-23     | 2024-26   
 1W/1M | 0 signals at the defaults                         | -           | -           | -                      | cannot be judged
 
 COMBINED (1 trade = 1R risk): 1h + 4h simple 2R = 229 trades, +47R in 6 years, worst drop 10R, every year positive (2021 +2R ...
-2026 +2.8R) BEFORE swap; adding 1D lifts the total to +71R but 1D is negative after swap. Adding 5m / 15m turns the total negative.
-=> Recommended combination: 1h (main) + 4h (small). About 38 trades a year together.
+2026 +2.8R) BEFORE swap; adding 1D lifts the total to +71R but 1D is negative after swap. Adding 1m / 5m / 15m turns the total negative.
+=> Recommended combination: 1h (main) + 4h (small). About 40 trades a year together.
 
 STOP SIZE (ATR sheets): the stop beyond the signal candle + $3 is the default used above. On 1h an ATR stop of 0.5 x ATR14 from the
 entry with 2R gave +0.13R / +0.24R (defaults) - about the same as buffer 3. A wider ATR stop does NOT help 5m / 15m (still about 0).

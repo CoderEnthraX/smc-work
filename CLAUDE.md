@@ -1096,7 +1096,9 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
 
 ## Open items / next steps
 00000000. **SMC OrderFlow SETTINGS STUDY (19 Dec 2026, user: best settings per chart 1m..1M + combined, as many tests as
-   needed)** - CHECKPOINT: SMC_OrderFlow_Settings_Study.xlsx (15m / 1h / 4h / 1D; builder tools/sof_opt/mkxlsx.py,
+   needed)** - FINISHED: SMC_OrderFlow_Settings_Study.xlsx (1m..1D, FINAL ANSWER sheet = tools/sof_opt/results/final.txt:
+   1m / 5m / 15m no edge; 1h SIMPLE min 14 / trigger 5 / 2R / buffer 3 = +0.16 / +0.26R, after swap +0.10 / +0.19, 147 trades;
+   4h ~0 and 1D negative after swap; tuned points overfit). Earlier checkpoint text: (15m / 1h / 4h / 1D; builder tools/sof_opt/mkxlsx.py,
    research.py + atr.py, results in tools/sof_opt/results). 5m research was running, 1m not done. Tuned settings fall to ~0R
    on 2024-26; best-supported = 1h, 0.5 ATR stop from the entry, 2R (+0.13 / +0.24R, small sample). Earlier: INTERRUPTED by the session limit. Scripts + findings so far: `tools/sof_opt/README.md` (record / replay / fast
    checked = the indicator's own signals; outcome on the 1m path with FxPro costs). 15m: defaults -0.15R, the pool ~0R before

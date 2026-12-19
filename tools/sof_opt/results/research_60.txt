@@ -1,0 +1,113 @@
+====================================================================================================
+CHART 60 s
+
+-- usefulness, loose signals (every setup), target 2.0R, buffer 3.0: all 2021-23: 1000853 tr, win 38%, avg -0.122R | 2024-26: 921118 tr, win 35%, avg -0.075R | years {2021: -0.13, 2022: -0.11, 2023: -0.13, 2024: -0.1, 2025: -0.06, 2026: -0.07} | 1282.59/day
+  Volume spike             share   0.9%  lift 21-23 -0.036  24-26 -0.038  -> HARMFUL
+  Absorption               share   0.0%  lift 21-23 -0.091  24-26 -0.124  -> HARMFUL
+  Exhaustion               share   2.1%  lift 21-23 -0.012  24-26 +0.019  -> no clear effect
+  Strong delta             share  75.9%  lift 21-23 -0.011  24-26 -0.006  -> no clear effect
+  Delta divergence         share   5.8%  lift 21-23 -0.000  24-26 +0.012  -> no clear effect
+  Stopping volume          share   0.1%  lift 21-23 +0.002  24-26 +0.042  -> no clear effect
+  Effort vs result         share   0.2%  lift 21-23 -0.020  24-26 +0.056  -> no clear effect
+  No supply / demand       share  20.3%  lift 21-23 -0.001  24-26 +0.003  -> no clear effect
+  Delta flip               share  44.7%  lift 21-23 +0.002  24-26 -0.001  -> no clear effect
+  Imbalance stacking       share  10.8%  lift 21-23 -0.002  24-26 -0.008  -> no clear effect
+  MFI divergence           share   6.9%  lift 21-23 +0.003  24-26 +0.013  -> no clear effect
+  OBV divergence           share   5.5%  lift 21-23 +0.010  24-26 +0.017  -> USEFUL
+  RSI divergence           share   5.8%  lift 21-23 +0.007  24-26 +0.006  -> no clear effect
+  HTF bias                 share  58.6%  lift 21-23 -0.025  24-26 +0.026  -> no clear effect
+  (SMC points: see pool lift below)
+
+-- usefulness, loose signals (every setup), target 3.0R, buffer 3.0: all 2021-23: 1000853 tr, win 36%, avg -0.125R | 2024-26: 921118 tr, win 29%, avg -0.074R | years {2021: -0.13, 2022: -0.11, 2023: -0.13, 2024: -0.1, 2025: -0.06, 2026: -0.06} | 1282.59/day
+  Volume spike             share   0.9%  lift 21-23 -0.032  24-26 -0.047  -> HARMFUL
+  Absorption               share   0.0%  lift 21-23 -0.088  24-26 -0.029  -> HARMFUL
+  Exhaustion               share   2.1%  lift 21-23 -0.016  24-26 +0.044  -> no clear effect
+  Strong delta             share  75.9%  lift 21-23 -0.015  24-26 -0.007  -> no clear effect
+  Delta divergence         share   5.8%  lift 21-23 -0.001  24-26 +0.011  -> no clear effect
+  Stopping volume          share   0.1%  lift 21-23 -0.007  24-26 -0.062  -> no clear effect
+  Effort vs result         share   0.2%  lift 21-23 -0.026  24-26 +0.069  -> no clear effect
+  No supply / demand       share  20.3%  lift 21-23 +0.002  24-26 +0.003  -> no clear effect
+  Delta flip               share  44.7%  lift 21-23 +0.001  24-26 +0.002  -> no clear effect
+  Imbalance stacking       share  10.8%  lift 21-23 -0.006  24-26 -0.012  -> no clear effect
+  MFI divergence           share   6.9%  lift 21-23 +0.002  24-26 +0.012  -> no clear effect
+  OBV divergence           share   5.5%  lift 21-23 +0.012  24-26 +0.014  -> USEFUL
+  RSI divergence           share   5.8%  lift 21-23 +0.007  24-26 -0.004  -> no clear effect
+  HTF bias                 share  58.6%  lift 21-23 -0.020  24-26 +0.044  -> no clear effect
+  (SMC points: see pool lift below)
+
+-- usefulness, loose signals (every setup), target 2.0R, buffer 1.0: all 2021-23: 1000853 tr, win 34%, avg -0.314R | 2024-26: 921118 tr, win 34%, avg -0.189R | years {2021: -0.31, 2022: -0.31, 2023: -0.32, 2024: -0.23, 2025: -0.18, 2026: -0.16} | 1282.59/day
+  Volume spike             share   0.9%  lift 21-23 -0.039  24-26 -0.057  -> HARMFUL
+  Absorption               share   0.0%  lift 21-23 -0.071  24-26 -0.101  -> HARMFUL
+  Exhaustion               share   2.1%  lift 21-23 +0.004  24-26 +0.021  -> no clear effect
+  Strong delta             share  75.9%  lift 21-23 -0.002  24-26 +0.016  -> no clear effect
+  Delta divergence         share   5.8%  lift 21-23 -0.007  24-26 +0.008  -> no clear effect
+  Stopping volume          share   0.1%  lift 21-23 -0.043  24-26 -0.026  -> HARMFUL
+  Effort vs result         share   0.2%  lift 21-23 -0.012  24-26 +0.021  -> no clear effect
+  No supply / demand       share  20.3%  lift 21-23 -0.015  24-26 -0.015  -> HARMFUL
+  Delta flip               share  44.7%  lift 21-23 +0.021  24-26 +0.014  -> USEFUL
+  Imbalance stacking       share  10.8%  lift 21-23 -0.022  24-26 +0.001  -> no clear effect
+  MFI divergence           share   6.9%  lift 21-23 +0.012  24-26 +0.002  -> no clear effect
+  OBV divergence           share   5.5%  lift 21-23 +0.016  24-26 +0.007  -> no clear effect
+  RSI divergence           share   5.8%  lift 21-23 +0.021  24-26 +0.014  -> USEFUL
+  HTF bias                 share  58.6%  lift 21-23 +0.017  24-26 +0.008  -> no clear effect
+  (SMC points: see pool lift below)
+
+-- SMC parts usefulness (every candidate setup), 2.0R buffer 3: all 21-23 -0.126  24-26 -0.075
+  Chart order block        share  65.7%  lift 21-23 +0.003  24-26 -0.005  -> no clear effect
+  Chart FVG                share  74.8%  lift 21-23 -0.004  24-26 -0.008  -> no clear effect
+  HTF zone                 share  11.4%  lift 21-23 +0.020  24-26 +0.006  -> no clear effect
+  Swing sweep              share  40.0%  lift 21-23 +0.005  24-26 +0.007  -> no clear effect
+  Day/week/month sweep     share   0.1%  lift 21-23 +0.069  24-26 -0.117  -> no clear effect
+  Equal highs/lows sweep   share   0.5%  lift 21-23 -0.016  24-26 -0.024  -> HARMFUL
+  Deep (pullback line)     share  33.8%  lift 21-23 -0.012  24-26 +0.004  -> no clear effect
+  HTF trend agrees         share  51.4%  lift 21-23 +0.018  24-26 +0.006  -> no clear effect
+  Strong leg               share  18.1%  lift 21-23 +0.005  24-26 +0.014  -> no clear effect
+  CONT type                share  56.4%  lift 21-23 -0.005  24-26 +0.001  -> no clear effect
+  PB type                  share  42.0%  lift 21-23 +0.004  24-26 -0.002  -> no clear effect
+  HTF PB type              share   1.6%  lift 21-23 +0.023  24-26 +0.023  -> USEFUL
+  Main tier                share  59.0%  lift 21-23 +0.003  24-26 +0.001  -> no clear effect
+  Internal tier            share  31.1%  lift 21-23 -0.005  24-26 -0.002  -> no clear effect
+  Inner tier               share   9.9%  lift 21-23 +0.003  24-26 +0.003  -> no clear effect
+  Buys                     share  49.0%  lift 21-23 -0.028  24-26 +0.056  -> no clear effect
+
+-- SMC parts usefulness (every candidate setup), 3.0R buffer 3: all 21-23 -0.126  24-26 -0.073
+  Chart order block        share  65.7%  lift 21-23 +0.004  24-26 -0.007  -> no clear effect
+  Chart FVG                share  74.8%  lift 21-23 -0.003  24-26 -0.000  -> no clear effect
+  HTF zone                 share  11.4%  lift 21-23 +0.020  24-26 +0.017  -> USEFUL
+  Swing sweep              share  40.0%  lift 21-23 +0.003  24-26 +0.001  -> no clear effect
+  Day/week/month sweep     share   0.1%  lift 21-23 +0.034  24-26 -0.130  -> no clear effect
+  Equal highs/lows sweep   share   0.5%  lift 21-23 -0.017  24-26 -0.028  -> HARMFUL
+  Deep (pullback line)     share  33.8%  lift 21-23 -0.017  24-26 +0.004  -> no clear effect
+  HTF trend agrees         share  51.4%  lift 21-23 +0.014  24-26 +0.010  -> no clear effect
+  Strong leg               share  18.1%  lift 21-23 +0.003  24-26 +0.026  -> no clear effect
+  CONT type                share  56.4%  lift 21-23 -0.004  24-26 +0.010  -> no clear effect
+  PB type                  share  42.0%  lift 21-23 +0.003  24-26 -0.012  -> no clear effect
+  HTF PB type              share   1.6%  lift 21-23 +0.013  24-26 +0.035  -> USEFUL
+  Main tier                share  59.0%  lift 21-23 -0.001  24-26 +0.001  -> no clear effect
+  Internal tier            share  31.1%  lift 21-23 -0.001  24-26 -0.002  -> no clear effect
+  Inner tier               share   9.9%  lift 21-23 +0.006  24-26 +0.003  -> no clear effect
+  Buys                     share  49.0%  lift 21-23 -0.038  24-26 +0.075  -> no clear effect
+
+-- best points with ALL items ON, target 2.0R buffer 3.0 (chosen on 2021-23): t -0.88
+   2021-23: 1677 tr, win 42%, avg -0.027R | 2024-26: 1501 tr, win 36%, avg -0.028R | years {2021: -0.1, 2022: 0.03, 2023: -0.01, 2024: 0.0, 2025: 0.01, 2026: -0.12} | 2.12/day
+   points: Volume spike 0, Absorption 0, Exhaustion 0, Strong delta 0, Delta divergence 0, Stopping volume 0, Effort vs result 0, No supply / demand 0, Delta flip 1, Imbalance stacking 1, MFI divergence 1, OBV divergence 1, RSI divergence 1, HTF bias 0, Chart order block 0, Chart FVG 1, HTF zone 3, Swing sweep 2, Day/week/month sweep 3, Equal highs/lows sweep 0, Deep (pullback line) 2, HTF trend agrees 2, Strong leg 4, CONT type 2, PB type 1, HTF PB type 3
+   minimum total score 15, order-flow trigger 4, an item counts for 6 candles
+   most possible total score with these points: 24
+
+-- best points with ALL items ON, target 3.0R buffer 3.0 (chosen on 2021-23): t -0.76
+   2021-23: 860 tr, win 40%, avg -0.036R | 2024-26: 770 tr, win 31%, avg -0.024R | years {2021: -0.02, 2022: -0.07, 2023: -0.02, 2024: -0.04, 2025: -0.06, 2026: 0.03} | 1.09/day
+   points: Volume spike 0, Absorption 2, Exhaustion 0, Strong delta 0, Delta divergence 0, Stopping volume 0, Effort vs result 2, No supply / demand 0, Delta flip 1, Imbalance stacking 0, MFI divergence 1, OBV divergence 1, RSI divergence 1, HTF bias 0, Chart order block 2, Chart FVG 1, HTF zone 4, Swing sweep 3, Day/week/month sweep 2, Equal highs/lows sweep 0, Deep (pullback line) 0, HTF trend agrees 2, Strong leg 1, CONT type 2, PB type 0, HTF PB type 3
+   minimum total score 15, order-flow trigger 4, an item counts for 5 candles
+   most possible total score with these points: 25
+
+-- best points with ALL items ON, target 2.0R buffer 1.0 (chosen on 2021-23): t -5.28
+   2021-23: 794 tr, win 35%, avg -0.264R | 2024-26: 716 tr, win 33%, avg -0.207R | years {2021: -0.32, 2022: -0.23, 2023: -0.24, 2024: -0.14, 2025: -0.25, 2026: -0.24} | 1.01/day
+   points: Volume spike 0, Absorption 4, Exhaustion 0, Strong delta 0, Delta divergence 0, Stopping volume 0, Effort vs result 0, No supply / demand 0, Delta flip 1, Imbalance stacking 0, MFI divergence 1, OBV divergence 1, RSI divergence 1, HTF bias 0, Chart order block 2, Chart FVG 1, HTF zone 3, Swing sweep 2, Day/week/month sweep 6, Equal highs/lows sweep 0, Deep (pullback line) 2, HTF trend agrees 2, Strong leg 1, CONT type 2, PB type 2, HTF PB type 3
+   minimum total score 15, order-flow trigger 4, an item counts for 3 candles
+   most possible total score with these points: 29
+
+-- best points with ALL items ON, target 4.0R buffer 3.0 (chosen on 2021-23): t 0.20
+   2021-23: 691 tr, win 40%, avg +0.011R | 2024-26: 674 tr, win 27%, avg -0.034R | years {2021: 0.08, 2022: -0.07, 2023: 0.01, 2024: -0.12, 2025: -0.17, 2026: 0.23} | 0.91/day
+   points: Volume spike 0, Absorption 1, Exhaustion 0, Strong delta 0, Delta divergence 0, Stopping volume 0, Effort vs result 2, No supply / demand 0, Delta flip 1, Imbalance stacking 0, MFI divergence 1, OBV divergence 1, RSI divergence 1, HTF bias 0, Chart order block 1, Chart FVG 1, HTF zone 5, Swing sweep 2, Day/week/month sweep 4, Equal highs/lows sweep 3, Deep (pullback line) 0, HTF trend agrees 2, Strong leg 1, CONT type 2, PB type 1, HTF PB type 2
+   minimum total score 15, order-flow trigger 4, an item counts for 6 candles
+   most possible total score with these points: 28

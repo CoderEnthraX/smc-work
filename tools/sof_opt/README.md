@@ -49,3 +49,10 @@ with noise / neighbours; 16,000 settings tried -> some of this is luck.
   no supply / demand (at buffer 1).
 - atr.py = stop = entry -/+ k x ATR14 (mode E) or candle + k x ATR (mode C), k 0.5-5, R 1-4, on the
   indicator defaults / every setup / research best -> results/atr_<cs>.txt (run per chart after research).
+
+## FINISHED 19 Dec 2026 (all charts 1m .. 1D; 1W / 1M have 0 signals)
+- results/final.txt = the answer (also the 'FINAL ANSWER' sheet of SMC_OrderFlow_Settings_Study.xlsx, built by mkxlsx.py).
+- robust.py (bootstrap range, +-1 neighbours, SIMPLE = default points + only min score / trigger), combo.py + mkcombo.py
+  (charts together), swap.py (swap estimate 4% / 1% a year).
+- Verdict: 1m / 5m / 15m no edge; 1h SIMPLE (min 14, trigger 5, 2R, buffer 3) +0.16 / +0.26R (after swap +0.10 / +0.19),
+  147 trades; 4h about 0 after swap; 1D negative after swap. Tuned points = overfitting (2024-26 falls to ~0).
