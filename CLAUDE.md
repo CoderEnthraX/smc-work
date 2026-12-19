@@ -7,6 +7,8 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
+- **NEWEST (19 Dec 2026): `SMC_OrderFlow_by_EnthraX_v1.0.txt`** = 'SMC OrderFlow by EnthraX v1.0' indicator: the SMC file's
+  structure engine + Fractal FVG / OB points + order flow signals (CONT / PB / HTF PB). See Versions.
 - **NEW SEPARATE STRATEGY (Dec 2026): `SMC_OB_FVG_Strategy_v1.0.txt`** = 'SMC Order Block + FVG Strategy' (TradingView only, no EA,
   no notes) built on the indicator `SMC_Market_Structure_EMA_v3.3.txt` - the user said 'forget the previous one' (v15.2 not used).
   See Versions 'OB + FVG Strategy v1.0'.
@@ -710,6 +712,51 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   no new shadowing, largest function 15 external elements, token models (37) at most ~73,800 (limit 100,256). Signals a day on
   this data (min score 10 / 12 / 14): 1m 27 / 10 / 2.2, 5m 3.6 / 1.1 / 0.2, 15m 0.9 / 0.2 / 0.1 - told the user.
 
+- **SMC OrderFlow by EnthraX v1.0** (19 Dec 2026; user: v1.1's structure is NOT their SMC structure - leave v1.1 as it is; new
+  indicator = the structure engine of `SMC_Structure_Fractal_FVG_OB_by_EnthraX_v1.0.txt` (fix 4) + its Fractal FVG / OB rules
+  as supply / demand points + the order flow of OrderFlow Signals v1.0 (A, E-K, v1.1's small fixes); 'Yes, go ahead and build
+  it'). File `SMC_OrderFlow_by_EnthraX_v1.0.txt` (title 'SMC OrderFlow by EnthraX v1.0', short 'SMC OF', overlay, 187 inputs).
+  Draws ONLY the BUY / SELL labels, the entry / stop / TP1-TP4 boxes and the table (no structure lines, no 50% line, no zone
+  boxes). SMC engine settings FIXED (hidden) at the SMC file's defaults, pullback rule 3 always ON. Sections: S1 structure
+  (Main / Internal / Inner ticks, default Main; alternate rule; strong-leg points 1 / CONT only on strong legs; pullback line
+  50%), S2 signal types (CONT 2 / HTF PB 3 / PB 0 points, HTF PB early, PB final TP = the line, point window 10 candles, grades
+  'A and B' / 'A only', order flow trigger 4), S3 SMC points (deep 2, HTF agrees 2, chart OB 2, chart FVG 1, HTF zone 3, swing
+  sweep 2, day / week / month sweep 3, equal highs / lows sweep 2), then OrderFlow v1.0 A, E22-G36, H37 kill zones on the New
+  York clock with both IST times in the names (OFF; London + New York ticked), H38-40, I (min points 15), I42 (Auto = the pair's
+  HTF), J, K. HTF pairs 1m->15m, 5m->1h, 15m->4h, 1h->1D, 4h->1W, above->1M: trend / CHOCH* level / leg high-low of the MAIN
+  structure from the last CLOSED HTF candle (f_htf: a var engine inside request.security lookahead_on, returns the values
+  BEFORE the forming candle is added) + HTF FVG / OB from HTF candles 1 / 3 back.
+  RULES: per ticked tier a leg = CHOCH* level S (fallback the tier's low / high) to X = its high / low since its last event;
+  line L = X - (X - S) x pct; pbB = the candle of the leg's newest extreme. CONT = after pbB, a point of the leg's side within
+  poiWin candles, or the line reached ('deep'); grade A = HTF agrees + a point. PB = close still before the line + a point
+  AGAINST the leg since the leg's event (incl.); grade A = HTF the PB way. HTF PB = tier against the HTF, a chart candle beyond
+  the HTF line touches an HTF zone of the HTF's side (arm; dropped when the HTF trend changes) -> the tier's CHOCH back opens
+  a window of poiWin candles (early option: from the arm, no CHOCH needed); always A. Points: chart / HTF Fractal FVG + OB first
+  touches (Dynamic mode: newest 8 per set, an OB waits for its FVG's touch, live from the next candle, 60 wait), swing sweeps
+  (newest 8 main + internal pivots + the 3 tiers' levels BEFORE the candle; wick beyond, close back; a level goes once passed),
+  previous New York day / week / month high / low (once per level, only on charts below that timeframe), equal highs / lows
+  (internal pivots within 0.1 x ATR, <= 300 candles, nothing beyond between; newest 5). Score = order flow points (each counts
+  scWin 3 candles; HTF bias I42 counts for the score, not for the trigger) + the best candidate's points (ties keep the first:
+  M, I, N); signal on the bar CLOSE when filters OK, must-haves, a candidate, trigger >= ofMin, total >= scMin; both sides =
+  the bigger total, equal = none; no repeat 10 candles (an opposite signal ends the wait). Label 'CONT BUY A (M) 15/38'
+  (A = small solid, B = tiny lighter) with the SMC context + order flow in the tooltip. Box: stop beyond the signal candle +
+  buffer, TPs sorted, checked at each close, stop first in a tie; cut at the stop / final TP / tlLen 300 / a new signal
+  (tlNew); keep 20; signal labels keep <= 200 (maxval 200: 200 + 50 boxes x 6 labels = 500).
+  CHECKS (scratchpad sof/ - gone in a new session: build.py + p_set / p_engine / p_sig / p_tail.pine; sofrun.py = the file's
+  own Pine on the m3 bench + of12 OEnv; cmp_struct.py = the SMC file vs the new engine after every bar (trend, every level
+  field, events, leg high / low, internal / inner tiers, strong marks; strict): 16 runs 1m / 5m / 15m, alternate off / on = 0
+  differences (+ 4 again on the final file); cmp_htf.py = the HTF values vs the SMC file run on the 15m / 1h candles as its
+  chart: 5 runs (1m, 5m; alt on / off) = 0; indep.py = every other rule written again (own zones, sweeps, D/W/M calendar by
+  zoneinfo, EQ, points, leg states, candidates with text, score, signals, label text, every box every bar incl. TP / SL 'hit',
+  time filters H37-40): suite_indep.py 24 setting sets x 8 periods = 192 runs, 3.12 M candles = 0 differences (twice: before
+  and after the default change); planted bugs: rules 23 of 27 caught (2 misses = guards that are always true, 2 = the EQ gap
+  shortened by a few candles, never mattered; removing the gap check = caught), engine 4 of 6 (2 = no-effect changes), HTF 3 of
+  3; live mode (every bar last) no error, max 498 labels / 298 lines / 100 boxes, nothing auto-deleted). Parser PARSED OK (not
+  the compiler), declared before use, 0 inline warnings, ASCII only, largest function 20 external elements, main body 11,041,
+  token models at most ~78,400 (limit 100,256). Signals a day (gold, all hours, rates.py: 1m 90 days, 5m 330, 15m 438) at the
+  defaults min 15 / trigger 4: 1m ~14, 5m ~1.8, 15m ~0.4 (min 16 / 18 on 1m -> 10 / 4; 5m min 13 -> 3; 15m min 12 -> 1); ~75%
+  grade A, ~89% CONT, ~10% PB, ~1% HTF PB. The old defaults (12 / 2) gave 61 / 8 / 1.9 a day. NO profit test (not asked).
+
 ## How the v11.1 code works (key points)
 - 118 inputs (v11.2: 122, + group 38 stop buffer unit). Groups: 20 strategy, 21 risk / loss recovery, 24 safety, 25 daily blocking windows,
   33 direction, 34 v9 ideas, 35 floor, 36 loss pause, 37 equilibrium.
@@ -1041,6 +1088,9 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
+0000000. **SMC OrderFlow by EnthraX v1.0 (19 Dec 2026)**: the user adds it as a NEW indicator (Pine Editor -> new blank
+   indicator -> paste -> Save -> Add to chart) and reports TradingView errors / warnings (not compiled here). Too many / too few
+   signals -> the minimum points (tooltip has the table). Not profit-tested. footprint (F33, OFF) / syminfo.volumetype unverified.
 000000. **OrderFlow Signals by EnthraX v1.1 fix 1 (18 Dec 2026)**: the user adds it as a NEW indicator (Pine Editor -> new
    blank indicator -> paste -> Save -> Add to chart) and removes v1.0; checks the B / C / D sections and the table title 'v1.1'.
    Not compiled here: request.footprint names (F33, OFF by default) and syminfo.volumetype unverified on TradingView. If the user
