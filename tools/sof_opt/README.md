@@ -36,3 +36,16 @@ top 10 by 2021-23: 2021-23 avg +0.12..+1.05R -> 2024-26 -0.11..+0.44R (big drop 
 base, London-close kill zone (10-12 NY), 3R, buffer 3: A 662 tr +0.42R, B 797 tr +0.29R (1 a day); lv38 3R buffer 3 no kill
 zone: A +0.69 B +0.20 (0.5 a day); lv62 NY 4R: B +0.44 on 117 trades only. Common: buffer 3 (wide stop), 3-4R. NOT yet checked
 with noise / neighbours; 16,000 settings tried -> some of this is luck.
+
+## CHECKPOINT 19 Dec 2026 (session limit ~96%)
+- research.py (per chart: item usefulness with vs without in both halves; best points per item with ALL
+  items ON by coordinate descent on 2021-23, then the 2024-26 check) -> results/research_<cs>.txt.
+  Done: 1h (3600), 4h (14400), D (86400). 15m / 5m were still running (rerun: `python3 research.py 900 150`,
+  `python3 research.py 300 300`).
+- FINDING so far: the descent picks look great on 2021-23 (1h 2R: +0.59R, 55% win) but 2024-26 falls to
+  +0.14R (2R) / about 0R (3R, 4R) = overfitting. 1h items useful in BOTH halves: delta divergence, MFI /
+  RSI divergence, effort vs result (rare), HTF bias, chart FVG, strong leg, CONT type, main tier.
+  Harmful in both: chart OB point, equal highs/lows sweep, deep point, PB type, HTF PB type, inner tier,
+  no supply / demand (at buffer 1).
+- atr.py = stop = entry -/+ k x ATR14 (mode E) or candle + k x ATR (mode C), k 0.5-5, R 1-4, on the
+  indicator defaults / every setup / research best -> results/atr_<cs>.txt (run per chart after research).
