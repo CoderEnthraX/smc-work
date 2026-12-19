@@ -1,0 +1,235 @@
+// =====================================================================
+// I. SCORE AND SIGNALS: order flow points + SMC context points
+// =====================================================================
+var string[] NM = array.from("Volume spike", "Absorption", "Exhaustion", "Strong delta", "Delta divergence", "Stopping volume", "Effort vs result", "No supply / demand", "Delta flip", "Imbalance stacking", "Footprint imbalance", "MFI divergence", "OBV divergence", "RSI divergence", "HTF bias")
+var bool[] ON = array.from(spOn, abOn, exOn, sdOn, dvOn, stOn, evOn, nsOn, flOn, skOn, fpOn, mfOn, obOn, rsOn, hbOn)
+var int[] PT = array.from(spPt, abPt, exPt, sdPt, dvPt, stPt, evPt, nsPt, flPt, skPt, fpPt, mfPt, obPt, rsPt, hbPt)
+var bool[] MU = array.from(spMu, abMu, exMu, sdMu, dvMu, stMu, evMu, nsMu, flMu, skMu, fpMu, mfMu, obMu, rsMu, hbMu)
+var bool[] AL = array.from(al0, al1, al2, al3, al4, al5, al6, al7, al8, al9, al10, al11, al12, al13, al14)
+var int[] lastB = array.new_int(15, -100000)
+var int[] lastS = array.new_int(15, -100000)
+bool[] bA = array.from(b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14)
+bool[] sA = array.from(s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14)
+bool allM = scMode == "All must agree"
+
+int scB = 0
+int scS = 0
+int scMx = 0
+int ofB = 0
+int ofS = 0
+bool okB = true
+bool okS = true
+string txB = ""
+string txS = ""
+for i = 0 to 14
+    if conf and i < 14
+        if bA.get(i)
+            lastB.set(i, bar_index)
+        if sA.get(i)
+            lastS.set(i, bar_index)
+    if ON.get(i)
+        int p = PT.get(i)
+        scMx += p
+        bool aB = i == 14 ? b14 : bar_index - lastB.get(i) < scWin
+        bool aS = i == 14 ? s14 : bar_index - lastS.get(i) < scWin
+        bool need = MU.get(i) or allM
+        if aB
+            scB += p
+            ofB += i < 14 ? p : 0
+            txB += f_pt(p, NM.get(i))
+        else if need
+            okB := false
+        if aS
+            scS += p
+            ofS += i < 14 ? p : 0
+            txS += f_pt(p, NM.get(i))
+        else if need
+            okS := false
+
+// the most context points: the best signal type + HTF trend + every switched-on point
+int ctxMx = math.max(ctOn ? ctPt + (dpOn ? dpPt : 0) + (sgOn ? sgPt : 0) : 0, pbOn ? pbPt : 0, hpOn ? hpPt + (dpOn ? dpPt : 0) : 0) + (haOn ? haPt : 0)
+for i = 0 to 5
+    ctxMx += PO.get(i) ? PP.get(i) : 0
+int mx = scMx + ctxMx
+int toB = scB + cdB.c
+int toS = scS + cdS.c
+bool sigB = conf and fOk and okB and cdB.c >= 0 and ofB >= ofMin and (allM or toB >= scMin)
+bool sigS = conf and fOk and okS and cdS.c >= 0 and ofS >= ofMin and (allM or toS >= scMin)
+if sigB and sigS
+    sigB := toB > toS
+    sigS := toS > toB
+var int lsB = -100000
+var int lsS = -100000
+if nrOn
+    sigB := sigB and bar_index - lsB >= nrN
+    sigS := sigS and bar_index - lsS >= nrN
+if sigB
+    lsB := bar_index
+    if nrOpp
+        lsS := -100000
+if sigS
+    lsS := bar_index
+    if nrOpp
+        lsB := -100000
+
+// =====================================================================
+// J / K. DRAWING
+// =====================================================================
+type OS
+    int sb
+    float dr
+    float sl
+    float[] tp
+    box bS
+    box bT
+    line[] ln
+    label[] lb
+    int hit = 0
+    bool done = false
+
+var OS[] osA = array.new<OS>()
+var label[] lbA = array.new<label>()
+var string lastTx = "none yet"
+float pipSz = pipIn > 0 ? pipIn : syminfo.mintick * 10
+float[] tpR = array.from(tp1R, tp2R, tp3R, tp4R)
+while tpR.size() > tpN
+    tpR.pop()
+tpR.sort()
+// update the open boxes (cut at the stop / final TP candle)
+if osA.size() > 0
+    for o in osA
+        if not o.done and bar_index > o.sb
+            int xe = bar_index
+            if conf
+                int nT = o.tp.size()
+                bool stp = o.dr > 0 ? low <= o.sl : high >= o.sl
+                if stp
+                    o.done := true
+                    if tlTxt
+                        o.lb.get(0).set_text("SL " + str.tostring(o.sl, format.mintick) + " hit")
+                else
+                    for k = o.hit to nT - 1
+                        float y = o.tp.get(k)
+                        if (o.dr > 0 ? high >= y : low <= y)
+                            o.hit := k + 1
+                            if tlTxt
+                                label lk = o.lb.get(k + 1)
+                                lk.set_text(lk.get_text() + " hit")
+                    if o.hit >= nT or (tlNew and (sigB or sigS)) or bar_index - o.sb >= tlLen
+                        o.done := true
+            o.bS.set_right(xe)
+            o.bT.set_right(xe)
+            for l in o.ln
+                l.set_x2(xe)
+            for l in o.lb
+                l.set_x(xe)
+var string[] TY = array.from("CONT", "PB", "HTF PB")
+var string[] LV = array.from("M", "I", "N")
+if sigB or sigS
+    bool isB = sigB
+    Cd cd = isB ? cdB : cdS
+    int sc = isB ? toB : toS
+    float en = close
+    float bf = bfU == "Pips" ? bfV * pipSz : bfU == "% of price" ? close * bfV / 100 : bfV
+    float sl = isB ? low - bf : high + bf
+    float rk = math.max(math.abs(en - sl), syminfo.mintick)
+    float dr = isB ? 1.0 : -1.0
+    string nm = TY.get(cd.ty) + (isB ? " BUY " : " SELL ") + (cd.a ? "A" : "B") + " (" + LV.get(cd.lv) + ")" + (scStr ? " " + str.tostring(sc) + "/" + str.tostring(mx) : "")
+    // PB with 'final TP = the pullback line': targets beyond the line go, the line is the last target
+    bool p50 = pbTp50 and cd.ty == 1 and (cd.l - en) * dr > 0
+    float[] tps = array.new<float>()
+    for k = 0 to tpN - 1
+        float y = en + tpR.get(k) * dr * rk
+        if not p50 or (y - cd.l) * dr < 0
+            tps.push(y)
+    if p50
+        tps.push(cd.l)
+    string tpT = ""
+    for [k, y] in tps
+        tpT += " | TP" + str.tostring(k + 1) + " " + str.tostring(y, format.mintick)
+    string tt = nm + "\nEntry " + str.tostring(en, format.mintick) + " | Stop " + str.tostring(sl, format.mintick) + " | Risk " + str.tostring(rk, format.mintick) + "\n" + str.substring(tpT, 3) + (p50 ? " (the pullback line)" : "") + "\nSMC context:" + cd.tx + "\nOrder flow:" + (isB ? txB : txS)
+    lastTx := nm + "  " + str.format_time(time, "dd MMM HH:mm", IST) + " IST"
+    if lbOn
+        if lbA.size() >= lbKeep
+            label.delete(lbA.shift())
+        lbA.push(label.new(bar_index, isB ? low : high, nm, yloc = isB ? yloc.belowbar : yloc.abovebar, style = isB ? label.style_label_up : label.style_label_down, color = color.new(isB ? color.green : color.red, cd.a ? 0 : 45), textcolor = color.white, size = cd.a ? size.small : size.tiny, tooltip = tt))
+    if tlOn
+        if osA.size() >= tlKeep
+            OS d = osA.shift()
+            d.bS.delete()
+            d.bT.delete()
+            for l in d.ln
+                l.delete()
+            for l in d.lb
+                l.delete()
+        int x2 = bar_index + 1
+        OS o = OS.new(bar_index, dr, sl, tps, box.new(bar_index, en, x2, sl, border_color = color(na), bgcolor = color.new(color.red, 80)), box.new(bar_index, en, x2, tps.last(), border_color = color(na), bgcolor = color.new(color.green, 80)), array.new<line>(), array.new<label>())
+        o.ln.push(line.new(bar_index, en, x2, en, color = color.gray, style = line.style_dashed))
+        for y in tps
+            o.ln.push(line.new(bar_index, y, x2, y, color = color.green, style = line.style_dotted))
+        if tlTxt
+            o.lb.push(label.new(x2, sl, "SL " + str.tostring(sl, format.mintick), style = label.style_label_left, color = color(na), textcolor = color.red, size = size.small))
+            for [k, y] in tps
+                o.lb.push(label.new(x2, y, "TP" + str.tostring(k + 1) + " " + str.tostring(y, format.mintick), style = label.style_label_left, color = color(na), textcolor = color.green, size = size.small))
+        osA.push(o)
+    if alSig
+        alert(syminfo.ticker + " " + nm + " | entry " + str.tostring(en, format.mintick) + " stop " + str.tostring(sl, format.mintick), alert.freq_once_per_bar_close)
+
+if conf
+    for i = 0 to 14
+        if AL.get(i) and ON.get(i)
+            bool fb = i == 14 ? b14 and not b14[1] : bA.get(i)
+            bool fs = i == 14 ? s14 and not s14[1] : sA.get(i)
+            if fb or fs
+                alert(syminfo.ticker + " " + NM.get(i) + (fb ? " - buy side" : " - sell side"), alert.freq_once_per_bar_close)
+
+alertcondition(sigB, "SMC OF Buy", "SMC OrderFlow: BUY")
+alertcondition(sigS, "SMC OF Sell", "SMC OrderFlow: SELL")
+
+// candle colour by delta (optional), footprint POC dots
+color dCol = na(pct) ? na : pct >= 0 ? (pct >= sdP / 100 ? color.new(color.green, 0) : color.new(color.green, 60)) : (pct <= -sdP / 100 ? color.new(color.red, 0) : color.new(color.red, 60))
+plot(fpOn and fpPoc ? pocP : na, "POC", color.yellow, 2, plot.style_circles, display = display.all - display.status_line)
+barcolor(bcOn and not na(pct) ? dCol : na)
+
+// table
+f_ud(int _t) =>
+    _t == 1 ? "UP" : _t == -1 ? "DN" : "-"
+if tbOn and bar_index >= last_bar_index
+    string tsz = tbSz == "Tiny" ? size.tiny : tbSz == "Normal" ? size.normal : tbSz == "Large" ? size.large : size.small
+    string tpos = tbPos == "Top center" ? position.top_center : tbPos == "Top left" ? position.top_left : tbPos == "Middle right" ? position.middle_right : tbPos == "Middle center" ? position.middle_center : tbPos == "Middle left" ? position.middle_left : tbPos == "Bottom right" ? position.bottom_right : tbPos == "Bottom center" ? position.bottom_center : tbPos == "Bottom left" ? position.bottom_left : position.top_right
+    var table tb = table.new(tpos, 2, 9, bgcolor = color.new(color.black, 20), border_width = 1, border_color = color.new(color.gray, 60))
+    color tc = color.white
+    string dqTx = (dq == 2 ? "REAL volume" : dq == 1 ? "ESTIMATED (tick volume)" : "OFF (no volume)") + (dq > 0 ? " | " + (oSymOn ? oSym + " " : "") + (sameTf ? "candle itself" : ltfSel + " candles") : "")
+    string lgTx = ""
+    for k = 0 to 2
+        if UT.get(k)
+            lgTx += " | " + LV.get(k) + " " + f_ud(TR.get(k).tr) + (na(tPb.get(k)) ? "" : " " + str.tostring(tPb.get(k), "0") + "%")
+    string hN = HTF == "60" ? "1h" : HTF == "240" ? "4h" : HTF == "D" ? "1D" : HTF == "W" ? "1W" : HTF == "M" ? "1M" : HTF + "m"
+    int r = 0
+    table.cell(tb, 0, r, "SMC OF", text_color = tc, text_size = tsz)
+    table.cell(tb, 1, r, "v1.0", text_color = tc, text_size = tsz)
+    r += 1
+    if qRowOn
+        table.cell(tb, 0, r, "Data", text_color = tc, text_size = tsz)
+        table.cell(tb, 1, r, dqTx, text_color = tc, text_size = tsz)
+        r += 1
+    table.cell(tb, 0, r, "HTF " + hN, text_color = tc, text_size = tsz)
+    table.cell(tb, 1, r, f_ud(qTr) + (na(hL5) ? "" : " | pullback " + str.tostring((qX - close) / (qX - qS) * 100, "0") + "%"), text_color = qTr == 1 ? color.lime : qTr == -1 ? color.red : tc, text_size = tsz)
+    r += 1
+    table.cell(tb, 0, r, "Legs (pullback %)", text_color = tc, text_size = tsz)
+    table.cell(tb, 1, r, lgTx == "" ? "-" : str.substring(lgTx, 3), text_color = tc, text_size = tsz)
+    r += 1
+    table.cell(tb, 0, r, "Delta", text_color = tc, text_size = tsz)
+    table.cell(tb, 1, r, na(dl) ? "-" : str.tostring(dl, "#,##0") + (na(pct) ? "" : " (" + str.tostring(pct * 100, "0") + "%)"), text_color = nz(dl) >= 0 ? color.lime : color.red, text_size = tsz)
+    r += 1
+    table.cell(tb, 0, r, "CVD", text_color = tc, text_size = tsz)
+    table.cell(tb, 1, r, str.tostring(cvd, "#,##0"), text_color = cvd >= 0 ? color.lime : color.red, text_size = tsz)
+    r += 1
+    table.cell(tb, 0, r, "Last signal", text_color = tc, text_size = tsz)
+    table.cell(tb, 1, r, lastTx, text_color = tc, text_size = tsz)
+    r += 1
+    table.cell(tb, 0, r, "Buy " + str.tostring(toB < scB ? scB : toB) + "/" + str.tostring(mx), text_color = color.lime, text_size = tsz)
+    table.cell(tb, 1, r, (cdB.c < 0 ? "no SMC setup" : TY.get(cdB.ty) + " (" + LV.get(cdB.lv) + ")" + str.replace_all(cdB.tx, "\n", " | ")) + (txB == "" ? "" : "\n" + str.substring(txB, 1)), text_color = tc, text_size = tsz, text_halign = text.align_left)
+    r += 1
+    table.cell(tb, 0, r, "Sell " + str.tostring(toS < scS ? scS : toS) + "/" + str.tostring(mx), text_color = color.red, text_size = tsz)
+    table.cell(tb, 1, r, (cdS.c < 0 ? "no SMC setup" : TY.get(cdS.ty) + " (" + LV.get(cdS.lv) + ")" + str.replace_all(cdS.tx, "\n", " | ")) + (txS == "" ? "" : "\n" + str.substring(txS, 1)), text_color = tc, text_size = tsz, text_halign = text.align_left)

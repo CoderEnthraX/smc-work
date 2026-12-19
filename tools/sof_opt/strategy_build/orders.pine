@@ -1,0 +1,121 @@
+
+// =====================================================================
+// STRATEGY: orders, risk, loss recovery, protection
+// =====================================================================
+f_xB36(int n) =>
+    string s = ""
+    int v = n % 46656
+    for _i = 0 to 2
+        int r = v % 36
+        s := str.substring("0123456789abcdefghijklmnopqrstuvwxyz", r, r + 1) + s
+        v := math.floor(v / 36)
+    s
+
+f_xMin(string hm) =>
+    int h = int(str.tonumber(str.substring(hm, 0, 2)))
+    int m = int(str.tonumber(str.substring(hm, 3, 5)))
+    na(h) or na(m) ? -1 : h * 60 + m
+
+var float xEqHi = strategy.initial_capital
+var float xRef = strategy.initial_capital
+var int xNc = 0
+var int xRun = 0
+var int xPause = 0
+var bool xPauseToday = false
+var float xDay0 = strategy.initial_capital
+var int xUid = 0
+var string xTag = ""
+var int xSide = 0
+float xEq = strategy.initial_capital + strategy.netprofit
+string xDk = str.format_time(time, "yyyyMMdd", IST)
+var string xDkL = ""
+bool xNewDay = xDk != xDkL
+xDkL := xDk
+if xNewDay
+    xDay0 := xEq
+    xPauseToday := false
+    int dw = dayofweek(time, IST)
+    if xPause > 0 and dw != dayofweek.saturday and dw != dayofweek.sunday
+        xPause -= 1
+// closed trades: losses in a row, pause
+if strategy.closedtrades > xNc
+    for i = xNc to strategy.closedtrades - 1
+        if strategy.closedtrades.profit(i) < 0
+            xRun += 1
+            if xPsOn and xRun >= xPsN
+                xPauseToday := true
+                xPause := xPsD
+                xRun := 0
+        else
+            xRun := 0
+    xNc := strategy.closedtrades
+xEqHi := math.max(xEqHi, xEq)
+xRef := math.max(xRef, xEq)
+// risk: base, Rule C, cap, floor
+float xBase = xRkM == "Fixed amount" ? xRkA : xEq * xRkP / 100
+float xCar = math.max(0, xRef - xEq)
+float xRisk = xRcM == "Off" ? xBase : xBase + xCar / xSplit
+if xCapOn and xRisk > xCap
+    if xCapM == "Clamp to the cap and carry on"
+        xRisk := xCap
+    else
+        xRef := xEq
+        xRisk := math.min(xBase, xCap)
+float xFloor = strategy.initial_capital - xFlMost + xFlLock / 100 * math.max(0, xEqHi - strategy.initial_capital)
+bool xFlBlk = false
+if xFlOn
+    float cu = xEq - xFloor
+    xFlBlk := cu <= 0
+    xRisk := math.min(xRisk, math.max(0, cu) * xFlPct / 100)
+bool xDlBlk = xDlOn and xEq - xDay0 <= -xDlA
+// time exits: the next candle starts at time_close
+int xFcM = f_xMin(xFcT)
+int xMo = hour(time, IST) * 60 + minute(time, IST)
+int xMc = hour(time_close, IST) * 60 + minute(time_close, IST)
+bool xFc = xFcOn and xFcM >= 0 and not na(time_close) and (xMo < xMc ? xMo < xFcM and xFcM <= xMc : xMo < xFcM or xFcM <= xMc)
+int xFrM = f_xMin(xFriT)
+int xNyC = hour(time_close, "America/New_York") * 60 + minute(time_close, "America/New_York")
+bool xFri = xFriOn and xFrM >= 0 and not na(time_close) and dayofweek(time_close, "America/New_York") == dayofweek.friday and xNyC >= xFrM
+bool xBlk = xFlBlk or xDlBlk or xPauseToday or xPause > 0 or xFc or xFri
+
+f_xMsg(int _d, bool _op, float _q, float _sl, float _tp) =>
+    string m = ""
+    if xWhOn
+        string xSy = xWhSym != "" ? xWhSym : syminfo.ticker
+        string tg = xWhTag != "" ? ',"tag":"' + xTag + '"' : ""
+        m := _op ? '{"action":"' + (_d == 1 ? "buy" : "sell") + '","symbol":"' + xSy + '","volume":' + str.tostring(_q / xCs, "#.########") + ',"sl_price":' + str.tostring(_sl, format.mintick) + ',"tp_price":' + str.tostring(_tp, format.mintick) + tg + "}" : '{"action":"' + (_d == 1 ? "closelong" : "closeshort") + '","symbol":"' + xSy + '"' + tg + "}"
+    m
+
+float xPos = strategy.position_size
+if xPos != 0 and (xFc or xFri)
+    strategy.close(xPos > 0 ? "L" : "S", comment = xFc ? "Time flat" : "Weekend", alert_message = f_xMsg(xPos > 0 ? 1 : -1, false, 0, 0, 0))
+if (sigB or sigS) and not xBlk
+    int d = sigB ? 1 : -1
+    Cd xc = sigB ? cdB : cdS
+    float en = close
+    float bf = bfU == "Pips" ? bfV * pipSz : bfU == "% of price" ? close * bfV / 100 : bfV
+    float sl = d == 1 ? low - bf : high + bf
+    float rk = math.max(math.abs(en - sl), syminfo.mintick)
+    bool p50 = pbTp50 and xc.ty == 1 and (xc.l - en) * d > 0
+    float[] tps = array.new<float>()
+    for k = 0 to tpN - 1
+        float y = en + tpR.get(k) * d * rk
+        if not p50 or (y - xc.l) * d < 0
+            tps.push(y)
+    if p50
+        tps.push(xc.l)
+    int ti = xTgt == "TP1" ? 0 : xTgt == "TP2" ? 1 : xTgt == "TP3" ? 2 : xTgt == "TP4" ? 3 : 99
+    float tp = tps.get(math.min(ti, tps.size() - 1))
+    float qs = xStep * xCs
+    float q = math.floor(xRisk / rk / qs) * qs
+    if xLev > 0
+        q := math.min(q, math.floor(xEq * xLev / close / qs) * qs)
+    bool canGo = xPos == 0 or (xRev and xPos * d < 0)
+    if canGo and q >= qs
+        if xPos * d < 0
+            strategy.close(xPos > 0 ? "L" : "S", comment = "Reverse", alert_message = f_xMsg(xPos > 0 ? 1 : -1, false, 0, 0, 0))
+        xUid += 1
+        xTag := str.substring(xWhTag, 0, math.min(7, str.length(xWhTag))) + "-" + f_xB36(xUid)
+        string id = d == 1 ? "L" : "S"
+        strategy.entry(id, d == 1 ? strategy.long : strategy.short, qty = q, alert_message = f_xMsg(d, true, q, sl, tp))
+        strategy.exit(id + "x", id, stop = sl, limit = tp, alert_message = f_xMsg(d, false, q, sl, tp))

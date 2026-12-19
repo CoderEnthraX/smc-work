@@ -1,0 +1,42 @@
+// =====================================================================
+// STRATEGY SETTINGS (orders, risk, loss recovery, protection, TheConnector)
+// =====================================================================
+gX1 = "STRATEGY 1. Trades"
+xRev   = input.bool(false, "Close and reverse on an opposite signal", group = gX1, tooltip = "OFF: while a trade is open new signals are ignored. ON: an opposite signal closes the open trade and opens the new one.")
+xTgt   = input.string("Final TP of the box", "Take profit at", options = ["Final TP of the box", "TP1", "TP2", "TP3", "TP4"], group = gX1, tooltip = "The targets come from section J (TP1..TP4 in R, the stop beyond the signal candle + buffer). A TP number above 'Number of targets' = the box's final TP. Entry = market at the open of the candle after the signal.")
+xFcOn  = input.bool(false, "Force close every day at (IST)", inline = "xfc", group = gX1)
+xFcT   = input.string("02:00", "", inline = "xfc", group = gX1, tooltip = "HH:MM on the India clock. The open trade is closed at the first candle that starts at or after this time; no new entry on that candle.")
+xFriOn = input.bool(false, "Close before the weekend: Friday at (New York)", inline = "xfr", group = gX1)
+xFriT  = input.string("16:00", "", inline = "xfr", group = gX1, tooltip = "HH:MM on the New York clock (gold closes 17:00 New York on Friday). No new entries after this time on Friday.")
+
+gX2 = "STRATEGY 2. Position size"
+xRkM   = input.string("Fixed amount", "Base risk per trade", options = ["Fixed amount", "% of equity"], group = gX2)
+xRkA   = input.float(50.0, "  - amount", minval = 0.01, step = 1.0, group = gX2)
+xRkP   = input.float(0.5, "  - % of equity", minval = 0.01, maxval = 100.0, step = 0.1, group = gX2)
+xCs    = input.float(100.0, "Contract size (units per lot - gold 100)", minval = 0.00000001, group = gX2)
+xStep  = input.float(0.01, "Lot step", minval = 0.00000001, step = 0.01, group = gX2, tooltip = "Size = risk / stop distance, rounded DOWN to the lot step. Too small for one step = no trade. Example: risk 50, stop 12 = 4.16 oz -> 4 oz = 0.04 lots.")
+xLev   = input.float(100.0, "Max leverage (0 = no limit)", minval = 0.0, step = 10.0, group = gX2, tooltip = "Size at most equity x leverage / price. Example: equity 10,000, leverage 100, gold 4,000 -> at most 250 oz = 2.5 lots.")
+
+gX3 = "STRATEGY 3. Loss recovery"
+xRcM   = input.string("Off", "Loss-recovery sizing", options = ["Off", "Rule C (base + loss carried / split)"], group = gX3, tooltip = "Rule C: loss carried = the closed-equity high minus closed equity now. Next risk = base + carried / split. A new equity high = back to the base.\nExample: base 50, split 3, 3 losses of 50 / 67 / 89 -> carried 206 -> next risk 50 + 206 / 3 = 119. Split = target R -> one win pays back everything.\nWARNING: tested on gold 2021-26 - with losing entries Rule C empties accounts (split 3 after 18 losses in a row from 10,000). Use it only with the floor (section 4) ON.")
+xSplit = input.float(3.0, "Split the carried loss over N trades", minval = 0.5, step = 0.5, group = gX3)
+xCapOn = input.bool(false, "Hard cap on the risk per trade", group = gX3)
+xCap   = input.float(300.0, "  - most risk per trade", minval = 1.0, step = 10.0, group = gX3)
+xCapM  = input.string("Clamp to the cap and carry on", "  - when the next risk is above the cap", options = ["Clamp to the cap and carry on", "Start again from the base risk (forget the losses)"], group = gX3)
+
+gX4 = "STRATEGY 4. Account protection"
+xFlOn  = input.bool(false, "Account floor - only cap the risk", group = gX4, tooltip = "Floor = start capital - 'most to lose' + lock % of the best profit. Each risk is at most X% of (equity - floor); at or below the floor no new trades.\nExample: 10,000, most 3,000, lock 50%: floor 7,000. Equity reached 12,000 (profit 2,000) -> floor 8,000. Equity 11,000 -> cushion 3,000 -> risk at most 300 (10%).\nRecommended with Rule C (tested 'Rule C Ultra': 3,000 / 50 / 10%).")
+xFlMost = input.float(3000.0, "  - most to lose", minval = 0.0, step = 100.0, group = gX4)
+xFlLock = input.float(50.0, "  - lock % of the best profit", minval = 0.0, maxval = 100.0, step = 5.0, group = gX4)
+xFlPct = input.float(10.0, "  - risk at most % of the cushion", minval = 0.1, maxval = 100.0, step = 0.5, group = gX4)
+xPsOn  = input.bool(false, "Pause after losses in a row", group = gX4, tooltip = "After N losing trades in a row: no new trades for the rest of that day + D more days (Mon-Fri, India days). Open trades run on.")
+xPsN   = input.int(4, "  - losses in a row", minval = 1, maxval = 50, group = gX4)
+xPsD   = input.int(3, "  - pause days", minval = 1, maxval = 60, group = gX4)
+xDlOn  = input.bool(false, "Daily loss limit", group = gX4, tooltip = "Closed loss of the India day reaches the amount -> no new trades until the next day. Open trades run on.")
+xDlA   = input.float(200.0, "  - amount", minval = 1.0, step = 10.0, group = gX4)
+
+gX5 = "STRATEGY 5. Alerts - TheConnector"
+xWhOn  = input.bool(true, "Attach a TheConnector message to every order", group = gX5, tooltip = "Alert: condition = this strategy, 'Order fills only', message = {{strategy.order.alert_message}} and nothing else, webhook URL = https://webhook.theconnector.fr/YOUR_ACCESS_KEY (keep the key private). An entry sends buy / sell with the lots, sl_price and tp_price; an exit sends closelong / closeshort with the same tag. Never closeall.")
+xWhSym = input.string("", "Symbol at your broker (blank = the chart's ticker)", group = gX5)
+xWhTag = input.string("smcof", "Tag (7 letters or less)", group = gX5, tooltip = "Each trade gets its own tag: this text + '-' + 3 characters, for example smcof-0k3, so a close only closes its own trade.")
+

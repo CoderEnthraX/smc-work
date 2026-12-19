@@ -1,0 +1,16 @@
+base secs 210
+alt secs 233
+lv38 secs 189
+lv62 secs 205
+pw5 secs 166
+pw20 secs 215
+lv38 tA 7.06 | A n404 0.52/day win 46% avg +0.690 | B n387 0.54/day win 32% avg +0.197 | R 3.0 bf 3.0 kz none
+base tA 6.91 | A n14443 18.51/day win 26% avg +0.121 | B n15121 21.05/day win 21% avg -0.010 | R 4.0 bf 3.0 kz none
+base tA 6.10 | A n1814 2.32/day win 30% avg +0.320 | B n2044 2.85/day win 21% avg -0.005 | R 4.0 bf 3.0 kz AS
+lv62 tA 5.99 | A n176 0.23/day win 49% avg +1.051 | B n117 0.16/day win 31% avg +0.444 | R 4.0 bf 3.0 kz NY
+lv38 tA 5.97 | A n892 1.14/day win 34% avg +0.445 | B n588 0.82/day win 21% avg -0.039 | R 4.0 bf 3.0 kz NY+LC
+lv38 tA 5.78 | A n224 0.29/day win 49% avg +0.771 | B n174 0.24/day win 27% avg -0.003 | R 3.0 bf 1.0 kz LC
+base tA 5.71 | A n662 0.85/day win 39% avg +0.424 | B n797 1.11/day win 33% avg +0.285 | R 3.0 bf 3.0 kz LC
+alt tA 5.25 | A n449 0.58/day win 36% avg +0.564 | B n299 0.42/day win 22% avg +0.072 | R 4.0 bf 3.0 kz NY+LC
+pw20 tA 5.21 | A n186 0.24/day win 43% avg +0.916 | B n117 0.16/day win 24% avg +0.097 | R 4.0 bf 2.0 kz L+NY+LC
+alt tA 5.17 | A n262 0.34/day win 38% avg +0.763 | B n203 0.28/day win 19% avg -0.106 | R 4.0 bf 3.0 kz L+NY

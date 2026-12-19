@@ -1095,6 +1095,12 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
+00000000. **SMC OrderFlow SETTINGS STUDY (19 Dec 2026, user: best settings per chart 1m..1M + combined, as many tests as
+   needed)** - INTERRUPTED by the session limit. Scripts + findings so far: `tools/sof_opt/README.md` (record / replay / fast
+   checked = the indicator's own signals; outcome on the 1m path with FxPro costs). 15m: defaults -0.15R, the pool ~0R before
+   costs, models do not hold out of sample (ceiling ~+0.05R) - likely answer: no setting gives a proven edge; best levers =
+   bigger stop buffer, HTF bias / HTF zone / HTF agrees / strong. Recordings (scratchpad opt/rec, ~40 MB each) are NOT saved -
+   re-record with runall.py / runx.py (1m ~1 h with 2 workers, 4 GB each). Also delivered before it: the strategy file.
 0000000. **SMC OrderFlow by EnthraX v1.0 (19 Dec 2026)**: the user adds it as a NEW indicator (Pine Editor -> new blank
    indicator -> paste -> Save -> Add to chart) and reports TradingView errors / warnings (not compiled here). Too many / too few
    signals -> the minimum points (tooltip has the table). Not profit-tested. footprint (F33, OFF) / syminfo.volumetype unverified.

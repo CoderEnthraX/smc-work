@@ -1,0 +1,515 @@
+// =====================================================================
+// SMC STRUCTURE ENGINE - the main / internal / inner BOS / CHOCH engine of 'SMC Structure + Fractal FVG + OB by
+// EnthraX v1.0', rule for rule, at its default settings: pullback rules 1 / 2 OFF, PULLBACK RULE 3 ON (fixed),
+// internal pivot strength 1, evaluated on the candle close. Nothing is drawn. All its state sits in one object
+// (Eng), so the same code runs on the chart and on the higher timeframe.
+// =====================================================================
+type SLine
+    int   x1
+    float price
+    int   sid
+    int   born
+    float swpP
+    int   swpB
+    float refP
+    float idmP
+    int   idmB
+    bool  idmHit
+    bool  swpT
+
+type SwingTracker
+    bool  isHigh
+    float potential
+    int   potentialBar
+    int   count
+    float refLevel
+    bool  swept
+
+// one level of the internal / inner tiers
+type TLvl
+    float p
+    int   b
+    int   born
+    float swp
+    int   swpB
+    bool  swpT = false
+    float ref
+    float idmP
+    bool  idmHit = false
+
+// one structure tier: trend, ceiling / floor, events of this candle (1 BOS, 2 CHOCH), leg high / low since its last
+// event, sg = the leg was started by a strong BOS (its IDM taken first)
+type Tier
+    int   tr = 0
+    int   anc
+    TLvl  c
+    TLvl  f
+    int   eu = 0
+    int   ed = 0
+    float hi
+    float lo
+    bool  sg = false
+
+type Eng
+    array<float> bH
+    array<float> bL
+    array<int>   bD
+    array<float> msLP
+    array<int>   msLB
+    array<float> msHP
+    array<int>   msHB
+    array<int>   mnHB
+    array<int>   mnLB
+    array<float> pvHP
+    array<int>   pvHB
+    array<float> pvLP
+    array<int>   pvLB
+    SwingTracker hT
+    SwingTracker lT
+    SwingTracker aHT
+    SwingTracker aLT
+    bool  hH = true
+    bool  hL = true
+    float lAH
+    float lAL
+    int   tr = 0
+    SLine c
+    SLine f
+    float aH
+    float aL
+    Tier  tM
+    Tier  tI
+    Tier  tN
+    float phP
+    float plP
+    float aPhP
+    int   aPhB
+    float aPlP
+    int   aPlB
+
+// a new potential extreme on this candle (pb = this candle already counts as pullback candle 1)
+method tReset(SwingTracker t, bool pb, float rf) =>
+    t.potential    := t.isHigh ? high : low
+    t.potentialBar := bar_index
+    t.count        := pb ? 1 : 0
+    t.refLevel     := pb ? rf : na
+    t.swept        := false
+
+method update(SwingTracker t, float swpLvl) =>
+    float confP = na
+    int   confB = na
+    bool  pb    = t.isHigh ? close < open : close > open
+    float _pbRf = t.isHigh ? low : high
+    if na(t.potential) or (t.isHigh ? high >= t.potential : low <= t.potential)
+        t.tReset(pb, _pbRf)
+    else
+        if not na(swpLvl) and (t.isHigh ? low < swpLvl : high > swpLvl)
+            t.swept := true
+        if pb
+            if t.count == 0
+                t.count    := 1
+                t.refLevel := _pbRf
+            else if t.isHigh ? close < t.refLevel : close > t.refLevel
+                if t.count == 2 or t.swept
+                    confP := t.potential
+                    confB := t.potentialBar
+                    t.tReset(true, _pbRf)
+                else
+                    t.count    := 2
+                    t.refLevel := _pbRf
+    [confP, confB]
+
+f_retExt(Eng e, int fromBar, bool findHigh, bool inc) =>
+    int sz = array.size(e.bL)
+    int en = inc ? sz - 1 : sz - 2
+    float p  = na
+    int   b  = na
+    if en >= 0
+        array<float> src = findHigh ? e.bH : e.bL
+        for j = math.max(0, math.min(fromBar - bar_index + sz, en)) to en
+            float v = array.get(src, j)
+            if na(p) or (findHigh ? v >= p : v <= p)
+                p := v
+                b := bar_index - sz + 1 + j
+    [p, b]
+
+method rearm(SwingTracker t, Eng e, float p, int b) =>
+    int  sz  = array.size(e.bH)
+    int  idx = b - bar_index + sz - 1
+    bool ok  = not na(b) and idx >= 0 and idx <= sz - 1
+    int  dir = ok ? array.get(e.bD, idx) : 0
+    bool pb  = t.isHigh ? dir == -1 : dir == 1
+    t.tReset(pb, pb ? (t.isHigh ? array.get(e.bL, idx) : array.get(e.bH, idx)) : na)
+    t.potential    := p
+    t.potentialBar := b
+
+method armHere(SwingTracker t) =>
+    t.tReset(t.isHigh ? close < open : close > open, t.isHigh ? low : high)
+
+f_swpConf(array<int> arrB, int swpB) =>
+    bool ok = false
+    int  n  = array.size(arrB)
+    if not na(swpB) and n > 0
+        for i = n - 1 to 0
+            int cb = array.get(arrB, i)
+            if cb == swpB
+                ok := true
+                break
+            if cb < swpB
+                break
+    ok
+
+f_lastMinor(Eng e, bool wantLow, int beforeBar) =>
+    arrB = wantLow ? e.msLB : e.msHB
+    arrP = wantLow ? e.msLP : e.msHP
+    float p = na
+    int   b = na
+    int   n = array.size(arrB)
+    if n > 0
+        for i = n - 1 to 0
+            if array.get(arrB, i) < beforeBar
+                p := array.get(arrP, i)
+                b := array.get(arrB, i)
+                break
+    [p, b]
+
+method armIdm(SLine s, Eng e) =>
+    if not na(s)
+        bool isCeil = s.sid == 0 or s.sid == 2
+        [ip, ib] = f_lastMinor(e, isCeil, s.x1)
+        s.idmP   := ip
+        s.idmB   := ib
+        s.idmHit := false
+        if not na(ip)
+            [xp, xb] = f_retExt(e, s.x1, not isCeil, false)
+            bool takenPast = not na(xp) and (isCeil ? xp < ip : xp > ip)
+            bool takenNow  = isCeil ? low < ip : high > ip
+            if takenPast or takenNow
+                s.idmHit := true
+
+mkSLine(float p, int b, int sid) =>
+    SLine.new(b, p, sid, bar_index, na, na, na, na, na, false, false)
+
+method lvSet(TLvl l, Eng e, float p, int b, bool up) =>
+    l.p    := p
+    l.b    := b
+    l.born := bar_index
+    l.swp  := na
+    l.swpB := na
+    l.ref  := na
+    [ip, ib] = f_lastMinor(e, up, b)
+    bool ih = false
+    if not na(ip)
+        [xp, xb] = f_retExt(e, b, not up, false)
+        ih := (not na(xp) and (up ? xp < ip : xp > ip)) or (up ? low < ip : high > ip)
+    l.idmP   := ip
+    l.idmHit := ih
+
+method lvClr(TLvl l) =>
+    l.p    := na
+    l.b    := na
+    l.born := na
+    l.swp  := na
+    l.swpB := na
+    l.ref  := na
+    l.idmP   := na
+    l.idmHit := false
+
+// a new pivot of the alternating swing trackers becomes the level if the side has none (d = 1 the ceiling, -1 the floor)
+f_tAdopt(Eng e, Tier t, int d, float p, int b) =>
+    TLvl l = d == 1 ? t.c : t.f
+    if not na(p) and b > t.anc and (close - p) * d < 0 and na(l.p)
+        l.lvSet(e, p, b, d == 1)
+
+// at a new anchor: the first stored pivot after it that the close has not passed
+f_tSeed(Eng e, Tier t, int d) =>
+    TLvl l = d == 1 ? t.c : t.f
+    array<int>   ab = d == 1 ? e.pvHB : e.pvLB
+    array<float> ap = d == 1 ? e.pvHP : e.pvLP
+    if na(l.p) and array.size(ab) > 0
+        for s = 0 to array.size(ab) - 1
+            int sb = array.get(ab, s)
+            if sb > t.anc and (close - array.get(ap, s)) * d < 0
+                l.lvSet(e, array.get(ap, s), sb, d == 1)
+                break
+
+// a close beyond the level = the tier's CHOCH / BOS; else its sweep and the level moves
+f_tBrk(Eng e, Tier t, int d) =>
+    TLvl l = d == 1 ? t.c : t.f
+    TLvl o = d == 1 ? t.f : t.c
+    float x = d == 1 ? high : low
+    float y = d == 1 ? low : high
+    if not na(l.p) and not na(l.born) and bar_index > l.born
+        if (close - l.p) * d > 0 and (t.tr != d or not altMode or l.idmHit or na(l.idmP))
+            bool isCho = t.tr != d
+            if d == 1
+                t.eu := isCho ? 2 : 1
+            else
+                t.ed := isCho ? 2 : 1
+            [rp, rb] = f_retExt(e, l.b, d == -1, true)
+            if not na(rp)
+                o.lvSet(e, rp, rb, d == -1)
+            t.sg := not isCho and l.idmHit and not na(rb)
+            t.tr := d
+            l.lvClr()
+        else
+            if (x - l.p) * d > 0
+                if na(l.ref)
+                    [rp, rb] = f_retExt(e, l.b, d == -1, false)
+                    l.ref := rp
+                if na(l.swp) or (x - l.swp) * d > 0
+                    l.swp  := x
+                    l.swpB := bar_index
+                    l.swpT := false
+                if altMode and not l.idmHit and not na(l.idmP) and (close - l.p) * d > 0 and not na(l.swp)
+                    l.lvSet(e, l.swp, l.swpB, d == 1)
+                    l.swpT := false
+            if not na(l.swpB) and l.swpB == bar_index and t.tr == d and not na(l.ref) and (y - l.ref) * d < 0
+                l.swpT := true
+            if t.tr == d and not na(l.swp) and not na(l.ref) and (y - l.ref) * d < 0 and (not l.swpT or f_swpConf(d == 1 ? e.pvHB : e.pvLB, l.swpB))
+                l.lvSet(e, l.swp, l.b, d == 1)
+
+// one bar of a tier: rst = the tier above made a CHOCH / BOS, anc = the bar the tier is anchored on
+f_tier(Eng e, Tier t, bool rst, int anc, float aPhP, int aPhB, float aPlP, int aPlB) =>
+    t.eu := 0
+    t.ed := 0
+    if rst
+        t.tr  := 0
+        t.anc := na
+        t.sg  := false
+        t.c.lvClr()
+        t.f.lvClr()
+    if na(t.anc) and not na(anc)
+        t.anc := anc
+        f_tSeed(e, t, 1)
+        f_tSeed(e, t, -1)
+    if not rst and not na(t.anc)
+        f_tAdopt(e, t, 1, aPhP, aPhB)
+        f_tAdopt(e, t, -1, aPlP, aPlB)
+        TLvl c = t.c
+        TLvl f = t.f
+        if not na(c.p) and not c.idmHit and not na(c.idmP) and low < c.idmP
+            c.idmHit := true
+        if not na(f.p) and not f.idmHit and not na(f.idmP) and high > f.idmP
+            f.idmHit := true
+        f_tBrk(e, t, 1)
+        f_tBrk(e, t, -1)
+    bool ev = rst or t.eu > 0 or t.ed > 0
+    t.hi := ev or na(t.hi) ? high : math.max(t.hi, high)
+    t.lo := ev or na(t.lo) ? low  : math.min(t.lo, low)
+
+f_pq(array<float> ap, array<int> ab, float p, int b, int cap) =>
+    array.push(ap, p)
+    array.push(ab, b)
+    if array.size(ab) > cap
+        array.shift(ap)
+        array.shift(ab)
+    true
+
+f_mAdopt(Eng e, SLine s, float p, int b, int d) =>
+    SLine r = s
+    if not na(p)
+        bool sw = false
+        bool eq = false
+        if not na(s)
+            sw := not na(s.swpP)
+            eq := p == s.price
+        if e.tr == 0 ? ((d == 1 ? p >= e.aH : p <= e.aL) and not sw and not eq) : na(s)
+            r := mkSLine(p, b, (e.tr == -d ? 2 : 0) + (d == 1 ? 0 : 1))
+            r.armIdm(e)
+    r
+
+f_idmChk(SLine s, int d) =>
+    if not na(s) and not s.idmHit and not na(s.idmP) and (d == 1 ? low < s.idmP : high > s.idmP)
+        s.idmHit := true
+    true
+
+// the main ceiling (d = 1) or floor (d = -1): [level, other level, trend, CHOCH, BOS, strong BOS]
+f_mSide(Eng e, SLine s0, SLine o0, int d) =>
+    SLine s = s0
+    SLine o = o0
+    int td = e.tr
+    bool cho = false
+    bool bos = false
+    bool sg = false
+    if not na(s) and bar_index > s.born
+        float ex = d == 1 ? high : low
+        if (d == 1 ? close > s.price : close < s.price) and (td == -d or not altMode or s.idmHit or na(s.idmP))
+            bool isCho = td == -d
+            cho := isCho
+            bos := not isCho
+            [rp, rb] = f_retExt(e, s.x1, d == -1, true)
+            if not na(rp)
+                o := mkSLine(rp, rb, d == 1 ? 3 : 2)
+                o.armIdm(e)
+            sg := not isCho and s.idmHit and not na(rp)
+            td := d
+            s := na
+        else
+            if d == 1 ? ex > s.price : ex < s.price
+                if na(s.swpP) or (d == 1 ? ex > s.swpP : ex < s.swpP)
+                    s.swpP := ex
+                    s.swpB := bar_index
+                    s.swpT := false
+                if altMode and not s.idmHit and not na(s.idmP) and (d == 1 ? close > s.price : close < s.price) and not na(s.swpP)
+                    float mp = s.swpP
+                    int   mb = s.swpB
+                    int   md = s.sid
+                    s := mkSLine(mp, mb, md)
+                    s.armIdm(e)
+            if not na(s.swpP) and na(s.refP)
+                [rfp, rfb] = f_retExt(e, s.x1, d == -1, false)
+                s.refP := rfp
+            bool rh = not na(s.refP) and (d == 1 ? low < s.refP : high > s.refP)
+            if not na(s.swpB) and s.swpB == bar_index and td == d and rh
+                s.swpT := true
+            if td == d and not na(s.swpP) and rh and (not s.swpT or f_swpConf(d == 1 ? e.mnHB : e.mnLB, s.swpB))
+                float sp = s.swpP
+                int   sb = s.x1
+                if not na(sp)
+                    int sd = s.sid
+                    s := mkSLine(sp, sb, sd)
+                    s.armIdm(e)
+    [s, o, td, cho, bos, sg]
+
+f_tNew() =>
+    Tier.new(0, na, TLvl.new(), TLvl.new(), 0, 0, na, na, false)
+
+f_eNew() =>
+    Eng.new(bH = array.new_float(), bL = array.new_float(), bD = array.new_int(), msLP = array.new_float(), msLB = array.new_int(), msHP = array.new_float(), msHB = array.new_int(), mnHB = array.new_int(), mnLB = array.new_int(), pvHP = array.new_float(), pvHB = array.new_int(), pvLP = array.new_float(), pvLB = array.new_int(), hT = SwingTracker.new(true, na, na, 0, na, false), lT = SwingTracker.new(false, na, na, 0, na, false), aHT = SwingTracker.new(true, na, na, 0, na, false), aLT = SwingTracker.new(false, na, na, 0, na, false), tM = f_tNew(), tI = f_tNew(), tN = f_tNew())
+
+// one candle of the engine; full = also the internal / inner tiers (the higher timeframe needs only main)
+f_eBar(Eng e, bool full) =>
+    array.push(e.bH, high)
+    array.push(e.bL, low)
+    array.push(e.bD, close > open ? 1 : close < open ? -1 : 0)
+    int _bufSz = array.size(e.bH)
+    if _bufSz > 5150
+        e.bH := array.copy(array.slice(e.bH, _bufSz - 4900, _bufSz))
+        e.bL := array.copy(array.slice(e.bL, _bufSz - 4900, _bufSz))
+        e.bD := array.copy(array.slice(e.bD, _bufSz - 4900, _bufSz))
+    e.aH := na(e.aH) ? high : math.max(e.aH, high)
+    e.aL := na(e.aL) ? low  : math.min(e.aL, low)
+    if bar_index >= 2
+        if low[1] < low[2] and low[1] < low
+            f_pq(e.msLP, e.msLB, low[1], bar_index - 1, 200)
+        if high[1] > high[2] and high[1] > high
+            f_pq(e.msHP, e.msHB, high[1], bar_index - 1, 200)
+    [phP, phB] = e.hT.update(na(e.f) ? na : e.f.price)
+    [plP, plB] = e.lT.update(na(e.c) ? na : e.c.price)
+    e.phP := phP
+    e.plP := plP
+    if not na(phP)
+        array.push(e.mnHB, phB)
+        if array.size(e.mnHB) > 300
+            array.shift(e.mnHB)
+    if not na(plP)
+        array.push(e.mnLB, plB)
+        if array.size(e.mnLB) > 300
+            array.shift(e.mnLB)
+    float aPhP = na
+    int   aPhB = na
+    float aPlP = na
+    int   aPlB = na
+    if full
+        if e.hH
+            [_ph, _phb] = e.aHT.update(e.tI.f.p)
+            aPhP := _ph
+            aPhB := _phb
+        if e.hL
+            [_pl, _plb] = e.aLT.update(e.tI.c.p)
+            aPlP := _pl
+            aPlB := _plb
+        if not na(aPhP)
+            e.hH  := false
+            e.hL  := true
+            e.lAH := aPhP
+            [_rlp, _rlb] = f_retExt(e, aPhB, false, false)
+            bool _useNow = na(_rlp) or low <= _rlp
+            e.aLT.rearm(e, _useNow ? low : _rlp, _useNow ? bar_index : _rlb)
+        if not na(aPlP)
+            e.hL  := false
+            e.hH  := true
+            e.lAL := aPlP
+            [_rhp, _rhb] = f_retExt(e, aPlB, true, false)
+            bool _useNowH = na(_rhp) or high >= _rhp
+            e.aHT.rearm(e, _useNowH ? high : _rhp, _useNowH ? bar_index : _rhb)
+        if not e.hH and not na(e.lAH) and high >= e.lAH
+            e.hH := true
+            e.hL := false
+            e.aHT.armHere()
+        else if not e.hL and not na(e.lAL) and low <= e.lAL
+            e.hL := true
+            e.hH := false
+            e.aLT.armHere()
+        if not na(aPhP)
+            f_pq(e.pvHP, e.pvHB, aPhP, aPhB, 300)
+        if not na(aPlP)
+            f_pq(e.pvLP, e.pvLB, aPlP, aPlB, 300)
+    e.aPhP := aPhP
+    e.aPhB := aPhB
+    e.aPlP := aPlP
+    e.aPlB := aPlB
+    e.c := f_mAdopt(e, e.c, phP, phB, 1)
+    e.f := f_mAdopt(e, e.f, plP, plB, -1)
+    f_idmChk(e.c, 1)
+    f_idmChk(e.f, -1)
+    [_cs, _cf, _ct, _cc, _cb, _cg] = f_mSide(e, e.c, e.f, 1)
+    e.c  := _cs
+    e.f  := _cf
+    e.tr := _ct
+    [_fs, _fc, _ft, _fcc, _fb, _fg] = f_mSide(e, e.f, e.c, -1)
+    e.f  := _fs
+    e.c  := _fc
+    e.tr := _ft
+    Tier m = e.tM
+    m.eu := _cc ? 2 : _cb ? 1 : 0
+    m.ed := _fcc ? 2 : _fb ? 1 : 0
+    bool mainEvt = m.eu > 0 or m.ed > 0
+    if mainEvt
+        m.sg := _cg or _fg
+        m.hi := high
+        m.lo := low
+    else
+        m.hi := na(m.hi) ? high : math.max(m.hi, high)
+        m.lo := na(m.lo) ? low  : math.min(m.lo, low)
+    m.tr  := e.tr
+    m.c.p := na(e.c) ? na : e.c.price
+    m.f.p := na(e.f) ? na : e.f.price
+    if full
+        int iAnchor = na
+        if e.tr == 1
+            if not na(e.c)
+                iAnchor := e.c.x1
+        else if e.tr == -1
+            if not na(e.f)
+                iAnchor := e.f.x1
+        f_tier(e, e.tI, mainEvt, iAnchor, aPhP, aPhB, aPlP, aPlB)
+        f_tier(e, e.tN, mainEvt or e.tI.eu > 0 or e.tI.ed > 0, e.tI.tr == 1 ? e.tI.c.b : e.tI.tr == -1 ? e.tI.f.b : na, aPhP, aPhB, aPlP, aPlB)
+    true
+
+// the chart's structure; the 3 tiers' levels BEFORE this candle (for the sweep checks below):
+// per tier ceiling, floor, leg high of a bullish leg, leg low of a bearish leg
+var Eng eC = f_eNew()
+float[] lvPrev = array.new_float()
+for t in array.from(eC.tM, eC.tI, eC.tN)
+    lvPrev.push(t.c.p)
+    lvPrev.push(t.f.p)
+    lvPrev.push(t.tr == 1 ? t.hi : na)
+    lvPrev.push(t.tr == -1 ? t.lo : na)
+f_eBar(eC, true)
+
+// the higher timeframe: 1m -> 15m, 5m -> 1h, 15m -> 4h, 1h -> 1D, 4h -> 1W, above -> 1M; main structure only.
+// Its values are taken BEFORE its current candle is added (= the last CLOSED candle, never repaints):
+// trend, leg start (CHOCH* level), leg high / low; then candles 1 and 3 back for its FVG / order blocks.
+int cs = timeframe.in_seconds()
+string HTF = cs <= 60 ? "15" : cs <= 300 ? "60" : cs <= 900 ? "240" : cs <= 3600 ? "D" : cs <= 14400 ? "W" : "M"
+f_htf() =>
+    var Eng e = f_eNew()
+    Tier m = e.tM
+    int tr0 = m.tr
+    float s0 = tr0 == 1 ? nz(m.f.p, m.lo) : tr0 == -1 ? nz(m.c.p, m.hi) : na
+    float x0 = tr0 == 1 ? m.hi : tr0 == -1 ? m.lo : na
+    f_eBar(e, false)
+    [tr0, s0, x0, high[1], low[1], high[3], low[3], open[3], close[3]]
+[qTr, qS, qX, qh1, ql1, qh3, ql3, qo3, qc3] = request.security(syminfo.tickerid, HTF, f_htf(), lookahead = barmerge.lookahead_on)

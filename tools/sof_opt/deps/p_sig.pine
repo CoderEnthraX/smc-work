@@ -1,0 +1,304 @@
+// =====================================================================
+// SUPPLY / DEMAND POINTS: order blocks + FVGs (chart and HTF), liquidity sweeps
+// =====================================================================
+// zones of one kind: top, bottom, key (the candle they were found on)
+type ZA
+    float[] t
+    float[] b
+    int[]   id
+
+f_zA() =>
+    ZA.new(array.new_float(), array.new_float(), array.new_int())
+
+// one timeframe: bullish / bearish FVGs, live order blocks, order blocks waiting for their FVG's touch
+type ZS
+    ZA   fu
+    ZA   fd
+    ZA   ou
+    ZA   od
+    ZA   wu
+    ZA   wd
+    bool pU = false
+    bool pD = false
+
+method add(ZA a, float t, float b, int k) =>
+    a.t.push(t)
+    a.b.push(b)
+    a.id.push(k)
+
+method cut(ZA a, int i) =>
+    a.t.remove(i)
+    a.b.remove(i)
+    a.id.remove(i)
+
+method trim(ZA a, int mx) =>
+    while a.id.size() > mx
+        a.cut(0)
+    true
+
+// the FIRST touch removes a zone (bullish: the low reaches its top, bearish: the high its bottom); the n oldest are
+// tested, newest first; returns the keys touched; then the newest 8 are kept
+method touch(ZA a, bool up, int n) =>
+    int[] hit = array.new_int()
+    if n > 0
+        for i = n - 1 to 0
+            if up ? low <= a.t.get(i) : high >= a.b.get(i)
+                hit.push(a.id.get(i))
+                a.cut(i)
+    a.trim(8)
+    hit
+
+// a touched FVG releases its own order block (tested from the next candle); at most 60 wait
+method rel(ZA w, ZA o, int[] hit) =>
+    int n = 0
+    for key in hit
+        int j = w.id.indexof(key)
+        if j >= 0
+            o.add(w.t.get(j), w.b.get(j), key)
+            w.cut(j)
+            n += 1
+    w.trim(60)
+    n
+
+// one candle of the Fractal FVG + OB rules (Dynamic mode): FVG = candle 1 and candle 3 do not overlap; its order
+// block = candle 3 (always on the first gap of a move, on a continuation gap only when candle 3 is the opposite
+// colour). Returns the first touches of this candle: [bullish FVG, bearish FVG, bullish OB, bearish OB]
+f_zones(ZS z, bool nb, float h1, float l1, float h3, float l3, float o3, float c3) =>
+    bool bu = nb and not na(l1) and not na(h3) and l1 > h3
+    bool be = nb and not na(h1) and not na(l3) and h1 < l3
+    bool bo = bu and (not z.pU or (not na(c3) and not na(o3) and c3 < o3))
+    bool so = be and (not z.pD or (not na(c3) and not na(o3) and c3 > o3))
+    if nb
+        z.pU := bu
+        z.pD := be
+    if bu
+        z.fu.add(l1, h3, bar_index)
+    if be
+        z.fd.add(l3, h1, bar_index)
+    if bo
+        z.wu.add(h3, l3, bar_index)
+    if so
+        z.wd.add(h3, l3, bar_index)
+    int[] hu = z.fu.touch(true, z.fu.id.size())
+    int[] hd = z.fd.touch(false, z.fd.id.size())
+    int nu = z.wu.rel(z.ou, hu)
+    int nd = z.wd.rel(z.od, hd)
+    [hu.size() > 0, hd.size() > 0, z.ou.touch(true, z.ou.id.size() - nu).size() > 0, z.od.touch(false, z.od.id.size() - nd).size() > 0]
+
+var ZS zC = ZS.new(f_zA(), f_zA(), f_zA(), f_zA(), f_zA(), f_zA())
+var ZS zH = ZS.new(f_zA(), f_zA(), f_zA(), f_zA(), f_zA(), f_zA())
+[zCfb, zCfs, zCob, zCos] = f_zones(zC, bar_index > 0, high[1], low[1], high[3], low[3], open[3], close[3])
+int tHtf = time(HTF)
+[zHfb, zHfs, zHob, zHos] = f_zones(zH, bar_index > 0 and tHtf != tHtf[1], qh1, ql1, qh3, ql3, qo3, qc3)
+
+// liquidity: a wick beyond a level with the close back inside = a sweep; a level goes once price passes it
+f_swp(float[] a, bool up) =>
+    bool r = false
+    if a.size() > 0
+        for j = a.size() - 1 to 0
+            float v = a.get(j)
+            if up ? high > v : low < v
+                r := r or (up ? close < v : close > v)
+                a.remove(j)
+    r
+
+f_lvl(float[] a, float v, int mx) =>
+    if not na(v)
+        a.push(v)
+        if a.size() > mx
+            a.shift()
+    true
+
+// swing sweep: the newest 8 swing highs / lows (main + internal pivots) and the 3 structures' levels before this candle
+var float[] swH = array.new_float()
+var float[] swL = array.new_float()
+bool swU = f_swp(swH, true)
+bool swD = f_swp(swL, false)
+for j = 0 to 11
+    float v = lvPrev.get(j)
+    if not na(v)
+        if j % 2 == 0 and high > v and close < v
+            swU := true
+        if j % 2 == 1 and low < v and close > v
+            swD := true
+f_lvl(swH, eC.phP, 8)
+f_lvl(swH, eC.aPhP, 8)
+f_lvl(swL, eC.plP, 8)
+f_lvl(swL, eC.aPlP, 8)
+
+// previous day / week / month high / low (each level counts once; only below that timeframe)
+float[] dwm = array.new_float()
+for tf in array.from("D", "W", "M")
+    [ph, pl] = request.security(syminfo.tickerid, tf, [high[1], low[1]], lookahead = barmerge.lookahead_on)
+    dwm.push(ph)
+    dwm.push(pl)
+var float[] plV = array.new_float(6, na)
+bool dwU = false
+bool dwD = false
+for j = 0 to 5
+    float v = dwm.get(j)
+    bool up = j % 2 == 0
+    if not na(v) and nz(plV.get(j), -1.0) != v and cs < timeframe.in_seconds(j < 2 ? "1D" : j < 4 ? "1W" : "1M") and (up ? high > v : low < v)
+        plV.set(j, v)
+        if up and close < v
+            dwU := true
+        if not up and close > v
+            dwD := true
+
+// equal highs / lows: two internal pivots in a row within 0.1 x ATR, nothing beyond them in between, <= 300 candles apart
+f_eq(float p, int b, float q, int qb, bool up) =>
+    float r = na
+    if not na(p) and not na(q) and b > qb and b - qb <= 300 and math.abs(p - q) <= 0.1 * atrV
+        float m = up ? math.max(p, q) : math.min(p, q)
+        bool ok = true
+        int sz = eC.bH.size()
+        int j1 = math.max(0, qb - bar_index + sz)
+        int j2 = b - bar_index + sz - 2
+        if j1 <= j2
+            for j = j1 to j2
+                if up ? eC.bH.get(j) > m : eC.bL.get(j) < m
+                    ok := false
+                    break
+        r := ok ? m : na
+    r
+var float[] eqH = array.new_float()
+var float[] eqL = array.new_float()
+var float eqHp = na
+var int eqHb = na
+var float eqLp = na
+var int eqLb = na
+bool eqU = f_swp(eqH, true)
+bool eqD = f_swp(eqL, false)
+if not na(eC.aPhP)
+    f_lvl(eqH, f_eq(eC.aPhP, eC.aPhB, eqHp, eqHb, true), 5)
+    eqHp := eC.aPhP
+    eqHb := eC.aPhB
+if not na(eC.aPlP)
+    f_lvl(eqL, f_eq(eC.aPlP, eC.aPlB, eqLp, eqLb, false), 5)
+    eqLp := eC.aPlP
+    eqLb := eC.aPlB
+
+// the candle each point was last seen on: buy side = demand, sell side = supply
+var string[] PN = array.from("Chart order block", "Chart FVG", "HTF order block / FVG", "Swing sweep", "Day / week / month sweep", "Equal highs / lows sweep")
+var bool[] PO = array.from(p0On, p1On, p2On, p3On, p4On, p5On)
+var int[] PP = array.from(p0Pt, p1Pt, p2Pt, p3Pt, p4Pt, p5Pt)
+var int[] lpB = array.new_int(6, -100000)
+var int[] lpS = array.new_int(6, -100000)
+bool[] poB = array.from(zCob, zCfb, zHfb or zHob, swD, dwD, eqD)
+bool[] poS = array.from(zCos, zCfs, zHfs or zHos, swU, dwU, eqU)
+for i = 0 to 5
+    if poB.get(i)
+        lpB.set(i, bar_index)
+    if poS.get(i)
+        lpS.set(i, bar_index)
+
+// the switched-on points of side d (1 demand, -1 supply) seen after bar 'since' (incl = that bar too), < win candles ago
+f_poi(int d, int since, bool incl, int win) =>
+    int p = 0
+    string t = ""
+    for i = 0 to 5
+        int b = d == 1 ? lpB.get(i) : lpS.get(i)
+        if PO.get(i) and (incl ? b >= since : b > since) and bar_index - b < win
+            p += PP.get(i)
+            t += "\n+" + str.tostring(PP.get(i)) + "  " + PN.get(i)
+    [p, t, t != ""]
+
+// =====================================================================
+// SIGNAL TYPES of each ticked structure: CONT, PB, HTF PB -> the best candidate of each side
+// =====================================================================
+type Cd
+    int    c = -1
+    int    ty
+    int    lv
+    bool   a = false
+    string tx = ""
+    float  l
+
+// keep the candidate with the most points (c = points, ty 0 CONT / 1 PB / 2 HTF PB, k the structure, a = grade A,
+// l = the pullback line)
+method take(Cd cd, int c, int ty, int k, bool a, string tx, float l) =>
+    if (a or grMode == "A and B") and c > cd.c
+        cd.c  := c
+        cd.ty := ty
+        cd.lv := k
+        cd.a  := a
+        cd.tx := tx
+        cd.l  := l
+    true
+
+f_pt(int p, string t) =>
+    "\n+" + str.tostring(p) + "  " + t
+
+// the HTF's pullback line; an HTF zone touched below it (bullish HTF) / above it (bearish) arms HTF PB
+float hL5 = (qX - qS) * qTr > 0 ? qX - (qX - qS) * lvPct / 100 : na
+bool hpArmB = (zHfb or zHob) and qTr == 1 and low <= hL5
+bool hpArmS = (zHfs or zHos) and qTr == -1 and high >= hL5
+
+var int[] lgB = array.new_int(3, 0)
+var int[] pbB = array.new_int(3, 0)
+var int[] dpB = array.new_int(3, -100000)
+var bool[] hpA = array.new_bool(3, false)
+var int[] hpD = array.new_int(3, 0)
+var int[] hpT = array.new_int(3, -100000)
+var int[] hpW = array.new_int(3, -100000)
+float[] tPb = array.new_float(3, na)
+Cd cdB = Cd.new()
+Cd cdS = Cd.new()
+Tier[] TR = array.from(eC.tM, eC.tI, eC.tN)
+bool[] UT = array.from(uM, uI, uN)
+bool mEv = eC.tM.eu > 0 or eC.tM.ed > 0
+bool iEv = eC.tI.eu > 0 or eC.tI.ed > 0
+for k = 0 to 2
+    Tier t = TR.get(k)
+    int d = t.tr
+    // lgB = the leg's last BOS / CHOCH (or a reset by the structure above), pbB = its newest high / low:
+    // the pullback is every candle after pbB
+    bool rs = (k == 1 and mEv) or (k == 2 and (mEv or iEv))
+    if rs or t.eu > 0 or t.ed > 0
+        lgB.set(k, bar_index)
+        pbB.set(k, bar_index)
+    else if (d == 1 and high > lvPrev.get(4 * k + 2)) or (d == -1 and low < lvPrev.get(4 * k + 3))
+        pbB.set(k, bar_index)
+    float S = d == 1 ? nz(t.f.p, t.lo) : d == -1 ? nz(t.c.p, t.hi) : na
+    float X = d == 1 ? t.hi : d == -1 ? t.lo : na
+    bool lgOk = (X - S) * d > 0
+    float L = lgOk ? X - (X - S) * lvPct / 100 : na
+    tPb.set(k, lgOk ? (X - close) / (X - S) * 100 : na)
+    if lgOk and (d == 1 ? low <= L : high >= L) and bar_index > pbB.get(k)
+        dpB.set(k, bar_index)
+    // HTF PB: armed by an HTF zone touch while this structure is against the HTF; its CHOCH back opens the window
+    if hpA.get(k) and qTr != hpD.get(k)
+        hpA.set(k, false)
+    if rs or t.eu == 2 or t.ed == 2
+        hpW.set(k, hpA.get(k) and d == hpD.get(k) ? bar_index : -100000)
+        hpA.set(k, false)
+    if d != 0 and d == -qTr and (d == -1 ? hpArmB : hpArmS)
+        hpA.set(k, true)
+        hpD.set(k, -d)
+        hpT.set(k, bar_index)
+    if UT.get(k) and lgOk
+        Cd cw = d == 1 ? cdB : cdS
+        Cd ca = d == 1 ? cdS : cdB
+        // CONT: in the pullback, a point of the leg's side (any depth) or the line reached
+        if ctOn and bar_index > pbB.get(k) and (t.sg or not sgOnly)
+            [pp, tx, any] = f_poi(d, pbB.get(k), false, poiWin)
+            bool dp = dpOn and dpB.get(k) > pbB.get(k) and bar_index - dpB.get(k) < poiWin
+            if any or dp
+                bool ag = haOn and qTr == d
+                bool sg = sgOn and t.sg
+                cw.take(ctPt + pp + (dp ? dpPt : 0) + (ag ? haPt : 0) + (sg ? sgPt : 0), 0, k, qTr == d and any, f_pt(ctPt, "CONT (with the leg)") + (dp ? f_pt(dpPt, "Deep: reached the " + str.tostring(lvPct) + "% line") : "") + (ag ? f_pt(haPt, "HTF trend agrees") : "") + (sg ? f_pt(sgPt, "Strong leg") : "") + tx, L)
+        // PB: before the line, a point AGAINST the leg
+        if pbOn and (close - L) * d > 0
+            [pp, tx, any] = f_poi(-d, lgB.get(k), true, poiWin)
+            if any
+                bool ag = haOn and qTr == -d
+                ca.take(pbPt + pp + (ag ? haPt : 0), 1, k, qTr == -d, f_pt(pbPt, "PB (pullback of the leg)") + (ag ? f_pt(haPt, "HTF trend agrees") : "") + tx, L)
+    if UT.get(k) and hpOn
+        int hd = hpD.get(k)
+        bool win = bar_index - hpW.get(k) < poiWin and d == hd and qTr == hd
+        bool ea = hpEarly and hpA.get(k) and bar_index - hpT.get(k) < poiWin
+        if win or ea
+            [pp, tx, any] = f_poi(hd, hpT.get(k), true, 1000000)
+            Cd ch = hd == 1 ? cdB : cdS
+            ch.take(hpPt + pp + (haOn ? haPt : 0) + (dpOn ? dpPt : 0), 2, k, true, f_pt(hpPt, "HTF PB (" + (win ? "chart turned back" : "early") + " at an HTF zone)") + (haOn ? f_pt(haPt, "HTF trend agrees") : "") + (dpOn ? f_pt(dpPt, "Deep: beyond the HTF " + str.tostring(lvPct) + "% line") : "") + tx, na)
+
