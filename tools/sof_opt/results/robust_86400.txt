@@ -1,0 +1,20 @@
+====================================================================================================
+CHART 86400 s robustness
+
+## research pick 2.0R buffer 3.0: 21-23 +0.945 (9) | 24-26 +0.469 (8), 95% range 24-26 -0.656..+1.581, all years +0.015..+1.424
+   53 neighbours: 2021-23 positive 96% (median +0.820) | 2024-26 positive 100% (median +0.469)
+
+## research pick 3.0R buffer 3.0: 21-23 +0.830 (17) | 24-26 +0.425 (11), 95% range 24-26 -0.665..+1.523, all years -0.049..+1.390
+   51 neighbours: 2021-23 positive 96% (median +0.697) | 2024-26 positive 100% (median +0.425)
+
+## research pick 2.0R buffer 1.0: 21-23 +0.677 (36) | 24-26 +0.102 (34), 95% range 24-26 -0.345..+0.624, all years +0.053..+0.739
+   52 neighbours: 2021-23 positive 100% (median +0.662) | 2024-26 positive 100% (median +0.102)
+
+## research pick 4.0R buffer 3.0: 21-23 +1.283 (15) | 24-26 +0.081 (9), 95% range 24-26 -1.043..+1.214, all years -0.205..+1.871
+   52 neighbours: 2021-23 positive 96% (median +1.283) | 2024-26 positive 88% (median +0.081)
+
+## SIMPLE (default points, only min score / trigger chosen) 1.5R buffer 3.0: min score 8 trigger 1 -> 21-23 +0.300 (48) | 24-26 +0.056 (41) range -0.308..+0.425 | win 49% | 0.06 a day | years {2021: 0.67, 2022: 0.13, 2023: 0.19, 2024: -0.06, 2025: 0.4, 2026: -0.2}
+
+## SIMPLE (default points, only min score / trigger chosen) 2.0R buffer 3.0: min score 8 trigger 1 -> 21-23 +0.384 (48) | 24-26 +0.129 (41) range -0.309..+0.570 | win 44% | 0.06 a day | years {2021: 0.79, 2022: 0.36, 2023: 0.11, 2024: 0.14, 2025: 0.47, 2026: -0.29}
+
+## SIMPLE (default points, only min score / trigger chosen) 3.0R buffer 3.0: min score 8 trigger 2 -> 21-23 +0.547 (20) | 24-26 +1.079 (17) range +0.136..+2.025 | win 46% | 0.02 a day | years {2021: 0.95, 2022: 0.27, 2023: 0.67, 2024: 0.66, 2025: 1.84, 2026: 0.28}
