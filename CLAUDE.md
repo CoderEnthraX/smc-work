@@ -7,7 +7,14 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **NEWEST (19 Dec 2026): `SMC_OrderFlow_by_EnthraX_v1.0.txt`** = 'SMC OrderFlow by EnthraX v1.0' indicator: the SMC file's
+- **NEWEST (19 Dec 2026): `SMC_OrderFlow_Strategy_by_EnthraX_v1.0.txt`** = the indicator below as a STRATEGY (user: 'fast, don't
+  check too much'): same signals; market entry at the next open, stop / TP from the box (TP choice), risk fixed / % + lot step + max
+  leverage, loss recovery Rule C (base + carried / split, carried = closed-equity high - now) + hard cap (clamp / start again),
+  account floor 'only cap the risk' (most 3,000 / lock 50 / 10%), pause N losses / D days (Mon-Fri IST), daily loss limit, force
+  close IST + Friday NY close, close and reverse, TheConnector JSON (tag smcof-xxx, never closeall); all OFF by default; 30 new inputs
+  (STRATEGY 1-5 first, 216 in all); alertconditions removed. Checks ONLY: parser PARSED OK, declared before use, inline 0. Built by
+  scratchpad sofs/build.py (inputs.pine + orders.pine) - gone in a new session. Not run on data, not compiled by TradingView.
+- **NEW (19 Dec 2026): `SMC_OrderFlow_by_EnthraX_v1.0.txt`** = 'SMC OrderFlow by EnthraX v1.0' indicator: the SMC file's
   structure engine + Fractal FVG / OB points + order flow signals (CONT / PB / HTF PB). See Versions.
 - **NEW SEPARATE STRATEGY (Dec 2026): `SMC_OB_FVG_Strategy_v1.0.txt`** = 'SMC Order Block + FVG Strategy' (TradingView only, no EA,
   no notes) built on the indicator `SMC_Market_Structure_EMA_v3.3.txt` - the user said 'forget the previous one' (v15.2 not used).
