@@ -1171,6 +1171,9 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
    valid CHOCH); Q56 user: price cannot reach the stop before the entry (limit on the way) - asked about gaps / target
    first; Q57 stop = the leg's swing + buffer (as v1.0). Q56 more: a candle OPENING beyond the stop = cancel (no trade);
    price reaching the target before the fill = cancel. Q58 entries A-G = own checkboxes, defaults B + D ON.
+   TARGET: Q59 default Higher leg (chart leg's extreme / BOS* level); Q60 Whichever comes first, 3R; Q61 minimum R 0 =
+   off (small reward does not matter); Q62 ADD break-even / partial close / trailing stop settings (all OFF; details
+   asked Q63-65).
 000000000. **SMC Fractal Strategy v1.0 (20 Dec 2026)**: the user adds it as a NEW strategy and reports TradingView errors /
    warnings (parser only here). Then: internal / inner structure rules 'in chunks' (the user explains them); offered to fix
    the OrderFlow strategy's pause + force close. Test bench: tools/sfs_test (README).
