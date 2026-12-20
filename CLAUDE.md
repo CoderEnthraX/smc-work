@@ -1121,6 +1121,20 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
+0000000000. **SMC Fractal Strategy v2 - REDESIGN being agreed (20 Dec 2026; v1.0 file NOT to be changed)**. User: v1.0 misread
+   the retracement (fixed H 1D / M 4h left only 1W-POI trades on 4h, 0 on 5m-1h; 1D chart errors by design). Agreed so far:
+   everything is relative to the CHART tf, ladder 1m 5m 15m 1h 4h 1D 1W 1M (no 30m / 3m). Valid BOS / CHOCH = sweep check on
+   ONE ABOVE the chart. Retracement started = a CHOCH against the trend on ONE BELOW the chart (1m chart: the 3-candle
+   pullback confirming the leg's swing; pullback rule 3 ON). POIs of the chart tf and higher at 50%+ of the chart leg.
+   Reaction CHOCH by POI tf: 5m->1m, 15m->1m, 1h->5m, 4h->15m, 1D->1h, 1W->4h, 1M->1D (may be BELOW the chart -> needs
+   lower-tf data, request.security_lower_tf ~100k intrabars limit - told the user). Overlap: the newest / smallest tapped
+   POI inside the bigger ones decides the CHOCH tf (1D+4h+1h tapped -> 5m); a POI closed through (own tf) dies -> fall back
+   to the bigger live POI's CHOCH (also after a trade from the smaller one); any CHOCH at or above the waited tf counts;
+   sweep of a POI = wick only, close beyond = dead, no candle limit. Optional (OFF): 'liquidity near the POI' (A) and
+   'sweep of the POI' (B) - A's details (Q1-5: which swings, how near, wick, equal highs, how many) WAIT for the user's
+   chart screenshots. One trade per POI; checkbox OFF 'several trades same side at once' (ON: at most one per POI tf, never
+   the opposite side while one side is open). Entry / stop / target rules as v1.0 unless the user changes them. NO build
+   before the screenshots + the full list + WRITTEN permission.
 000000000. **SMC Fractal Strategy v1.0 (20 Dec 2026)**: the user adds it as a NEW strategy and reports TradingView errors /
    warnings (parser only here). Then: internal / inner structure rules 'in chunks' (the user explains them); offered to fix
    the OrderFlow strategy's pause + force close. Test bench: tools/sfs_test (README).
