@@ -1135,6 +1135,16 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
    chart screenshots. One trade per POI; checkbox OFF 'several trades same side at once' (ON: at most one per POI tf, never
    the opposite side while one side is open). Entry / stop / target rules as v1.0 unless the user changes them. NO build
    before the screenshots + the full list + WRITTEN permission.
+   Added (daily XAUUSD screenshots, 20 Dec): an FVG and its OB (candle 1 of the FVG, sits on top of it in a sell) = ONE zone;
+   reaction can come at the FVG or (if none there) at the OB; touching the OB ends the FVG part (a CHOCH whose leg swing
+   already reached the OB = the OB's reaction); the zone dies on a close beyond the OB's far edge; one trade from the FVG
+   then one more from the OB is allowed (one after the other). Stop for a direct last-POI entry: a swing just beyond the
+   POI + buffer, else (none / far) the POI edge + buffer ('just beyond' distance still open; Q23 rest waits for trade
+   examples). LIQUIDITY (checkbox A): chart-tf only; any swing high OR any bullish candle (its HIGH) in the left leg (no
+   sweep needed) = trapped buyers (mirror for buys); the nearest one below the POI, anywhere in the leg (also below 50%);
+   taken = a wick above it (a close above also fine), the tap candle itself may take it; price reaching the POI takes all
+   below it -> in effect the filter = 'the POI has liquidity in front of it' (asked the user to confirm). In-between / just
+   before the POI / equal highs: still to be shown.
 000000000. **SMC Fractal Strategy v1.0 (20 Dec 2026)**: the user adds it as a NEW strategy and reports TradingView errors /
    warnings (parser only here). Then: internal / inner structure rules 'in chunks' (the user explains them); offered to fix
    the OrderFlow strategy's pause + force close. Test bench: tools/sfs_test (README).
