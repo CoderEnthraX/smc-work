@@ -1169,7 +1169,8 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
    REACTION / ENTRY (v1.0 menu A-G offered): Q53 the user picks the entries himself (checkboxes; defaults asked);
    Q54 the reaction swing must be made AFTER the POI tap; Q55 reaction CHOCH STRONG = checkbox, ON by default (OFF = any
    valid CHOCH); Q56 user: price cannot reach the stop before the entry (limit on the way) - asked about gaps / target
-   first; Q57 stop = the leg's swing + buffer (as v1.0).
+   first; Q57 stop = the leg's swing + buffer (as v1.0). Q56 more: a candle OPENING beyond the stop = cancel (no trade);
+   price reaching the target before the fill = cancel. Q58 entries A-G = own checkboxes, defaults B + D ON.
 000000000. **SMC Fractal Strategy v1.0 (20 Dec 2026)**: the user adds it as a NEW strategy and reports TradingView errors /
    warnings (parser only here). Then: internal / inner structure rules 'in chunks' (the user explains them); offered to fix
    the OrderFlow strategy's pause + force close. Test bench: tools/sfs_test (README).
