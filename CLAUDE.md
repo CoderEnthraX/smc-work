@@ -7,6 +7,23 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
+- **CHECKPOINT (20 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v1.0.txt`** = NEW strategy on the SMC Structure + Fractal FVG
+  + OB indicator (fix 4), MAIN structure only (internal / inner later 'in chunks'); user gave written permission ('agree with
+  all of your suggestions ... remove the loss recovery settings ... build the strategy'). Rules: every timeframe 1m..1M built
+  from the chart's own candles; HTF sweep check (CHOCH / BOS boxes ON: a break counts only if the next timeframe's candle
+  holding it also closes beyond X; pairs 1m-5m-15m-1h-4h-1D-1W-1M); retracement setup R (M CHOCH against H) + with-trend W
+  (H event, needs the retracement CHOCH first); live leg 50% POIs (OB / FVG / IFVG / MB with FVG) arm the aligned CHOCH
+  (1M-1D, 1W-4h, 1D-1h, 4h-15m, 1h-5m, 15m-1m, 5m-1m), strong boxes; entries A-G (B + D ON), stop = leg swing + buffer,
+  target leg Higher / R / whichever, one trade per setup, nearest order only, close and reverse; money of the OrderFlow
+  strategy WITHOUT loss recovery; TheConnector JSON tag smcfs, never closeall; defaults H 1D / M 4h. 55 inputs.
+  Test bench saved in `tools/sfs_test/` (README). Results: engines = SMC file 0 diff (1m..1D); sweep check = separate model
+  0 diff; strategy = separate rules (indep.py) 0 diff on 15 settings (before the tick rounding); fixes found by testing:
+  close_entries_rule ANY, force close robust to a missing candle, exact sweep wait (f_probe), prices rounded to the tick,
+  pause off-by-one. After the fixes: parser PARSED OK, declared before use, 0 inline warnings, 0 shadowing, ASCII, no CE10235,
+  token models <= ~75,300, main body 5,259; reverse run 0 diff; force close 0 missed (1m gap minute, 15m 02:10).
+  STILL TO DO: final suite_ind / suite_swp after the rounding, planted.py (24), live.py, then deliver + explain (at the
+  defaults only 5 trades on 15m 2021-26, none after mid-2023 - suggest H 4h / M 1h or H 1h / M 15m; NOT a profit test).
+  The OrderFlow strategy has the same pause off-by-one + force-close weakness - offer to fix.
 - **NEWEST (19 Dec 2026): `SMC_OrderFlow_Strategy_by_EnthraX_v1.0.txt`** = the indicator below as a STRATEGY (user: 'fast, don't
   check too much'): same signals; market entry at the next open, stop / TP from the box (TP choice), risk fixed / % + lot step + max
   leverage, loss recovery Rule C (base + carried / split, carried = closed-equity high - now) + hard cap (clamp / start again),
