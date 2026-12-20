@@ -1162,7 +1162,10 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
    before' = a setting, % of the leg, default 10%; Q48 no retracement CHOCH needed. A trade from the 50% LINE (no POI)
    ALWAYS needs a liquidity sweep first (changes Q43; POIs keep the optional checkbox A). Q49 that liquidity may be
    ANYWHERE in the left leg (not only the 10% zone); Q50 same types as for POIs (swing high / trapped bullish candle
-   high, chart tf, wick enough). Asked Q51: the 10% = how near price must come when it does NOT touch the line?
+   high, chart tf, wick enough). Q51 yes: when the line is NOT touched, price must still come within the 10% of it.
+   Q52 LIQUIDITY TYPES (line + checkbox A) = (1) the SMC file's IDM rule mirrored: a minor swing (high[1] > high[2] and
+   > high, f_pq msHiP / msHiB in the SMC file) in the left leg, the NEAREST one before the POI / line; taken = a wick
+   beyond; + (2) the trapped bullish candle: its high, valid once a later wick / close goes below its low (mirror buys).
 000000000. **SMC Fractal Strategy v1.0 (20 Dec 2026)**: the user adds it as a NEW strategy and reports TradingView errors /
    warnings (parser only here). Then: internal / inner structure rules 'in chunks' (the user explains them); offered to fix
    the OrderFlow strategy's pause + force close. Test bench: tools/sfs_test (README).
