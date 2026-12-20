@@ -7,7 +7,7 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **CHECKPOINT (20 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v1.0.txt`** = NEW strategy on the SMC Structure + Fractal FVG
+- **NEWEST - DELIVERED (20 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v1.0.txt`** (title 'SMC Fractal Strategy by EnthraX v1.0', short 'SMC FS') = NEW strategy on the SMC Structure + Fractal FVG
   + OB indicator (fix 4), MAIN structure only (internal / inner later 'in chunks'); user gave written permission ('agree with
   all of your suggestions ... remove the loss recovery settings ... build the strategy'). Rules: every timeframe 1m..1M built
   from the chart's own candles; HTF sweep check (CHOCH / BOS boxes ON: a break counts only if the next timeframe's candle
@@ -15,7 +15,8 @@
   (H event, needs the retracement CHOCH first); live leg 50% POIs (OB / FVG / IFVG / MB with FVG) arm the aligned CHOCH
   (1M-1D, 1W-4h, 1D-1h, 4h-15m, 1h-5m, 15m-1m, 5m-1m), strong boxes; entries A-G (B + D ON), stop = leg swing + buffer,
   target leg Higher / R / whichever, one trade per setup, nearest order only, close and reverse; money of the OrderFlow
-  strategy WITHOUT loss recovery; TheConnector JSON tag smcfs, never closeall; defaults H 1D / M 4h. 55 inputs.
+  strategy WITHOUT loss recovery; TheConnector JSON tag smcfs, never closeall; defaults H 1D / M 4h. 66 inputs (9 groups 'STRATEGY 1..9'); charts 1m / 5m /
+  15m / 1h / 4h / 1D only (runtime.error otherwise; M below H, M not below the chart).
   Test bench saved in `tools/sfs_test/` (README). Results: engines = SMC file 0 diff (1m..1D); sweep check = separate model
   0 diff; strategy = separate rules (indep.py) 0 diff on 15 settings (before the tick rounding); fixes found by testing:
   close_entries_rule ANY, force close robust to a missing candle, exact sweep wait (f_probe), prices rounded to the tick,
@@ -27,9 +28,11 @@
   planted2.py re-tries 4 of them on longer windows - read tools/sfs_test/sfs/planted2.log / live2.log).
   planted2: the 4 re-tried on 1m 360k / 15m / 1h / 4h windows still 0 effect (those cases never occur in the data -
   checked by reading only); live2: 15m + 5m drawing every bar, max 9 lines / 293 labels / 3 boxes, 0 auto-deleted.
-  TESTING DONE. STILL TO DO: deliver + explain (at the
-  defaults only 5 trades on 15m 2021-26, none after mid-2023 - suggest H 4h / M 1h or H 1h / M 15m; NOT a profit test).
-  The OrderFlow strategy has the same pause off-by-one + force-close weakness - offer to fix.
+  DELIVERED 20 Dec 2026 with the explanation: defaults very selective (15m 2021-26: 5 trades, none after May 2023; 1h 2;
+  H 4h / M 1h strong OFF 15m: 37; H 1h / M 15m all entries 1m 5 months: 25) - suggested H 4h / M 1h or H 1h / M 15m;
+  history depth (H 1D on a 1m chart needs Deep Backtesting); NOT a profit test; not compiled by TradingView here.
+  The OrderFlow strategy has the same 2 weak points (pause one day short: day-start decrement before the check; force
+  close skipped when the 02:00 candle is missing) - offered to fix, waiting for the user.
 - **NEWEST (19 Dec 2026): `SMC_OrderFlow_Strategy_by_EnthraX_v1.0.txt`** = the indicator below as a STRATEGY (user: 'fast, don't
   check too much'): same signals; market entry at the next open, stop / TP from the box (TP choice), risk fixed / % + lot step + max
   leverage, loss recovery Rule C (base + carried / split, carried = closed-equity high - now) + hard cap (clamp / start again),
@@ -1118,6 +1121,9 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
+000000000. **SMC Fractal Strategy v1.0 (20 Dec 2026)**: the user adds it as a NEW strategy and reports TradingView errors /
+   warnings (parser only here). Then: internal / inner structure rules 'in chunks' (the user explains them); offered to fix
+   the OrderFlow strategy's pause + force close. Test bench: tools/sfs_test (README).
 00000000. **SMC OrderFlow SETTINGS STUDY (19 Dec 2026, user: best settings per chart 1m..1M + combined, as many tests as
    needed)** - FINISHED: SMC_OrderFlow_Settings_Study.xlsx (1m..1D, FINAL ANSWER sheet = tools/sof_opt/results/final.txt:
    1m / 5m / 15m no edge; 1h SIMPLE min 14 / trigger 5 / 2R / buffer 3 = +0.16 / +0.26R, after swap +0.10 / +0.19, 147 trades;
