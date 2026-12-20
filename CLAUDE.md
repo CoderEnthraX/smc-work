@@ -1154,7 +1154,11 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
    A 4h CHOCH back WITH the trend AT a POI = a reaction (4h >= the POI's CHOCH tf, so it counts).
    Q41 = b: a 4h CHOCH back with the trend BEFORE price reached the 50% line (no POI touched) ENDS the retracement -> a
    new 4h CHOCH up is needed before POIs are looked at again. 50% LINE = a POI too: price touches the 50% line (even with
-   no POI there) + a CHOCH of the aligned tf -> trade (details asked: Q42-45).
+   no POI there) + a CHOCH of the aligned tf -> trade. Q42 aligned tf of the line = a POI of the LEG's tf (daily leg ->
+   1h, any CHOCH at or above); Q43 touching the line is enough (sweep = checkbox A); Q44 stop = the retracement's extreme
+   + buffer; Q45 a POI further on still gives its own trade (line = one trade, each POI one). The retracement CHOCH (one
+   tf below) matters ONLY before the 50% line: price at the line / a 50%+ POI WITHOUT it -> still look for the aligned
+   CHOCH there. Being asked (Q46-48): liquidity taken JUST BEFORE the line (line not touched) + aligned CHOCH = entry?
 000000000. **SMC Fractal Strategy v1.0 (20 Dec 2026)**: the user adds it as a NEW strategy and reports TradingView errors /
    warnings (parser only here). Then: internal / inner structure rules 'in chunks' (the user explains them); offered to fix
    the OrderFlow strategy's pause + force close. Test bench: tools/sfs_test (README).
