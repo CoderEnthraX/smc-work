@@ -21,7 +21,11 @@
   close_entries_rule ANY, force close robust to a missing candle, exact sweep wait (f_probe), prices rounded to the tick,
   pause off-by-one. After the fixes: parser PARSED OK, declared before use, 0 inline warnings, 0 shadowing, ASCII, no CE10235,
   token models <= ~75,300, main body 5,259; reverse run 0 diff; force close 0 missed (1m gap minute, 15m 02:10).
-  STILL TO DO: final suite_ind / suite_swp after the rounding, planted.py (24), live.py, then deliver + explain (at the
+  AFTER THE ROUNDING (final file): suite_ind2 18/18 settings 0 diff (incl. 3 force-close runs), suite_swp2 12/12 0 diff,
+  planted 19/24 caught (misses = equality-only: tap and CHOCH on the same candle close, close exactly at the stop, a trade
+  at exactly 0, late T+1 resolve (needs a missing candle while a check waits), probe_both (needs inverted levels);
+  planted2.py re-tries 4 of them on longer windows - read tools/sfs_test/sfs/planted2.log / live2.log).
+  STILL TO DO: read planted2 / live2, then deliver + explain (at the
   defaults only 5 trades on 15m 2021-26, none after mid-2023 - suggest H 4h / M 1h or H 1h / M 15m; NOT a profit test).
   The OrderFlow strategy has the same pause off-by-one + force-close weakness - offer to fix.
 - **NEWEST (19 Dec 2026): `SMC_OrderFlow_Strategy_by_EnthraX_v1.0.txt`** = the indicator below as a STRATEGY (user: 'fast, don't

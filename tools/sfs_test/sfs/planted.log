@@ -1,0 +1,170 @@
+DIFF bar 11864 (1705067040)
+   R field 7
+     PINE (True, 2, 1, 1705061700000, (2013.32, 2055.91, 2034.615, 2055.91, False, (None, None, None, None, None, None, None, None)), (2036.03, 2030.28, None, None, None, None, None, None), (2017.08, 2017.08, 2013.85, 3, 1705006800000, 1))
+     IND  (True, 2, 1, 1705061700000, (2013.32, 2055.91, 2034.615, 2055.91, False, (None, None, None, None, None, None, None, None)), (2036.03, 2030.28, None, None, None, None, None, None), (2015.56, 2015.56, 2014.03, 2, 1705000500000, 1))
+{"name": "ob_colour", "caught": true, "bad": 4}
+DIFF bar 46384 (1708102740)
+   R field 7
+     PINE (True, 2, 1, 1708100100000, (1995.1, 2010.97, 2003.035, 2010.97, False, (None, None, None, None, None, None, None, None)), (2004.27, 2003.36, None, None, None, None, None, None), (1995.46, 1995.46, 1995.04, 2, 1707991200000, 0))
+     IND  (True, 2, 1, 1708100100000, (1995.1, 2010.97, 2003.035, 2010.97, False, (None, None, None, None, None, None, None, None)), (2004.27, 2003.36, None, None, None, None, None, None), (1995.1, 1995.1, 1994.18, 2, 1707985800000, 0))
+   calls PINE [('E', 'RA-11', 1, 36.0, 1995.46, '{"action":"buy","symbol":"XAUUSD","volume":0.36,"sl_price":1994.10,"tp_price":2010.97,"tag":"smcfs-01z"}'), ('X', 'RA-11x', 'RA-11', 1994.1, 2010.97, '{"action":"closelong","symbol":"XAUUSD","tag":"smcfs-01z"}'), ('E', 'RG0-11', 1, 11.0, 1998.32, '{"action":"buy","symbol":"XAUUSD","volume":0.11,"sl_price":1994.10,"tp_price":2010.97,"tag":"smcfs-020"}'), ('X', 'RG0-11x', 'RG0-11', 1994.1, 2010.97, '{"action":"closelong","symbol":"XAUUSD","tag":"smcfs-020"}')]
+         IND  [('E', 'RA-11', 1, 50.0, 1995.1, '{"action":"buy","symbol":"XAUUSD","volume":0.5,"sl_price":1994.10,"tp_price":2010.97,"tag":"smcfs-01z"}'), ('X', 'RA-11x', 'RA-11', 1994.1, 2010.97, '{"action":"closelong","symbol":"XAUUSD","tag":"smcfs-01z"}'), ('E', 'RG0-11', 1, 11.0, 1998.32, '{"action":"buy","symbol":"XAUUSD","volume":0.11,"sl_price":1994.10,"tp_price":2010.97,"tag":"smcfs-020"}'), ('X', 'RG0-11x', 'RG0-11', 1994.1, 2010.97, '{"action":"closelong","symbol":"XAUUSD","tag":"smcfs-020"}')]
+{"name": "scan_edge", "caught": true, "bad": 4}
+DIFF bar 43684 (1707933540)
+   calls PINE []
+         IND  [('E', 'RA-9', 1, 9.0, 1988.53, '{"action":"buy","symbol":"XAUUSD","volume":0.09,"sl_price":1983.26,"tp_price":1995.27,"tag":"smcfs-001"}'), ('X', 'RA-9x', 'RA-9', 1983.26, 1995.27, '{"action":"closelong","symbol":"XAUUSD","tag":"smcfs-001"}'), ('E', 'RG0-9', 1, 16.0, 1986.26, '{"action":"buy","symbol":"XAUUSD","volume":0.16,"sl_price":1983.26,"tp_price":1995.27,"tag":"smcfs-002"}'), ('X', 'RG0-9x', 'RG0-9', 1983.26, 1995.27, '{"action":"closelong","symbol":"XAUUSD","tag":"smcfs-002"}')]
+{"name": "target_leg", "caught": true, "bad": 4}
+{"name": "tap_time", "caught": false, "bad": 0}
+{"name": "spent_close", "caught": false, "bad": 0}
+DIFF bar 49056 (1708453800)
+   calls PINE [('E', 'RA-12', 1, 25.0, 2014.29, '{"action":"buy","symbol":"XAUUSD","volume":0.25,"sl_price":2012.29,"tp_price":2030.90,"tag":"smcfs-03e"}'), ('X', 'RA-12x', 'RA-12', 2012.29, 2030.9, '{"action":"closelong","symbol":"XAUUSD","tag":"smcfs-03e"}'), ('E', 'RG0-12', 1, 10.0, 2016.94, '{"action":"buy","symbol":"XAUUSD","volume":0.1,"sl_price":2012.29,"tp_price":2030.90,"tag":"smcfs-03f"}'), ('X', 'RG0-12x', 'RG0-12', 2012.29, 2030.9, '{"action":"closelong","symbol":"XAUUSD","tag":"smcfs-03f"}')]
+         IND  []
+{"name": "pause_days", "caught": true, "bad": 4}
+DIFF bar 49838 (1708504320)
+   R field 7
+     PINE (True, 2, 1, 1708494300000, (2022.9, 2032.22, 2027.56, 2032.22, True, (None, 1708504200000, None, None, None, None, None, None)), (2027.55, 2027.76, None, None, None, None, None, None), (2022.97, 2022.97, 2020.8, 3, 1708426800000, 1))
+     IND  (True, 2, 1, 1708494300000, (2022.9, 2032.22, 2027.56, 2032.22, True, (1708504380000, 1708504200000, None, None, None, None, None, None)), (2027.55, 2027.76, None, None, None, None, None, None), (2022.97, 2022.97, 2020.8, 3, 1708426800000, 1))
+{"name": "tap_low", "caught": true, "bad": 4}
+DIFF bar 57350 (1709145840)
+   W field 8
+     PINE (True, 1, -1, 1709114400000, (2039.47, 2024.5, 2031.985, 2024.5, True, (1709125920000, None, None, None, None, None, None, None)), (2032.37, None, None, None, None, None, None, None), (2039.37, 2039.78, 2039.37, 2, 1708716600000, 2))
+     IND  (True, 1, -1, 1709114400000, (2039.47, 2024.5, 2031.985, 2024.5, True, (1709125920000, None, None, None, None, None, None, None)), (2033.38, None, None, None, None, None, None, None), (2039.37, 2039.78, 2039.37, 2, 1708716600000, 2))
+{"name": "mb_fvg", "caught": true, "bad": 4}
+DIFF bar 11819 (1705064340)
+   R field 7
+     PINE (True, 2, 1, 1705061700000, (2013.32, 2053.7, 2033.51, 2053.7, False, (None, None, None, None, None, None, None, None)), (2034, 2033.03, None, None, None, None, None, None), (2015.56, 2015.56, 2014.03, 2, 1705000500000, 1))
+     IND  (True, 2, 1, 1705061700000, (2013.32, 2053.7, 2033.51, 2053.7, False, (None, None, None, None, None, None, None, None)), (2034, 2030.28, None, None, None, None, None, None), (2015.56, 2015.56, 2014.03, 2, 1705000500000, 1))
+{"name": "mb_rule", "caught": true, "bad": 4}
+DIFF bar 43684 (1707933540)
+   calls PINE [('E', 'RA-9', 1, 9.0, 1988.53, '{"action":"buy","symbol":"XAUUSD","volume":0.09,"sl_price":1983.26,"tp_price":1995.27,"tag":"smcfs-001"}'), ('X', 'RA-9x', 'RA-9', 1983.26, 1995.27, '{"action":"closelong","symbol":"XAUUSD","tag":"smcfs-001"}'), ('E', 'RG0-9', 1, 17.0, 1986.26, '{"action":"buy","symbol":"XAUUSD","volume":0.17,"sl_price":1983.26,"tp_price":1995.27,"tag":"smcfs-002"}'), ('X', 'RG0-9x', 'RG0-9', 1983.26, 1995.27, '{"action":"closelong","symbol":"XAUUSD","tag":"smcfs-002"}')]
+         IND  [('E', 'RA-9', 1, 9.0, 1988.53, '{"action":"buy","symbol":"XAUUSD","volume":0.09,"sl_price":1983.26,"tp_price":1995.27,"tag":"smcfs-001"}'), ('X', 'RA-9x', 'RA-9', 1983.26, 1995.27, '{"action":"closelong","symbol":"XAUUSD","tag":"smcfs-001"}'), ('E', 'RG0-9', 1, 16.0, 1986.26, '{"action":"buy","symbol":"XAUUSD","volume":0.16,"sl_price":1983.26,"tp_price":1995.27,"tag":"smcfs-002"}'), ('X', 'RG0-9x', 'RG0-9', 1983.26, 1995.27, '{"action":"closelong","symbol":"XAUUSD","tag":"smcfs-002"}')]
+{"name": "size_round", "caught": true, "bad": 4}
+DIFF bar 43835 (1707942600)
+   calls PINE []
+         IND  [('E', 'RA-9', 1, 9.0, 1988.53, '{"action":"buy","symbol":"XAUUSD","volume":0.09,"sl_price":1983.26,"tp_price":1996.12,"tag":"smcfs-007"}'), ('X', 'RA-9x', 'RA-9', 1983.26, 1996.12, '{"action":"closelong","symbol":"XAUUSD","tag":"smcfs-007"}'), ('E', 'RG0-9', 1, 15.0, 1986.48, '{"action":"buy","symbol":"XAUUSD","volume":0.15,"sl_price":1983.26,"tp_price":1996.12,"tag":"smcfs-008"}'), ('X', 'RG0-9x', 'RG0-9', 1983.26, 1996.12, '{"action":"closelong","symbol":"XAUUSD","tag":"smcfs-008"}')]
+{"name": "fc_ge", "caught": true, "bad": 4}
+DIFF bar 46309 (1708098240)
+   calls PINE [('E', 'WA-8', -1, 12.0, 2062.29, '{"action":"sell","symbol":"XAUUSD","volume":0.12,"sl_price":2066.43,"tp_price":1984.26,"tag":"smcfs-01v"}'), ('X', 'WA-8x', 'WA-8', 2066.43, 1984.26, '{"action":"closeshort","symbol":"XAUUSD","tag":"smcfs-01v"}'), ('E', 'WG0-8', -1, 2.0, 2045.89, '{"action":"sell","symbol":"XAUUSD","volume":0.02,"sl_price":2066.43,"tp_price":1984.26,"tag":"smcfs-01w"}'), ('X', 'WG0-8x', 'WG0-8', 2066.43, 1984.26, '{"action":"closeshort","symbol":"XAUUSD","tag":"smcfs-01w"}')]
+         IND  [('C', 'WG0-8'), ('C', 'WG0-8x'), ('C', 'WA-8'), ('C', 'WA-8x')]
+{"name": "pend_m", "caught": true, "bad": 4}
+DIFF bar 1319 (1704232740)
+   W field 7
+     PINE (True, 3, -1, 1704222000000, (2078.91, 2057.94, 2070.522, 2057.94, False, (None, None, None, None, None, None, None, None)), (None, None, None, None, None, None, None, None), None)
+     IND  (True, 3, -1, 1704222000000, (2078.91, 2057.94, 2066.328, 2057.94, False, (None, None, None, None, None, None, None, None)), (None, None, None, None, None, None, None, None), None)
+{"name": "line_pct", "caught": true, "bad": 4}
+DIFF bar 55035 (1709003340)
+   calls PINE [('C', 'RG0-15'), ('C', 'RG0-15x'), ('C', 'RA-15'), ('C', 'RA-15x'), ('E', 'WA-8', -1, 12.0, 2062.29, '{"action":"sell","symbol":"XAUUSD","volume":0.12,"sl_price":2066.43,"tp_price":1984.26,"tag":"smcfs-08l"}'), ('X', 'WA-8x', 'WA-8', 2066.43, 1984.26, '{"action":"closeshort","symbol":"XAUUSD","tag":"smcfs-08l"}'), ('E', 'WE-8', -1, 24.0, 2033.51, '{"action":"sell","symbol":"XAUUSD","volume":0.24,"sl_price":2035.59,"tp_price":1984.26,"tag":"smcfs-08m"}'), ('X', 'WE-8x', 'WE-8', 2035.59, 1984.26, '{"action":"closeshort","symbol":"XAUUSD","tag":"smcfs-08m"}'), ('E', 'WF-8', -1, 45.0, 2034.49, '{"action":"sell","symbol":"XAUUSD","volume":0.45,"sl_price":2035.59,"tp_price":1984.26,"tag":"smcfs-08n"}'), ('X', 'WF-8x', 'WF-8', 2035.59, 1984.26, '{"action":"closeshort","symbol":"XAUUSD","tag":"smcfs-08n"}'), ('E', 'WG0-8', -1, 2.0, 2045.89, '{"action":"sell","symbol":"XAUUSD","volume":0.02,"sl_price":2066.43,"tp_price":1984.26,"tag":"smcfs-08o"}'), ('X', 'WG0-8x', 'WG0-8', 2066.43, 1984.26, '{"action":"closeshort","symbol":"XAUUSD","tag":"smcfs-08o"}'), ('E', 'WG2-8', -1, 3.0, 2022.76, '{"action":"sell","symbol":"XAUUSD","volume":0.03,"sl_price":2035.59,"tp_price":1984.26,"tag":"smcfs-08p"}'), ('X', 'WG2-8x', 'WG2-8', 2035.59, 1984.26, '{"action":"closeshort","symbol":"XAUUSD","tag":"smcfs-08p"}')]
+         IND  [('C', 'RG0-15'), ('C', 'RG0-15x'), ('C', 'RA-15'), ('C', 'RA-15x'), ('E', 'WA-8', -1, 12.0, 2062.29, '{"action":"sell","symbol":"XAUUSD","volume":0.12,"sl_price":2066.43,"tp_price":1984.26,"tag":"smcfs-08l"}'), ('X', 'WA-8x', 'WA-8', 2066.43, 1984.26, '{"action":"closeshort","symbol":"XAUUSD","tag":"smcfs-08l"}'), ('E', 'WD-8', -1, 15.0, None, '{"action":"sell","symbol":"XAUUSD","volume":0.15,"sl_price":2035.59,"tp_price":1984.26,"tag":"smcfs-08m"}'), ('X', 'WD-8x', 'WD-8', 2035.59, 1984.26, '{"action":"closeshort","symbol":"XAUUSD","tag":"smcfs-08m"}'), ('E', 'WE-8', -1, 24.0, 2033.51, '{"action":"sell","symbol":"XAUUSD","volume":0.24,"sl_price":2035.59,"tp_price":1984.26,"tag":"smcfs-08n"}'), ('X', 'WE-8x', 'WE-8', 2035.59, 1984.26, '{"action":"closeshort","symbol":"XAUUSD","tag":"smcfs-08n"}'), ('E', 'WF-8', -1, 45.0, 2034.49, '{"action":"sell","symbol":"XAUUSD","volume":0.45,"sl_price":2035.59,"tp_price":1984.26,"tag":"smcfs-08o"}'), ('X', 'WF-8x', 'WF-8', 2035.59, 1984.26, '{"action":"closeshort","symbol":"XAUUSD","tag":"smcfs-08o"}'), ('E', 'WG0-8', -1, 2.0, 2045.89, '{"action":"sell","symbol":"XAUUSD","volume":0.02,"sl_price":2066.43,"tp_price":1984.26,"tag":"smcfs-08p"}'), ('X', 'WG0-8x', 'WG0-8', 2066.43, 1984.26, '{"action":"closeshort","symbol":"XAUUSD","tag":"smcfs-08p"}'), ('E', 'WG2-8', -1, 3.0, 2022.76, '{"action":"sell","symbol":"XAUUSD","volume":0.03,"sl_price":2035.59,"tp_price":1984.26,"tag":"smcfs-08q"}'), ('X', 'WG2-8x', 'WG2-8', 2035.59, 1984.26, '{"action":"closeshort","symbol":"XAUUSD","tag":"smcfs-08q"}')]
+{"name": "dnow", "caught": true, "bad": 4}
+DIFF bar 47516 (1708347600)
+   calls PINE [('Q', 'WG1-8', 'Reverse', '{"action":"closeshort","symbol":"XAUUSD","tag":"smcfs-027"}')]
+         IND  [('Q', 'WG1-8', 'Reverse', '{"action":"closeshort","symbol":"XAUUSD","tag":"smcfs-027"}'), ('E', 'RA-11', 1, 50.0, 1995.1, '{"action":"buy","symbol":"XAUUSD","volume":0.5,"sl_price":1994.10,"tp_price":2022.98,"tag":"smcfs-028"}'), ('X', 'RA-11x', 'RA-11', 1994.1, 2022.98, '{"action":"closelong","symbol":"XAUUSD","tag":"smcfs-028"}')]
+{"name": "rev", "caught": true, "bad": 4}
+{"name": "run_zero", "caught": false, "bad": 0}
+DIFF bar 11819 (1705064340)
+   R field 7
+     PINE (True, 2, 1, 1705061700000, (2013.32, 2053.7, 2033.51, 2053.7, False, (None, None, None, None, None, None, None, None)), (2015.56, 2017.08, None, None, None, None, None, None), (2015.56, 2015.56, 2014.03, 2, 1705000500000, 1))
+     IND  (True, 2, 1, 1705061700000, (2013.32, 2053.7, 2033.51, 2053.7, False, (None, None, None, None, None, None, None, None)), (2034, 2030.28, None, None, None, None, None, None), (2015.56, 2015.56, 2014.03, 2, 1705000500000, 1))
+   W field 7
+     PINE (True, 3, -1, 1704992400000, (2046.7, 2013.32, 2030.01, 2013.32, True, (None, None, None, None, None, None, None, None)), (None, None, 2043.17, None, None, None, None, None), (2043.17, 2047.85, 2043.17, 4, 1704463200000, 1))
+     IND  (True, 3, -1, 1704992400000, (2046.7, 2013.32, 2030.01, 2013.32, True, (None, None, None, None, None, None, None, None)), (None, None, 2030.01, None, None, None, None, None), (2043.17, 2047.85, 2043.17, 4, 1704463200000, 1))
+{"name": "na_edge", "caught": true, "bad": 4}
+DIFF bar 49525 (1708485540)
+   R field 8
+     PINE (True, 0, 1, 1708485360000, (2027.2, 2029.67, 2028.435, 2029.67, False, (None, None, None, None, None, None, None, None)), (None, None, None, None, None, None, None, None), (2027.22, 2027.22, 2026.92, 0, 1708482060000, 0))
+     IND  (True, 0, 1, 1708485360000, (2027.2, 2029.67, 2028.435, 2029.67, False, (None, None, None, None, None, None, None, None)), (None, None, None, None, None, None, None, None), (2027.22, 2027.22, 2027.15, 1, 1708482300000, 0))
+{"name": "lp_tie", "caught": true, "bad": 4}
+DIFF bar 11864 (1705067040)
+   R field 7
+     PINE (True, 2, 1, 1705061700000, (2013.32, 2055.91, 2034.615, 2055.91, False, (None, None, None, None, None, None, None, None)), (2036.03, 2035.74, None, None, None, None, None, None), (2015.56, 2015.56, 2014.03, 2, 1705000500000, 1))
+     IND  (True, 2, 1, 1705061700000, (2013.32, 2055.91, 2034.615, 2055.91, False, (None, None, None, None, None, None, None, None)), (2036.03, 2030.28, None, None, None, None, None, None), (2015.56, 2015.56, 2014.03, 2, 1705000500000, 1))
+{"name": "ob_ext", "caught": true, "bad": 4}
+DIFF bar 44584 (1707991140)
+   R field 7
+     PINE (True, 2, 1, 1707991200000, (1989.6, 1996.81, 1993.205, 1996.81, False, (None, None, None, None, None, None, None, None)), (1994.18, 1993.38, None, None, None, None, None, None), (1990.76, 1990.76, 1989.01, 3, 1707933599999, 0))
+     IND  (True, 2, 1, 1707991200000, (1989.6, 1996.81, 1993.205, 1996.81, False, (None, None, None, None, None, None, None, None)), (1994.18, 1993.38, None, None, None, None, None, None), (1990.76, 1990.76, 1989.01, 3, 1707933600000, 0))
+{"name": "fvg_t0", "caught": true, "bad": 4}
+DIFF bar 11819 (1705064340)
+   R field 7
+     PINE (True, 2, 1, 1705061700000, (2013.32, 2053.7, 2033.51, 2053.7, False, (None, None, None, None, None, None, None, None)), (2034, 2030.28, 2032.8, None, None, None, None, None), (2015.56, 2015.56, 2014.03, 2, 1705000500000, 1))
+     IND  (True, 2, 1, 1705061700000, (2013.32, 2053.7, 2033.51, 2053.7, False, (None, None, None, None, None, None, None, None)), (2034, 2030.28, None, None, None, None, None, None), (2015.56, 2015.56, 2014.03, 2, 1705000500000, 1))
+{"name": "arm_rule", "caught": true, "bad": 4}
+{"name": "resolve_late", "caught": false, "bad": 0}
+  tf 0 DIFF chart bar 24 (pend ref False new True)
+     field 0 
+       REF -1 
+       NEW 0
+     field 1 
+       REF (11, 2064.89, 2, 21, 'nan', 'nan', 'nan', 2064.26, 10, True, False) 
+       NEW (11, 2064.89, 0, 14, 'nan', 'nan', 'nan', 2064.26, 10, True, False)
+     field 2 
+       REF None 
+       NEW (2, 2063.33, 1, 4, 'nan', 'nan', 'nan', 'nan', 'nan', False, False)
+     field 3 
+       REF 2063.54 
+       NEW 2064.89
+     field 4 
+       REF 2062.96 
+       NEW 2063.33
+     events REF [(-1, 1, False, 1704154920000)] 
+            NEW []
+  tf 1 DIFF chart bar 59 (pend ref False new True)
+     field 0 
+       REF 1 
+       NEW 0
+     field 1 
+       REF None 
+       NEW (2, 2064.89, 0, 4, 'nan', 'nan', 'nan', 'nan', 'nan', False, False)
+     field 2 
+       REF (5, 2062.29, 3, 9, 'nan', 'nan', 'nan', 2064.89, 2, True, False) 
+       NEW (5, 2062.29, 1, 8, 'nan', 'nan', 'nan', 2064.89, 2, True, False)
+     field 3 
+       REF 2065.85 
+       NEW 2064.89
+     field 4 
+       REF 2064.47 
+       NEW 2062.29
+     events REF [(1, 1, False, 1704156600000)] 
+            NEW []
+  tf 2 DIFF chart bar 239 (pend ref False new True)
+     field 1 
+       REF (5, 2069.83, 0, 8, 2070.33, 15, 2063.95, 2062.29, 1, False, False) 
+       NEW (5, 2069.83, 0, 8, 2069.96, 13, 2063.95, 2062.29, 1, False, False)
+     field 3 
+       REF 2070.33 
+       NEW 2069.96
+  tf 3 DIFF chart bar 1079 (pend ref False new True)
+     field 2 
+       REF (0, 2062.29, 1, 5, 2055.9, 15, 2078.91, 'nan', 'nan', False, False) 
+       NEW (0, 2062.29, 1, 5, 2062.16, 14, 2078.91, 'nan', 'nan', False, False)
+     field 4 
+       REF 2055.9 
+       NEW 2062.16
+  tf 4 DIFF chart bar 1319 (pend ref False new True)
+     field 0 
+       REF -1 
+       NEW 0
+     field 1 
+       REF (2, 2078.91, 2, 5, 'nan', 'nan', 'nan', 'nan', 'nan', False, False) 
+       NEW (2, 2078.91, 0, 4, 'nan', 'nan', 'nan', 'nan', 'nan', False, False)
+     field 2 
+       REF None 
+       NEW (0, 2062.29, 1, 2, 2055.9, 4, 2078.91, 'nan', 'nan', False, False)
+     field 3 
+       REF 2064.9 
+       NEW 2078.91
+     field 4 
+       REF 2057.94 
+       NEW 2055.9
+     events REF [(-1, 1, False, 1704232800000)] 
+            NEW []
+  tf 5 DIFF chart bar 46685 (pend ref False new True)
+     field 2 
+       REF (11, 2001.84, 1, 21, 1984.26, 31, 2065.43, 2062.24, 8, True, False) 
+       NEW (11, 2001.84, 1, 21, 'nan', 'nan', 'nan', 2062.24, 8, True, False)
+     field 4 
+       REF 1984.26 
+       NEW 2001.84
+{"name": "pkey", "caught": true, "bad": 550595}
+{"name": "probe_both", "caught": false, "bad": 0}
+CAUGHT 19 of 24
