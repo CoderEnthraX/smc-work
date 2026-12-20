@@ -1,0 +1,88 @@
+texts checked 67 ok
+{"name": "zone_death_ne", "run": "A", "caught": true, "bad": 1, "first": 0, "trades_same": false}
+{"name": "ob_colour", "run": "A", "caught": true, "bad": 1, "first": 2, "trades_same": false}
+{"name": "zone_death_eq", "run": "A", "caught": true, "bad": 1, "first": 25, "trades_same": false}
+{"name": "zone_cap", "run": "CAP", "caught": true, "bad": 1, "first": 1, "trades_same": false}
+{"name": "fvg_gap_eq", "run": "A", "caught": true, "bad": 1, "first": 17, "trades_same": false}
+{"name": "zx_te", "run": "A", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "ztch_swap", "run": "A", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "obT_far", "run": "A", "caught": true, "bad": 1, "first": 160, "trades_same": false}
+{"name": "ne_noFvg", "run": "NOF", "caught": true, "bad": 1, "first": 194, "trades_same": false}
+{"name": "inleg_eq", "run": "A", "caught": true, "bad": 1, "first": 887, "trades_same": false}
+{"name": "liq_sw_eq", "run": "A", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "liq_tp_col", "run": "A", "caught": true, "bad": 1, "first": 55, "trades_same": false}
+{"name": "liq_pick", "run": "A", "caught": true, "bad": 1, "first": 55, "trades_same": false}
+{"name": "liq_tp_eq", "run": "A", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "liq_j0", "run": "A", "caught": true, "bad": 1, "first": 3422, "trades_same": false}
+{"name": "legv_line", "run": "CAP", "caught": true, "bad": 1, "first": 15, "trades_same": false}
+{"name": "runX_eq", "run": "A", "caught": true, "bad": 1, "first": 1218, "trades_same": false}
+{"name": "rx_reset", "run": "A", "caught": true, "bad": 1, "first": 139, "trades_same": false}
+{"name": "tX_rule", "run": "A", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "lqT_eq", "run": "A", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "near_sign", "run": "A", "caught": true, "bad": 1, "first": 507, "trades_same": false}
+{"name": "aln_ge", "run": "A", "caught": true, "bad": 1, "first": 607, "trades_same": false}
+{"name": "zone_newest", "run": "A", "caught": true, "bad": 1, "first": 979, "trades_same": false}
+{"name": "okB_ne", "run": "LQ", "caught": true, "bad": 1, "first": 607, "trades_same": false}
+{"name": "okA_part", "run": "LQ", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "retr_strong", "run": "A", "caught": true, "bad": 1, "first": 124, "trades_same": false}
+{"name": "fU_r0", "run": "A", "caught": true, "bad": 1, "first": 4595, "trades_same": false}
+{"name": "retr_end", "run": "A", "caught": true, "bad": 1, "first": 1349, "trades_same": false}
+{"name": "retr_needed", "run": "RT", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "bos_renew", "run": "A", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "r2_time", "run": "A", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "r2_edge", "run": "A", "caught": true, "bad": 1, "first": 2065, "trades_same": false}
+{"name": "comp_kB", "run": "M15", "caught": true, "bad": 1, "first": 6, "trades_same": false}
+{"name": "path_step", "run": "M15", "caught": true, "bad": 1, "first": 720, "trades_same": false}
+{"name": "rcChk_k2", "run": "A", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "group_order", "run": "A", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "low_key", "run": "A", "caught": true, "bad": 1, "first": 605, "trades_same": false}
+{"name": "fin_whichever", "run": "A", "caught": true, "bad": 1, "first": 127, "trades_same": false}
+{"name": "fin_fx", "run": "A", "caught": true, "bad": 1, "first": 55, "trades_same": false}
+{"name": "fin_minR", "run": "MINR", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "fin_close", "run": "A", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "line_stop", "run": "A", "caught": true, "bad": 1, "first": 1327, "trades_same": false}
+{"name": "tgt_lower", "run": "LOW", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "entryD", "run": "A", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "entryG", "run": "A", "caught": true, "bad": 1, "first": 508, "trades_same": false}
+{"name": "lastPoi_cmp", "run": "A", "caught": true, "bad": 1, "first": 507, "trades_same": false}
+{"name": "swB_lim", "run": "A1", "caught": true, "bad": 1, "first": 790, "trades_same": false}
+{"name": "ordA_aS", "run": "A1", "caught": true, "bad": 1, "first": 391, "trades_same": false}
+{"name": "ordA_pick", "run": "A1", "caught": true, "bad": 1, "first": 55, "trades_same": false}
+{"name": "spent_fx", "run": "A", "caught": true, "bad": 1, "first": 216, "trades_same": false}
+{"name": "nearest_type", "run": "A", "caught": true, "bad": 1, "first": 507, "trades_same": false}
+{"name": "spent_close_eq", "run": "A", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "busy_cls", "run": "MU", "caught": true, "bad": 1, "first": 66, "trades_same": false}
+{"name": "qty_round", "run": "A", "caught": true, "bad": 1, "first": 55, "trades_same": false}
+{"name": "partial_tp", "run": "PC", "caught": true, "bad": 1, "first": 15, "trades_same": false}
+{"name": "trail_time", "run": "TR", "caught": true, "bad": 1, "first": 125, "trades_same": false}
+{"name": "rev_side", "run": "RV", "caught": true, "bad": 1, "first": 36, "trades_same": false}
+{"name": "be_r", "run": "MG", "caught": true, "bad": 1, "first": 208, "trades_same": false}
+{"name": "pause_days", "run": "MON", "caught": true, "bad": 1, "first": 166, "trades_same": false}
+{"name": "fc_ge", "run": "TE", "caught": true, "bad": 1, "first": 82, "trades_same": false}
+{"name": "daily_lim", "run": "MON", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "floor_pct", "run": "MON", "caught": true, "bad": 1, "first": 55, "trades_same": false}
+{"name": "pkey", "run": "A", "caught": true, "bad": 1, "first": 51, "trades_same": false}
+{"name": "minor_swing", "run": "A1", "caught": true, "bad": 1, "first": 1537, "trades_same": false}
+{"name": "brk_hiB", "run": "A", "caught": true, "bad": 1, "first": 4697, "trades_same": false}
+{"name": "ag_slb", "run": "A", "caught": false, "bad": 0, "first": null, "trades_same": true}
+{"name": "resolve_q", "run": "A", "caught": true, "bad": 1, "first": 507, "trades_same": false}
+CAUGHT 48 of 67
+  missed zx_te A
+  missed ztch_swap A
+  missed liq_sw_eq A
+  missed liq_tp_eq A
+  missed tX_rule A
+  missed lqT_eq A
+  missed okA_part LQ
+  missed retr_needed RT
+  missed bos_renew A
+  missed r2_time A
+  missed rcChk_k2 A
+  missed group_order A
+  missed fin_minR MINR
+  missed fin_close A
+  missed tgt_lower LOW
+  missed entryD A
+  missed spent_close_eq A
+  missed daily_lim MON
+  missed ag_slb A

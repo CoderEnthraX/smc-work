@@ -1,0 +1,380 @@
+[
+{
+"name": "ztch_swap",
+"run": "A21",
+"caught": true,
+"bad": 1,
+"first": 3337
+},
+{
+"name": "ztch_swap",
+"run": "A23",
+"caught": true,
+"bad": 1,
+"first": 1121
+},
+{
+"name": "ztch_swap",
+"run": "B5",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "ztch_swap",
+"run": "M15",
+"caught": true,
+"bad": 1,
+"first": 720
+},
+{
+"name": "liq_sw_eq",
+"run": "A21",
+"caught": true,
+"bad": 1,
+"first": 4779
+},
+{
+"name": "liq_sw_eq",
+"run": "A23",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "liq_sw_eq",
+"run": "B5",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "liq_sw_eq",
+"run": "M15",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "liq_tp_eq",
+"run": "A21",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "liq_tp_eq",
+"run": "A23",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "liq_tp_eq",
+"run": "B5",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "liq_tp_eq",
+"run": "M15",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "tX_rule",
+"run": "A21",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "tX_rule",
+"run": "A23",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "tX_rule",
+"run": "B5",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "tX_rule",
+"run": "M15",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "lqT_eq",
+"run": "A21",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "lqT_eq",
+"run": "A23",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "lqT_eq",
+"run": "B5",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "lqT_eq",
+"run": "M15",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "okA_part",
+"run": "LQ21",
+"caught": true,
+"bad": 1,
+"first": 5291
+},
+{
+"name": "okA_part",
+"run": "LQ5",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "retr_needed",
+"run": "RT21",
+"caught": true,
+"bad": 1,
+"first": 787
+},
+{
+"name": "retr_needed",
+"run": "RT5",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "r2_time",
+"run": "A21",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "r2_time",
+"run": "A23",
+"caught": true,
+"bad": 1,
+"first": 2882
+},
+{
+"name": "r2_time",
+"run": "B5",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "r2_time",
+"run": "M15",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "group_order",
+"run": "A21",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "group_order",
+"run": "A23",
+"caught": true,
+"bad": 1,
+"first": 5006
+},
+{
+"name": "group_order",
+"run": "B5",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "group_order",
+"run": "M15",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "fin_minR",
+"run": "MR1",
+"caught": true,
+"bad": 1,
+"first": 3832
+},
+{
+"name": "fin_minR",
+"run": "MR2",
+"caught": true,
+"bad": 1,
+"first": 354
+},
+{
+"name": "fin_close",
+"run": "A21",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "fin_close",
+"run": "A23",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "fin_close",
+"run": "B5",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "fin_close",
+"run": "M15",
+"caught": true,
+"bad": 1,
+"first": 8040
+},
+{
+"name": "spent_close_eq",
+"run": "A21",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "spent_close_eq",
+"run": "A23",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "spent_close_eq",
+"run": "B5",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "spent_close_eq",
+"run": "M15",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "daily_lim",
+"run": "DL1",
+"caught": true,
+"bad": 1,
+"first": 1076
+},
+{
+"name": "daily_lim",
+"run": "DL5",
+"caught": true,
+"bad": 1,
+"first": 815
+},
+{
+"name": "ag_slb",
+"run": "A21",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "ag_slb",
+"run": "A23",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "ag_slb",
+"run": "B5",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "ag_slb",
+"run": "M15",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "entryD",
+"run": "D15",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "entryD",
+"run": "D5",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "entryD",
+"run": "DP5",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "entryD",
+"run": "DP15",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "entryD",
+"run": "DA5",
+"caught": false,
+"bad": 0,
+"first": null
+},
+{
+"name": "entryD",
+"run": "DA15",
+"caught": true,
+"bad": 1,
+"first": 5027
+}
+]

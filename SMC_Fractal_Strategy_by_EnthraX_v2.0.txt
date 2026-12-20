@@ -1,0 +1,1771 @@
+//@version=6
+// SMC Fractal Strategy by EnthraX - v2.0 (Dec 2026): every rule relative to the leg timeframe (the chart by default): main BOS / CHOCH of every timeframe 1m..1M (higher ones built from the chart's candles, the 1-2 below the chart from intrabar data) + the next-timeframe sweep check, retracement CHOCH one timeframe below, FVG + order block zones and the 50% line as POIs, liquidity (IDM swings + trapped candles), the aligned reaction CHOCH (smallest POI decides), entries A-G, stop at the leg swing + buffer, structure / R targets, break-even / partial close / trailing stop, risk sizing, account floor, loss pause, daily loss limit, time exits, TheConnector messages (never closeall), entry / stop / target boxes on the chart.
+strategy("SMC Fractal Strategy by EnthraX v2.0", "SMC FS2", overlay = true, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 500, initial_capital = 10000, currency = currency.USD, default_qty_type = strategy.fixed, default_qty_value = 1, commission_type = strategy.commission.cash_per_contract, commission_value = 0.13, margin_long = 0, margin_short = 0, pyramiding = 20, close_entries_rule = "ANY", calc_on_every_tick = false, process_orders_on_close = false)
+
+// HOW IT WORKS (short)
+// - Leg timeframe G = the chart (or a higher one). Every timeframe 1m..1M has its own MAIN structure (the BOS / CHOCH engine
+//   of 'SMC Structure + Fractal FVG + OB by EnthraX'): timeframes at or above the chart are built from the chart's candles,
+//   the 1-2 timeframes below it come from intrabar data (request.security_lower_tf).
+// - Sweep check: a break on timeframe T counts only when the T+1 candle that holds the break candle also closes beyond the
+//   broken level (1m->5m, 5m->15m, 15m->1h, 1h->4h, 4h->1D, 1D->1W, 1W->1M). Else it was a liquidity sweep.
+// - The G leg: start S (CHOCH* level) -> newest extreme X, 50% line. Retracement = a CHOCH against the leg one timeframe below G.
+// - POIs: FVG + its order block (candle 1) of G and higher reaching the 50% zone; the 50% line (needs a liquidity sweep).
+// - Reaction: a CHOCH with the leg whose swing reached the POI, on the POI's aligned timeframe or higher (5m / 15m POI -> 1m,
+//   1h -> 5m, 4h -> 15m, 1D -> 1h, 1W -> 4h, 1M -> 1D; the line -> the aligned timeframe of G). The smallest POI decides.
+// - Entries A-G, stop = the leg's swing + buffer, target = a leg's BOS* level / extreme or R; break-even / partial / trailing.
+
+// =====================================================================
+// INPUTS
+// =====================================================================
+gA = "STRATEGY 1. Timeframes and structure"
+iLegTf = input.string("Chart", "Leg timeframe (G)", options = ["Chart", "5m", "15m", "1h", "4h", "1D", "1W"], group = gA, tooltip = "The leg you trade. Chart = the chart's timeframe. Everything follows from it: retracement CHOCH one timeframe below G, POIs of G and higher, the reaction CHOCH aligned to each POI. Lower timeframes come from intrabar data, which TradingView limits to about 100,000 candles (15m chart: 1m data for about 70 days). For long history use a lower chart with a higher leg, e.g. a 1m chart with leg 15m (Deep Backtesting). A 1m leg has no timeframe below it, so its reactions need a 5m CHOCH or higher.")
+iChkC  = input.bool(true, "Sweep check for a CHOCH", group = gA, tooltip = "A CHOCH on a timeframe counts only if the candle of the NEXT timeframe (1m->5m, 5m->15m, 15m->1h, 1h->4h, 4h->1D, 1D->1W, 1W->1M) that holds the break candle also closes beyond the broken level. Example: a 15m candle closes above 4,100 at 10:15; the 10:00-11:00 1h candle closes at 4,098 = only a sweep, the CHOCH is ignored and the old trend stays. While a check waits, that timeframe places no orders. The 1M has no check.")
+iChkB  = input.bool(true, "Sweep check for a BOS", group = gA, tooltip = "The same check for a BOS.")
+iPct   = input.float(50, "Leg line (% of the leg)", minval = 1, maxval = 99, step = 1, group = gA, tooltip = "Leg = from its start (CHOCH* level) to its newest high / low. Example sell leg: start 4,100, low 4,000, 50% -> line 4,050; POIs reaching 4,050-4,100 count.")
+altMode = input.bool(false, "Alternate rule (a BOS needs its IDM taken first)", group = gA, tooltip = "The indicator's ALTERNATE rule: a BOS counts only after its inducement (IDM) was swept. A CHOCH never waits.")
+pbR1   = input.bool(false, "Pullback rule 1 - body bigger than the longest wick", group = gA)
+pbR2   = input.bool(false, "Pullback rule 2 - close beyond the previous candle's body", group = gA)
+pbR3   = input.bool(true, "Pullback rule 3 - two candles after a sweep of the opposite level", group = gA, tooltip = "Two pullback candles are enough once the pullback took out the opposite live level (the indicator's default is OFF).")
+
+gB = "STRATEGY 2. Retracement"
+iRtS   = input.bool(true, "Retracement CHOCH must be strong", group = gB, tooltip = "Retracement started = a CHOCH AGAINST the leg on the timeframe one below G (1D -> 4h, 4h -> 1h, 1h -> 15m, 15m -> 5m, 5m -> 1m), with its own sweep check. On a 1m leg = the 3-candle pullback that confirms the leg's swing. Strong = it breaks a strong high / low (the swing of a BOS that took its IDM first). OFF = any valid CHOCH. A CHOCH back with the leg before price reached the line or a POI ends it.")
+iRtN   = input.bool(false, "Trades need the retracement CHOCH first", group = gB, tooltip = "OFF (your rule): price at the 50% line or a POI is enough; the retracement is only shown in the table. ON: a reaction counts only after a retracement CHOCH made before the reaction swing.")
+
+gC = "STRATEGY 3. POIs and liquidity"
+iFvg   = input.bool(true, "POI: FVG", group = gC, tooltip = "FVG = the gap between candle 1 and candle 3; its order block (candle 1) belongs to it = ONE zone. Example sell: candle 1 4,110-4,100, gap 4,100-4,095 -> zone 4,095-4,110 (FVG 4,095-4,100, order block 4,100-4,110). The zone dies when a candle of ITS OWN timeframe closes beyond the order block's far edge (a wick = a sweep, it lives).")
+iOb    = input.bool(true, "POI: order block (candle 1 of the FVG)", group = gC, tooltip = "Touching the order block ends the FVG part. One trade from the FVG part, then one more from the order block part. A later FVG of the same move has an order block only when its candle 1 has the opposite colour.")
+iZCap  = input.int(10, "Zones kept per timeframe and side", minval = 1, maxval = 50, group = gC)
+iLine  = input.bool(true, "The 50% line is a POI too", group = gC, tooltip = "Price takes liquidity of the left leg, comes to the line (or 'just before' it), then the aligned CHOCH of G (1D -> 1h, 4h -> 15m, 1h -> 5m, 15m / 5m -> 1m, or higher) -> trade. Stop = the retracement's extreme + buffer. One trade per leg from the line.")
+iNear  = input.float(10, "  - 'just before the line' (% of the leg)", minval = 0, maxval = 50, step = 1, group = gC, tooltip = "Example buy leg 4,000 -> 4,100, line 4,050, 10% -> price must come down to 4,060 or lower.")
+iLqA   = input.bool(false, "POI needs liquidity in front of it", group = gC, tooltip = "Liquidity (left leg, leg timeframe): a minor swing (IDM rule: a high above both neighbours; buys: a low below both) or a trapped candle (sells: an up candle whose low was later broken -> its high; buys: a down candle whose high was later broken -> its low). ON: a POI counts only when such a level lies between the leg's extreme and the POI and price took it (a wick beyond).")
+iSwB   = input.bool(false, "POI must be swept (wick beyond its far edge)", group = gC)
+
+gD = "STRATEGY 4. Reactions"
+iSg1   = input.bool(true, "Reaction CHOCH must be strong", group = gD, tooltip = "The CHOCH with the leg at a POI / the line; its swing must reach the POI after the POI was made. The smallest POI it reached decides (nested 1D + 4h + 1h -> the 1h POI -> a 5m CHOCH or higher). When that POI dies the bigger one waits for its own CHOCH. OFF = any valid CHOCH.")
+iSg2   = input.bool(true, "2nd CHOCH must be strong", group = gD, tooltip = "The 1st reaction leg pulls back to a POI in its 50% zone, then a CHOCH with the leg on that POI's aligned timeframe (entries D, E, F, G2).")
+iMulti = input.bool(false, "Several trades on the same side at once", group = gD, tooltip = "OFF: one trade at a time (only the nearest order waits). ON: at most one trade per POI timeframe, never the opposite side while a trade is open.")
+
+gE = "STRATEGY 5. Entries"
+iEA    = input.bool(false, "A - limit at the last POI of the leg (no CHOCH)", group = gE, tooltip = "Last POI = the deepest POI in the 50% zone. Entry = the near edge of its free part (the FVG while its order block was not touched, else the order block). Stop = a minor swing just beyond the POI + buffer, else the POI's far edge + buffer.")
+iEB    = input.bool(true, "B - limit at the line of the 1st CHOCH leg", group = gE, tooltip = "Example sell: 5m reaction leg from 4,120 down to 4,100, line 50% = 4,110 -> sell limit 4,110, stop 4,121 (buffer 1).")
+iEC    = input.bool(false, "C - limit at the last POI of the 1st CHOCH leg", group = gE)
+iED    = input.bool(true, "D - market at the close of the 2nd CHOCH", group = gE, tooltip = "The 1st CHOCH leg pulls back to a POI in its zone, then the next aligned CHOCH -> market order at the chart candle's close (fills at the next open). Stop = the 2nd leg's swing + buffer.")
+iEE    = input.bool(false, "E - limit at the line of the 2nd CHOCH leg", group = gE)
+iEF    = input.bool(false, "F - limit at the last POI of the 2nd CHOCH leg", group = gE)
+iEG0   = input.bool(false, "G - R-point limit on the leg (no CHOCH)", group = gE, tooltip = "Limit where stop (swing + buffer) to target = exactly the R value. Entry = (R x stop + target) / (R + 1). Example sell: swing 4,200, buffer 1, target 4,120, R 3 -> stop 4,201, entry 4,140.75.")
+iEG1   = input.bool(false, "G - R-point limit on the 1st CHOCH leg", group = gE)
+iEG2   = input.bool(false, "G - R-point limit on the 2nd CHOCH leg", group = gE)
+iASw   = input.float(10, "A: swing 'just beyond the POI' (% of the leg)", minval = 0, maxval = 100, step = 1, group = gE, tooltip = "Entry A's stop: the nearest minor swing beyond the POI's far edge within this distance. Example: leg 100, 10% -> a swing up to 10 beyond the POI.")
+
+gF = "STRATEGY 6. Stop and target"
+iBfU   = input.string("Price", "Stop buffer unit", options = ["Price", "Pips", "% of price"], group = gF)
+iBfV   = input.float(1.0, "Stop buffer", minval = 0, step = 0.05, group = gF, tooltip = "Stop = the leg's swing + this buffer. Price 1.0 = 1 dollar on gold; Pips = x pip size; % = of the swing price.")
+iPip   = input.float(0, "Pip size (0 = auto)", minval = 0, group = gF, tooltip = "0 = auto: gold 0.10, silver 0.01, BTC 1, ETH 0.10, forex 0.0001, JPY pairs 0.01, else 10 x tick.")
+iTgL   = input.string("Higher leg", "Target leg", options = ["Lower leg", "Middle leg", "Higher leg"], group = gF, tooltip = "Target = the BOS* level (where the next BOS happens) or, before it exists, the newest extreme of: Higher = the G leg, Middle = the 1st CHOCH leg, Lower = the 2nd CHOCH leg. An entry uses only legs at its own level or above.")
+iTgM   = input.string("Whichever comes first", "Target mode", options = ["Structure", "R multiple", "Whichever comes first"], group = gF, tooltip = "Structure = the target leg above. R multiple = entry +/- R x risk. Whichever comes first = the nearer of the two (example: swing low 4,040 or 3R 4,070 -> 4,070 for a buy).")
+iRR    = input.float(3.0, "R value", minval = 0.1, step = 0.1, group = gF, tooltip = "Used by 'R multiple', 'Whichever comes first' and entry G.")
+iMinR  = input.float(0, "Minimum R (0 = off)", minval = 0, step = 0.1, group = gF, tooltip = "Skip an order whose reward / risk is below this. A waiting order is also cancelled when price reaches its fixed target first or a candle closes beyond its stop; no order when price is already beyond the target.")
+
+gG = "STRATEGY 7. Trade management"
+iBeOn  = input.bool(false, "Break-even", group = gG, tooltip = "Once price reached this many R in profit (from the candle after the fill) and the close is still beyond the entry, the stop moves to the entry. Example: buy 4,100, stop 4,090 (risk 10), 1R -> after 4,110 the stop goes to 4,100.")
+iBeR   = input.float(1.0, "  - at R", minval = 0.1, step = 0.1, group = gG)
+iPcOn  = input.bool(false, "Partial close", group = gG, tooltip = "The trade is sent as two parts with the same entry and stop: this % closes at the partial R, the rest at the final target (each part has its own TheConnector tag). Too small a size for two lot steps = one part.")
+iPcP   = input.float(50, "  - close %", minval = 1, maxval = 99, step = 1, group = gG)
+iPcR   = input.float(1.0, "  - at R", minval = 0.1, step = 0.1, group = gG)
+iTrOn  = input.bool(false, "Trailing stop (swings of the reaction timeframe)", group = gG, tooltip = "After the fill, each new swing low (buy) / high (sell) confirmed on the reaction timeframe (3-candle pullback rule) moves the stop to that swing + buffer, only toward profit and only while it stays beyond the close. Entries A / G on the leg use the aligned timeframe of their POI.")
+
+gH = "STRATEGY 8. Trades and time exits"
+xRev   = input.bool(false, "Close and reverse on an opposite setup", group = gH, tooltip = "OFF: while a trade is open, opposite orders are not placed. ON: when an opposite order is wanted, the open trades are closed at market first.")
+xFcOn  = input.bool(false, "Force close every day at (IST)", inline = "xfc", group = gH)
+xFcT   = input.string("02:00", "", inline = "xfc", group = gH, tooltip = "HH:MM on the India clock. Open trades are closed at the first candle that starts at or after this time; no new orders on that candle.")
+xFriOn = input.bool(false, "Close before the weekend: Friday at (New York)", inline = "xfr", group = gH)
+xFriT  = input.string("16:00", "", inline = "xfr", group = gH, tooltip = "HH:MM on the New York clock (gold closes 17:00 New York on Friday). No new orders after this time on Friday.")
+
+gI = "STRATEGY 9. Position size"
+xRkM   = input.string("Fixed amount", "Risk per trade", options = ["Fixed amount", "% of equity"], group = gI)
+xRkA   = input.float(50.0, "  - amount", minval = 0.01, step = 1.0, group = gI)
+xRkP   = input.float(0.5, "  - % of equity", minval = 0.01, maxval = 100.0, step = 0.1, group = gI)
+xCs    = input.float(100.0, "Contract size (units per lot - gold 100)", minval = 0.00000001, group = gI)
+xStep  = input.float(0.01, "Lot step", minval = 0.00000001, step = 0.01, group = gI, tooltip = "Size = risk / stop distance, rounded DOWN to the lot step. Too small for one step = no trade. Example: risk 50, stop 12 = 4.16 oz -> 4 oz = 0.04 lots.")
+xLev   = input.float(100.0, "Max leverage (0 = no limit)", minval = 0.0, step = 10.0, group = gI, tooltip = "Size at most equity x leverage / price. Example: equity 10,000, leverage 100, gold 4,000 -> at most 250 oz = 2.5 lots.")
+
+gJ = "STRATEGY 10. Account protection"
+xFlOn  = input.bool(false, "Account floor - only cap the risk", group = gJ, tooltip = "Floor = start capital - 'most to lose' + lock % of the best profit. Each risk is at most X% of (equity - floor); at or below the floor no new trades. Example: 10,000, most 3,000, lock 50%: floor 7,000; equity high 12,000 -> floor 8,000; equity 11,000 -> cushion 3,000 -> risk at most 300 (10%).")
+xFlMost = input.float(3000.0, "  - most to lose", minval = 0.0, step = 100.0, group = gJ)
+xFlLock = input.float(50.0, "  - lock % of the best profit", minval = 0.0, maxval = 100.0, step = 5.0, group = gJ)
+xFlPct = input.float(10.0, "  - risk at most % of the cushion", minval = 0.1, maxval = 100.0, step = 0.5, group = gJ)
+xPsOn  = input.bool(false, "Pause after losses in a row", group = gJ, tooltip = "After N losing trades in a row: no new trades for the rest of that day + D more days (Mon-Fri, India days). Open trades run on.")
+xPsN   = input.int(4, "  - losses in a row", minval = 1, maxval = 50, group = gJ)
+xPsD   = input.int(3, "  - pause days", minval = 1, maxval = 60, group = gJ)
+xDlOn  = input.bool(false, "Daily loss limit", group = gJ, tooltip = "Closed loss of the India day reaches the amount -> no new trades until the next day. Open trades run on.")
+xDlA   = input.float(200.0, "  - amount", minval = 1.0, step = 10.0, group = gJ)
+
+gK = "STRATEGY 11. Alerts - TheConnector"
+xWhOn  = input.bool(true, "Attach a TheConnector message to every order", group = gK, tooltip = "Alert: condition = this strategy, 'Order fills only', message = {{strategy.order.alert_message}} and nothing else, webhook URL = https://webhook.theconnector.fr/YOUR_ACCESS_KEY (keep the key private). An entry sends buy / sell with the lots, sl_price and tp_price; an exit (stop, target, break-even, trailing, time exit) sends closelong / closeshort with the trade's tag. Never closeall.")
+xWhSym = input.string("", "Symbol at your broker (blank = the chart's ticker)", group = gK)
+xWhTag = input.string("smcfs2", "Tag (7 letters or less)", group = gK, tooltip = "Each trade part gets its own tag: this text + '-' + 3 characters, for example smcfs2-0k3, so a close only closes its own trade.")
+
+gL = "STRATEGY 12. Display"
+dTrd   = input.bool(true, "Show the trades (entry, stop, target boxes)", group = gL, tooltip = "Each trade: red box entry -> stop, green box entry -> target, from the fill to the exit, with the prices (stop moves by break-even / trailing shown live). The last 40 trades are kept.")
+dOrd   = input.bool(true, "Show the waiting orders (entry, stop, target lines)", group = gL)
+dLeg   = input.bool(true, "Show the leg (start, 50% line, target, liquidity)", group = gL)
+dPoi   = input.bool(true, "Show the POIs of the leg", group = gL)
+dLbl   = input.bool(true, "Show labels (retracement, reactions, 2nd CHOCH)", group = gL)
+dTbl   = input.bool(true, "Show the status table", group = gL)
+dPos   = input.string("Top right", "Table position", options = ["Top right", "Bottom right", "Top left", "Bottom left"], group = gL)
+dSz    = input.string("Small", "Text size", options = ["Tiny", "Small", "Normal"], group = gL)
+
+// =====================================================================
+// CONSTANTS
+// =====================================================================
+NY  = "America/New_York"
+IST = "Asia/Kolkata"
+var string[] TFN = array.from("1m", "5m", "15m", "1h", "4h", "1D", "1W", "1M")
+// aligned reaction timeframe of a POI timeframe: 1M->1D, 1W->4h, 1D->1h, 4h->15m, 1h->5m, 15m->1m, 5m->1m, 1m->1m
+var int[] ALN = array.from(0, 0, 0, 1, 2, 3, 4, 5)
+// entry types A, B, C, D, E, F, G0, G1, G2 and their leg level (0 = the G leg, 1 = 1st CHOCH leg, 2 = 2nd CHOCH leg)
+var string[] TYN = array.from("A", "B", "C", "D", "E", "F", "G0", "G1", "G2")
+var int[] LVT = array.from(0, 1, 1, 2, 2, 2, 0, 1, 2)
+var bool[] ENT = array.from(iEA, iEB, iEC, iED, iEE, iEF, iEG0, iEG1, iEG2)
+int csec = timeframe.in_seconds()
+int kC = csec == 60 ? 0 : csec == 300 ? 1 : csec == 900 ? 2 : csec == 3600 ? 3 : csec == 14400 ? 4 : csec == 86400 ? 5 : csec == 604800 ? 6 : -1
+f_tfI(string s) =>
+    s == "1m" ? 0 : s == "5m" ? 1 : s == "15m" ? 2 : s == "1h" ? 3 : s == "4h" ? 4 : s == "1D" ? 5 : s == "1W" ? 6 : 7
+f_tfS(int k) =>
+    k == 0 ? "1" : k == 1 ? "5" : k == 2 ? "15" : k == 3 ? "60" : k == 4 ? "240" : k == 5 ? "D" : "W"
+// kG = leg timeframe, kB = the lowest timeframe the leg needs, nL = timeframes below the chart (intrabar data)
+int kG = iLegTf == "Chart" ? kC : f_tfI(iLegTf)
+int kB = kG <= 2 ? 0 : kG - 2
+int nL = math.max(0, kC - kB)
+int kS = math.max(kC, 0)
+if barstate.isfirst
+    if kC < 0
+        runtime.error("SMC Fractal Strategy: use a 1m, 5m, 15m, 1h, 4h, 1D or 1W chart.")
+    if kG < kC
+        runtime.error("SMC Fractal Strategy: the leg timeframe cannot be below the chart timeframe.")
+    if not iFvg and not iOb
+        runtime.error("SMC Fractal Strategy: switch on 'POI: FVG' or 'POI: order block' (or both).")
+bool PB1 = pbR1 or pbR2
+string tkU = str.upper(syminfo.ticker)
+float PIP = iPip > 0 ? iPip : str.contains(tkU, "XAU") or str.contains(tkU, "GOLD") ? 0.1 : str.contains(tkU, "XAG") or str.contains(tkU, "SILVER") ? 0.01 : str.contains(tkU, "BTC") ? 1.0 : str.contains(tkU, "ETH") ? 0.1 : syminfo.type == "forex" ? (str.contains(tkU, "JPY") ? 0.01 : 0.0001) : syminfo.mintick * 10
+int TGL = iTgL == "Lower leg" ? 2 : iTgL == "Middle leg" ? 1 : 0
+int TGM = iTgM == "Structure" ? 0 : iTgM == "R multiple" ? 1 : 2
+
+// intrabar candles of the timeframes below the chart (the chart's own candle when not needed)
+string tfA = nL == 2 ? f_tfS(kB) : timeframe.period
+string tfB = nL >= 1 ? f_tfS(kC - 1) : timeframe.period
+[uO, uH, uL, uC, uT, uE] = request.security_lower_tf(syminfo.tickerid, tfA, [open, high, low, close, time, time_close])
+[wO, wH, wL, wC, wT, wE] = request.security_lower_tf(syminfo.tickerid, tfB, [open, high, low, close, time, time_close])
+
+// =====================================================================
+// TYPES
+// =====================================================================
+// a main structure level (ceiling / floor); sg = stamped by a BOS that took its IDM first (a strong high / low)
+type SLine
+    int   x1
+    float price
+    int   sid
+    int   born
+    float swpP
+    int   swpB
+    float refP
+    float idmP
+    int   idmB
+    bool  idmHit = false
+    bool  swpT = false
+    bool  sg = false
+
+type SwingTracker
+    bool  isHigh
+    float potential
+    int   potentialBar
+    int   count = 0
+    float refLevel
+    bool  swept = false
+
+// the main structure engine of one timeframe; o / h / l / c / t / n = the candle being processed (t = its close time,
+// n = its number); bT / bS = close time / colour of the kept candles; hiB / loB = candle of the leg high / low; swH / swL
+// = the last swing confirmed by the 3-candle pullback rule and the close time of the candle that confirmed it
+type Eng
+    int   k
+    float o
+    float h
+    float l
+    float c
+    int   t
+    int   n = -1
+    array<float> bH
+    array<float> bL
+    array<int>   bT
+    array<int>   bS
+    array<float> msLP
+    array<int>   msLB
+    array<float> msHP
+    array<int>   msHB
+    array<int>   mnHB
+    array<int>   mnLB
+    SwingTracker hT
+    SwingTracker lT
+    int   tr = 0
+    SLine cl
+    SLine fl
+    float aH
+    float aL
+    float hi
+    float lo
+    int   hiB
+    int   loB
+    int   ev = 0
+    int   lastE = 0
+    int   lastD = 0
+    bool  lastS = false
+    float swH
+    int   swHt
+    float swL
+    int   swLt
+    bool  pend = false
+    int   pKey
+    float pC
+    array<float> qO
+    array<float> qH
+    array<float> qL
+    array<float> qC
+    array<int>   qT
+
+// candles of one timeframe built from the chart's candles; ld = a candle completed late (its last chart candle was the
+// previous one), nd = a candle completed now; st = its bucket (time(tf)), pv = the bucket at the previous chart candle
+type Ag
+    int   st
+    int   pv
+    bool  op = false
+    float o
+    float h
+    float l
+    float c
+    int   tc
+    bool  ld = false
+    int   lK
+    float lO
+    float lH
+    float lL
+    float lC
+    int   lT
+    bool  nd = false
+
+// a candle of timeframe k that ends in this chart candle: ts = open time (its key), te = close time, tu = the key of the
+// next-timeframe candle that holds it
+type Cd
+    int   k
+    float o
+    float h
+    float l
+    float c
+    int   ts
+    int   te
+    int   tu
+
+// a POI zone = an FVG + its order block (candle 1). d 1 = demand (buy POI), -1 = supply. Demand: FVG mid..top, order
+// block bot..mid; supply: FVG bot..mid, order block mid..top. ob = it has an order block. t0 = candle 1 open, te = made
+// (candle 3 close). zx = the furthest price reached into it since it was made. fU / oU = FVG / order block part traded,
+// fA / oA = a reaction of that part runs, aS / aO = entry A of the FVG / order block part spent
+type Zn
+    float top
+    float bot
+    float mid
+    int   d
+    int   k
+    int   t0
+    int   te
+    bool  ob
+    int   uid
+    float zx
+    bool  fU = false
+    bool  oU = false
+    bool  fA = false
+    bool  oA = false
+    bool  aS = false
+    bool  aO = false
+    bool  dead = false
+
+type ZS
+    array<Zn>    z
+    array<float> cO
+    array<float> cH
+    array<float> cL
+    array<float> cC
+    array<int>   cT
+    bool         pB = false
+    bool         pS = false
+
+// the G leg: d = direction, S = start (CHOCH* level), X = newest extreme, ln = the line, T = BOS* level or X, SB / XB =
+// candle numbers of S / X, lq = the liquidity level nearest X (sell: lowest high, buy: highest low), rx = the retracement's
+// extreme since X, runX = X on the lowest timeframe, cH / cL = the G candle forming now, rSt = retracement start time
+type Lg
+    int    d = 0
+    int    ev = -1
+    int    uid = 0
+    float  S
+    float  X
+    float  ln
+    float  T
+    bool   Tf = false
+    int    SB
+    int    XB
+    float  lq
+    int    lqS
+    int    lqX
+    float  rx
+    float  runX
+    int    tX
+    float  cH
+    float  cL
+    int    rSt
+    string rTx = ""
+    bool   lnU = false
+    bool   lnA = false
+    bool   g0U = false
+    bool   g0S = false
+
+// a reaction: src 0 = FVG part, 1 = order block part, 2 = the 50% line; zk = the POI's timeframe; k1 = the reaction CHOCH's
+// timeframe (the 1st CHOCH leg), k2 = the 2nd CHOCH's (-1 = none); t / sp = the reaction swing's time / price
+type Rc
+    bool  on = true
+    int   src
+    Zn    zn
+    int   zk
+    int   d
+    int   k1
+    int   k2 = -1
+    int   uid
+    int   t
+    float sp
+    int   leg
+    bool  dNow = false
+    array<bool> spt
+
+// an order: kind 0 = from a reaction, 1 = entry A, 2 = entry G on the leg; cls = POI timeframe; tk = trailing timeframe
+type Od
+    string id
+    int    kind
+    Rc     rc
+    Zn     zn
+    int    part
+    int    leg
+    int    ty
+    int    d
+    float  en
+    float  sl
+    float  tp
+    bool   fx
+    int    cls
+    int    tk
+    string txt
+    bool   hasP = false
+    float  tpP
+
+// a trade: m / p = the main / partial part still open; mfe = the best price since the candle after the fill
+type Tr
+    string id
+    int    d
+    float  en
+    float  sl
+    float  tp
+    float  tpP
+    float  rk
+    int    tk
+    int    cls
+    int    bar
+    int    t0
+    string txt
+    bool   m = true
+    bool   p = false
+    bool   be = false
+    float  mfe
+    float  xp
+    box    bS
+    box    bT
+    label  lS
+    label  lT
+    label  lE
+    line   lP
+
+// =====================================================================
+// STATE
+// =====================================================================
+f_eNew(int k) =>
+    Eng.new(k = k, bH = array.new_float(), bL = array.new_float(), bT = array.new_int(), bS = array.new_int(), msLP = array.new_float(), msLB = array.new_int(), msHP = array.new_float(), msHB = array.new_int(), mnHB = array.new_int(), mnLB = array.new_int(), hT = SwingTracker.new(true), lT = SwingTracker.new(false), qO = array.new_float(), qH = array.new_float(), qL = array.new_float(), qC = array.new_float(), qT = array.new_int())
+
+var Eng[] EN = array.new<Eng>()
+var Ag[]  AG = array.new<Ag>()
+var ZS[]  ZT = array.new<ZS>()
+if EN.size() == 0
+    for k = 0 to 7
+        EN.push(f_eNew(k))
+        AG.push(Ag.new())
+        ZT.push(ZS.new(z = array.new<Zn>(), cO = array.new_float(), cH = array.new_float(), cL = array.new_float(), cC = array.new_float(), cT = array.new_int()))
+var Lg LG = Lg.new()
+var Rc[] RC = array.new<Rc>()
+// events of one moment: timeframe, direction, kind (1 BOS, 2 CHOCH), strong, candle close time, swing price / time
+var int[]   evK = array.new_int()
+var int[]   evD = array.new_int()
+var int[]   evE = array.new_int()
+var bool[]  evS = array.new_bool()
+var int[]   evT = array.new_int()
+var float[] evP = array.new_float()
+var int[]   evW = array.new_int()
+var int[]   UID = array.from(0)
+var label[] LBQ = array.new<label>()
+
+// =====================================================================
+// MAIN STRUCTURE ENGINE (rule for rule the indicator's main structure, fed with this timeframe's candles)
+// =====================================================================
+method tReset(SwingTracker t, Eng e, bool pb, float rf) =>
+    t.potential    := t.isHigh ? e.h : e.l
+    t.potentialBar := e.n
+    t.count        := pb ? 1 : 0
+    t.refLevel     := pb ? rf : na
+    t.swept        := false
+    true
+
+method update(SwingTracker t, Eng e, float swpLvl) =>
+    float confP = na
+    int   confB = na
+    bool  pb    = (t.isHigh ? e.c < e.o : e.c > e.o) and (not PB1 or math.abs(e.c - e.o) > math.max(e.h - math.max(e.o, e.c), math.min(e.o, e.c) - e.l))
+    float rf    = pbR2 ? (t.isHigh ? math.min(e.o, e.c) : math.max(e.o, e.c)) : (t.isHigh ? e.l : e.h)
+    if na(t.potential) or (t.isHigh ? e.h >= t.potential : e.l <= t.potential)
+        t.tReset(e, pb, rf)
+    else
+        if pbR3 and not na(swpLvl) and (t.isHigh ? e.l < swpLvl : e.h > swpLvl)
+            t.swept := true
+        if pb
+            if t.count == 0
+                t.count    := 1
+                t.refLevel := rf
+            else if t.isHigh ? e.c < t.refLevel : e.c > t.refLevel
+                if t.count == 2 or t.swept
+                    confP := t.potential
+                    confB := t.potentialBar
+                    t.tReset(e, true, rf)
+                else
+                    t.count    := 2
+                    t.refLevel := rf
+    [confP, confB]
+
+// highest high / lowest low from the candle after fromBar to the previous candle (inc = to this candle)
+f_retExt(Eng e, int fromBar, bool findHigh, bool inc) =>
+    int sz = e.bL.size()
+    int en = inc ? sz - 1 : sz - 2
+    float p = na
+    int   b = na
+    if en >= 0
+        array<float> src = findHigh ? e.bH : e.bL
+        int st = math.max(0, math.min(fromBar - e.n + sz, en))
+        for j = st to en
+            float v = src.get(j)
+            if na(p) or (findHigh ? v >= p : v <= p)
+                p := v
+                b := e.n - sz + 1 + j
+    [p, b]
+
+// close time of candle number b (na when it is no longer kept)
+f_bTm(Eng e, int b) =>
+    int sz = e.bT.size()
+    int j = b - e.n + sz - 1
+    na(b) or j < 0 or j >= sz ? na : e.bT.get(j)
+
+f_swpConf(array<int> arrB, int swpB) =>
+    bool ok = false
+    int  m  = arrB.size()
+    if not na(swpB) and m > 0
+        for i = m - 1 to 0
+            int cb = arrB.get(i)
+            if cb == swpB
+                ok := true
+                break
+            if cb < swpB
+                break
+    ok
+
+f_lastMinor(Eng e, bool wantLow, int beforeBar) =>
+    array<int>   arrB = wantLow ? e.msLB : e.msHB
+    array<float> arrP = wantLow ? e.msLP : e.msHP
+    float p = na
+    int   b = na
+    int   m = arrB.size()
+    if m > 0
+        for i = m - 1 to 0
+            if arrB.get(i) < beforeBar
+                p := arrP.get(i)
+                b := arrB.get(i)
+                break
+    [p, b]
+
+method armIdm(SLine s, Eng e) =>
+    if not na(s)
+        bool isCeil = s.sid == 0 or s.sid == 2
+        [ip, ib] = f_lastMinor(e, isCeil, s.x1)
+        s.idmP   := ip
+        s.idmB   := ib
+        s.idmHit := false
+        if not na(ip)
+            [xp, xb] = f_retExt(e, s.x1, not isCeil, false)
+            if (not na(xp) and (isCeil ? xp < ip : xp > ip)) or (isCeil ? e.l < ip : e.h > ip)
+                s.idmHit := true
+    true
+
+mkSLine(Eng e, float p, int b, int sid) =>
+    SLine.new(b, p, sid, e.n, na, na, na, na, na, false, false, false)
+
+f_pq(array<float> ap, array<int> ab, float p, int b, int cap) =>
+    ap.push(p)
+    ab.push(b)
+    if ab.size() > cap
+        ap.shift()
+        ab.shift()
+    true
+
+f_mAdopt(Eng e, SLine s, float p, int b, int d) =>
+    SLine r = s
+    if not na(p)
+        bool sw = false
+        bool eq = false
+        if not na(s)
+            sw := not na(s.swpP)
+            eq := p == s.price
+        if e.tr == 0 ? ((d == 1 ? p >= e.aH : p <= e.aL) and not sw and not eq) : na(s)
+            r := mkSLine(e, p, b, (e.tr == -d ? 2 : 0) + (d == 1 ? 0 : 1))
+            r.armIdm(e)
+    r
+
+f_idmChk(Eng e, SLine s, int d) =>
+    if not na(s) and not s.idmHit and not na(s.idmP) and (d == 1 ? e.l < s.idmP : e.h > s.idmP)
+        s.idmHit := true
+    true
+
+// the ceiling (d = 1) or floor (d = -1). upC = close of the next-timeframe candle that holds this candle (na = not
+// needed): a break it does not confirm is handled as a sweep. Returns [level, other level, trend, event, strong CHOCH]
+f_mSide(Eng e, SLine s0, SLine o0, int d, float upC) =>
+    SLine s = s0
+    SLine o = o0
+    int td = e.tr
+    int ek = 0
+    bool sg = false
+    if not na(s) and e.n > s.born
+        float ex = d == 1 ? e.h : e.l
+        bool cb = (e.c - s.price) * d > 0
+        bool ok = cb and (td == -d or not altMode or s.idmHit or na(s.idmP))
+        if ok and not na(upC) and (upC - s.price) * d <= 0 and (td == -d ? iChkC : iChkB)
+            ok := false
+            cb := false
+        if ok
+            bool isCho = td == -d
+            ek := isCho ? 2 : 1
+            sg := isCho and s.sg
+            [rp, rb] = f_retExt(e, s.x1, d == -1, true)
+            if not na(rp)
+                o := mkSLine(e, rp, rb, d == 1 ? 3 : 2)
+                o.sg := not isCho and s.idmHit
+                o.armIdm(e)
+            td := d
+            s := na
+        else
+            if (ex - s.price) * d > 0
+                if na(s.swpP) or (ex - s.swpP) * d > 0
+                    s.swpP := ex
+                    s.swpB := e.n
+                    s.swpT := false
+                if altMode and not s.idmHit and not na(s.idmP) and cb and not na(s.swpP)
+                    s := mkSLine(e, s.swpP, s.swpB, s.sid)
+                    s.armIdm(e)
+            if not na(s.swpP) and na(s.refP)
+                [rfp, rfb] = f_retExt(e, s.x1, d == -1, false)
+                s.refP := rfp
+            bool rh = not na(s.refP) and (d == 1 ? e.l < s.refP : e.h > s.refP)
+            if not na(s.swpB) and s.swpB == e.n and td == d and rh
+                s.swpT := true
+            if td == d and not na(s.swpP) and rh and (not s.swpT or f_swpConf(d == 1 ? e.mnHB : e.mnLB, s.swpB))
+                s := mkSLine(e, s.swpP, s.x1, s.sid)
+                s.armIdm(e)
+    [s, o, td, ek, sg]
+
+// part 1 of a candle: buffers, minor swings, swing trackers, new levels, IDM
+f_pre(Eng e, float o, float h, float l, float c, int t) =>
+    e.o := o
+    e.h := h
+    e.l := l
+    e.c := c
+    e.t := t
+    e.n += 1
+    e.bH.push(h)
+    e.bL.push(l)
+    e.bT.push(t)
+    e.bS.push(c > o ? 1 : c < o ? -1 : 0)
+    int sz = e.bH.size()
+    if sz > 5150
+        e.bH := e.bH.slice(sz - 4900, sz).copy()
+        e.bL := e.bL.slice(sz - 4900, sz).copy()
+        e.bT := e.bT.slice(sz - 4900, sz).copy()
+        e.bS := e.bS.slice(sz - 4900, sz).copy()
+    e.aH := na(e.aH) ? h : math.max(e.aH, h)
+    e.aL := na(e.aL) ? l : math.min(e.aL, l)
+    int m = e.bH.size()
+    if m >= 3
+        float l1 = e.bL.get(m - 2)
+        if l1 < e.bL.get(m - 3) and l1 < l
+            f_pq(e.msLP, e.msLB, l1, e.n - 1, 200)
+        float h1 = e.bH.get(m - 2)
+        if h1 > e.bH.get(m - 3) and h1 > h
+            f_pq(e.msHP, e.msHB, h1, e.n - 1, 200)
+    [phP, phB] = e.hT.update(e, na(e.fl) ? na : e.fl.price)
+    [plP, plB] = e.lT.update(e, na(e.cl) ? na : e.cl.price)
+    if not na(phP)
+        e.mnHB.push(phB)
+        if e.mnHB.size() > 300
+            e.mnHB.shift()
+        e.swH := phP
+        e.swHt := t
+    if not na(plP)
+        e.mnLB.push(plB)
+        if e.mnLB.size() > 300
+            e.mnLB.shift()
+        e.swL := plP
+        e.swLt := t
+    e.cl := f_mAdopt(e, e.cl, phP, phB, 1)
+    e.fl := f_mAdopt(e, e.fl, plP, plB, -1)
+    f_idmChk(e, e.cl, 1)
+    f_idmChk(e, e.fl, -1)
+    true
+
+// does this candle close beyond a level in a way that needs the next timeframe's close? (a ceiling break that needs no
+// check always happens and replaces the floor, so then the floor cannot break on this candle)
+f_probe(Eng e) =>
+    bool need = false
+    SLine s = e.cl
+    SLine f = e.fl
+    if not na(s) and e.n > s.born and e.c > s.price and (e.tr == -1 or not altMode or s.idmHit or na(s.idmP))
+        need := e.tr == -1 ? iChkC : iChkB
+    else if not na(f) and e.n > f.born and e.c < f.price and (e.tr == 1 or not altMode or f.idmHit or na(f.idmP))
+        need := e.tr == 1 ? iChkC : iChkB
+    need
+
+// an event and its swing (the new opposite level: the high / low the break came from)
+f_evLog(Eng e, int d, int kind, bool sg, SLine sw) =>
+    evK.push(e.k)
+    evD.push(d)
+    evE.push(kind)
+    evS.push(sg)
+    evT.push(e.t)
+    evP.push(na(sw) ? na : sw.price)
+    evW.push(na(sw) ? na : f_bTm(e, sw.x1))
+    e.lastE := kind
+    e.lastD := d
+    e.lastS := sg
+    true
+
+// part 2 of a candle: the breaks (CHOCH / BOS), the leg high / low since the last event and their candles
+f_brk(Eng e, float upC) =>
+    [cs, cf, ct, ck, cg] = f_mSide(e, e.cl, e.fl, 1, upC)
+    e.cl := cs
+    e.fl := cf
+    e.tr := ct
+    [fs, fc, ft, fk, fg] = f_mSide(e, e.fl, e.cl, -1, upC)
+    e.fl := fs
+    e.cl := fc
+    e.tr := ft
+    if ck > 0 or fk > 0
+        e.hi  := e.h
+        e.lo  := e.l
+        e.hiB := e.n
+        e.loB := e.n
+        e.ev  += 1
+        if ck > 0
+            f_evLog(e, 1, ck, cg, e.fl)
+        if fk > 0
+            f_evLog(e, -1, fk, fg, e.cl)
+    else
+        if na(e.hi) or e.h > e.hi
+            e.hi  := e.h
+            e.hiB := e.n
+        if na(e.lo) or e.l < e.lo
+            e.lo  := e.l
+            e.loB := e.n
+    true
+
+// the next-timeframe candle closed: finish the held candle and every queued one with its close
+f_resolve(Eng e, float upC) =>
+    f_brk(e, upC)
+    int m = e.qO.size()
+    if m > 0
+        for i = 0 to m - 1
+            f_pre(e, e.qO.get(i), e.qH.get(i), e.qL.get(i), e.qC.get(i), e.qT.get(i))
+            f_brk(e, upC)
+    e.qO.clear()
+    e.qH.clear()
+    e.qL.clear()
+    e.qC.clear()
+    e.qT.clear()
+    e.pend := false
+    true
+
+// a completed candle: queued while a check waits, else processed (or held when it needs the next timeframe's close). A
+// candle of a newer next-timeframe candle while a check waits = that candle never came (missing data): the break counts.
+f_cand(Eng e, float o, float h, float l, float c, int t, int key, bool hasU) =>
+    if e.pend and (na(key) or key != e.pKey)
+        f_resolve(e, e.pC)
+    if e.pend
+        e.qO.push(o)
+        e.qH.push(h)
+        e.qL.push(l)
+        e.qC.push(c)
+        e.qT.push(t)
+    else
+        f_pre(e, o, h, l, c, t)
+        if hasU and f_probe(e)
+            e.pend := true
+            e.pKey := key
+            e.pC   := c
+        else
+            f_brk(e, na)
+    true
+
+// =====================================================================
+// CANDLES OF EVERY TIMEFRAME FROM THE CHART'S CANDLES
+// =====================================================================
+method agStep(Ag a, int st0, int cl, bool slb) =>
+    a.ld := false
+    a.nd := false
+    a.pv := a.st
+    int s = na(st0) ? a.st : st0
+    if a.op and not na(a.st) and s != a.st
+        a.ld := true
+        a.lK := a.st
+        a.lO := a.o
+        a.lH := a.h
+        a.lL := a.l
+        a.lC := a.c
+        a.lT := a.tc
+        a.op := false
+    if not a.op
+        a.st := s
+        a.o  := open
+        a.h  := high
+        a.l  := low
+        a.op := true
+    else
+        a.h := math.max(a.h, high)
+        a.l := math.min(a.l, low)
+    a.c  := close
+    a.tc := time_close
+    if (not na(cl) and time_close >= cl) or slb
+        a.nd := true
+        a.op := false
+    true
+
+// =====================================================================
+// POI ZONES OF EVERY TIMEFRAME
+// =====================================================================
+// near edge (where price arrives first: the FVG, or the order block when FVGs are off) and far edge (a close of the
+// zone's own timeframe beyond it = the zone dies: the order block's far edge, or the FVG's when order blocks are off)
+f_ne(Zn z) =>
+    iFvg ? (z.d == -1 ? z.bot : z.top) : z.mid
+f_fe(Zn z) =>
+    iOb and z.ob ? (z.d == -1 ? z.top : z.bot) : z.mid
+
+// the furthest price reached into the zone since it was made, the G candle forming now included
+f_zTch(Zn z) =>
+    float a = z.d == -1 ? LG.cH : LG.cL
+    na(z.zx) ? a : na(a) ? z.zx : z.d == -1 ? math.max(z.zx, a) : math.min(z.zx, a)
+
+// the order block part was touched (that ends the FVG part)
+f_obT(Zn z) =>
+    float t = f_zTch(z)
+    not na(t) and (t - z.mid) * z.d <= 0
+
+method zStep(ZS s, Cd c) =>
+    // zones die when a candle of their own timeframe closes beyond the far edge
+    int i = s.z.size() - 1
+    while i >= 0
+        Zn z = s.z.get(i)
+        if (c.c - f_fe(z)) * z.d < 0
+            z.dead := true
+            s.z.remove(i)
+        i -= 1
+    s.cO.push(c.o)
+    s.cH.push(c.h)
+    s.cL.push(c.l)
+    s.cC.push(c.c)
+    s.cT.push(c.ts)
+    if s.cO.size() > 3
+        s.cO.shift()
+        s.cH.shift()
+        s.cL.shift()
+        s.cC.shift()
+        s.cT.shift()
+    if s.cH.size() == 3
+        float h0 = s.cH.get(0)
+        float l0 = s.cL.get(0)
+        bool bu = c.l > h0
+        bool be = c.h < l0
+        if bu or be
+            int d = bu ? 1 : -1
+            // candle 1 is the order block on the first gap of a move, later only when it has the opposite colour
+            bool ob = bu ? not s.pB or s.cC.get(0) < s.cO.get(0) : not s.pS or s.cC.get(0) > s.cO.get(0)
+            UID.set(0, UID.get(0) + 1)
+            s.z.push(Zn.new(bu ? c.l : h0, bu ? l0 : c.h, bu ? h0 : l0, d, c.k, s.cT.get(0), c.te, ob, UID.get(0)))
+            int cnt = 0
+            for z in s.z
+                cnt += z.d == d ? 1 : 0
+            if cnt > iZCap
+                for [j, z] in s.z
+                    if z.d == d
+                        s.z.remove(j)
+                        break
+        s.pB := bu
+        s.pS := be
+    true
+
+// at the close of a G candle: the furthest price reached into every zone of G and higher made before it
+f_zx(Cd c) =>
+    for p = kG to 7
+        for z in ZT.get(p).z
+            if z.te < c.te
+                float v = z.d == -1 ? c.h : c.l
+                z.zx := na(z.zx) ? v : z.d == -1 ? math.max(z.zx, v) : math.min(z.zx, v)
+    LG.cH := na
+    LG.cL := na
+    true
+
+// =====================================================================
+// THE G LEG, LIQUIDITY, RETRACEMENT, REACTIONS
+// =====================================================================
+// the live leg of an engine in direction d: start (CHOCH* level), extreme, line, target (BOS* level or the extreme)
+f_legv(Eng e, int d) =>
+    SLine cs = d == 1 ? e.fl : e.cl
+    SLine bs = d == 1 ? e.cl : e.fl
+    float X = d == 1 ? e.hi : e.lo
+    float S = na(cs) ? (d == 1 ? e.lo : e.hi) : cs.price
+    [S, X, X - (X - S) * iPct / 100, na(bs) ? X : bs.price, not na(bs)]
+
+// liquidity of the left leg (candles after S, before X): minor swings (IDM rule) and trapped candles. Sells: highs, the
+// lowest one; buys: lows, the highest one
+f_liq(Eng e, int d, int sb, int xb) =>
+    float lq = na
+    int sz = e.bH.size()
+    int base = e.n - sz + 1
+    int jx = xb - base
+    int j0 = math.max(sb + 1 - base, 1)
+    if jx <= sz - 1 and jx - 1 >= j0
+        // run = the most extreme price after candle j up to X (sells: the lowest low)
+        float run = d == -1 ? e.bL.get(jx) : e.bH.get(jx)
+        for j = jx - 1 to j0
+            float hj = d == -1 ? e.bH.get(j) : e.bL.get(j)
+            float wj = d == -1 ? e.bL.get(j) : e.bH.get(j)
+            bool sw = d == -1 ? hj > e.bH.get(j - 1) and hj > e.bH.get(j + 1) : hj < e.bL.get(j - 1) and hj < e.bL.get(j + 1)
+            bool tp = e.bS.get(j) == -d and (run - wj) * d > 0
+            if sw or tp
+                lq := na(lq) ? hj : d == -1 ? math.min(lq, hj) : math.max(lq, hj)
+            run := d == -1 ? math.min(run, wj) : math.max(run, wj)
+    lq
+
+method rOff(Rc r) =>
+    r.on := false
+    if r.src == 2
+        if r.leg == LG.uid
+            LG.lnA := false
+    else if r.src == 0
+        r.zn.fA := false
+    else
+        r.zn.oA := false
+    true
+
+f_lbl(string tx, int d, color col) =>
+    if dLbl
+        LBQ.push(label.new(bar_index, d == 1 ? low : high, tx, style = d == 1 ? label.style_label_up : label.style_label_down, color = col, textcolor = color.white, size = size.tiny))
+        if LBQ.size() > 200
+            label.delete(LBQ.shift())
+    true
+
+// after the candles of one moment: the G leg from its engine (a new BOS / CHOCH of G = a new leg, every reaction ends)
+f_lgUpd() =>
+    Eng e = EN.get(kG)
+    int d = e.tr
+    if d != LG.d or e.ev != LG.ev
+        UID.set(0, UID.get(0) + 1)
+        LG.uid  := UID.get(0)
+        LG.d    := d
+        LG.ev   := e.ev
+        LG.rSt  := na
+        LG.rTx  := ""
+        LG.rx   := na
+        LG.runX := na
+        LG.lq   := na
+        LG.lqS  := na
+        LG.lqX  := na
+        LG.lnU  := false
+        LG.lnA  := false
+        LG.g0U  := false
+        LG.g0S  := false
+        for r in RC
+            if r.on
+                r.rOff()
+    if d != 0
+        SLine cs = d == 1 ? e.fl : e.cl
+        [S, X, ln, T, Tf] = f_legv(e, d)
+        LG.S  := S
+        LG.X  := X
+        LG.ln := ln
+        LG.T  := T
+        LG.Tf := Tf
+        LG.SB := na(cs) ? (d == 1 ? e.loB : e.hiB) : cs.x1
+        LG.XB := d == 1 ? e.hiB : e.loB
+        if na(LG.runX) or (X - LG.runX) * d > 0
+            LG.runX := X
+            LG.tX   := f_bTm(e, LG.XB)
+        // a 1m leg: the retracement starts when the 3-candle pullback confirms the leg's swing (the BOS* level appears)
+        if kG == 0 and Tf and na(LG.rSt)
+            LG.rSt := e.t
+            LG.rTx := "1m swing confirmed (3-candle pullback)"
+        if na(LG.lqS) or LG.SB != LG.lqS or LG.XB != LG.lqX
+            LG.lqS := LG.SB
+            LG.lqX := LG.XB
+            LG.lq  := f_liq(e, d, LG.SB, LG.XB)
+    true
+
+// the lowest timeframe candle of a moment: the G candle forming now and the retracement's extreme since X
+f_step(Cd c) =>
+    LG.cH := na(LG.cH) ? c.h : math.max(LG.cH, c.h)
+    LG.cL := na(LG.cL) ? c.l : math.min(LG.cL, c.l)
+    int d = LG.d
+    if d != 0
+        float ex = d == 1 ? c.h : c.l
+        float rv = d == 1 ? c.l : c.h
+        if na(LG.runX) or (ex - LG.runX) * d > 0
+            LG.runX := ex
+            LG.tX   := c.te
+            LG.rx   := na
+        else
+            LG.rx := na(LG.rx) ? rv : d == 1 ? math.min(LG.rx, rv) : math.max(LG.rx, rv)
+    true
+
+// a zone of the leg's side reaching its 50% zone (lo..hi)
+f_inLeg(Zn z, int d, float lo, float hi) =>
+    float a = f_ne(z)
+    float b = f_fe(z)
+    z.d == d and not z.dead and (iFvg or (iOb and z.ob)) and math.max(a, b) >= lo and math.min(a, b) <= hi
+
+// did the retracement reach the line or a POI?
+f_reached() =>
+    int d = LG.d
+    bool rch = false
+    if not na(LG.rx)
+        rch := (LG.rx - LG.ln) * d <= 0
+        float lo = math.min(LG.ln, LG.S)
+        float hi = math.max(LG.ln, LG.S)
+        for p = kG to 7
+            for z in ZT.get(p).z
+                if not rch and f_inLeg(z, d, lo, hi) and (LG.rx - f_ne(z)) * d <= 0
+                    rch := true
+    rch
+
+f_rTx(Rc r) =>
+    (r.src == 2 ? TFN.get(kG) + " 50% line" : TFN.get(r.zk) + (r.src == 1 ? " OB" : " FVG")) + " -> " + TFN.get(r.k1) + (r.k2 >= 0 ? " / " + TFN.get(r.k2) : "") + " CHOCH"
+
+// a CHOCH with the leg: the POI (or the line) its swing reached -> a new reaction. The swing comes after the leg's newest
+// extreme (so a CHOCH that starts a leg is no reaction); POIs of G and higher reaching the 50% zone, made before the swing,
+// CHOCH timeframe at or above the POI's aligned one; the smallest POI timeframe wins (then the newest); the line (a POI of
+// G) needs liquidity taken and the swing within 'just before' of it
+f_r0(int k, int d, bool sg, float sp, int st) =>
+    if LG.d == d and not na(sp) and not na(st) and not na(LG.S) and not na(LG.tX) and st > LG.tX and (sg or not iSg1) and (not iRtN or (not na(LG.rSt) and LG.rSt <= st))
+        float lo = math.min(LG.ln, LG.S)
+        float hi = math.max(LG.ln, LG.S)
+        bool lqT = not na(LG.lq) and not na(LG.rx) and (LG.rx - LG.lq) * d < 0
+        Zn bz = na
+        int bp = -1
+        for p = kG to 7
+            if na(bz) and k >= math.max(ALN.get(p), kB)
+                for z in ZT.get(p).z
+                    if f_inLeg(z, d, lo, hi) and z.te < st
+                        bool hasO = iOb and z.ob
+                        bool rO = hasO and (sp - z.mid) * d <= 0
+                        int part = rO ? (z.oU or z.oA ? -1 : 1) : iFvg and (sp - f_ne(z)) * d <= 0 and not z.fU and not z.fA and not (hasO and f_obT(z)) ? 0 : -1
+                        bool okB = not iSwB or (sp - f_fe(z)) * d < 0
+                        bool okA = not iLqA or (lqT and (LG.lq - (part == 1 ? z.mid : f_ne(z))) * d >= 0)
+                        if part >= 0 and okB and okA and (na(bz) or z.te > bz.te)
+                            bz := z
+                            bp := part
+        bool lnOk = iLine and not LG.lnU and not LG.lnA and lqT and k >= math.max(ALN.get(kG), kB) and (na(bz) or bz.k > kG) and (sp - (LG.ln + d * math.abs(LG.X - LG.S) * iNear / 100)) * d <= 0
+        if lnOk or not na(bz)
+            UID.set(0, UID.get(0) + 1)
+            Rc r = Rc.new(src = lnOk ? 2 : bp, zn = lnOk ? na : bz, zk = lnOk ? kG : bz.k, d = d, k1 = k, uid = UID.get(0), t = st, sp = sp, leg = LG.uid, spt = array.new_bool(9, false))
+            RC.push(r)
+            if lnOk
+                LG.lnA := true
+            else if bp == 0
+                bz.fA := true
+            else
+                bz.oA := true
+            f_lbl((d == 1 ? "BUY: " : "SELL: ") + f_rTx(r) + (sg ? " (strong)" : ""), d, d == 1 ? color.new(color.green, 30) : color.new(color.red, 30))
+    true
+
+// the 2nd CHOCH of a reaction: its swing reached a POI (timeframe k1 or higher) in the 1st CHOCH leg's 50% zone
+f_r2(Rc r, int k, float sp, int st) =>
+    bool ok = false
+    Eng e1 = EN.get(r.k1)
+    if e1.tr == r.d
+        [S1, X1, ln1, T1, Tf1] = f_legv(e1, r.d)
+        float lo = math.min(ln1, S1)
+        float hi = math.max(ln1, S1)
+        for p = r.k1 to 7
+            if not ok and k >= math.max(ALN.get(p), kB)
+                for z in ZT.get(p).z
+                    if f_inLeg(z, r.d, lo, hi) and z.te < st and (sp - f_ne(z)) * r.d <= 0
+                        ok := true
+    ok
+
+f_spt(Rc r, int lv) =>
+    for i = 0 to 8
+        if lv == 0 or LVT.get(i) == lv
+            r.spt.set(i, false)
+    true
+
+// one event in time order
+f_event(int k, int d, int kind, bool sg, int t, float sp, int st) =>
+    int ld = LG.d
+    // the retracement: a CHOCH against the leg one timeframe below G; a CHOCH back before the line / a POI ends it
+    if ld != 0 and kG > 0 and k == kG - 1 and kind == 2
+        if d == -ld and (sg or not iRtS) and na(LG.rSt)
+            LG.rSt := t
+            LG.rTx := TFN.get(k) + " CHOCH " + (d == 1 ? "up" : "down") + (sg ? " (strong)" : "")
+            f_lbl("Retracement: " + LG.rTx, d, color.new(color.orange, 20))
+        else if d == ld and not na(LG.rSt) and not f_reached()
+            LG.rSt := na
+            LG.rTx := "ended (" + TFN.get(k) + " CHOCH back before the line / a POI)"
+    // a BOS with a reaction leg renews its entries
+    if kind == 1
+        for r in RC
+            if r.on and r.d == d
+                if k == r.k1
+                    r.k2 := -1
+                    f_spt(r, 0)
+                else if k == r.k2
+                    f_spt(r, 2)
+    // a CHOCH with the leg: the 2nd CHOCH of a running reaction and / or a new reaction
+    if kind == 2 and d == ld and not na(sp) and not na(st)
+        for r in RC
+            if r.on and r.d == d and r.k2 < 0 and k != r.k1 and (sg or not iSg2) and st > r.t and f_r2(r, k, sp, st)
+                r.k2   := k
+                r.dNow := true
+                f_spt(r, 2)
+                f_lbl("2nd: " + TFN.get(k) + " CHOCH" + (sg ? " (strong)" : ""), d, d == 1 ? color.new(color.green, 10) : color.new(color.red, 10))
+        f_r0(k, d, sg, sp, st)
+    true
+
+// reactions that end: new leg, the reaction leg turned back, the POI died, the FVG part ended (its order block touched)
+f_rcChk() =>
+    int i = RC.size() - 1
+    while i >= 0
+        Rc r = RC.get(i)
+        if r.on
+            bool off = r.leg != LG.uid or EN.get(r.k1).tr != r.d
+            if not na(r.zn)
+                off := off or r.zn.dead or (r.src == 0 and iOb and r.zn.ob and f_obT(r.zn))
+            if off
+                r.rOff()
+            else if r.k2 >= 0 and EN.get(r.k2).tr != r.d
+                r.k2 := -1
+                f_spt(r, 2)
+        if not r.on
+            RC.remove(i)
+        i -= 1
+    true
+
+// one completed candle: zones, the sweep check of the timeframe below, the structure engine
+f_comp(Cd c) =>
+    int k = c.k
+    if k == kG
+        f_zx(c)
+    ZT.get(k).zStep(c)
+    if k > 0
+        Eng p = EN.get(k - 1)
+        if p.pend and p.pKey == c.ts
+            f_resolve(p, c.c)
+    f_cand(EN.get(k), c.o, c.h, c.l, c.c, c.te, c.tu, k < 7 and not na(c.tu))
+    true
+
+// after the candles of one moment: the leg, then the events in time order (same time: the higher timeframe first)
+f_group() =>
+    f_lgUpd()
+    int nE = evK.size()
+    if nE > 0
+        int[] ky = array.new_int()
+        for j = 0 to nE - 1
+            ky.push((evT.get(j) * 8 + 7 - evK.get(j)) * 2 + (evD.get(j) == 1 ? 0 : 1))
+        for j in ky.sort_indices(order.ascending)
+            f_event(evK.get(j), evD.get(j), evE.get(j), evS.get(j), evT.get(j), evP.get(j), evW.get(j))
+        evK.clear()
+        evD.clear()
+        evE.clear()
+        evS.clear()
+        evT.clear()
+        evP.clear()
+        evW.clear()
+    f_rcChk()
+    true
+
+// =====================================================================
+// MONEY: risk, floor, pause, daily limit, time exits (no loss recovery)
+// =====================================================================
+f_xB36(int n) =>
+    string s = ""
+    int v = n % 46656
+    for _i = 0 to 2
+        int r = v % 36
+        s := str.substring("0123456789abcdefghijklmnopqrstuvwxyz", r, r + 1) + s
+        v := math.floor(v / 36)
+    s
+
+f_xMin(string hm) =>
+    string[] pp = str.split(str.trim(hm), ":")
+    int h = pp.size() == 2 ? int(str.tonumber(pp.get(0))) : na
+    int m = pp.size() == 2 ? int(str.tonumber(pp.get(1))) : na
+    na(h) or na(m) or h < 0 or h > 23 or m < 0 or m > 59 ? -1 : h * 60 + m
+
+var float xEqHi = strategy.initial_capital
+var int xNc = 0
+var int xRun = 0
+var int xPause = 0
+var bool xPauseToday = false
+var bool xPsDay = false
+var float xDay0 = strategy.initial_capital
+float xEq = strategy.initial_capital + strategy.netprofit
+string xDk = str.format_time(time, "yyyyMMdd", IST)
+var string xDkL = ""
+bool xNewDay = xDk != xDkL
+xDkL := xDk
+if xNewDay
+    xDay0 := xEq
+    xPauseToday := false
+    int dw = dayofweek(time, IST)
+    bool wkd = dw != dayofweek.saturday and dw != dayofweek.sunday
+    // a paused day: every day while days are left; only Monday - Friday use up a day
+    xPsDay := xPause > 0
+    if xPause > 0 and wkd
+        xPause -= 1
+// losses in a row (trades that close during a pause are not counted; a trade at exactly 0 changes nothing)
+if strategy.closedtrades > xNc
+    for i = xNc to strategy.closedtrades - 1
+        float pr = strategy.closedtrades.profit(i)
+        if not xPauseToday and not xPsDay
+            if pr < 0
+                xRun += 1
+                if xPsOn and xRun >= xPsN
+                    xPauseToday := true
+                    xPause := xPsD
+                    xRun := 0
+            else if pr > 0
+                xRun := 0
+    xNc := strategy.closedtrades
+xEqHi := math.max(xEqHi, xEq)
+float xRisk = xRkM == "Fixed amount" ? xRkA : xEq * xRkP / 100
+float xFloor = strategy.initial_capital - xFlMost + xFlLock / 100 * math.max(0, xEqHi - strategy.initial_capital)
+bool xFlBlk = false
+if xFlOn
+    float cu = xEq - xFloor
+    xFlBlk := cu <= 0
+    xRisk := math.min(xRisk, math.max(0, cu) * xFlPct / 100)
+bool xDlBlk = xDlOn and xEq - xDay0 <= -xDlA
+// force close: a force moment (each day at the IST time) after the previous candle's close and at or before this close
+int xFcM = f_xMin(xFcT)
+var int xPc = na
+bool xFc = false
+if xFcOn and xFcM >= 0 and not na(time_close)
+    int f1 = timestamp(IST, year(time_close, IST), month(time_close, IST), dayofmonth(time_close, IST), int(xFcM / 60), xFcM % 60)
+    int f0 = f1 > time_close ? f1 - 86400000 : f1
+    xFc := f0 > (na(xPc) ? time : xPc)
+xPc := time_close
+int xFrM = f_xMin(xFriT)
+int xNyC = hour(time_close, NY) * 60 + minute(time_close, NY)
+bool xFri = xFriOn and xFrM >= 0 and not na(time_close) and dayofweek(time_close, NY) == dayofweek.friday and xNyC >= xFrM
+bool xPsBlk = xPauseToday or xPsDay
+bool xBlk = xFlBlk or xDlBlk or xPsBlk or xFc or xFri
+string xTagB = str.substring(xWhTag, 0, math.min(7, str.length(xWhTag)))
+
+f_xMsg(int d, bool op, float q, float sl, float tp, string tg) =>
+    string m = ""
+    if xWhOn
+        string sy = xWhSym != "" ? xWhSym : syminfo.ticker
+        string tt = tg != "" ? ',"tag":"' + tg + '"' : ""
+        m := op ? '{"action":"' + (d == 1 ? "buy" : "sell") + '","symbol":"' + sy + '","volume":' + str.tostring(q / xCs, "#.########") + ',"sl_price":' + str.tostring(sl, format.mintick) + ',"tp_price":' + str.tostring(tp, format.mintick) + tt + "}" : '{"action":"' + (d == 1 ? "closelong" : "closeshort") + '","symbol":"' + sy + '"' + tt + "}"
+    m
+
+// =====================================================================
+// THIS CHART CANDLE: the candles of every timeframe that end in it, moment by moment
+// =====================================================================
+for r in RC
+    r.dNow := false
+int[] tSt = array.from(time("1"), time("5"), time("15"), time("60"), time("240"), time("D"), time("W"), time("M"))
+int[] tCl = array.from(time_close("1"), time_close("5"), time_close("15"), time_close("60"), time_close("240"), time_close("D"), time_close("W"), time_close("M"))
+bool slb = session.islastbar
+for kk = kS to 7
+    AG.get(kk).agStep(tSt.get(kk), tCl.get(kk), slb and kk <= 5)
+var int dA0 = na
+var int dB0 = na
+Cd[] CL = array.new<Cd>()
+if nL == 2
+    for [j, t1] in uT
+        int hk = na
+        for t2 in wT
+            if t2 <= t1
+                hk := t2
+        CL.push(Cd.new(kB, uO.get(j), uH.get(j), uL.get(j), uC.get(j), t1, uE.get(j), hk))
+    if uT.size() > 0 and na(dA0)
+        dA0 := time
+if nL >= 1
+    for [j, t1] in wT
+        CL.push(Cd.new(kC - 1, wO.get(j), wH.get(j), wL.get(j), wC.get(j), t1, wE.get(j), time))
+    if wT.size() > 0 and na(dB0)
+        dB0 := time
+for kk = kS to 7
+    Ag a = AG.get(kk)
+    Ag u = AG.get(math.min(kk + 1, 7))
+    if a.ld
+        CL.push(Cd.new(kk, a.lO, a.lH, a.lL, a.lC, a.lK, a.lT, kk < 7 ? u.pv : na))
+    if a.nd
+        CL.push(Cd.new(kk, a.o, a.h, a.l, a.c, a.st, a.tc, kk < 7 ? u.st : na))
+int nCd = CL.size()
+if nCd > 0
+    int[] ky = array.new_int()
+    for c in CL
+        ky.push(c.te * 8 + c.k)
+    int[] ix = ky.sort_indices(order.ascending)
+    int g0 = 0
+    while g0 < nCd
+        Cd c0 = CL.get(ix.get(g0))
+        int g1 = g0
+        while g1 + 1 < nCd and CL.get(ix.get(g1 + 1)).te == c0.te
+            g1 += 1
+        // the price path: the lowest timeframe candle of this moment (a late higher candle adds nothing new)
+        if c0.k <= kC
+            f_step(c0)
+        // timeframes below kB are not needed (a 1m chart with a 1h leg: from 5m up)
+        for gi = g0 to g1
+            Cd cc = CL.get(ix.get(gi))
+            if cc.k >= kB
+                f_comp(cc)
+        f_group()
+        g0 := g1 + 1
+
+// =====================================================================
+// ORDERS
+// =====================================================================
+var Od[] WO  = array.new<Od>()
+var Tr[] TRS = array.new<Tr>()
+var map<string, string> TAGM = map.new<string, string>()
+var int xNcF = 0
+var int xSer = 0
+var int xFills = 0
+
+f_buf(float ref) =>
+    iBfU == "Pips" ? iBfV * PIP : iBfU == "% of price" ? ref * iBfV / 100 : iBfV
+
+// prices on the tick (the backtest uses the prices sent to the broker), target = structure / R / the nearer
+f_fin(int d, float en0, float sl0, float ts, bool tf) =>
+    bool ok = not na(en0) and not na(sl0) and not na(ts)
+    float en = na
+    float sl = na
+    float tp = na
+    bool fx = false
+    if ok
+        en := math.round_to_mintick(en0)
+        sl := math.round_to_mintick(sl0)
+        float rk = (en - sl) * d
+        float trr = math.round_to_mintick(en + d * iRR * rk)
+        float tsr = math.round_to_mintick(ts)
+        tp := TGM == 0 ? tsr : TGM == 1 ? trr : d == 1 ? math.min(tsr, trr) : math.max(tsr, trr)
+        fx := TGM == 0 ? tf : TGM == 1 ? true : tp == trr or tf
+        ok := rk > 0 and (tp - en) * d > 0 and (tp - close) * d > 0 and (close - sl) * d > 0 and (iMinR <= 0 or (tp - en) * d >= iMinR * rk - 1e-9)
+    [ok, en, sl, tp, fx]
+
+// the last POI of a leg: the deepest near edge among the zones (timeframe k0 and higher) reaching its 50% zone
+f_lastPoi(int d, int k0, float ln, float S) =>
+    float lo = math.min(ln, S)
+    float hi = math.max(ln, S)
+    float best = na
+    for p = k0 to 7
+        for z in ZT.get(p).z
+            if f_inLeg(z, d, lo, hi)
+                float ne = f_ne(z)
+                if na(best) or (ne - best) * d < 0
+                    best := ne
+    best
+
+// one entry type of a reaction: [ok, entry, stop, target, fixed target]
+f_ordR(Rc r, int ty) =>
+    int lv = LVT.get(ty)
+    int kL = lv == 1 ? r.k1 : r.k2
+    float en = na
+    float sl = na
+    float ts = na
+    bool tf = false
+    if ENT.get(ty) and not r.spt.get(ty) and kL >= 0
+        Eng e = EN.get(kL)
+        if e.tr == r.d and not e.pend and not EN.get(r.k1).pend
+            [S, X, ln, T, Tf] = f_legv(e, r.d)
+            // a trade from the line: the stop goes beyond the retracement's extreme
+            float sb = r.src == 2 and lv == 1 and not na(LG.rx) ? (r.d == 1 ? math.min(S, LG.rx) : math.max(S, LG.rx)) : S
+            sl := sb - r.d * f_buf(sb)
+            int tl = math.min(TGL, lv)
+            [S1, X1, ln1, T1, Tf1] = f_legv(EN.get(r.k1), r.d)
+            ts := tl == 0 ? LG.T : tl == 1 ? T1 : T
+            tf := tl == 0 ? LG.Tf : tl == 1 ? Tf1 : Tf
+            en := ty == 1 or ty == 4 ? ln : ty == 2 or ty == 5 ? f_lastPoi(r.d, kL, ln, S) : ty == 3 ? (r.dNow ? close : na) : (iRR * sl + ts) / (iRR + 1)
+    f_fin(r.d, en, sl, ts, tf)
+
+// a minor swing of the leg timeframe just beyond a far edge (sells: the lowest swing high in (fe, fe + lim])
+f_swB(int d, float fe, float lim) =>
+    Eng e = EN.get(kG)
+    array<float> src = d == -1 ? e.msHP : e.msLP
+    float best = na
+    for v in src
+        if (v - fe) * d < 0 and math.abs(v - fe) <= lim and (na(best) or (v - best) * d > 0)
+            best := v
+    best
+
+// entry A: the last POI of the leg with a free part (the FVG while its order block was not touched, else the order block)
+f_ordA() =>
+    int d = LG.d
+    Zn bz = na
+    int bp = -1
+    float bne = na
+    float sl = na
+    if iEA and d != 0
+        float lo = math.min(LG.ln, LG.S)
+        float hi = math.max(LG.ln, LG.S)
+        for p = kG to 7
+            for z in ZT.get(p).z
+                if f_inLeg(z, d, lo, hi)
+                    bool hasO = iOb and z.ob
+                    int part = iFvg and not z.fU and not z.fA and not z.aS and not (hasO and f_obT(z)) ? 0 : hasO and not z.oU and not z.oA and not z.aO ? 1 : -1
+                    float ne = part == 1 ? z.mid : f_ne(z)
+                    if part >= 0 and (not iLqA or (not na(LG.lq) and (LG.lq - ne) * d >= 0)) and (na(bne) or (ne - bne) * d < 0)
+                        bz := z
+                        bp := part
+                        bne := ne
+        if not na(bz)
+            float fe = f_fe(bz)
+            float sw = f_swB(d, fe, math.abs(LG.X - LG.S) * iASw / 100)
+            float sb = na(sw) ? fe : sw
+            sl := sb - d * f_buf(sb)
+    [ok, en, sl2, tp, fx] = f_fin(d, bne, sl, LG.T, LG.Tf)
+    [ok, en, sl2, tp, fx, bz, bp]
+
+f_tag(string id) =>
+    TAGM.contains(id) ? TAGM.get(id) : xTagB
+
+f_openIds() =>
+    string[] ids = array.new_string()
+    int[] ds = array.new_int()
+    int m = strategy.opentrades
+    if m > 0
+        for i = 0 to m - 1
+            string id = strategy.opentrades.entry_id(i)
+            if not ids.includes(id)
+                ids.push(id)
+                ds.push(strategy.opentrades.size(i) > 0 ? 1 : -1)
+    [ids, ds]
+
+// the fill price of an entry (open trades, else the trades closed since the last candle)
+f_epx(string id, string[] nId, float[] nEn) =>
+    float px = na
+    int m = strategy.opentrades
+    if m > 0
+        for i = 0 to m - 1
+            if na(px) and strategy.opentrades.entry_id(i) == id
+                px := strategy.opentrades.entry_price(i)
+    int j = nId.indexof(id)
+    na(px) and j >= 0 ? nEn.get(j) : px
+
+f_px(float v) =>
+    str.tostring(v, format.mintick)
+
+// the trade's boxes and labels: red = entry -> stop, green = entry -> target, prices at the right edge
+f_trDraw(Tr t) =>
+    if dTrd
+        t.bS := box.new(t.t0, math.max(t.en, t.sl), time_close, math.min(t.en, t.sl), xloc = xloc.bar_time, border_color = color.new(color.red, 40), bgcolor = color.new(color.red, 82))
+        t.bT := box.new(t.t0, math.max(t.en, t.tp), time_close, math.min(t.en, t.tp), xloc = xloc.bar_time, border_color = color.new(color.green, 40), bgcolor = color.new(color.green, 82))
+        t.lE := label.new(time_close, t.en, t.txt + " " + f_px(t.en), xloc = xloc.bar_time, style = label.style_label_left, color = color.new(color.blue, 20), textcolor = color.white, size = size.tiny)
+        t.lS := label.new(time_close, t.sl, "SL " + f_px(t.sl), xloc = xloc.bar_time, style = label.style_label_left, color = color.new(color.red, 20), textcolor = color.white, size = size.tiny)
+        t.lT := label.new(time_close, t.tp, "TP " + f_px(t.tp) + " (" + str.tostring((t.tp - t.en) / (t.en - t.sl), "#.#") + "R)", xloc = xloc.bar_time, style = label.style_label_left, color = color.new(color.green, 20), textcolor = color.white, size = size.tiny)
+        if not na(t.tpP)
+            t.lP := line.new(t.t0, t.tpP, time_close, t.tpP, xloc = xloc.bar_time, color = color.green, style = line.style_dotted, width = 1)
+    true
+
+// move the right edge; show the current stop
+f_trMove(Tr t) =>
+    if dTrd and not na(t.bS)
+        t.bS.set_right(time_close)
+        t.bT.set_right(time_close)
+        t.bS.set_top(math.max(t.en, t.sl))
+        t.bS.set_bottom(math.min(t.en, t.sl))
+        t.lE.set_x(time_close)
+        t.lS.set_xy(time_close, t.sl)
+        t.lS.set_text((t.be ? "SL (moved) " : "SL ") + f_px(t.sl))
+        t.lT.set_x(time_close)
+        if not na(t.lP)
+            t.lP.set_x2(time_close)
+    true
+
+// 1. trades closed since the last candle, then the fills of the waiting orders (the source is used: one trade per POI
+// part / line / leg)
+string[] oIds = array.new_string()
+if strategy.opentrades > 0
+    for i = 0 to strategy.opentrades - 1
+        oIds.push(strategy.opentrades.entry_id(i))
+string[] nId = array.new_string()
+float[]  nPx = array.new_float()
+float[]  nEn = array.new_float()
+if strategy.closedtrades > xNcF
+    for i = xNcF to strategy.closedtrades - 1
+        nId.push(strategy.closedtrades.entry_id(i))
+        nPx.push(strategy.closedtrades.exit_price(i))
+        nEn.push(strategy.closedtrades.entry_price(i))
+    xNcF := strategy.closedtrades
+if WO.size() > 0
+    for i = WO.size() - 1 to 0
+        Od o = WO.get(i)
+        bool fm = oIds.includes(o.id) or nId.includes(o.id)
+        bool fp = o.hasP and (oIds.includes(o.id + "p") or nId.includes(o.id + "p"))
+        if fm or fp
+            if o.kind == 0
+                Rc r = o.rc
+                if r.on
+                    r.rOff()
+                if r.src == 2
+                    if r.leg == LG.uid
+                        LG.lnU := true
+                else if r.src == 0
+                    r.zn.fU := true
+                else
+                    r.zn.oU := true
+            else if o.kind == 1
+                if o.part == 0
+                    o.zn.fU := true
+                else
+                    o.zn.oU := true
+            else if o.leg == LG.uid
+                LG.g0U := true
+            // a part that did not fill (should not happen: same price) is cancelled
+            if o.hasP and not fp
+                strategy.cancel(o.id + "p")
+                strategy.cancel(o.id + "px")
+            if not fm
+                strategy.cancel(o.id)
+                strategy.cancel(o.id + "x")
+            float px = f_epx(fm ? o.id : o.id + "p", nId, nEn)
+            Tr t = Tr.new(id = o.id, d = o.d, en = px, sl = o.sl, tp = o.tp, tpP = fp ? o.tpP : na, rk = math.abs(px - o.sl), tk = o.tk, cls = o.cls, bar = bar_index, t0 = time, txt = o.txt, m = fm, p = fp)
+            f_trDraw(t)
+            TRS.push(t)
+            xFills += 1
+            WO.remove(i)
+
+// 2. trades that closed: the drawing ends, the tags go
+for t in TRS
+    if t.m or t.p
+        int j = nId.indexof(t.id)
+        if j >= 0 and t.m
+            t.m  := false
+            t.xp := nPx.get(j)
+        if t.p and nId.includes(t.id + "p")
+            t.p := false
+        if not t.m and not t.p
+            f_trMove(t)
+            if dTrd and not na(t.bS)
+                float xp = na(t.xp) ? t.tpP : t.xp
+                bool hT = (xp - t.tp) * t.d >= 0
+                bool hS = (xp - t.sl) * t.d <= 0
+                t.lT.set_text((hT ? "TP hit " : "TP ") + f_px(t.tp))
+                t.lS.set_text((hS ? "SL hit " : "SL ") + f_px(t.sl))
+                if not hT and not hS
+                    t.lE.set_text(t.txt + " " + f_px(t.en) + " | closed " + f_px(xp))
+for id in nId
+    TAGM.remove(id)
+
+// 3. open trades: break-even, trailing stop (the exits are sent again with the new stop), drawing
+for t in TRS
+    if t.m or t.p
+        float ns = t.sl
+        if bar_index > t.bar
+            t.mfe := na(t.mfe) ? (t.d == 1 ? high : low) : t.d == 1 ? math.max(t.mfe, high) : math.min(t.mfe, low)
+            if iBeOn and not t.be and (t.mfe - t.en) * t.d >= iBeR * t.rk and (close - t.en) * t.d > 0
+                t.be := true
+                float b = math.round_to_mintick(t.en)
+                if (b - ns) * t.d > 0
+                    ns := b
+        if iTrOn and t.tk >= 0
+            Eng e = EN.get(t.tk)
+            float sw = t.d == 1 ? e.swL : e.swH
+            int swt = t.d == 1 ? e.swLt : e.swHt
+            if not na(sw) and swt > t.t0
+                float c2 = math.round_to_mintick(sw - t.d * f_buf(sw))
+                if (c2 - ns) * t.d > 0 and (close - c2) * t.d > 0
+                    ns := c2
+        if ns != t.sl
+            t.sl := ns
+            if t.m
+                strategy.exit(t.id + "x", t.id, stop = ns, limit = t.tp, comment_loss = "SL " + t.id, comment_profit = "TP " + t.id, alert_message = f_xMsg(t.d, false, 0, 0, 0, f_tag(t.id)))
+            if t.p
+                strategy.exit(t.id + "px", t.id + "p", stop = ns, limit = t.tpP, comment_loss = "SL " + t.id + "p", comment_profit = "TP1 " + t.id, alert_message = f_xMsg(t.d, false, 0, 0, 0, f_tag(t.id + "p")))
+        f_trMove(t)
+// keep the drawings of the last 40 trades
+if TRS.size() > 40
+    for [i, t] in TRS
+        if not t.m and not t.p
+            box.delete(t.bS)
+            box.delete(t.bT)
+            label.delete(t.lS)
+            label.delete(t.lT)
+            label.delete(t.lE)
+            line.delete(t.lP)
+            TRS.remove(i)
+            break
+
+// 4. waiting orders: fixed target reached first, or a close beyond the stop = that entry is spent
+for o in WO
+    if (o.fx and (o.d == 1 ? high >= o.tp : low <= o.tp)) or (close - o.sl) * o.d <= 0
+        if o.kind == 0
+            o.rc.spt.set(o.ty, true)
+        else if o.kind == 1
+            if o.part == 0
+                o.zn.aS := true
+            else
+                o.zn.aO := true
+        else if o.leg == LG.uid
+            LG.g0S := true
+
+// 5. candidate orders: one per source (the nearest of its entry types)
+Od[] CA = array.new<Od>()
+bool gPend = EN.get(kG).pend
+if LG.d != 0 and not gPend and not xBlk
+    for r in RC
+        if r.on
+            int bt = -1
+            float bd = na
+            float ben = na
+            float bsl = na
+            float btp = na
+            bool bfx = false
+            for ty = 1 to 8
+                if ty != 6
+                    [ok, en, sl, tp, fx] = f_ordR(r, ty)
+                    if ok
+                        float ds = ty == 3 ? 0.0 : math.abs(en - close)
+                        if na(bd) or ds < bd
+                            bt := ty
+                            bd := ds
+                            ben := en
+                            bsl := sl
+                            btp := tp
+                            bfx := fx
+            if bt >= 0
+                CA.push(Od.new(TYN.get(bt) + "-" + str.tostring(r.uid), 0, r, r.zn, r.src, r.leg, bt, r.d, ben, bsl, btp, bfx, r.zk, LVT.get(bt) == 1 ? r.k1 : r.k2, (r.d == 1 ? "BUY " : "SELL ") + TYN.get(bt) + " | " + f_rTx(r)))
+    [aok, aen, asl, atp, afx, az, ap] = f_ordA()
+    if aok
+        CA.push(Od.new("A-" + str.tostring(az.uid) + (ap == 0 ? "f" : "o"), 1, na, az, ap, LG.uid, 0, LG.d, aen, asl, atp, afx, az.k, math.max(ALN.get(az.k), kB), (LG.d == 1 ? "BUY A | " : "SELL A | ") + TFN.get(az.k) + (ap == 1 ? " OB" : " FVG")))
+    if iEG0 and not LG.g0U and not LG.g0S
+        float gsl = LG.S - LG.d * f_buf(LG.S)
+        [gok, gen, gsl2, gtp, gfx] = f_fin(LG.d, (iRR * gsl + LG.T) / (iRR + 1), gsl, LG.T, LG.Tf)
+        if gok
+            CA.push(Od.new("G0-" + str.tostring(LG.uid), 2, na, na, -1, LG.uid, 6, LG.d, gen, gsl2, gtp, gfx, kG, math.max(ALN.get(kG), kB), (LG.d == 1 ? "BUY G | " : "SELL G | ") + TFN.get(kG) + " leg"))
+
+// 6. one direction: flat = the nearest order's side; in a trade = its side (or the opposite with 'Close and reverse')
+float pos = strategy.position_size
+int pd = pos > 0 ? 1 : pos < 0 ? -1 : 0
+int keepD = 0
+bool doRev = false
+if CA.size() > 0
+    if pd == 0
+        float bd = na
+        for o in CA
+            float ds = o.ty == 3 ? 0.0 : math.abs(o.en - close)
+            if na(bd) or ds < bd
+                bd := ds
+                keepD := o.d
+    else
+        keepD := pd
+        for o in CA
+            if xRev and o.d == -pd
+                keepD := -pd
+                doRev := true
+// POI timeframes with an open trade (no second trade there)
+int[] busy = array.new_int()
+for t in TRS
+    if (t.m or t.p) and not doRev
+        busy.push(t.cls)
+// wanted orders: one in all (flat or reversing), or with 'several trades' the nearest per POI timeframe
+Od[] WA = array.new<Od>()
+for o in CA
+    if o.d == keepD and (iMulti ? not busy.includes(o.cls) : pd == 0 or doRev)
+        int ci = -1
+        for [j, w] in WA
+            if not iMulti or w.cls == o.cls
+                ci := j
+        if ci < 0
+            WA.push(o)
+        else
+            Od w = WA.get(ci)
+            if (o.ty == 3 ? 0.0 : math.abs(o.en - close)) < (w.ty == 3 ? 0.0 : math.abs(w.en - close))
+                WA.set(ci, o)
+
+// 7. time exits / reverse: close every open trade by its own id (never closeall)
+if strategy.opentrades > 0 and (xFc or xFri or doRev)
+    [cIds, cDs] = f_openIds()
+    for [j, id] in cIds
+        strategy.close(id, comment = xFc ? "Time flat" : xFri ? "Weekend" : "Reverse", alert_message = f_xMsg(cDs.get(j), false, 0, 0, 0, f_tag(id)))
+
+// 8. cancel waiting orders that are not wanted now, place / move the wanted ones (two parts with 'Partial close')
+string[] kIds = array.new_string()
+for w in WA
+    kIds.push(w.id)
+if WO.size() > 0
+    for i = WO.size() - 1 to 0
+        Od o = WO.get(i)
+        if not kIds.includes(o.id)
+            strategy.cancel(o.id)
+            strategy.cancel(o.id + "x")
+            strategy.cancel(o.id + "p")
+            strategy.cancel(o.id + "px")
+            TAGM.remove(o.id)
+            TAGM.remove(o.id + "p")
+            WO.remove(i)
+float qs = xStep * xCs
+for w in WA
+    float rk = math.abs(w.en - w.sl)
+    float q = math.floor(xRisk / rk / qs) * qs
+    if xLev > 0
+        q := math.min(q, math.floor(xEq * xLev / w.en / qs) * qs)
+    int li = -1
+    for [j, o] in WO
+        if o.id == w.id
+            li := j
+    bool hadP = li >= 0 and WO.get(li).hasP
+    float tpP = math.round_to_mintick(w.en + w.d * iPcR * rk)
+    float qa = iPcOn ? math.floor(q * iPcP / 100 / qs) * qs : 0.0
+    if qa < qs or (w.tp - tpP) * w.d <= 0
+        qa := 0.0
+    float qb = q - qa
+    if qb >= qs
+        float lim = w.ty == 3 ? na : w.en
+        for pp = 0 to (qa > 0 ? 1 : 0)
+            string id = w.id + (pp == 1 ? "p" : "")
+            if not TAGM.contains(id)
+                xSer += 1
+                TAGM.put(id, xTagB + "-" + f_xB36(xSer))
+            string tg = TAGM.get(id)
+            float qq = pp == 1 ? qa : qb
+            float tt = pp == 1 ? tpP : w.tp
+            strategy.entry(id, w.d == 1 ? strategy.long : strategy.short, qty = qq, limit = lim, comment = id, alert_message = f_xMsg(w.d, true, qq, w.sl, tt, tg))
+            strategy.exit(id + "x", id, stop = w.sl, limit = tt, comment_loss = "SL " + id, comment_profit = (pp == 1 ? "TP1 " : "TP ") + w.id, alert_message = f_xMsg(w.d, false, 0, 0, 0, tg))
+        if hadP and qa == 0
+            strategy.cancel(w.id + "p")
+            strategy.cancel(w.id + "px")
+            TAGM.remove(w.id + "p")
+        w.hasP := qa > 0
+        w.tpP  := tpP
+        if li < 0
+            WO.push(w)
+        else
+            WO.set(li, w)
+    else if li >= 0
+        strategy.cancel(w.id)
+        strategy.cancel(w.id + "x")
+        strategy.cancel(w.id + "p")
+        strategy.cancel(w.id + "px")
+        TAGM.remove(w.id)
+        TAGM.remove(w.id + "p")
+        WO.remove(li)
+
+// =====================================================================
+// DISPLAY (leg, POIs, waiting orders and the table on the last candle; trades and labels where they happen)
+// =====================================================================
+var line[]  LNS = array.new<line>()
+var box[]   BXS = array.new<box>()
+var label[] LBS = array.new<label>()
+var table   TB  = na
+bool LIVE = bar_index >= last_bar_index
+if LIVE
+    while LNS.size() > 0
+        line.delete(LNS.pop())
+    while BXS.size() > 0
+        box.delete(BXS.pop())
+    while LBS.size() > 0
+        label.delete(LBS.pop())
+    int t1 = time_close + 20 * (time_close - time)
+    int d = LG.d
+    if d != 0 and dLeg and not na(LG.S)
+        int tS = f_bTm(EN.get(kG), LG.SB)
+        int tx = na(tS) ? time : tS
+        LNS.push(line.new(tx, LG.S, t1, LG.S, xloc = xloc.bar_time, color = d == 1 ? color.green : color.red, width = 1))
+        LNS.push(line.new(tx, LG.ln, t1, LG.ln, xloc = xloc.bar_time, color = color.gray, style = line.style_dotted, width = 1))
+        LNS.push(line.new(tx, LG.T, t1, LG.T, xloc = xloc.bar_time, color = color.blue, style = line.style_dashed, width = 1))
+        LBS.push(label.new(t1, LG.ln, TFN.get(kG) + " leg " + str.tostring(iPct, "#") + "% line " + f_px(LG.ln), xloc = xloc.bar_time, style = label.style_label_left, color = color.new(color.gray, 30), textcolor = color.white, size = size.tiny))
+        if not na(LG.lq)
+            LNS.push(line.new(tx, LG.lq, t1, LG.lq, xloc = xloc.bar_time, color = color.orange, style = line.style_dotted, width = 1))
+            LBS.push(label.new(t1, LG.lq, "liquidity " + f_px(LG.lq) + (not na(LG.rx) and (LG.rx - LG.lq) * d < 0 ? " (taken)" : ""), xloc = xloc.bar_time, style = label.style_label_left, color = color.new(color.orange, 30), textcolor = color.white, size = size.tiny))
+        for r in RC
+            [S1, X1, ln1, T1, Tf1] = f_legv(EN.get(r.k1), r.d)
+            LNS.push(line.new(r.t, ln1, t1, ln1, xloc = xloc.bar_time, color = color.purple, style = line.style_dotted, width = 1))
+            LNS.push(line.new(r.t, S1, t1, S1, xloc = xloc.bar_time, color = color.purple, width = 1))
+    if d != 0 and dPoi and not na(LG.S)
+        float lo = math.min(LG.ln, LG.S)
+        float hi = math.max(LG.ln, LG.S)
+        for p = kG to 7
+            for z in ZT.get(p).z
+                if f_inLeg(z, d, lo, hi) and BXS.size() < 30
+                    color zc = d == 1 ? color.green : color.red
+                    string tg = (z.fU or z.oU ? " traded" : "") + (z.fA or z.oA ? " reacting" : "") + (iOb and z.ob and f_obT(z) ? " (OB touched)" : "")
+                    BXS.push(box.new(z.t0, z.top, t1, z.bot, xloc = xloc.bar_time, border_color = color.new(zc, 40), border_width = 1, bgcolor = color.new(zc, 88), text = TFN.get(z.k) + (iOb and z.ob ? " FVG+OB" : " FVG") + tg, text_color = zc, text_size = size.tiny, text_halign = text.align_right))
+    if dOrd
+        for o in WO
+            LNS.push(line.new(time, o.en, t1, o.en, xloc = xloc.bar_time, color = color.blue, style = line.style_dashed, width = 1))
+            LNS.push(line.new(time, o.sl, t1, o.sl, xloc = xloc.bar_time, color = color.red, style = line.style_dashed, width = 1))
+            LNS.push(line.new(time, o.tp, t1, o.tp, xloc = xloc.bar_time, color = color.green, style = line.style_dashed, width = 1))
+            LBS.push(label.new(t1, o.en, o.txt + (o.ty == 3 ? " | market " : " | limit ") + f_px(o.en) + " | SL " + f_px(o.sl) + " | TP " + f_px(o.tp) + (o.hasP ? " | TP1 " + f_px(o.tpP) : ""), xloc = xloc.bar_time, style = label.style_label_left, color = color.new(color.blue, 20), textcolor = color.white, size = size.small))
+    if dTbl
+        string tsz = dSz == "Tiny" ? size.tiny : dSz == "Normal" ? size.normal : size.small
+        int nT = 8 - kB
+        if na(TB)
+            TB := table.new(dPos == "Top right" ? position.top_right : dPos == "Bottom right" ? position.bottom_right : dPos == "Top left" ? position.top_left : position.bottom_left, 5, nT + 8, bgcolor = color.new(color.black, 20), border_width = 1, border_color = color.new(color.gray, 60))
+            TB.merge_cells(0, 0, 4, 0)
+            for rr = nT + 2 to nT + 7
+                TB.merge_cells(1, rr, 4, rr)
+        TB.cell(0, 0, "SMC Fractal Strategy v2.0 | leg " + TFN.get(kG), text_color = color.white, text_size = tsz)
+        TB.cell(0, 1, "TF", text_color = color.silver, text_size = tsz)
+        TB.cell(1, 1, "Trend", text_color = color.silver, text_size = tsz)
+        TB.cell(2, 1, "Last break", text_color = color.silver, text_size = tsz)
+        TB.cell(3, 1, "Sweep check", text_color = color.silver, text_size = tsz)
+        TB.cell(4, 1, "Candles", text_color = color.silver, text_size = tsz)
+        int r = 2
+        for kk = kB to 7
+            Eng e = EN.get(kk)
+            TB.cell(0, r, TFN.get(kk) + (kk == kG ? " (leg)" : kk == kG - 1 ? " (retr.)" : ""), text_color = color.white, text_size = tsz)
+            TB.cell(1, r, e.tr == 1 ? "UP" : e.tr == -1 ? "DOWN" : "-", text_color = e.tr == 1 ? color.lime : e.tr == -1 ? color.red : color.gray, text_size = tsz)
+            TB.cell(2, r, e.lastE == 0 ? "-" : (e.lastE == 2 ? "CHOCH " : "BOS ") + (e.lastD == 1 ? "up" : "down") + (e.lastE == 2 and e.lastS ? " (strong)" : ""), text_color = color.white, text_size = tsz)
+            TB.cell(3, r, e.pend ? "waiting for " + TFN.get(math.min(kk + 1, 7)) : "-", text_color = e.pend ? color.yellow : color.gray, text_size = tsz)
+            TB.cell(4, r, str.tostring(e.n + 1), text_color = e.n < 100 ? color.orange : color.white, text_size = tsz)
+            r += 1
+        string rcs = ""
+        for rc in RC
+            rcs += (rcs == "" ? "" : " || ") + f_rTx(rc)
+        string blk = xFlBlk ? "account floor" : xDlBlk ? "daily loss limit" : xPsBlk ? "loss pause" : xFc ? "force close time" : xFri ? "Friday close" : gPend ? "sweep check waiting" : "-"
+        TB.cell(0, r, "Leg", text_color = color.silver, text_size = tsz)
+        TB.cell(1, r, d == 0 ? "-" : (d == 1 ? "UP" : "DOWN") + " | start " + f_px(LG.S) + " | line " + f_px(LG.ln) + " | extreme " + f_px(LG.X) + " | target " + f_px(LG.T), text_color = color.white, text_size = tsz, text_halign = text.align_left)
+        TB.cell(0, r + 1, "Retracement", text_color = color.orange, text_size = tsz)
+        TB.cell(1, r + 1, d == 0 ? "-" : (na(LG.rSt) ? (LG.rTx == "" ? "not started" : LG.rTx) : "started: " + LG.rTx) + (not na(LG.rx) ? " | furthest " + f_px(LG.rx) : ""), text_color = color.white, text_size = tsz, text_halign = text.align_left)
+        TB.cell(0, r + 2, "Liquidity", text_color = color.silver, text_size = tsz)
+        TB.cell(1, r + 2, na(LG.lq) ? "none in the left leg" : f_px(LG.lq) + (not na(LG.rx) and (LG.rx - LG.lq) * d < 0 ? " taken" : " not taken"), text_color = color.white, text_size = tsz, text_halign = text.align_left)
+        TB.cell(0, r + 3, "Reactions", text_color = color.aqua, text_size = tsz)
+        TB.cell(1, r + 3, rcs == "" ? "none" : rcs, text_color = color.white, text_size = tsz, text_halign = text.align_left)
+        TB.cell(0, r + 4, "Orders", text_color = color.silver, text_size = tsz)
+        TB.cell(1, r + 4, "waiting " + str.tostring(WO.size()) + " | open trades " + str.tostring(strategy.opentrades) + " | fills " + str.tostring(xFills) + " | blocked: " + blk, text_color = color.white, text_size = tsz, text_halign = text.align_left)
+        TB.cell(0, r + 5, "Data", text_color = color.silver, text_size = tsz)
+        TB.cell(1, r + 5, nL == 0 ? "all timeframes from the chart's candles" : "intrabar data from " + (nL == 2 ? TFN.get(kB) + " " + (na(dA0) ? "none" : str.format_time(dA0, "yyyy-MM-dd", IST)) + ", " : "") + TFN.get(kC - 1) + " " + (na(dB0) ? "none" : str.format_time(dB0, "yyyy-MM-dd", IST)) + " (no trades from the timeframes below the chart before that)", text_color = color.gray, text_size = tsz, text_halign = text.align_left)

@@ -1,0 +1,68 @@
+{"name": "ztch_swap", "run": "M15", "caught": true, "bad": 1, "first": 720}
+{"name": "ztch_swap", "run": "B5", "caught": false, "bad": 0, "first": null}
+{"name": "ztch_swap", "run": "A23", "caught": true, "bad": 1, "first": 1121}
+{"name": "ztch_swap", "run": "A21", "caught": true, "bad": 1, "first": 3337}
+{"name": "liq_sw_eq", "run": "A21", "caught": true, "bad": 1, "first": 4779}
+{"name": "liq_sw_eq", "run": "M15", "caught": false, "bad": 0, "first": null}
+{"name": "liq_sw_eq", "run": "A23", "caught": false, "bad": 0, "first": null}
+{"name": "liq_sw_eq", "run": "B5", "caught": false, "bad": 0, "first": null}
+{"name": "liq_tp_eq", "run": "M15", "caught": false, "bad": 0, "first": null}
+{"name": "liq_tp_eq", "run": "B5", "caught": false, "bad": 0, "first": null}
+{"name": "liq_tp_eq", "run": "A21", "caught": false, "bad": 0, "first": null}
+{"name": "liq_tp_eq", "run": "A23", "caught": false, "bad": 0, "first": null}
+{"name": "tX_rule", "run": "B5", "caught": false, "bad": 0, "first": null}
+{"name": "tX_rule", "run": "M15", "caught": false, "bad": 0, "first": null}
+{"name": "tX_rule", "run": "A21", "caught": false, "bad": 0, "first": null}
+{"name": "tX_rule", "run": "A23", "caught": false, "bad": 0, "first": null}
+{"name": "lqT_eq", "run": "B5", "caught": false, "bad": 0, "first": null}
+{"name": "lqT_eq", "run": "M15", "caught": false, "bad": 0, "first": null}
+{"name": "okA_part", "run": "LQ5", "caught": false, "bad": 0, "first": null}
+{"name": "lqT_eq", "run": "A21", "caught": false, "bad": 0, "first": null}
+{"name": "lqT_eq", "run": "A23", "caught": false, "bad": 0, "first": null}
+{"name": "retr_needed", "run": "RT5", "caught": false, "bad": 0, "first": null}
+{"name": "okA_part", "run": "LQ21", "caught": true, "bad": 1, "first": 5291}
+{"name": "retr_needed", "run": "RT21", "caught": true, "bad": 1, "first": 787}
+{"name": "r2_time", "run": "B5", "caught": false, "bad": 0, "first": null}
+{"name": "r2_time", "run": "M15", "caught": false, "bad": 0, "first": null}
+{"name": "r2_time", "run": "A21", "caught": false, "bad": 0, "first": null}
+{"name": "r2_time", "run": "A23", "caught": true, "bad": 1, "first": 2882}
+{"name": "group_order", "run": "B5", "caught": false, "bad": 0, "first": null}
+{"name": "group_order", "run": "M15", "caught": false, "bad": 0, "first": null}
+{"name": "group_order", "run": "A21", "caught": false, "bad": 0, "first": null}
+{"name": "group_order", "run": "A23", "caught": true, "bad": 1, "first": 5006}
+{"name": "fin_minR", "run": "MR1", "caught": true, "bad": 1, "first": 3832}
+{"name": "fin_minR", "run": "MR2", "caught": true, "bad": 1, "first": 354}
+{"name": "fin_close", "run": "M15", "caught": true, "bad": 1, "first": 8040}
+{"name": "fin_close", "run": "B5", "caught": false, "bad": 0, "first": null}
+{"name": "fin_close", "run": "A21", "caught": false, "bad": 0, "first": null}
+{"name": "fin_close", "run": "A23", "caught": false, "bad": 0, "first": null}
+{"name": "entryD", "run": "B5", "caught": false, "bad": 0, "first": null}
+{"name": "entryD", "run": "M15", "caught": false, "bad": 0, "first": null}
+{"name": "entryD", "run": "A21", "caught": false, "bad": 0, "first": null}
+{"name": "entryD", "run": "A23", "caught": false, "bad": 0, "first": null}
+{"name": "spent_close_eq", "run": "B5", "caught": false, "bad": 0, "first": null}
+{"name": "spent_close_eq", "run": "M15", "caught": false, "bad": 0, "first": null}
+{"name": "daily_lim", "run": "DL5", "caught": true, "bad": 1, "first": 815}
+{"name": "spent_close_eq", "run": "A21", "caught": false, "bad": 0, "first": null}
+{"name": "spent_close_eq", "run": "A23", "caught": false, "bad": 0, "first": null}
+{"name": "ag_slb", "run": "B5", "caught": false, "bad": 0, "first": null}
+{"name": "ag_slb", "run": "M15", "caught": false, "bad": 0, "first": null}
+{"name": "daily_lim", "run": "DL1", "caught": true, "bad": 1, "first": 1076}
+{"name": "ag_slb", "run": "A21", "caught": false, "bad": 0, "first": null}
+{"name": "ag_slb", "run": "A23", "caught": false, "bad": 0, "first": null}
+ztch_swap        caught on 3 of 4 runs
+liq_sw_eq        caught on 1 of 4 runs
+liq_tp_eq        caught on 0 of 4 runs
+tX_rule          caught on 0 of 4 runs
+lqT_eq           caught on 0 of 4 runs
+okA_part         caught on 1 of 2 runs
+retr_needed      caught on 1 of 2 runs
+r2_time          caught on 1 of 4 runs
+group_order      caught on 1 of 4 runs
+fin_minR         caught on 2 of 2 runs
+fin_close        caught on 1 of 4 runs
+entryD           caught on 0 of 4 runs
+spent_close_eq   caught on 0 of 4 runs
+daily_lim        caught on 2 of 2 runs
+ag_slb           caught on 0 of 4 runs
+NOW CAUGHT 9 of 15

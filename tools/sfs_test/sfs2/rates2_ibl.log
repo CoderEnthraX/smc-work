@@ -1,0 +1,10 @@
+/home/user/smc-work/tools/sfs_test/sfs2/rates2.py:26: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  return dict(name=name, cs=cs, date=date, n=n, ib_last=RUN.LIMIT['n'], first=str(datetime.datetime.utcfromtimestamp(d.Tl[0]).date()),
+/home/user/smc-work/tools/sfs_test/sfs2/rates2.py:27: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  last=str(datetime.datetime.utcfromtimestamp(d.Tl[n - 1]).date()), trades=len(tr),
+{"name": "15m chart, default, NO lower-tf candles", "cs": 900, "date": "2021-01-04", "n": 135890, "ib_last": 0, "first": "2021-01-04", "last": "2026-10-02", "trades": 0, "per_month": 0.0, "win_pct": null, "net": 0, "exits": {}, "entries": {}, "years": {}, "anom": [], "secs": 23.4}
+/home/user/smc-work/tools/sfs_test/sfs2/rates2.py:26: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  return dict(name=name, cs=cs, date=date, n=n, ib_last=RUN.LIMIT['n'], first=str(datetime.datetime.utcfromtimestamp(d.Tl[0]).date()),
+/home/user/smc-work/tools/sfs_test/sfs2/rates2.py:27: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  last=str(datetime.datetime.utcfromtimestamp(d.Tl[n - 1]).date()), trades=len(tr),
+{"name": "5m chart, default, NO lower-tf candles", "cs": 300, "date": "2025-01-06", "n": 123700, "ib_last": 0, "first": "2025-01-06", "last": "2026-10-02", "trades": 0, "per_month": 0.0, "win_pct": null, "net": 0, "exits": {}, "entries": {}, "years": {}, "anom": [], "secs": 21.5}

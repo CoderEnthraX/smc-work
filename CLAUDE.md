@@ -7,7 +7,48 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **NEWEST - DELIVERED (20 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v1.0.txt`** (title 'SMC Fractal Strategy by EnthraX v1.0', short 'SMC FS') = NEW strategy on the SMC Structure + Fractal FVG
+- **NEWEST - DELIVERED (20 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.0.txt`** (title 'SMC Fractal Strategy by EnthraX v2.0',
+  short 'SMC FS2'; the v1.0 file NOT changed) = the v2 redesign agreed step by step (open item 0000000000 = every rule Q1-Q62;
+  user: 'Now go ahead and build ... it should show TP, stop loss and target on the chart'). Everything relative to the LEG
+  timeframe G = setting 'Leg timeframe (G)' (Chart default; 5m / 15m / 1h / 4h / 1D / 1W); charts 1m 5m 15m 1h 4h 1D 1W
+  (runtime.error otherwise, leg below the chart, or FVG + OB both off). Timeframes at / above the chart from the chart's
+  candles (v1.0 aggregator), the 1-2 below the chart (down to kB = G-2, 1m for G <= 15m) from request.security_lower_tf
+  (TradingView ~100k intrabars: 15m chart -> about 70 days of 1m; table row 'Data' shows from when). Engines = v1.0
+  (identical functions + swing / break logging): valid BOS / CHOCH = sweep check one tf above. Moments: the candles of all
+  timeframes ending in a chart bar, sorted by close time, then per moment the leg, events (same time: higher tf first) and
+  reaction checks. Retracement = a (strong, ON) CHOCH against the leg one tf below G (1m leg: the 3-candle pullback confirming
+  the swing); a CHOCH back before the line / a POI ends it; shown only ('Trades need the retracement CHOCH first' OFF).
+  POIs = FVG + its OB (candle 1) = ONE zone, G and higher, overlapping the 50% zone (line..start); dies on a close of its
+  own tf beyond the OB's far edge; 10 per tf and side. Reaction = a CHOCH with the leg whose swing (made after the leg's newest
+  extreme and after the zone) reached the POI, on tf >= the POI's aligned tf (1m,1m,1m,5m,15m,1h,4h,1D for POI 1m..1M); the
+  smallest POI tf wins, then the newest; FVG part then OB part (touching the OB ends the FVG part), one trade each. 50% line =
+  a POI of G: needs liquidity taken first (IDM minor swing or trapped candle of the left leg, G candles; the lowest high for
+  sells / highest low for buys = the first one taken), price at the line or within 'just before' 10% of the leg, one trade
+  per leg, stop beyond the retracement extreme. Options OFF: 'POI needs liquidity in front', 'POI must be swept'. Reaction
+  + 2nd CHOCH strong ON. Entries A-G as v1.0 (B + D ON); A's stop = a minor swing of G beyond the POI within 10% of the leg,
+  else the far edge (+ buffer). Target Higher leg, 'Whichever comes first', 3R, min R 0. My defaults (the user never answered
+  Q63-65): break-even OFF (1R), partial close OFF (50% at 1R = a separate 'p' entry with its own TP1), trailing OFF (swings of
+  the trade's CHOCH tf). Spent: a close beyond the stop / the fixed target reached first (checked at candle closes). Money /
+  TheConnector / time exits = v1.0 without loss recovery (tag smcfs2, never closeall). Display: trade boxes (red entry ->
+  stop, green entry -> target) + labels 'entry', 'SL', 'TP x (nR)' ('SL hit' / 'TP hit' / 'closed'), waiting orders = dashed
+  entry / SL / TP lines + a label, leg start / 50% line / target / liquidity lines, POI boxes (<= 30), BUY: / SELL: /
+  Retracement: / 2nd: labels (<= 200), table (timeframes, leg, retracement, liquidity, reactions, orders, data). 74 inputs
+  (12 groups 'STRATEGY 1..12').
+  Checks: parser PARSED OK (107 s; not the TradingView compiler), declared before use, 0 inline warnings, ASCII, no function
+  ends in if / switch (CE10235), no shadowing / duplicates, largest function 51 external elements, main body 8,328, token
+  models (37) at most ~79,200. Bench tools/sfs_test/sfs2 (README): engines vs ref2 13 runs 0 diff; strategy vs indep2.py 48
+  runs 0 differences (2,428 trades identical); planted 67 planted: 58 caught, 4 cannot change anything (by reading), 5 not caught (4 exactly-equal prices / times only, 1 needs
+  a holiday early close the data does not have); live 8 runs drawing every bar: max 53 lines / 326 labels / 106 boxes, 0 auto-deleted, 0 errors; force close 2 runs, 2,248 force moments, 0 missed.
+  Design notes told the user: 1m chart + leg Chart = almost no trades (a reaction needs a CHOCH below the leg) -> 1m chart
+  with leg 5m / 15m; D fills at the next open; a gap through the stop / a target touched inside the fill candle cannot be
+  stopped (checks run at candle closes); not a profit test. Trade counts (defaults): 15m 10.0 a month (2021-26), 5m 8.7, 1h 2.0, 4h 0.6, 1D 0.1,
+  1m leg 15m 9.6, 1m leg 5m 9.0, 5m leg 15m 10.7, 15m leg 1h 2.0, 1m leg Chart 0 (rates2.py, full intrabars).
+  KEY FINDING: WITHOUT lower-tf candles the 15m / 5m charts (leg Chart) make 0 trades (reactions need CHOCHs below the leg);
+  TradingView gives request.security_lower_tf only for about the last 100,000 intrabars (15m chart: 1m for ~70 trading
+  days) -> told the user: long backtests on a chart 2 steps below the leg (1m + leg 15m, 5m + 1h, 15m + 4h, 1h + 1D: no
+  intrabars needed; the chart's own history / Deep Backtesting decides); table row 'Data' shows from when
+  RULE (Pine v6): `a != b` with na is FALSE in TradingView (Python: true) -> always guard with na() (found in f_lgUpd).
+- **DELIVERED (20 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v1.0.txt`** (title 'SMC Fractal Strategy by EnthraX v1.0', short 'SMC FS') = NEW strategy on the SMC Structure + Fractal FVG
   + OB indicator (fix 4), MAIN structure only (internal / inner later 'in chunks'); user gave written permission ('agree with
   all of your suggestions ... remove the loss recovery settings ... build the strategy'). Rules: every timeframe 1m..1M built
   from the chart's own candles; HTF sweep check (CHOCH / BOS boxes ON: a break counts only if the next timeframe's candle
@@ -1121,7 +1162,11 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
-0000000000. **SMC Fractal Strategy v2 - REDESIGN being agreed (20 Dec 2026; v1.0 file NOT to be changed)**. User: v1.0 misread
+00000000000. **SMC Fractal Strategy v2.0 DELIVERED (20 Dec 2026)**: the user adds it as a NEW strategy and reports
+   TradingView errors / warnings (parser only here); then checks trades on a chart 2 steps below the leg (lower-tf data
+   limit, see Versions / the NEWEST entry). Q63-65 (break-even / partial / trailing details) never answered = my defaults
+   (all OFF). The agreed rules are below (item 0000000000).
+0000000000. **SMC Fractal Strategy v2 - the agreed redesign (20 Dec 2026; v1.0 file NOT changed; BUILT as v2.0)**. User: v1.0 misread
    the retracement (fixed H 1D / M 4h left only 1W-POI trades on 4h, 0 on 5m-1h; 1D chart errors by design). Agreed so far:
    everything is relative to the CHART tf, ladder 1m 5m 15m 1h 4h 1D 1W 1M (no 30m / 3m). Valid BOS / CHOCH = sweep check on
    ONE ABOVE the chart. Retracement started = a CHOCH against the trend on ONE BELOW the chart (1m chart: the 3-candle

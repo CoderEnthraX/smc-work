@@ -1,0 +1,22 @@
+{"name": "entryD", "run": "D5", "caught": false, "bad": 0, "first": null}
+{"name": "entryD", "run": "DP5", "caught": false, "bad": 0, "first": null}
+{"name": "entryD", "run": "D15", "caught": false, "bad": 0, "first": null}
+{"name": "entryD", "run": "DA5", "caught": false, "bad": 0, "first": null}
+{"name": "entryD", "run": "DP15", "caught": false, "bad": 0, "first": null}
+{"name": "entryD", "run": "DA15", "caught": true, "bad": 1, "first": 5027}
+ztch_swap        caught on 3 of 4 runs
+liq_sw_eq        caught on 1 of 4 runs
+liq_tp_eq        caught on 0 of 4 runs
+tX_rule          caught on 0 of 4 runs
+lqT_eq           caught on 0 of 4 runs
+okA_part         caught on 1 of 2 runs
+retr_needed      caught on 1 of 2 runs
+r2_time          caught on 1 of 4 runs
+group_order      caught on 1 of 4 runs
+fin_minR         caught on 2 of 2 runs
+fin_close        caught on 1 of 4 runs
+spent_close_eq   caught on 0 of 4 runs
+daily_lim        caught on 2 of 2 runs
+ag_slb           caught on 0 of 4 runs
+entryD           caught on 1 of 6 runs
+NOW CAUGHT 10 of 15
