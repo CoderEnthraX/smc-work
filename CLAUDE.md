@@ -1158,7 +1158,9 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
    1h, any CHOCH at or above); Q43 touching the line is enough (sweep = checkbox A); Q44 stop = the retracement's extreme
    + buffer; Q45 a POI further on still gives its own trade (line = one trade, each POI one). The retracement CHOCH (one
    tf below) matters ONLY before the 50% line: price at the line / a 50%+ POI WITHOUT it -> still look for the aligned
-   CHOCH there. Being asked (Q46-48): liquidity taken JUST BEFORE the line (line not touched) + aligned CHOCH = entry?
+   CHOCH there. Q46 yes: liquidity taken JUST BEFORE the line (line not touched) + aligned CHOCH = entry; Q47 'just
+   before' = a setting, % of the leg, default 10%; Q48 no retracement CHOCH needed. A trade from the 50% LINE (no POI)
+   ALWAYS needs a liquidity sweep first (changes Q43; POIs keep the optional checkbox A) - asked to confirm (Q49-50).
 000000000. **SMC Fractal Strategy v1.0 (20 Dec 2026)**: the user adds it as a NEW strategy and reports TradingView errors /
    warnings (parser only here). Then: internal / inner structure rules 'in chunks' (the user explains them); offered to fix
    the OrderFlow strategy's pause + force close. Test bench: tools/sfs_test (README).
