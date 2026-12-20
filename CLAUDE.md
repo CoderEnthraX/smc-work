@@ -25,7 +25,9 @@
   planted 19/24 caught (misses = equality-only: tap and CHOCH on the same candle close, close exactly at the stop, a trade
   at exactly 0, late T+1 resolve (needs a missing candle while a check waits), probe_both (needs inverted levels);
   planted2.py re-tries 4 of them on longer windows - read tools/sfs_test/sfs/planted2.log / live2.log).
-  STILL TO DO: read planted2 / live2, then deliver + explain (at the
+  planted2: the 4 re-tried on 1m 360k / 15m / 1h / 4h windows still 0 effect (those cases never occur in the data -
+  checked by reading only); live2: 15m + 5m drawing every bar, max 9 lines / 293 labels / 3 boxes, 0 auto-deleted.
+  TESTING DONE. STILL TO DO: deliver + explain (at the
   defaults only 5 trades on 15m 2021-26, none after mid-2023 - suggest H 4h / M 1h or H 1h / M 15m; NOT a profit test).
   The OrderFlow strategy has the same pause off-by-one + force-close weakness - offer to fix.
 - **NEWEST (19 Dec 2026): `SMC_OrderFlow_Strategy_by_EnthraX_v1.0.txt`** = the indicator below as a STRATEGY (user: 'fast, don't
