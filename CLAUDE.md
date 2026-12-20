@@ -1166,6 +1166,10 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
    Q52 LIQUIDITY TYPES (line + checkbox A) = (1) the SMC file's IDM rule mirrored: a minor swing (high[1] > high[2] and
    > high, f_pq msHiP / msHiB in the SMC file) in the left leg, the NEAREST one before the POI / line; taken = a wick
    beyond; + (2) the trapped bullish candle: its high, valid once a later wick / close goes below its low (mirror buys).
+   REACTION / ENTRY (v1.0 menu A-G offered): Q53 the user picks the entries himself (checkboxes; defaults asked);
+   Q54 the reaction swing must be made AFTER the POI tap; Q55 reaction CHOCH STRONG = checkbox, ON by default (OFF = any
+   valid CHOCH); Q56 user: price cannot reach the stop before the entry (limit on the way) - asked about gaps / target
+   first; Q57 stop = the leg's swing + buffer (as v1.0).
 000000000. **SMC Fractal Strategy v1.0 (20 Dec 2026)**: the user adds it as a NEW strategy and reports TradingView errors /
    warnings (parser only here). Then: internal / inner structure rules 'in chunks' (the user explains them); offered to fix
    the OrderFlow strategy's pause + force close. Test bench: tools/sfs_test (README).
