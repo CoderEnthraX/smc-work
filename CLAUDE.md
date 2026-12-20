@@ -1145,6 +1145,13 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
    taken = a wick above it (a close above also fine), the tap candle itself may take it; price reaching the POI takes all
    below it -> in effect the filter = 'the POI has liquidity in front of it' (asked the user to confirm). In-between / just
    before the POI / equal highs: still to be shown.
+   More answers (20 Dec): liquidity filter A = optional (OFF); a bullish candle's high counts only if a later wick / close
+   goes below that candle's low (trapped buyers); the FVG's candle 3 can count, candle 1 (OB) / 2 not; each POI dies on a
+   close of ITS OWN tf; liquidity on the chart tf. RETRACEMENT (4h example of a daily down leg): the 4h CHOCH up broke the
+   strong swing high that gave the strong 4h BOS down (same level as the daily liquidity) = the daily is ready for its
+   retracement. Retracement CHOCH must be STRONG = checkbox, ON by default (OFF = any valid CHOCH); it needs its own sweep
+   check one tf above (4h -> 1D); taking liquidity is not a rule; the retracement stays started until a new daily leg.
+   A 4h CHOCH back WITH the trend AT a POI = a reaction (4h >= the POI's CHOCH tf, so it counts).
 000000000. **SMC Fractal Strategy v1.0 (20 Dec 2026)**: the user adds it as a NEW strategy and reports TradingView errors /
    warnings (parser only here). Then: internal / inner structure rules 'in chunks' (the user explains them); offered to fix
    the OrderFlow strategy's pause + force close. Test bench: tools/sfs_test (README).
