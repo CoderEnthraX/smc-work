@@ -18,6 +18,21 @@
   CE10235 none, largest function 60 ext. elements, token models at most ~80,200; suite2 '15m dflt A / B' 0 diff (39 / 21 trades
   = v2.0); live 15m 2021-26 all entries 1,853 trades (= v2.0) max 484 boxes / 329 labels, 0 auto-deleted; dRemN 100 max 413
   boxes; 1m leg 15m dSigN 5 OK. Build script scratchpad v21/build.py (gone in a new session).
+- **DELIVERED (21 Dec 2026): `SMC_Structure_Fractal_FVG_OB_by_EnthraX_v1.1.txt`** (v1.0 fix 4 kept; user's written OK 'you have my
+  permission to build the version 1.1'; 'it only changes this part'). 207 inputs. (1) group 3 TOP: i_tf_n3 'Show only the chart
+  timeframe + the next 3 above it' OFF = chart tf + the first 3 steps of 1m 5m 15m 1h 4h 1D 1W 1M above it (30m chart: 30m 1h 4h
+  1D), the 17 ticks ignored (f_n3 rewrites FX_EN; fxTF reads FX_EN.get(k)). (2) moved: i_th_fvg / i_th_vob -> 'Structure colour'
+  (gStr, 1st group); i_m_fvg / i_m_vob / i_m_htf -> '0. Master Visibility Toggles' (gTog) with '> ' titles; G_MST gone.
+  (3) i_cu_max / i_hu_max default 3 -> 1 (all four Visible Zones 1). (4) BUG (user's 4h screenshot): after a single candle swept
+  the bottom and broke (BOS), the CHOCH* went to the NEXT candle's high: f_retExt(fromBar) starts AFTER fromBar, and the leg
+  start candle was also the top -> main break f_retExt(src - 1, ...) and internal / inner f_retExt(l.b - 1, ...); changes a
+  result only when that candle is strictly the extreme (ties keep the later candle). The HTF table engine (STier rHi / rLo
+  start at the break candle) already included it - unchanged. Strategies (SMC Fractal v2.1, SMC OrderFlow) have the same bug -
+  fix later after the user checks the chart. Checks (scratchpad m3/bench11.py BOTHNEW=1, sf11/): settings-only file = v1.0 on
+  36 sets x 2 runs (0 diff); switch ON = the same ticks by hand 1m / 5m / 15m / 1h, end + live (0 diff; ticked 2h ignored =
+  caught); fix: 108 runs (36 sets x 1m 20k / 5m 8k / 15m 5k bars) first change bar = first bar the fix fired, 104 had one;
+  parser PARSED OK 162 s; declared before use; inline 0; leaves = v1.0; ASCII = v1.0 (3 emoji lines); tokens +~320 (worst
+  ~97,700).
 - **DELIVERED (20 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.0.txt`** (title 'SMC Fractal Strategy by EnthraX v2.0',
   short 'SMC FS2'; the v1.0 file NOT changed) = the v2 redesign agreed step by step (open item 0000000000 = every rule Q1-Q62;
   user: 'Now go ahead and build ... it should show TP, stop loss and target on the chart'). Everything relative to the LEG
