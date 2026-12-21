@@ -18,6 +18,13 @@
   CE10235 none, largest function 60 ext. elements, token models at most ~80,200; suite2 '15m dflt A / B' 0 diff (39 / 21 trades
   = v2.0); live 15m 2021-26 all entries 1,853 trades (= v2.0) max 484 boxes / 329 labels, 0 auto-deleted; dRemN 100 max 413
   boxes; 1m leg 15m dSigN 5 OK. Build script scratchpad v21/build.py (gone in a new session).
+- **v1.3 FIX 1 (21 Dec 2026, same file name; user: v1.3 works, one TradingView warning 'f_tfPack should be called on each
+  calculation' at 1152:84 + 'put the FVG streak setting on the top')**: the warning came from the new history reference
+  _a[1] inside f_tfPack (called inside if / for) -> closed-candle values kept in var _pa / _pc / _pd (read, then saved =
+  _a[1]); i_fstr moved to gTog after tbCls, title '> FVG streak: ...' (211 inputs). RULE: no [] history reference / ta.*
+  inside a function called in a local scope (use var). Checks: real f_tfPack(True)[i] = f_tfPack(False)[i-1] 12 runs 0 bad;
+  bench vs the delivered v1.3 5 runs (defaults, i_fstr ON, tbCls ON, live) 0 diff; parser PARSED OK 208 s; declared before
+  use; inline 0; leaves / shadowing / ASCII = v1.3; token worst ~98,572 (= v1.3).
 - **NEWEST - DELIVERED (21 Dec 2026): `SMC_Structure_Fractal_FVG_OB_by_EnthraX_v1.3.txt`** (v1.2 kept; user's written OK 'you have
   my permission ... put the settings on the top'). 2 inputs in '0. Master Visibility Toggles' after eqCut (211 inputs): tbFull
   (ON) '> Table - every row from the full-history hidden chart' = the chart-tf row also from f_tfPack (bool ch = ... and not

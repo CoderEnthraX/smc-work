@@ -1,5 +1,5 @@
 //@version=6
-// SMC Structure + Fractal FVG + OB by EnthraX - v1.3 (table: every row from the hidden full-history chart (ON) + closed candles only (OFF), both at the top); v1.2 = (FVG streak switch: keep only the first, the last and OD-FVGs - gaps holding an earlier unbroken swing, label "1H OD-FVG"; OFF by default); v1.1 = chart timeframe + next 3 FVG switch, FVG / VOB / HTF masters + colour presets at the top, CHOCH* / BOS* now also checks the candle that made the leg start, Visible Zones default 1; warning fix: ta.change outside the if; 50% lines end at the first touch (ON) + the next-3 FVG switch at the top (ON)); v1.0 = fix 4 (fix 4: no border on higher-timeframe unmitigated FVG / OB boxes, strong marks = strong arm / diamond / firecracker emojis, plain-English titles) = SMC Market Structure v3.3 (EMA removed, inline warnings fixed) + Fractal FVG + OB by EnthraX V3.1 (drawing budget shared); 312 look-only settings (colours, line styles / widths, label texts, text sizes / positions) are fixed values at their old defaults; fix 3 = the same rules in shorter code (one routine for the internal + inner tiers, short title "SMC+FVG OB"
+// SMC Structure + Fractal FVG + OB by EnthraX - v1.3 (fix 1: no history reference inside f_tfPack (TradingView warning) + the FVG streak switch moved to the top; table: every row from the hidden full-history chart (ON) + closed candles only (OFF), both at the top); v1.2 = (FVG streak switch: keep only the first, the last and OD-FVGs - gaps holding an earlier unbroken swing, label "1H OD-FVG"; OFF by default); v1.1 = chart timeframe + next 3 FVG switch, FVG / VOB / HTF masters + colour presets at the top, CHOCH* / BOS* now also checks the candle that made the leg start, Visible Zones default 1; warning fix: ta.change outside the if; 50% lines end at the first touch (ON) + the next-3 FVG switch at the top (ON)); v1.0 = fix 4 (fix 4: no border on higher-timeframe unmitigated FVG / OB boxes, strong marks = strong arm / diamond / firecracker emojis, plain-English titles) = SMC Market Structure v3.3 (EMA removed, inline warnings fixed) + Fractal FVG + OB by EnthraX V3.1 (drawing budget shared); 312 look-only settings (colours, line styles / widths, label texts, text sizes / positions) are fixed values at their old defaults; fix 3 = the same rules in shorter code (one routine for the internal + inner tiers, short title "SMC+FVG OB"
 // Part 2 (Fractal FVG + OB): This Pine Script(TM) source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/  -  (c) Multi-Timeframe Fair Value Gap Indicator
 indicator("SMC Structure + Fractal FVG + OB by EnthraX", "SMC+FVG OB", overlay = true,
      max_bars_back = 2000, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500, dynamic_requests = true)
@@ -23,6 +23,7 @@ i_tf_n3 = input.bool(true, "> FVG - only the chart timeframe + the next 3 above 
 eqCut = input.bool(true, "> 50% lines (main / internal / inner) - end at the first candle that touches them", group = gTog, tooltip = "ON = each 50% line stops at the first candle that touches it (high at or above the line and low at or below it). Only candles AFTER the level was set count: after the newer of its two levels (Range), or after the leg's newest high / low (Live leg). No touch yet = the line keeps going to the right as before. When the level moves, the touch is looked for again. With 'start at Current bar' a line that was touched starts at its level's candle, so it can still be seen.\nOFF = the lines extend to the right as before.")
 tbFull = input.bool(true, "> Table - every row from the full-history hidden chart", group = gTog, tooltip = "ON = the row of the chart's own timeframe is worked out like every other row: on a hidden chart of that timeframe with its full history. So the same row shows the same trend on every chart (example: the 4h row on a 15m, 1h or 4h chart).\nOFF = the row of the chart's own timeframe comes from the structure drawn on this chart (only the chart's loaded candles), as before v1.3.\nThe lines, boxes and alerts on the chart do not change.")
 tbCls = input.bool(false, "> Table - closed candles only", group = gTog, tooltip = "ON = every row uses the last CLOSED candle of its timeframe. A row changes only when that candle closes (example: the 1D row changes at the daily close, not during the day), so it never flips back and forth and every chart agrees. It reacts later.\nOFF = every row also follows the candle that is still forming (live), as before v1.3.\nThe lines, boxes and alerts on the chart do not change.")
+i_fstr = input.bool(false, "> FVG streak: keep only the first, the last and OD-FVGs", group = gTog, tooltip = "A streak = FVGs in a row, each one starting one candle after the one before. ON = in a streak only the FIRST gap, the LAST gap and every OD-FVG are kept; the gaps in between (and their order blocks) never appear. OD-FVG = the gap holds an earlier swing high (bullish gap) or swing low (bearish gap) of its own timeframe, strictly between its two edges (a swing equal to either edge does not count), and no candle closed beyond that swing before the gap's middle candle. Smallest swing = a candle with a higher high (lower low) than the candle before and after it. OD-FVGs are labelled '1H OD-FVG' (on any gap, also outside a streak). Example: 5 gaps A B C D E in a row, a swing high inside C = keep A, C, E. Visible Zones works as before: the newest kept gap shows, the next older kept one appears after it is touched. OFF = every FVG, as before.")
 
 gA = "Alerts - enable, then create ONE alert using 'Any alert() function call'"
 aBB = input.bool(true,  "Bullish BOS alert",   group = gA)
@@ -1115,7 +1116,18 @@ f_tfPack(bool cls) =>
     int _a = sm.tr
     int _c = si.tr
     int _d = sn.tr
-    [cls ? _a[1] : _a, cls ? _c[1] : _c, cls ? _d[1] : _d]
+    // closed candles only: the value saved at the previous candle (= _a[1]) - kept in var so the
+    // function has no history reference (TradingView: 'should be called on each calculation')
+    var int _pa = na
+    var int _pc = na
+    var int _pd = na
+    int _ra = cls ? _pa : _a
+    int _rc = cls ? _pc : _c
+    int _rd = cls ? _pd : _d
+    _pa := _a
+    _pc := _c
+    _pd := _d
+    [_ra, _rc, _rd]
 
 int _chartSec = timeframe.in_seconds(timeframe.period)
 int _s1   = timeframe.in_seconds("1")
@@ -1731,7 +1743,6 @@ i_m_short_fvg = input.bool(false, "Short Boxes (3 forming candles)", group = G_F
 i_extend_bars = input.int(0,      "Extend Boxes (bars)",             group = G_FGN, minval = 0, maxval = 500)
 i_depth       = input.int(8,      "Zone Memory Depth",               group = G_FGN, minval = 1, maxval = 20, tooltip = "How many zones stay tracked in memory behind the visible ones, per direction, per timeframe. Higher = older zones reappear when newer ones are consumed, but each unit costs 8 boxes per enabled timeframe.")
 i_auto_budget = input.bool(true,  "Auto-Balance Drawing Budget",     group = G_FGN, tooltip = "TradingView allows a script only 500 boxes. Past that it silently deletes the OLDEST objects - which are the higher-timeframe zones, because they form rarely and persist. This scales memory depth down as you enable more timeframes so that never happens.")
-i_fstr        = input.bool(false, "FVG streak: keep only the first, the last and OD-FVGs", group = G_FGN, tooltip = "A streak = FVGs in a row, each one starting one candle after the one before. ON = in a streak only the FIRST gap, the LAST gap and every OD-FVG are kept; the gaps in between (and their order blocks) never appear. OD-FVG = the gap holds an earlier swing high (bullish gap) or swing low (bearish gap) of its own timeframe, strictly between its two edges (a swing equal to either edge does not count), and no candle closed beyond that swing before the gap's middle candle. Smallest swing = a candle with a higher high (lower low) than the candle before and after it. OD-FVGs are labelled '1H OD-FVG' (on any gap, also outside a streak). Example: 5 gaps A B C D E in a row, a swing high inside C = keep A, C, E. Visible Zones works as before: the newest kept gap shows, the next older kept one appears after it is touched. OFF = every FVG, as before.")
 
 // -- 5. CHART TF - UNMITIGATED ------------------------------------------------
 i_cu_en     = input.bool(true, "Enable", group = G_CU)
