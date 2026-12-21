@@ -18,6 +18,22 @@
   CE10235 none, largest function 60 ext. elements, token models at most ~80,200; suite2 '15m dflt A / B' 0 diff (39 / 21 trades
   = v2.0); live 15m 2021-26 all entries 1,853 trades (= v2.0) max 484 boxes / 329 labels, 0 auto-deleted; dRemN 100 max 413
   boxes; 1m leg 15m dSigN 5 OK. Build script scratchpad v21/build.py (gone in a new session).
+- **NEWEST - DELIVERED (21 Dec 2026): `SMC_Structure_Fractal_FVG_OB_by_EnthraX_v1.2.txt`** (v1.1 kept; user: 'option A ... go ahead
+  and build'). ONE new input at the END of '4. FVG - BEHAVIOUR': i_fstr 'FVG streak: keep only the first, the last and OD-FVGs'
+  (OFF; 209 inputs). Streak = FVGs in a row (each one tf candle after the previous: prevBull / prevBear of the previous newBar).
+  When a new gap forms right after the previous one, the previous one is dropped (f_zDrop: its FVG box from uB / mB + its OB box
+  + Dynamic map entry, repaint) unless it was the FIRST of the streak or an OD-FVG; the last one stays because nothing follows.
+  OD-FVG = a swing of the gap's own tf (1 candle each side, strict > / <) STRICTLY inside the gap (both edges excluded - the user:
+  candle 1 high = the OB, candle 3 low = not overlapping) that the gap's middle or last candle broke by a CLOSE (= unbroken before
+  the gap). Code: per fxTF call sorted unbroken lists shU / slU (<= 1000 each, farthest from price dropped), shN / shO = broken by
+  this / the previous candle. Label text f_odTx: '1H OD-FVG', touched '1H OD-FVG (M)', removed '(X)' (ZSet.od = left times, <= 60);
+  OD label on any OD gap while ON. Visible Zones as before (newest kept shows, next older kept after a touch).
+  Checks (scratchpad v12/: build.py, chk.py = the rule written again on the bench's tf candles, brute force, no cap): 5 runs
+  (5m + 15m + 1H FVG+OB; 1m + 5m + 15m FVG+OB and Dynamic; 15m + 1H + 4H FVG only; 1m 20,000 bars) ~10,300 FVGs, ~3,150 OD, 512
+  drops, 0 wrong (the first build with a 100-swing cap missed 2 OD in 20k 1m bars -> sorted lists, 1,000); planted 3 / 3 caught;
+  OFF = v1.1 36 sets x 2 runs 0 diff; live 1m + 5m every bar max 85 boxes 0 auto-deleted; parser PARSED OK 167 s, declared before
+  use, inline 0, no new shadowing, leaves = v1.1, ASCII = v1.1; token worst ~98,460 (v1.1 ~97,750; helper functions made it
+  worse ~99,060 - kept inline). OB drop path not hit in the test data (continuation OBs rare) - by reading only.
 - **UPDATED (21 Dec 2026, same file `SMC_Structure_Fractal_FVG_OB_by_EnthraX_v1.1.txt`, user: warning + 2 wishes)**: (a) TradingView
   warning 'ta.change should be called on each calculation' (fxTF, since v1.1 reads FX_EN inside the if) -> newBar computed
   before the if (36 sets x 2 runs vs the delivered v1.1 = 0 diff). (b) i_tf_n3 moved to '0. Master Visibility Toggles', default
