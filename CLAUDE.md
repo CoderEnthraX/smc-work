@@ -18,6 +18,17 @@
   CE10235 none, largest function 60 ext. elements, token models at most ~80,200; suite2 '15m dflt A / B' 0 diff (39 / 21 trades
   = v2.0); live 15m 2021-26 all entries 1,853 trades (= v2.0) max 484 boxes / 329 labels, 0 auto-deleted; dRemN 100 max 413
   boxes; 1m leg 15m dSigN 5 OK. Build script scratchpad v21/build.py (gone in a new session).
+- **NEWEST - DELIVERED (21 Dec 2026): `SMC_Structure_Fractal_FVG_OB_by_EnthraX_v1.4.txt`** (v1.3 fix 1 kept; user's 4h screenshot:
+  a 4H OD-FVG with no visible swing - cause = 4h swing lows of Sep 2025 (3,580-3,634, ~1,600+ candles back, never closed
+  below) inside the gap; the v1.2 rule had no age limit, code = rule. User's written OK: 'build v1.4 ... only the first
+  setting ... default 110'). ONE input after i_fstr in gTog: i_odN (110, minval 0) '> OD-FVG: swing at most N candles before
+  the gap' (212 inputs); per fxTF call fn = the tf's candle number, parallel index arrays shUi / shNi / shOi / slUi / slNi /
+  slOi, swing counts when index >= fn - 2 - N (= at most N tf candles before the gap's candle 1); 0 = v1.3. Stats (age.py,
+  2021-26): OD = ~31-34% of FVGs (1m..1h), median swing age 3, >30 candles 12-13%, >100 6%; a swing-size option was offered
+  (cuts much more) - user declined. Checks: separate rule (v12/chk14.py ODN env) 5m+15m+1H 3,000 bars N 5 / 20 / 110 0 bad;
+  1m+5m+15m 20,000 bars N 110 1,789 OD vs N 0 1,894, 0 bad; planted off-by-one caught (17 bad); i_odN 0 = v1.3 fix 1 (3
+  runs i_fstr ON incl. live) and defaults (streak OFF) = v1.3 (2 runs) 0 diff; parser PARSED OK 186 s; declared before use;
+  inline 0; leaves / shadowing / ASCII = v1.3; token worst ~98,655.
 - **v1.3 FIX 1 (21 Dec 2026, same file name; user: v1.3 works, one TradingView warning 'f_tfPack should be called on each
   calculation' at 1152:84 + 'put the FVG streak setting on the top')**: the warning came from the new history reference
   _a[1] inside f_tfPack (called inside if / for) -> closed-candle values kept in var _pa / _pc / _pd (read, then saved =
