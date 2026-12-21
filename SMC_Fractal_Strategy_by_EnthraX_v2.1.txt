@@ -118,8 +118,11 @@ dSig   = input.bool(true, "Show the POI of every reaction (signal)", group = gL,
 dSigN  = input.int(0, "  - how many (0 = all)", minval = 0, maxval = 380, group = gL, tooltip = "The newest ones are kept. 'All' = as many as TradingView's 500-box limit leaves: 410 minus the remaining POIs below (the trades use up to 80).")
 dRemN  = input.int(30, "Remaining POIs of the leg: how many", minval = 0, maxval = 100, group = gL, tooltip = "With 'Show the POIs of the leg': the POIs in the 50% zone of the current leg that can still give a trade (a part not traded yet).")
 dStr   = input.bool(true, "Show the leg's CHOCH* / BOS* lines", group = gL, tooltip = "Dotted lines of the leg timeframe's structure, like the market structure file: CHOCH* = a close beyond it gives the next CHOCH, BOS* = a close beyond it gives the next BOS. Current leg only.")
-dLsz   = input.string("Normal", "Chart text size (labels, boxes)", options = ["Tiny", "Small", "Normal", "Large"], group = gL, tooltip = "Size of every label and box text on the chart (signals, trades, leg lines, POIs). The table has its own size above.")
+dLsz   = input.string("Normal", "Chart text size (labels, boxes)", options = ["Tiny", "Small", "Normal", "Large"], group = gL, tooltip = "Size of every label text on the chart (signals, trades, leg lines, orders). The POI boxes use the sizes of the SMC Structure + Fractal FVG + OB file (chart timeframe small, higher timeframes normal). The table has its own size above.")
 lsz = dLsz == "Tiny" ? size.tiny : dLsz == "Small" ? size.small : dLsz == "Large" ? size.large : size.normal
+dDark  = input.bool(true, "Dark mode (dark chart background)", group = gL, tooltip = "POI boxes (FVG / order block) look like the FVG feature of the SMC Structure + Fractal FVG + OB file. ON = light box text for a dark chart; OFF = dark text for a white chart. Box fill: green #089981 / red #f23645 at 90% transparency; border 50%; higher-timeframe POIs have no border until used; a used (traded) POI gets a dotted border and greyer text.")
+dFont  = input.string("Default", "Font", options = ["Default", "Monospace"], group = gL, tooltip = "Font of the POI box texts.")
+dThF   = input.bool(false, "FVG colour preset (green->cyan, red->white)", group = gL, tooltip = "Optional extra for dark charts. Recolours every POI box and its text; the transparency stays.")
 
 // =====================================================================
 // CONSTANTS
@@ -986,12 +989,31 @@ f_rTx(Rc r) =>
 f_px(float v) =>
     str.tostring(v, format.mintick)
 
+// POI box look = the FVG / order block look of the SMC Structure + Fractal FVG + OB file (f_zSty / f_zTx):
+// chart tf = border 50% width 1, text small right; higher tf = no border, text normal centre; used = dotted border + greyer text
+f_fc(color c, bool bull) =>
+    dThF ? color.new(bull ? #00e5ff : #ffffff, color.t(c)) : c
+
+f_zLook(box b, bool chTf, bool bull, bool used) =>
+    color k = bull ? #089981 : #f23645
+    color bd = f_fc(color.new(k, 50), bull)
+    color tc = used ? (dDark ? #b2b5be : color.gray) : (dDark ? #d1d4dc : color.black)
+    b.set_bgcolor(f_fc(color.new(k, 90), bull))
+    b.set_border_color(used ? (chTf ? f_fc(k, bull) : bd) : chTf ? bd : color(na))
+    b.set_border_width(chTf ? 1 : 0)
+    b.set_border_style(used ? line.style_dotted : line.style_solid)
+    b.set_text_color(dThF ? color.new(bull ? #00e5ff : #ffffff, 0) : tc)
+    b.set_text_size(chTf ? size.small : size.normal)
+    b.set_text_halign(used ? text.align_left : chTf ? text.align_right : text.align_center)
+    b.set_text_valign(text.align_center)
+    b.set_text_font_family(dFont == "Monospace" ? font.family_monospace : font.family_default)
+    true
+
 // the POI box of a reaction (display only): the zone (or the 50% line) from its candle to the reaction CHOCH
 f_sigBox(Rc r) =>
     if dSig
         int cap = 410 - dRemN
         int mx = dSigN == 0 ? cap : math.min(dSigN, cap)
-        color c = r.d == 1 ? color.green : color.red
         // a zone = FVG + its order block, split at mid (sell: FVG bot..mid, OB mid..top; buy: FVG mid..top, OB bot..mid)
         bool hiPart = r.src == 2 ? false : (r.src == 1) == (r.zn.d == -1)
         float bTop = r.src == 2 ? LG.ln : hiPart ? r.zn.top : r.zn.mid
@@ -999,7 +1021,8 @@ f_sigBox(Rc r) =>
         int t0 = r.src == 2 ? f_bTm(EN.get(kG), LG.XB) : r.zn.t0
         string pz = r.src == 2 ? TFN.get(kG) + " 50% line " + f_px(LG.ln) : TFN.get(r.zk) + (r.src == 1 ? " order block " : " FVG ") + f_px(bBot) + " - " + f_px(bTop)
         r.bt := "POI " + pz + (r.zk > kG ? " (higher TF)" : "") + " | leg " + TFN.get(kG) + " " + (r.d == 1 ? "up" : "down") + " | reaction " + TFN.get(r.k1) + " CHOCH"
-        r.bx := box.new(na(t0) ? time : t0, bTop, time_close, bBot, xloc = xloc.bar_time, border_color = color.new(c, 20), border_width = 1, bgcolor = color.new(c, 82), text = r.bt, text_color = c, text_size = lsz, text_halign = text.align_left, text_valign = text.align_top)
+        r.bx := box.new(na(t0) ? time : t0, bTop, time_close, bBot, xloc = xloc.bar_time, text = r.bt)
+        f_zLook(r.bx, r.zk == kC, r.d == 1, false)
         SPR.push(r)
         while SPR.size() > mx
             Rc rq = SPR.shift()
@@ -1473,7 +1496,7 @@ if WO.size() > 0
                     r.rOff()
                 if not na(r.bx)
                     r.bx.set_text(r.bt + " | " + TYN.get(o.ty) + " filled")
-                    r.bx.set_bgcolor(color.new(r.d == 1 ? color.green : color.red, 60))
+                    f_zLook(r.bx, r.zk == kC, r.d == 1, true)
                 if r.src == 2
                     if r.leg == LG.uid
                         LG.lnU := true
@@ -1769,9 +1792,10 @@ if LIVE
             for z in ZT.get(p).z
                 bool free = (iFvg and not z.fU and not (iOb and z.ob and f_obT(z))) or (iOb and z.ob and not z.oU)
                 if f_inLeg(z, d, lo, hi) and free and BXS.size() < dRemN
-                    color zc = d == 1 ? color.green : color.red
                     string tg = (z.fU or z.oU ? " traded" : "") + (z.fA or z.oA ? " reacting" : "") + (iOb and z.ob and f_obT(z) ? " (OB touched)" : "")
-                    BXS.push(box.new(z.t0, z.top, t1, z.bot, xloc = xloc.bar_time, border_color = color.new(zc, 40), border_width = 1, bgcolor = color.new(zc, 88), text = TFN.get(z.k) + (iOb and z.ob ? " FVG+OB" : " FVG") + tg, text_color = zc, text_size = lsz, text_halign = text.align_right))
+                    box zb = box.new(z.t0, z.top, t1, z.bot, xloc = xloc.bar_time, text = TFN.get(z.k) + (iOb and z.ob ? " FVG+OB" : " FVG") + tg)
+                    f_zLook(zb, z.k == kC, z.d == 1, z.fU or z.oU)
+                    BXS.push(zb)
     if dOrd
         for o in WO
             LNS.push(line.new(time, o.en, t1, o.en, xloc = xloc.bar_time, color = color.blue, style = line.style_dashed, width = 1))

@@ -8,7 +8,7 @@
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
 - **NEWEST - DELIVERED (21 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.1.txt`** = v2.0 + DRAWINGS ONLY (trades identical;
-  user agreed to all suggestions): 5 inputs at the END of 'STRATEGY 12. Display' (79 in all): dSig 'Show the POI of every
+  user agreed to all suggestions): 8 inputs at the END of 'STRATEGY 12. Display' (82 in all; the last 3 = dDark 'Dark mode' ON / dFont / dThF FVG colour preset: POI boxes styled like f_zSty / f_zTx of the SMC Structure + Fractal FVG + OB file - #089981 / #f23645 fill 90%, chart-tf POI border 50% w1 text small right, higher-tf POI no border text normal centre, used = dotted border + grey text; f_zLook; dLsz = labels only): dSig 'Show the POI of every
   reaction' (ON) = a box over the reacting PART (FVG / order block split at z.mid; the 50% line = a flat box) from the POI candle
   to the reaction, text 'POI 1h FVG a - b (higher TF) | leg 15m down | reaction 1m CHOCH', darker + '| B filled' when a trade
   of it fills (Rc.bx / Rc.bt, ring SPR); dSigN 0 = all (newest kept, cap 410 - dRemN); dRemN 30 remaining POIs = in the 50% zone
