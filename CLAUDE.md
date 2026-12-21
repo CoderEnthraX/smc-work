@@ -24,7 +24,7 @@
   ON. (c) NEW eqCut (gTog, ON) '> 50% lines (main / internal / inner) - end at the first candle that touches them': on the last
   bar f_eqDraw scans back (<= 1500 bars) for the earliest candle with high >= p >= low AFTER the level was set (Range: after
   max(cb, fb); Live leg: after the newest bar at / beyond the running extreme); found -> f_hLine(..., e) ends the line there
-  (extend none); none -> extend right as before; 'Current bar' anchor + touched -> the line starts at s0. 209 inputs.
+  (extend none); none -> extend right as before; 'Current bar' anchor + touched -> the line starts at s0. 208 inputs.
   Checks: both OFF = the delivered v1.1 (36 sets x 2 runs 0 diff), n3 ON from the top = before (36 sets); separate check
   (sf11/eqchk.py) every bar live, 7 runs (Range / Live leg / close mode / Newer / Current bar, 1m + 5m + 15m) ~21,500 lines 0 wrong;
   parser PARSED OK, declared before use, inline 0, ASCII = before, token worst ~97,750.
