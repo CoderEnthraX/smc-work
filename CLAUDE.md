@@ -25,6 +25,7 @@
   inside a function called in a local scope (use var). Checks: real f_tfPack(True)[i] = f_tfPack(False)[i-1] 12 runs 0 bad;
   bench vs the delivered v1.3 5 runs (defaults, i_fstr ON, tbCls ON, live) 0 diff; parser PARSED OK 208 s; declared before
   use; inline 0; leaves / shadowing / ASCII = v1.3; token worst ~98,572 (= v1.3).
+  USER CONFIRMED (21 Dec 2026): compiles with 0 warnings, the indicator works fine.
 - **NEWEST - DELIVERED (21 Dec 2026): `SMC_Structure_Fractal_FVG_OB_by_EnthraX_v1.3.txt`** (v1.2 kept; user's written OK 'you have
   my permission ... put the settings on the top'). 2 inputs in '0. Master Visibility Toggles' after eqCut (211 inputs): tbFull
   (ON) '> Table - every row from the full-history hidden chart' = the chart-tf row also from f_tfPack (bool ch = ... and not
