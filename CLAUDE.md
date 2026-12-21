@@ -18,6 +18,16 @@
   CE10235 none, largest function 60 ext. elements, token models at most ~80,200; suite2 '15m dflt A / B' 0 diff (39 / 21 trades
   = v2.0); live 15m 2021-26 all entries 1,853 trades (= v2.0) max 484 boxes / 329 labels, 0 auto-deleted; dRemN 100 max 413
   boxes; 1m leg 15m dSigN 5 OK. Build script scratchpad v21/build.py (gone in a new session).
+- **UPDATED (21 Dec 2026, same file `SMC_Structure_Fractal_FVG_OB_by_EnthraX_v1.1.txt`, user: warning + 2 wishes)**: (a) TradingView
+  warning 'ta.change should be called on each calculation' (fxTF, since v1.1 reads FX_EN inside the if) -> newBar computed
+  before the if (36 sets x 2 runs vs the delivered v1.1 = 0 diff). (b) i_tf_n3 moved to '0. Master Visibility Toggles', default
+  ON. (c) NEW eqCut (gTog, ON) '> 50% lines (main / internal / inner) - end at the first candle that touches them': on the last
+  bar f_eqDraw scans back (<= 1500 bars) for the earliest candle with high >= p >= low AFTER the level was set (Range: after
+  max(cb, fb); Live leg: after the newest bar at / beyond the running extreme); found -> f_hLine(..., e) ends the line there
+  (extend none); none -> extend right as before; 'Current bar' anchor + touched -> the line starts at s0. 209 inputs.
+  Checks: both OFF = the delivered v1.1 (36 sets x 2 runs 0 diff), n3 ON from the top = before (36 sets); separate check
+  (sf11/eqchk.py) every bar live, 7 runs (Range / Live leg / close mode / Newer / Current bar, 1m + 5m + 15m) ~21,500 lines 0 wrong;
+  parser PARSED OK, declared before use, inline 0, ASCII = before, token worst ~97,750.
 - **DELIVERED (21 Dec 2026): `SMC_Structure_Fractal_FVG_OB_by_EnthraX_v1.1.txt`** (v1.0 fix 4 kept; user's written OK 'you have my
   permission to build the version 1.1'; 'it only changes this part'). 207 inputs. (1) group 3 TOP: i_tf_n3 'Show only the chart
   timeframe + the next 3 above it' OFF = chart tf + the first 3 steps of 1m 5m 15m 1h 4h 1D 1W 1M above it (30m chart: 30m 1h 4h
