@@ -1,5 +1,5 @@
 //@version=6
-// SMC Structure + Fractal FVG + OB by EnthraX - v1.4 (OD-FVG: the swing must be at most N candles of the gap's timeframe before the gap, default 110, 0 = no limit); v1.3 = (fix 1: no history reference inside f_tfPack (TradingView warning) + the FVG streak switch moved to the top; table: every row from the hidden full-history chart (ON) + closed candles only (OFF), both at the top); v1.2 = (FVG streak switch: keep only the first, the last and OD-FVGs - gaps holding an earlier unbroken swing, label "1H OD-FVG"; OFF by default); v1.1 = chart timeframe + next 3 FVG switch, FVG / VOB / HTF masters + colour presets at the top, CHOCH* / BOS* now also checks the candle that made the leg start, Visible Zones default 1; warning fix: ta.change outside the if; 50% lines end at the first touch (ON) + the next-3 FVG switch at the top (ON)); v1.0 = fix 4 (fix 4: no border on higher-timeframe unmitigated FVG / OB boxes, strong marks = strong arm / diamond / firecracker emojis, plain-English titles) = SMC Market Structure v3.3 (EMA removed, inline warnings fixed) + Fractal FVG + OB by EnthraX V3.1 (drawing budget shared); 312 look-only settings (colours, line styles / widths, label texts, text sizes / positions) are fixed values at their old defaults; fix 3 = the same rules in shorter code (one routine for the internal + inner tiers, short title "SMC+FVG OB"
+// SMC Structure + Fractal FVG + OB by EnthraX - v1.4 (fix 1: the CHOCH* / BOS* search includes the broken swing's own candle only when its other wick came after the swing point - a swing low candle that is green, a swing high candle that is red; dojis never - v1.1 included it always); v1.4 = (OD-FVG: the swing must be at most N candles of the gap's timeframe before the gap, default 110, 0 = no limit); v1.3 = (fix 1: no history reference inside f_tfPack (TradingView warning) + the FVG streak switch moved to the top; table: every row from the hidden full-history chart (ON) + closed candles only (OFF), both at the top); v1.2 = (FVG streak switch: keep only the first, the last and OD-FVGs - gaps holding an earlier unbroken swing, label "1H OD-FVG"; OFF by default); v1.1 = chart timeframe + next 3 FVG switch, FVG / VOB / HTF masters + colour presets at the top, CHOCH* / BOS* now also checks the candle that made the leg start, Visible Zones default 1; warning fix: ta.change outside the if; 50% lines end at the first touch (ON) + the next-3 FVG switch at the top (ON)); v1.0 = fix 4 (fix 4: no border on higher-timeframe unmitigated FVG / OB boxes, strong marks = strong arm / diamond / firecracker emojis, plain-English titles) = SMC Market Structure v3.3 (EMA removed, inline warnings fixed) + Fractal FVG + OB by EnthraX V3.1 (drawing budget shared); 312 look-only settings (colours, line styles / widths, label texts, text sizes / positions) are fixed values at their old defaults; fix 3 = the same rules in shorter code (one routine for the internal + inner tiers, short title "SMC+FVG OB"
 // Part 2 (Fractal FVG + OB): This Pine Script(TM) source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/  -  (c) Multi-Timeframe Fair Value Gap Indicator
 indicator("SMC Structure + Fractal FVG + OB by EnthraX", "SMC+FVG OB", overlay = true,
      max_bars_back = 2000, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500, dynamic_requests = true)
@@ -256,6 +256,11 @@ f_retExt(int fromBar, bool findHigh, bool inc) =>
                 b := bar_index - sz + 1 + j
     [p, b]
 
+f_srcB(int b, int d) =>
+    int sz = array.size(bufDir)
+    int j  = b - bar_index + sz - 1
+    j >= 0 and j < sz and array.get(bufDir, j) * d < 0 ? b - 1 : b
+
 
 method rearm(SwingTracker t, float p, int b) =>
     int  sz  = array.size(bufHi)
@@ -490,7 +495,7 @@ f_tBrk(Tier t, int d) =>
                 if t.sh
                     f_addLb(t.lb, t.cnt, label.new(int(math.avg(l.b, bar_index)), l.p, t.tx + (isCho ? "CHOCH" : "BOS"), color = color(na), textcolor = t.col, style = label.style_none, size = size.small))
                 f_cutOld(t.ln, t.lb, t.cnt, t.cap)
-            [rp, rb] = f_retExt(l.b - 1, d == -1, true)
+            [rp, rb] = f_retExt(f_srcB(l.b, d), d == -1, true)
             if not na(rp)
                 o.lvSet(rp, rb, d == -1)
             if not isCho and l.idmHit and not na(rb) and t.on and t.st and (last_bar_index - bar_index) <= histBars and f_xNear(rb)
@@ -600,7 +605,7 @@ f_mSide(SLine s0, SLine o0, int d, bool drawOk) =>
                 f_addLn(mainLn, mainCnt, s.ln)
                 if not na(s.lb)
                     f_addLb(mainLb, mainCnt, s.lb)
-            [rp, rb] = f_retExt(src - 1, d == -1, true)
+            [rp, rb] = f_retExt(f_srcB(src, d), d == -1, true)
             if not na(rp)
                 o.drop()
                 o := mkSLine(rp, rb, d == 1 ? 3 : 2, drawOk)

@@ -18,6 +18,16 @@
   CE10235 none, largest function 60 ext. elements, token models at most ~80,200; suite2 '15m dflt A / B' 0 diff (39 / 21 trades
   = v2.0); live 15m 2021-26 all entries 1,853 trades (= v2.0) max 484 boxes / 329 labels, 0 auto-deleted; dRemN 100 max 413
   boxes; 1m leg 15m dSigN 5 OK. Build script scratchpad v21/build.py (gone in a new session).
+- **v1.4 FIX 1 (21 Dec 2026, same file name; user's 1m screenshot: CHOCH* at a single candle's low, not the swing low)**: my v1.1
+  'fix 4' (f_retExt(src - 1) / (l.b - 1) = ALWAYS include the broken swing's own candle) was too broad: a GREEN swing-high candle
+  (low before high) put the new floor at its own low (below the real pullback low). Rule now (f_srcB(b, d), bufDir): include
+  that candle only when its other wick came AFTER the swing point = swing low candle green (search high, d -1) / swing high
+  candle red (search low, d 1); doji never (= v1.0). Main + internal + inner. Checks (scratchpad v14f/chk.py: instrumented copy
+  logs every call, the level recomputed from the candles): 14 runs 1m / 5m / 15m / 1h, default + alt, ~5,000 calls 0 wrong;
+  planted (colour flipped) caught; v1.4 was wrong in ~30 of them (now fixed), the v1.1 4h pattern itself fired 2 times (kept);
+  bench vs the delivered v1.4 5m: first difference = the exact bar of such a case (green swing high, low = open). Parser PARSED
+  OK 167 s; declared before use; inline 0; leaves / shadowing / ASCII = v1.4; token worst ~98,970.
+  RULE: do not change engine behaviour in more cases than the user's example - check the candle ORDER (colour) for one-candle cases.
 - **NEWEST - DELIVERED (21 Dec 2026): `SMC_Structure_Fractal_FVG_OB_by_EnthraX_v1.4.txt`** (v1.3 fix 1 kept; user's 4h screenshot:
   a 4H OD-FVG with no visible swing - cause = 4h swing lows of Sep 2025 (3,580-3,634, ~1,600+ candles back, never closed
   below) inside the gap; the v1.2 rule had no age limit, code = rule. User's written OK: 'build v1.4 ... only the first
