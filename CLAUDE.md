@@ -7,7 +7,18 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **NEWEST - DELIVERED (20 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.0.txt`** (title 'SMC Fractal Strategy by EnthraX v2.0',
+- **NEWEST - DELIVERED (21 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.1.txt`** = v2.0 + DRAWINGS ONLY (trades identical;
+  user agreed to all suggestions): 5 inputs at the END of 'STRATEGY 12. Display' (79 in all): dSig 'Show the POI of every
+  reaction' (ON) = a box over the reacting PART (FVG / order block split at z.mid; the 50% line = a flat box) from the POI candle
+  to the reaction, text 'POI 1h FVG a - b (higher TF) | leg 15m down | reaction 1m CHOCH', darker + '| B filled' when a trade
+  of it fills (Rc.bx / Rc.bt, ring SPR); dSigN 0 = all (newest kept, cap 410 - dRemN); dRemN 30 remaining POIs = in the 50% zone
+  with a part not traded yet; dStr leg-tf CHOCH* / BOS* dotted lines + labels like the market structure file (EN[kG].cl / .fl,
+  BOS* = with the trend, blue; CHOCH* = fuchsia); dLsz chart text size (Normal; user: labels too small) for every label / box
+  text (table keeps its own); target label; f_px moved up. Checks: parser PARSED OK (176 s), declared before use, ASCII, inline 0,
+  CE10235 none, largest function 60 ext. elements, token models at most ~80,200; suite2 '15m dflt A / B' 0 diff (39 / 21 trades
+  = v2.0); live 15m 2021-26 all entries 1,853 trades (= v2.0) max 484 boxes / 329 labels, 0 auto-deleted; dRemN 100 max 413
+  boxes; 1m leg 15m dSigN 5 OK. Build script scratchpad v21/build.py (gone in a new session).
+- **DELIVERED (20 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.0.txt`** (title 'SMC Fractal Strategy by EnthraX v2.0',
   short 'SMC FS2'; the v1.0 file NOT changed) = the v2 redesign agreed step by step (open item 0000000000 = every rule Q1-Q62;
   user: 'Now go ahead and build ... it should show TP, stop loss and target on the chart'). Everything relative to the LEG
   timeframe G = setting 'Leg timeframe (G)' (Chart default; 5m / 15m / 1h / 4h / 1D / 1W); charts 1m 5m 15m 1h 4h 1D 1W
