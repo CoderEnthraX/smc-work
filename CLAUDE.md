@@ -18,6 +18,12 @@
   CE10235 none, largest function 60 ext. elements, token models at most ~80,200; suite2 '15m dflt A / B' 0 diff (39 / 21 trades
   = v2.0); live 15m 2021-26 all entries 1,853 trades (= v2.0) max 484 boxes / 329 labels, 0 auto-deleted; dRemN 100 max 413
   boxes; 1m leg 15m dSigN 5 OK. Build script scratchpad v21/build.py (gone in a new session).
+- **FACT (21 Dec 2026, user's test script on OANDA XAUUSD)**: request.security of a HIGHER tf gets the symbol's FULL history
+  (15m chart 21,048 bars from Feb 2026, 4h chart 20,038 from 2014 - BOTH saw 1D 14,919 candles / 1W 3,598 from 1833). My first
+  answer ('the hidden Daily starts at the chart's first bar') was WRONG - corrected to the user. Table (SMC Structure + Fractal
+  file): the chart-tf row uses the CHART engine (trendDir / tI.tr / tN.tr, history = chart bars), the other rows the hidden
+  f_tfPack (full history, no lookahead = forming candle live, last closed after a reload). Offered (waiting for OK): chart row
+  from the hidden engine too, and a 'closed candles only' table switch.
 - **NEWEST - DELIVERED (21 Dec 2026): `SMC_Structure_Fractal_FVG_OB_by_EnthraX_v1.2.txt`** (v1.1 kept; user: 'option A ... go ahead
   and build'). ONE new input at the END of '4. FVG - BEHAVIOUR': i_fstr 'FVG streak: keep only the first, the last and OD-FVGs'
   (OFF; 209 inputs). Streak = FVGs in a row (each one tf candle after the previous: prevBull / prevBear of the previous newBar).
