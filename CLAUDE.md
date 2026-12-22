@@ -7,7 +7,23 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **NEWEST - DELIVERED (21 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.1.txt`** = v2.0 + DRAWINGS ONLY (trades identical;
+- **NEWEST - DELIVERED (22 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.2.txt`** (v2.1 kept; user's written OK 'Yes, create this, and all
+  lines have their own markings ... go ahead and build this'). (1) dStudy 'Study mode' (end of section 1, OFF): the leg from the chart
+  (1m -> 15m, 5m -> 1h, 15m -> 4h, 1h -> 1D; 4h / 1D / 1W own; iLegTf ignored) = no intrabar data needed. Two colours: leg tf dStB
+  (orange) / chart tf dStS (blue), dStN 90 lines per tf (end of section 12; 86 inputs). Every CONFIRMED (sweep check) CHOCH / BOS of
+  both = a line from the broken swing to the break + text '4h BOS' / '15m CHOCH (strong)' (f_mark / f_mkLine, x = chart candles via
+  cbT / cbH / cbL, f_ix / f_xi); a tf between (1h) only when it gave a reaction; the reaction's CHOCH width 2, the trade's width 4
+  (Rc.m1 / m2); the leg's 50% line kept at each reaction (30); live CHOCH* / BOS* of both tfs. (2) one-candle CHOCH* fix = f_srcB of
+  the indicator v1.4 fix 1 (user did not answer that question separately; told at delivery).
+  Checks (scratchpad v22/): without the fix, Study OFF = v2.1 48 suite2 runs (calls, fills, trades, every drawing, table) 0 diff; Study
+  ON = the leg by hand 5 charts 0 diff; suite2 vs indep2 with the fix written separately in the reference: 23 of 48 runs 0 diff, the other 25 still running at this commit; every level / event
+  vs the reference (cmp_eng2) 5 runs 0 diff, the old rule and the reversed colour caught; every drawn line vs the reference 7 runs (1m ..
+  1D) 0 diff, 4 of 4 planted drawing bugs caught; live max 167 lines / 273 labels / 118 boxes, 0 auto-deleted; parser PARSED OK 168 s;
+  declared before use; inline 0; no new shadowing; ASCII; token worst ~83,965. Fix effect on trades: 15m 2021 - Sep 2026 681 trades,
+  4h 44, 15m leg 4h 42: all identical (the case is rare WITH the sweep check). 4h chart (44 trades, 11 wins) vs 15m chart leg 4h (42, 10 wins):
+  38 the same, all 38 with the same result; the rest differ because orders are placed at chart candle closes.
+  NOT compiled by TradingView here.
+- **DELIVERED (21 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.1.txt`** = v2.0 + DRAWINGS ONLY (trades identical;
   user agreed to all suggestions): 8 inputs at the END of 'STRATEGY 12. Display' (82 in all; the last 3 = dDark 'Dark mode' ON / dFont / dThF FVG colour preset: POI boxes styled like f_zSty / f_zTx of the SMC Structure + Fractal FVG + OB file - #089981 / #f23645 fill 90%, chart-tf POI border 50% w1 text small right, higher-tf POI no border text normal centre, used = dotted border + grey text; f_zLook; dLsz = labels only): dSig 'Show the POI of every
   reaction' (ON) = a box over the reacting PART (FVG / order block split at z.mid; the 50% line = a flat box) from the POI candle
   to the reaction, text 'POI 1h FVG a - b (higher TF) | leg 15m down | reaction 1m CHOCH', darker + '| B filled' when a trade
