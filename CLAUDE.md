@@ -19,6 +19,10 @@
   / 41 / 32 +0.54R, 5m 81 trades 57 / 42 / 36 / 31 +0.21R. Absorption 70 trades 57 / 37 / 30 / 27 +0.02R, exhaustion 47 trades -0.26R, strong delta /
   CVD ~0, divergence 19 trades: no help. 'VWAP band return' looked good on 3 charts = clock effect (first 2 h after the reopen). Checks: tap finder
   written again: 15m 10,218 + 5m 31,664 tap candles 0 different; 180 workbook rows recounted 0 wrong. Building it needs WRITTEN permission.
+- **The 3 order flow ideas WITHOUT structure (22 Dec 2026, chat answer only)**: on every candle, no leg / POI, stop beyond the signal candle, 2021 -
+  Oct 2026: 15m thin prints + day POC 4,100 trades 49 / 32 / 24 / 20% -0.15R at TP2; opening range + day POC 1,240 51 / 36 / 27 / 21% +0.01R (95%
+  -0.06..+0.10); VWAP bounce + weekly side 5,124 50 / 34 / 26 / 21% -0.16R; every candle -0.17R; 5m -0.20 / -0.01 / -0.31R; two other stops, first
+  signal of the day: the same picture = no edge alone. Offered: v2.4 of the Fractal strategy with 3 checkboxes (OFF) - WRITTEN OK not given yet.
 - **ORDER FLOW STUDY - DELIVERED (22 Dec 2026): `SMC_Order_Flow_Study.xlsx`** (19 sheets; analysis only, no strategy file changed).
   47 order flow features, all singles / pairs / triples / quads (195,708), FxPro 2021 - Oct 2026 + the user's OANDA / GC1! CSVs (Feb - 22 Dec
   2026), TP1-4 = 1-4R, costs in, no swap. RESULT: order flow alone = a random entry (15m TP1-4 50 / 34 / 26 / 21%); luck test at TP2: 9 of 180
