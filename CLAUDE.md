@@ -1303,8 +1303,8 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
    Answers: Q1 after the CHOCH the ticked CHOCH entries (B-F) decide; Q2 weak leg CHOCH tf = 15m leg 1m or higher, 1h 5m or higher (15m),
    4h 15m, 1D 1h (not by the POI's tf); Q3 strong = the existing 'Reaction CHOCH must be strong'; Q4 the 50% line counts with today's
    liquidity rule; Q5 wait for the next tf's close before deciding; Q7 a failed trade on a weak leg = wait for the next break.
-   OPEN: Q6 (a weak CHOCH against the old trend: drop the old leg? suggested yes) - explained again to the user; after a WIN on a weak
-   leg also no 2nd trade? (suggested yes).
+   Q6 = A: a weak CHOCH against the old trend drops the old leg, the newest break is always the leg; one trade per weak leg, win or
+   loss. The weak leg rule is CLEAR (user agreed to all); the user has MORE topics for v2.3 - collect them, then the full list + OK.
 00000000000. **SMC Fractal Strategy v2.0 DELIVERED (20 Dec 2026)**: the user adds it as a NEW strategy and reports
    TradingView errors / warnings (parser only here); then checks trades on a chart 2 steps below the leg (lower-tf data
    limit, see Versions / the NEWEST entry). Q63-65 (break-even / partial / trailing details) never answered = my defaults
