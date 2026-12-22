@@ -16,7 +16,7 @@
   (Rc.m1 / m2); the leg's 50% line kept at each reaction (30); live CHOCH* / BOS* of both tfs. (2) one-candle CHOCH* fix = f_srcB of
   the indicator v1.4 fix 1 (user did not answer that question separately; told at delivery).
   Checks (scratchpad v22/): without the fix, Study OFF = v2.1 48 suite2 runs (calls, fills, trades, every drawing, table) 0 diff; Study
-  ON = the leg by hand 5 charts 0 diff; suite2 vs indep2 with the fix written separately in the reference: 23 of 48 runs 0 diff, the other 25 still running at this commit; every level / event
+  ON = the leg by hand 5 charts 0 diff; suite2 vs indep2 with the fix written separately in the reference: 48 of 48 runs 0 diff; every level / event
   vs the reference (cmp_eng2) 5 runs 0 diff, the old rule and the reversed colour caught; every drawn line vs the reference 7 runs (1m ..
   1D) 0 diff, 4 of 4 planted drawing bugs caught; live max 167 lines / 273 labels / 118 boxes, 0 auto-deleted; parser PARSED OK 168 s;
   declared before use; inline 0; no new shadowing; ASCII; token worst ~83,965. Fix effect on trades: 15m 2021 - Sep 2026 681 trades,
