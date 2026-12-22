@@ -7,6 +7,23 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
+- **NEWEST - DELIVERED (22 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.4.txt`** (v2.3 kept; user's written OK 'Yes, go ahead'). 5 new inputs
+  (106), all OFF = v2.3. Everything on the LEG timeframe's candles (15m chart = 1m chart with leg 15m), day = 17:00 New York.
+  (1) end of section 4: vwOn 'VWAP filter' + vwN 6: only CHOCH entries (kind 0; not A / G0 / H / I): an order waits only while a daily VWAP
+  bounce was in the last 6 closed leg candles and the last close is on the right side of the weekly VWAP; price at the entry while held back =
+  that entry is spent; leg <= 1h. (2) end of section 5: tpOn 'H' thin prints + day POC (tpTh 10%), orOn 'I' opening range + day POC: market
+  after the leg candle that taps an own-tf FVG / OB of the leg (first close with the leg since the tap, low at / beyond the 50% line), stop =
+  beyond POI part and candle + 0.1 ATR, at least 0.5 ATR (stop buffer not used), target = section 6, one per POI, not on weak legs or while the leg's
+  sweep check waits; leg 5m / 15m only (runtime.error otherwise). H needs 1m candles: 15m chart ~70 days, 1m chart + leg 15m = all.
+  Code: type Of / OF, f_ofStep, f_prof, f_tap, f_tapQ, f_ordT, f_dst, Od kind 3 (ty 9 / 10) + vb, Zn sF / sO / tU, volume in both
+  request.security_lower_tf, table row 'Order flow'.
+  Checks (scratchpad v24/: build.py, ind24.py = rules written again on the study's own feats.py, suite24, flow.py, off.py, plant.py): OFF = v2.3 84
+  of 84 runs (calls, trades, drawings, table); 30 setting runs vs the separate rules 0 diff; every order flow value + tap of 20,668 leg candles 0 diff;
+  30 planted bugs: 23 caught, dayhr / week / poc6h / obfirst cannot matter in gold data, once / rcend / minst never came up (by reading only); live max 211 labels / 128 boxes, 0 auto-deleted; parser PARSED
+  OK; declared before use; inline 0; ASCII; no shadowing; token worst ~96,230 (limit 100,256). NOT compiled by TradingView here.
+  Real strategy on 15m, FxPro Jan 2021 - Sep 2026, full 1m data, TP1-4 before the stop, R after costs at 2R: H 90 trades 62 / 44 / 38 / 31 +0.26R (2024 -0.38, 2026
+  -0.11); I 30 trades 63 / 47 / 43 / 30 +0.37R (too few); default trades 681 52 / 34 / 24 / 20 -0.05R (own target -0.01R); with the VWAP
+  filter 201 54 / 37 / 30 / 25 +0.04R (own target +0.12R; 2025 -0.26). Same data the ideas were found on = leads, not proof.
 - **POI TAP + ORDER FLOW TEST - DELIVERED (22 Dec 2026): 9 new red sheets 'POI tap - ...' in `SMC_Order_Flow_Study.xlsx`** (28 sheets; analysis
   only, no strategy / indicator changed). User's rule: SMC structure file leg (main, no sweep check), price at 50% or beyond, a Fractal FVG / OB
   there is tapped, ONLY that tap candle (same tf) decides: closes with the trend + an order flow signal on it; entry next open, one trade per POI.
@@ -1345,6 +1362,7 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
+0000000000000. **SMC Fractal Strategy v2.4 DELIVERED (22 Dec 2026)**: the user adds it as a NEW strategy and reports TradingView errors / warnings.
 000000000000. **SMC Fractal Strategy v2.3 DELIVERED (22 Dec 2026, see Versions)**: the user adds it as a NEW strategy and reports
    TradingView errors / warnings. ANSWERED by the user: 50% line inside a 4h POI (15m leg) = the 4h POI's aligned CHOCH trade, NOT the
    50% line trade -> iLnF stays OFF (default), no file change. Kill zones final wording: no boxes, only entry times, on every chart; a valid setup carries over to the next zone.
