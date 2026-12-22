@@ -7,7 +7,27 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **NEWEST - DELIVERED (22 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.2.txt`** (v2.1 kept; user's written OK 'Yes, create this, and all
+- **NEWEST - DELIVERED (22 Dec 2026): `SMC_Structure_Fractal_FVG_OB_by_EnthraX_v2.0.txt`** (v1.4 fix 1 kept; user's written OK 'you have
+  my permission to build the new version. Name this version 2.0'). 212 -> 106 inputs. (A) SETTINGS CLEAN-UP (user's list): one Dark mode
+  (ON; replaces White lines + the two colour presets); one killzone switch mstB + kzNy 'Follow New York summer / winter time' (ON: NY
+  clock 20-24 / 2-5 / 7-10 / 10-12; OFF: fixed UTC 0-4 / 6-9 / 11-14 / 14-16) + kzShift +/-1 h, all timezone / session texts gone;
+  alerts = 3 tier ticks (main ON, internal / inner OFF) x 4 events (ON) + main sweep (OFF) + ONE retracement % (0 = off; also feeds
+  the arm trigger 'Price at N%'); one arm slot; internal / inner = one Show box each; table / arm panel / marks / live lines / PD-PW-PM
+  lines / FVG alerts (5, always ON) fixed; eqCut, tbFull, tbCls fixed ON; ob_num 3, mid-line OFF; ALL 35 alertcondition entries
+  removed (only 'Any alert() function call'). Kept: chart + next 3 switch AND the 17 ticks, ALTERNATE rule, arm slot 1, almMax, i_font.
+  (B) MODES: mdSel 'Normal' / 'Study mode' / 'One timeframe only' + mdTf (5m..1M, 4h). hTf = Study pair 1m-15m, 5m-1h, 15m-4h, 1h-1D,
+  else mdTf; hOn = hTf above the chart. f_hs() = a SEPARATE pure engine (types HE / HLv, no drawings) inside request.security(lookahead_on),
+  returns [its candle time, last closed candle's event / level / swing time / strong time, trend, live levels, leg hi / lo]; the chart
+  engine is not touched. Lines (hLn / hLab, newest 100): orange, from the chart candle that made the swing (hK / hHt / hLt lookup) to the last
+  chart candle of the breaking candle, '4h BOS' / '4h CHOCH', live '4h BOS*' / 'CHOCH*', '4h EQ 50%'. Study: the chart's own main lines blue
+  with '15m '; internal / inner lines hidden in both modes; mdO hides the chart's own main lines + EQ. Alerts / table / tint / FVG = unchanged.
+  Checks (scratchpad v20/: build.py, off20.py, mode20b.py, strong.py, plant.py): Normal mode = v1.4 with the fixed values typed in, 20
+  setting sets x 5 runs (alertconditions ignored) 100 of 100 runs 0 diff; modes: f_hs vs v1.4 run ON that timeframe 15 runs (1m .. 4h charts, 15m .. 1W)
+  0 wrong, every line / label / live level vs a separate calculation 0 wrong, alerts = Normal; strong marks 5 runs = v1.4; 8 of 8 planted
+  bugs caught; everything ON max 73 lines / 176 labels / 180 boxes, 0 auto-deleted; parser PARSED OK 232 s; declared before use; inline 0;
+  no new shadowing; token estimate median ~88,640, worst ~90,690 (v1.4 ~98,970; limit 100,256). NOT compiled by TradingView here.
+  RULE: test 4h charts with candles from 17:00 New York (bench20b.py), not 00:00 UTC.
+- **DELIVERED (22 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.2.txt`** (v2.1 kept; user's written OK 'Yes, create this, and all
   lines have their own markings ... go ahead and build this'). (1) dStudy 'Study mode' (end of section 1, OFF): the leg from the chart
   (1m -> 15m, 5m -> 1h, 15m -> 4h, 1h -> 1D; 4h / 1D / 1W own; iLegTf ignored) = no intrabar data needed. Two colours: leg tf dStB
   (orange) / chart tf dStS (blue), dStN 90 lines per tf (end of section 12; 86 inputs). Every CONFIRMED (sweep check) CHOCH / BOS of
