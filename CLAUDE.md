@@ -7,6 +7,18 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
+- **POI TAP + ORDER FLOW TEST - DELIVERED (22 Dec 2026): 9 new red sheets 'POI tap - ...' in `SMC_Order_Flow_Study.xlsx`** (28 sheets; analysis
+  only, no strategy / indicator changed). User's rule: SMC structure file leg (main, no sweep check), price at 50% or beyond, a Fractal FVG / OB
+  there is tapped, ONLY that tap candle (same tf) decides: closes with the trend + an order flow signal on it; entry next open, one trade per POI.
+  Every tap = random (15m 3,415: 51 / 33 / 25 / 20%, -0.10R at TP2). BEST: 15m chart + 15m POI, stop beyond the POI: 'thin prints at the extreme'
+  (< 10% of the candle's volume at its low for a buy, close in the upper half, candle > 0.8 ATR) + 'day POC moving with the trade' (developing NY day
+  POC above yesterday's, close above it): 117 trades (about 20 a year, mostly 18-21 IST) 66 / 50 / 42 / 33%, +0.45R at TP2 (95% +0.15..+0.73),
+  2021-23 +0.64, 2024-26 +0.27, 2024 -0.04; big candle NOT thin -0.10R; stable for thin limit 5-15%; luck chance ~0-2% in its own version, 12% over
+  all 9 versions of the 15m test = LEAD, not proof. 5m: no (282 trades, 33%, -0.16R), 1h only 14 trades; no Oct-Dec 2026 check possible (5m
+  detail only). Second: opening range break (08:00-08:30 NY range, broken by the tap candle 08:30-12:00) + day POC moving: 15m 44 trades 66 / 52
+  / 41 / 32 +0.54R, 5m 81 trades 57 / 42 / 36 / 31 +0.21R. Absorption 70 trades 57 / 37 / 30 / 27 +0.02R, exhaustion 47 trades -0.26R, strong delta /
+  CVD ~0, divergence 19 trades: no help. 'VWAP band return' looked good on 3 charts = clock effect (first 2 h after the reopen). Checks: tap finder
+  written again: 15m 10,218 + 5m 31,664 tap candles 0 different; 180 workbook rows recounted 0 wrong. Building it needs WRITTEN permission.
 - **ORDER FLOW STUDY - DELIVERED (22 Dec 2026): `SMC_Order_Flow_Study.xlsx`** (19 sheets; analysis only, no strategy file changed).
   47 order flow features, all singles / pairs / triples / quads (195,708), FxPro 2021 - Oct 2026 + the user's OANDA / GC1! CSVs (Feb - 22 Dec
   2026), TP1-4 = 1-4R, costs in, no swap. RESULT: order flow alone = a random entry (15m TP1-4 50 / 34 / 26 / 21%); luck test at TP2: 9 of 180
