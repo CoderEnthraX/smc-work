@@ -7,7 +7,26 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **NEWEST - DELIVERED (22 Dec 2026): `SMC_Structure_Fractal_FVG_OB_by_EnthraX_v2.0.txt`** (v1.4 fix 1 kept; user's written OK 'you have
+- **NEWEST - DELIVERED (22 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.3.txt`** (v2.2 kept; user's written OK 'then let's build this
+  strategy'; the user confirmed v2.2 and the indicator v2.0 work on TradingView). 86 -> 101 inputs, all new ones OFF = v2.2.
+  (1) iWeak (end of section 1) 'Weak leg': a G break that fails the sweep check still makes the leg (e.wkN / e.wk, LG.wk): no A / G0, only
+  CHOCH entries, CHOCH tf = ALN(kG) or higher for any POI, one trade per weak leg (LG.wU), one order at a time. (2) end of section 3:
+  iBig 'biggest POI decides' (f_top / f_ovl >= 50% of the smaller; one trade per group Rc.gz), iStk 'hierarchy' (correct stack = the level
+  reached decides, else the biggest), f_pick / f_need (min(ALN, kG)); iLnF 'the 50% line still trades on its own after a POI was
+  reached' (OFF; MY addition, told the user: OFF = the line trades only when no POI was reached). (3) internal + inner structure = the
+  indicator v2.0's rules (TLvl / Tier / f_tier / f_alt per engine k >= kG); with iBig / iStk internal CHOCHs of G and higher give
+  reactions (event kinds 3 iBOS, 4 iCHOCH, Rc.i1), held by the sweep check (f_iChk) and dropped when the next tf closes back; dInt /
+  dInn / dInK display (end of section 12), inner = display only. (4) kill zones (end of section 8, no boxes): kzOn + 4 ticks, kzNy,
+  kzShift, kzEnd; a limit waits only when the next candle touches a ticked zone (kzL), entry D needs the next open inside (kzM); outside
+  the order is kept (WK) and sent again in the next zone; every chart.
+  Checks (scratchpad v23/: build.py, ind23.py = the rules written again on top of indep2 / ref2, suite23.py, plant.py, off.py, da / db.py):
+  OFF = v2.2 54 runs (calls, fills, trades, drawings, table) 0 diff; 36 runs 1m .. 1D new rules vs separate 0 diff (incl. the tiers of
+  every tf >= G); tiers vs the indicator v2.0 5 charts 0 diff, its 162 drawn lines = the strategy's; planted 21 of 22 caught (missed: the
+  internal trend turning while its sweep check waits - never happened in the data, by reading only); live max 52 lines / 179 labels /
+  104 boxes, 0 auto-deleted; parser PARSED OK; declared before use; inline 0; ASCII; no new shadowing; largest function 76 ext.
+  elements; token worst ~91,330. Trades on 15m defaults, 5,000 candles from 6 Mar 2023 / 6 Jan 2025: OFF 17 / 36, weak 13 / 37, biggest
+  2 / 4 (iLnF ON 14 / 21), hierarchy 2 / 22 (15 / 30), kill zones 14 / 30. NOT compiled by TradingView here, not a profit test.
+- **DELIVERED (22 Dec 2026): `SMC_Structure_Fractal_FVG_OB_by_EnthraX_v2.0.txt`** (v1.4 fix 1 kept; user's written OK 'you have
   my permission to build the new version. Name this version 2.0'). 212 -> 106 inputs. (A) SETTINGS CLEAN-UP (user's list): one Dark mode
   (ON; replaces White lines + the two colour presets); one killzone switch mstB + kzNy 'Follow New York summer / winter time' (ON: NY
   clock 20-24 / 2-5 / 7-10 / 10-12; OFF: fixed UTC 0-4 / 6-9 / 11-14 / 14-16) + kzShift +/-1 h, all timezone / session texts gone;
@@ -1295,27 +1314,9 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
-000000000000. **SMC Fractal Strategy v2.3 - WEAK LEG rule, IN DISCUSSION (22 Dec 2026; user: 'You don't need to build this now', more
-   discussion first; NO build before the full list + WRITTEN permission)**. User confirmed v2.2 and the indicator v2.0 work on TradingView.
-   Today a break that fails the sweep check (next tf closes back inside) is ignored and the old leg stays. New (one checkbox, OFF =
-   v2.2): that break is kept as a WEAK leg = at the 50% line / a POI beyond it NO direct entry (A, G on the leg), only after the aligned
-   CHOCH; none = no trade, wait for the next BOS / CHOCH (either way), checked again. A successful break = the ticked entries as now.
-   Answers: Q1 after the CHOCH the ticked CHOCH entries (B-F) decide; Q2 weak leg CHOCH tf = 15m leg 1m or higher, 1h 5m or higher (15m),
-   4h 15m, 1D 1h (not by the POI's tf); Q3 strong = the existing 'Reaction CHOCH must be strong'; Q4 the 50% line counts with today's
-   liquidity rule; Q5 wait for the next tf's close before deciding; Q7 a failed trade on a weak leg = wait for the next break.
-   Q6 = A: a weak CHOCH against the old trend drops the old leg, the newest break is always the leg; one trade per weak leg, win or
-   loss. The weak leg rule is CLEAR (user agreed to all); the user has MORE topics for v2.3 - collect them, then the full list + OK.
-   TOPIC 2 - OVERLAPPING POIs (two checkboxes, both OFF = v2.2: the smallest touched POI decides). Overlap = shared part >= 50% of the
-   SMALLER POI's height. CB1 'biggest POI decides': always the biggest touched POI -> its aligned CHOCH or higher (4h -> 15m); a dead
-   one -> the next biggest; one trade per group; CB1 wins over CB2 and on a weak leg. CB2 'hierarchy': correct stack = price meets
-   the biggest near edge first and the smallest last (sell 4h lowest, 1h, 15m top; buy mirror; 2+ timeframes enough) -> the level
-   REACHED decides (only 4h touched -> 15m CHOCH, 1h -> 5m, 15m -> 1m); no correct stack -> the biggest one decides (4h -> 15m).
-   INTERNAL structure needed (user corrected me: a 15m CHOCH inside a 15m leg = the INTERNAL one): internal CHOCH of the leg's own tf
-   and higher (a 1h internal CHOCH is fine) counts with CB1 / CB2; strong + sweep check settings as the others; a POI whose aligned
-   tf is above the leg (1D on a 15m leg) -> the leg's internal CHOCH is enough; tfs below the leg = main structure as now. INNER also
-   built in (user: may be needed in the future), not used for trades yet. Engines from the indicator v2.0 (Tier / f_tier).
-   TOPIC 3 - KILL ZONES from the indicator v2.0 (kzNy, kzShift, NY 20-24 / 2-5 / 7-10 / 10-12, boxes). Asked the user: trade filter
-   details (4 ticks, order placed inside only, end-of-zone checkbox like v15.2). Full list sent, WRITTEN permission asked.
+000000000000. **SMC Fractal Strategy v2.3 DELIVERED (22 Dec 2026, see Versions)**: the user adds it as a NEW strategy and reports
+   TradingView errors / warnings. Open question to the user: with the POI options, keep the 50% line's own trade (iLnF ON) or not (OFF =
+   default)? Kill zones final wording: no boxes, only entry times, on every chart; a valid setup carries over to the next zone.
 00000000000. **SMC Fractal Strategy v2.0 DELIVERED (20 Dec 2026)**: the user adds it as a NEW strategy and reports
    TradingView errors / warnings (parser only here); then checks trades on a chart 2 steps below the leg (lower-tf data
    limit, see Versions / the NEWEST entry). Q63-65 (break-even / partial / trailing details) never answered = my defaults
