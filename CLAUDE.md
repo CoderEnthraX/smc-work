@@ -1315,8 +1315,8 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
 
 ## Open items / next steps
 000000000000. **SMC Fractal Strategy v2.3 DELIVERED (22 Dec 2026, see Versions)**: the user adds it as a NEW strategy and reports
-   TradingView errors / warnings. Open question to the user: with the POI options, keep the 50% line's own trade (iLnF ON) or not (OFF =
-   default)? Kill zones final wording: no boxes, only entry times, on every chart; a valid setup carries over to the next zone.
+   TradingView errors / warnings. ANSWERED by the user: 50% line inside a 4h POI (15m leg) = the 4h POI's aligned CHOCH trade, NOT the
+   50% line trade -> iLnF stays OFF (default), no file change. Kill zones final wording: no boxes, only entry times, on every chart; a valid setup carries over to the next zone.
 00000000000. **SMC Fractal Strategy v2.0 DELIVERED (20 Dec 2026)**: the user adds it as a NEW strategy and reports
    TradingView errors / warnings (parser only here); then checks trades on a chart 2 steps below the leg (lower-tf data
    limit, see Versions / the NEWEST entry). Q63-65 (break-even / partial / trailing details) never answered = my defaults
