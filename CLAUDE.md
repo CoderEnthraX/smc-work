@@ -26,6 +26,13 @@
   104 boxes, 0 auto-deleted; parser PARSED OK; declared before use; inline 0; ASCII; no new shadowing; largest function 76 ext.
   elements; token worst ~91,330. Trades on 15m defaults, 5,000 candles from 6 Mar 2023 / 6 Jan 2025: OFF 17 / 36, weak 13 / 37, biggest
   2 / 4 (iLnF ON 14 / 21), hierarchy 2 / 22 (15 / 30), kill zones 14 / 30. NOT compiled by TradingView here, not a profit test.
+- **INDICATOR v2.0 FIX 1 (22 Dec 2026, same file; user's 15m screenshot + OK)**: Dynamic mode: an OB released by its FVG's tap is now
+  tested on the SAME candle (was: from the next one), so it shows (M) at once and goes when that candle closes in the reaction
+  direction. zoneEngine lost its testNew parameter; nothing else changed. Zone rule: near edge touched (wick) = (M); then a candle of
+  the zone's OWN tf closing in the reaction direction, or beyond the far edge, removes it. Checks (scratchpad v20f/life.py = rule from the
+  candles only): 6 runs 1m / 5m / 15m x 2,000 bars, every box every bar 0 wrong, the old file caught; old vs new: FVG + OB / FVG only /
+  OB only 20 runs 0 diff, Dynamic 10 runs only boxes differ; parser PARSED OK, order OK, inline 0. ~51% of OBs are touched by the tap
+  candle, ~15% go at the first close. The SMC OrderFlow indicator / strategy keep the old rule (not asked).
 - **DELIVERED (22 Dec 2026): `SMC_Structure_Fractal_FVG_OB_by_EnthraX_v2.0.txt`** (v1.4 fix 1 kept; user's written OK 'you have
   my permission to build the new version. Name this version 2.0'). 212 -> 106 inputs. (A) SETTINGS CLEAN-UP (user's list): one Dark mode
   (ON; replaces White lines + the two colour presets); one killzone switch mstB + kzNy 'Follow New York summer / winter time' (ON: NY

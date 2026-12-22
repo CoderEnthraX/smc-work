@@ -1,5 +1,5 @@
 //@version=6
-// SMC Structure + Fractal FVG + OB by EnthraX - v2.0 = v1.4 fix 1 + two structure modes (Study mode: the chart's own + the paired higher timeframe's main structure in two colours, every line with its timeframe name; One timeframe only: just the chosen timeframe's structure on this chart) + far fewer settings: one dark mode switch, one kill zone switch on New York time, one alert list for main / internal / inner, one arm slot, table / arm panel / marks / liquidity lines / FVG alerts fixed at their defaults; the ready-made alert names are removed (use Any alert() function call)
+// SMC Structure + Fractal FVG + OB by EnthraX - v2.0 (fix 1: Dynamic mode - an order block touched by the same candle that taps its FVG shows (M) at once) = v1.4 fix 1 + two structure modes (Study mode: the chart's own + the paired higher timeframe's main structure in two colours, every line with its timeframe name; One timeframe only: just the chosen timeframe's structure on this chart) + far fewer settings: one dark mode switch, one kill zone switch on New York time, one alert list for main / internal / inner, one arm slot, table / arm panel / marks / liquidity lines / FVG alerts fixed at their defaults; the ready-made alert names are removed (use Any alert() function call)
 // Part 2 (Fractal FVG + OB): This Pine Script(TM) source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/  -  (c) Multi-Timeframe Fair Value Gap Indicator
 indicator("SMC Structure + Fractal FVG + OB by EnthraX", "SMC+FVG OB", overlay = true,
      max_bars_back = 2000, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500, dynamic_requests = true)
@@ -1726,7 +1726,7 @@ i_tf_1w  = input.bool(false, "1W",  group = G_TFS)
 i_tf_1M  = input.bool(false, "1M",  group = G_TFS)
 
 // -- 4. FVG BEHAVIOUR ---------------------------------------------------------
-i_disp        = input.string("Dynamic", "Display Mode", options = ["Dynamic", "FVG + OB", "FVG only", "OB only"], group = G_FGN, tooltip = "Dynamic = FVGs only; once an FVG is tapped (mitigated) the order block of THAT FVG appears as an unmitigated box, e.g. '1H OB'. Order blocks of FVGs that were not tapped stay hidden. Works on every timeframe.\nFVG + OB = both, as before.\nFVG only / OB only = one kind.")
+i_disp        = input.string("Dynamic", "Display Mode", options = ["Dynamic", "FVG + OB", "FVG only", "OB only"], group = G_FGN, tooltip = "Dynamic = FVGs only; once an FVG is tapped (mitigated) the order block of THAT FVG appears as an unmitigated box, e.g. '1H OB'. If the same candle also reaches the order block, that touch counts: it shows (M) at once. Order blocks of FVGs that were not tapped stay hidden. Works on every timeframe.\nFVG + OB = both, as before.\nFVG only / OB only = one kind.")
 i_auto_tf     = input.bool(true,  "Auto Hide Lower Timeframes",      group = G_FGN, tooltip = "Ignore any timeframe below the chart timeframe.")
 i_m_short_fvg = input.bool(false, "Short Boxes (3 forming candles)", group = G_FGN)
 i_extend_bars = input.int(0,      "Extend Boxes (bars)",             group = G_FGN, minval = 0, maxval = 500)
@@ -1924,13 +1924,13 @@ int DEPTH    = i_auto_budget ? math.max(1, math.min(i_depth, int(BOX_FREE / math
 // so they can surface again once the visible ones are consumed.
 //
 // Zones to create arrive in the queue cT / cB / cL (top, bottom, left time);
-// the queue is emptied on every call. testNew = false: a zone created on this
-// candle is first tested for mitigation on the next candle (Dynamic order
+// the queue is emptied on every call. A zone created on this candle is tested
+// for mitigation on this candle too (Dynamic: one candle can tap an FVG and its order
 // blocks). Mitigated FVGs report their left time in mitOut (Dynamic mode).
 // Speed: right edges only move on the last candle (cx.live) - the picture is
 // the same, but history no longer pays for one box update per zone per candle.
 
-zoneEngine(ZSet z, ZStyle st, ZCtx cx, bool bull, bool on, bool mEn, bool testNew, string txt, string mitMsg, bool signal, int[] mitOut) =>
+zoneEngine(ZSet z, ZStyle st, ZCtx cx, bool bull, bool on, bool mEn, string txt, string mitMsg, bool signal, int[] mitOut) =>
     box[]   uB = z.uB
     float[] uT = z.uT
     float[] uL = z.uL
@@ -1993,10 +1993,7 @@ zoneEngine(ZSet z, ZStyle st, ZCtx cx, bool bull, bool on, bool mEn, bool testNe
             dirty := true
 
         // -- extend right edge (last candle only) + test for mitigation
-        int lim = array.size(uB) - (testNew ? 0 : nNew)
-        if not cx.shortMode and cx.live and array.size(uB) > lim
-            for i = lim to array.size(uB) - 1
-                box.set_right(array.get(uB, i), time + cx.extMs)
+        int lim = array.size(uB)
         if lim > 0
             for i = lim - 1 to 0
                 box  bx = array.get(uB, i)
@@ -2334,18 +2331,18 @@ fxTF(int k, float m, bool en, string tf, string lbl) =>
             if bearOb
                 f_zQ(zOs, h3, l3, t1)
 
-        zoneEngine(zFb, stBull, cx, true,  onF, mEn, true, lbl, msgBull, true, mitBu)
-        zoneEngine(zFs, stBear, cx, false, onF, mEn, true, lbl, msgBear, true, mitBe)
+        zoneEngine(zFb, stBull, cx, true,  onF, mEn, lbl, msgBull, true, mitBu)
+        zoneEngine(zFs, stBear, cx, false, onF, mEn, lbl, msgBear, true, mitBe)
 
-        // Dynamic: a tapped FVG releases its own order block (tested from the next candle)
+        // Dynamic: a tapped FVG releases its own order block (tested on the same candle: the FVG lies in front of it)
         if DYN
             dynRelease(mitBu, dbT, dbB, zOb)
             dynRelease(mitBe, dsT, dsB, zOs)
         array.clear(mitBu)
         array.clear(mitBe)
 
-        zoneEngine(zOb, stBull, cx, true,  onO, mEn, not DYN, obLbl, "", false, mitNo)
-        zoneEngine(zOs, stBear, cx, false, onO, mEn, not DYN, obLbl, "", false, mitNo)
+        zoneEngine(zOb, stBull, cx, true,  onO, mEn, obLbl, "", false, mitNo)
+        zoneEngine(zOs, stBear, cx, false, onO, mEn, obLbl, "", false, mitNo)
     true
 
 fxTF(0, 1, i_tf_1m, "1", "1m")
