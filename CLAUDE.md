@@ -7,6 +7,14 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
+- **ORDER FLOW STUDY - DELIVERED (22 Dec 2026): `SMC_Order_Flow_Study.xlsx`** (19 sheets; analysis only, no strategy file changed).
+  47 order flow features, all singles / pairs / triples / quads (195,708), FxPro 2021 - Oct 2026 + the user's OANDA / GC1! CSVs (Feb - 22 Dec
+  2026), TP1-4 = 1-4R, costs in, no swap. RESULT: order flow alone = a random entry (15m TP1-4 50 / 34 / 26 / 21%); luck test at TP2: 9 of 180
+  searches beat luck (= chance); only the v2.3 15m trades at TP3 did better (5 of 8 searches). LEAD (not proof): daily VWAP bounce + right
+  side of the weekly VWAP within 6 candles before the signal: 15m trades 131 of 690, 59 / 44 / 38 / 31% vs 52 / 34 / 24 / 20%, +0.24R at TP2 (95%
+  -0.02..+0.48), 2024 -0.16R and 2025 -0.19R; other setups not used to find it +0.01..+0.26R at TP2 (5 samples), 5m default trades no help
+  (33 vs 35%). SMC 50% pullback + order flow = luck. Not testable: order book, true bid / ask footprint, OI, COT. Scripts were in the
+  scratchpad ofs/ (gone in a new session). Offered: an optional filter (OFF) in the Fractal strategy - needs WRITTEN permission.
 - **NEWEST - DELIVERED (22 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.3.txt`** (v2.2 kept; user's written OK 'then let's build this
   strategy'; the user confirmed v2.2 and the indicator v2.0 work on TradingView). 86 -> 101 inputs, all new ones OFF = v2.2.
   (1) iWeak (end of section 1) 'Weak leg': a G break that fails the sweep check still makes the leg (e.wkN / e.wk, LG.wk): no A / G0, only
