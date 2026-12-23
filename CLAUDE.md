@@ -24,6 +24,17 @@
   Real strategy on 15m, FxPro Jan 2021 - Sep 2026, full 1m data, TP1-4 before the stop, R after costs at 2R: H 90 trades 62 / 44 / 38 / 31 +0.26R (2024 -0.38, 2026
   -0.11); I 30 trades 63 / 47 / 43 / 30 +0.37R (too few); default trades 681 52 / 34 / 24 / 20 -0.05R (own target -0.01R); with the VWAP
   filter 201 54 / 37 / 30 / 25 +0.04R (own target +0.12R; 2025 -0.26). Same data the ideas were found on = leads, not proof.
+- **FRACTAL STRATEGY v2.4 FIX 1 = SPEED (23 Dec 2026, same file; user: 'Script takes too long to calculate')**: same 106 inputs, same trades /
+  orders / drawings. (a) request.security_lower_tf only inside `if nL == 2` / `if nL >= 1` (a 1m chart asked for its own candles twice; NOT confirmed by
+  the docs that lower_tf may sit in an if - if TradingView refuses, move both back out). (b) time(tf) / time_close(tf) asked again only when the bucket is
+  over (Ag.cl, agStep pushes the finished candles to CL). (c) zones looked through only when a close / wick reaches the nearest edge (ZS gD / gS / mD /
+  mS, zGate); Zn.zx -> ot (order block part touched). (d) f_mSide only when price passed the level or a sweep runs; f_retExt = slice + max / min +
+  lastindexof; f_lgUpd only when the leg timeframe moved (LG.mv); liquidity on demand (f_lqUpd, LG.lqN, also before the candle memory is cut).
+  (e) IST day = number, fixed texts once (var), reaction text cached, trade boxes moved on the last candle / at the close only (nOp = open trades).
+  Pine lines run per chart candle (translated): 1m 725 -> 373, 5m 2,080 -> 1,181, 15m 5,469 -> 3,062; built-in calls about half. Checks (scratchpad opt3/:
+  build.py, cmp.py, all.py, live.py, trim.py, pl.py): 108 runs of suites 2 / 23 / 24 old = new (calls, fills, drawings, table, trades; state every 7th
+  candle in half of them), 8 runs drawing every candle 0 diff, small candle memory 5 runs 0 diff, 17 planted bugs 14 caught (mv, otte, pv never came up in the data);
+  parser PARSED OK, order OK, inline 0, no new shadowing, ASCII. NOT compiled / timed by TradingView here.
 - **POI TAP + ORDER FLOW TEST - DELIVERED (22 Dec 2026): 9 new red sheets 'POI tap - ...' in `SMC_Order_Flow_Study.xlsx`** (28 sheets; analysis
   only, no strategy / indicator changed). User's rule: SMC structure file leg (main, no sweep check), price at 50% or beyond, a Fractal FVG / OB
   there is tapped, ONLY that tap candle (same tf) decides: closes with the trend + an order flow signal on it; entry next open, one trade per POI.
