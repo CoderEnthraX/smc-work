@@ -67,6 +67,17 @@
   104 boxes, 0 auto-deleted; parser PARSED OK; declared before use; inline 0; ASCII; no new shadowing; largest function 76 ext.
   elements; token worst ~91,330. Trades on 15m defaults, 5,000 candles from 6 Mar 2023 / 6 Jan 2025: OFF 17 / 36, weak 13 / 37, biggest
   2 / 4 (iLnF ON 14 / 21), hierarchy 2 / 22 (15 / 30), kill zones 14 / 30. NOT compiled by TradingView here, not a profit test.
+- **INDICATOR v2.0 FIX 2 = SPEED (23 Dec 2026, same file; user's 1m chart: TradingView 'Script takes too long to calculate')**: same 106 inputs,
+  same signals / drawings / alerts. (a) FVG / OB zones = numbers (type Zb), boxes made on the last candle only (f_zDraw); zones / volumetric OBs are
+  searched only when price reaches the nearest edge (ZSet.g / ObCore.g); VOB buy / sell split from the block's age. (b) candles of the FVG
+  timeframes built from the chart's candles in fxTF (first full candle on, so no zone from a timeframe's first ~3 candles of chart history);
+  only timeframes below the chart / not a multiple are requested (FX_RQ). (c) table + PD / PW / PM requested on the last 100 candles only (RECENT),
+  PD / PW / PM only when shown; table engine calc_bars_count = 5000 (table = same trends as full history at 176 of 176 end points 1m .. 4h; 1000
+  differs). (d) timeframe lists once, killzone clock only when ON, alert texts only live, binary search in f_lastMinor / f_tSeed.
+  Work on 20,000 candles: loop turns 195 -> 11 per candle, boxes made 10,716 -> 38, array calls 529 -> 99. Checks (scratchpad opt2/: build.py,
+  cmp.py, sets.py, agg.py, conv.py, plant.py): 27 setting sets x 9 runs + 14 mode runs old = new (only values of hidden levels differ); built
+  candles = requested 6 charts 0 diff; 7 of 8 planted bugs caught (trimming the touched zones shorter never shows in the data); parser PARSED OK, order OK, inline 0,
+  token worst ~90,190. Real TradingView time NOT measured here (site blocked). If still too slow: ask for the Pine Profiler / raise nothing else blindly.
 - **INDICATOR v2.0 FIX 1 (22 Dec 2026, same file; user's 15m screenshot + OK)**: Dynamic mode: an OB released by its FVG's tap is now
   tested on the SAME candle (was: from the next one), so it shows (M) at once and goes when that candle closes in the reaction
   direction. zoneEngine lost its testNew parameter; nothing else changed. Zone rule: near edge touched (wick) = (M); then a candle of

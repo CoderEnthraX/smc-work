@@ -1,5 +1,5 @@
 //@version=6
-// SMC Structure + Fractal FVG + OB by EnthraX - v2.0 (fix 1: Dynamic mode - an order block touched by the same candle that taps its FVG shows (M) at once) = v1.4 fix 1 + two structure modes (Study mode: the chart's own + the paired higher timeframe's main structure in two colours, every line with its timeframe name; One timeframe only: just the chosen timeframe's structure on this chart) + far fewer settings: one dark mode switch, one kill zone switch on New York time, one alert list for main / internal / inner, one arm slot, table / arm panel / marks / liquidity lines / FVG alerts fixed at their defaults; the ready-made alert names are removed (use Any alert() function call)
+// SMC Structure + Fractal FVG + OB by EnthraX - v2.0 (fix 2: much less calculation work, same signals and drawings; fix 1: Dynamic mode - an order block touched by the same candle that taps its FVG shows (M) at once) = v1.4 fix 1 + two structure modes (Study mode: the chart's own + the paired higher timeframe's main structure in two colours, every line with its timeframe name; One timeframe only: just the chosen timeframe's structure on this chart) + far fewer settings: one dark mode switch, one kill zone switch on New York time, one alert list for main / internal / inner, one arm slot, table / arm panel / marks / liquidity lines / FVG alerts fixed at their defaults; the ready-made alert names are removed (use Any alert() function call)
 // Part 2 (Fractal FVG + OB): This Pine Script(TM) source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/  -  (c) Multi-Timeframe Fair Value Gap Indicator
 indicator("SMC Structure + Fractal FVG + OB by EnthraX", "SMC+FVG OB", overlay = true,
      max_bars_back = 2000, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500, dynamic_requests = true)
@@ -242,13 +242,15 @@ f_lastMinor(bool wantLow, int beforeBar) =>
     arrP = wantLow ? msLoP : msHiP
     float p = na
     int   b = na
-    int   n = array.size(arrB)
-    if n > 0
-        for i = n - 1 to 0
-            if array.get(arrB, i) < beforeBar
-                p := array.get(arrP, i)
-                b := array.get(arrB, i)
-                break
+    if array.size(arrB) > 0 and not na(beforeBar)
+        // bars are stored in rising order: the newest one before beforeBar
+        int i = array.binary_search_leftmost(arrB, beforeBar)
+        if i >= 0
+            if array.get(arrB, i) >= beforeBar
+                i -= 1
+        if i >= 0
+            p := array.get(arrP, i)
+            b := array.get(arrB, i)
     [p, b]
 
 f_idmMark(SLine s) =>
@@ -386,8 +388,11 @@ f_tSeed(Tier t, int d) =>
     TLvl l = d == 1 ? t.c : t.f
     array<int>   ab = d == 1 ? pvHiB : pvLoB
     array<float> ap = d == 1 ? pvHiP : pvLoP
-    if na(l.p) and array.size(ab) > 0
-        for s = 0 to array.size(ab) - 1
+    int n = array.size(ab)
+    if na(l.p) and n > 0
+        // bars are stored in rising order: start at the first one after the anchor
+        int s0 = math.max(array.binary_search_leftmost(ab, t.anc), 0)
+        for s = s0 to n - 1
             int sb = array.get(ab, s)
             if sb > t.anc and (close - array.get(ap, s)) * d < 0
                 l.lvSet(array.get(ap, s), sb, d == 1)
@@ -683,29 +688,30 @@ type RetT
 
 // one retracement tracker: [price at the % level of the leg now, the level]
 f_ret(RetT r, bool rst, int tr, float hi, float lo, float cp, float fp) =>
-    float a = tr == 1 ? hi : tr == -1 ? lo : na
-    float og = tr == 1 ? (not na(fp) ? fp : lo) : tr == -1 ? (not na(cp) ? cp : hi) : na
     float lvl = na
-    if tr == 1 and not na(a) and not na(og) and a > og
-        lvl := a - (a - og) * aRetPct / 100.0
-    else if tr == -1 and not na(a) and not na(og) and og > a
-        lvl := a + (og - a) * aRetPct / 100.0
     bool hit = false
-    if rst
-        r.fired := false
-    if na(lvl) or aRetPct == 0
-        r.fired := false
-        r.last  := na
-        r.anch  := na
-    else
-        if na(r.anch) or r.anch != a
-            r.anch := a
-            if (close - lvl) * tr > 0
-                r.fired := false
-        if na(r.last) or lvl != r.last
-            r.last := lvl
-        else if not r.fired and (tr == 1 ? low <= lvl : high >= lvl)
-            hit := true
+    if aRetPct > 0
+        float a = tr == 1 ? hi : tr == -1 ? lo : na
+        float og = tr == 1 ? (not na(fp) ? fp : lo) : tr == -1 ? (not na(cp) ? cp : hi) : na
+        if tr == 1 and not na(a) and not na(og) and a > og
+            lvl := a - (a - og) * aRetPct / 100.0
+        else if tr == -1 and not na(a) and not na(og) and og > a
+            lvl := a + (og - a) * aRetPct / 100.0
+        if rst
+            r.fired := false
+        if na(lvl)
+            r.fired := false
+            r.last  := na
+            r.anch  := na
+        else
+            if na(r.anch) or r.anch != a
+                r.anch := a
+                if (close - lvl) * tr > 0
+                    r.fired := false
+            if na(r.last) or lvl != r.last
+                r.last := lvl
+            else if not r.fired and (tr == 1 ? low <= lvl : high >= lvl)
+                hit := true
     [hit, lvl]
 
 var RetT rM = RetT.new()
@@ -744,8 +750,7 @@ f_kzbox(VPCol c, int x2, color col, string txt, array<box> q, array<label> lq, a
 // is this candle in the killzone that starts at hour h (New York clock, or UTC) and lasts n hours
 f_kzIn(int h, int n) =>
     int x = (kzNy ? hour(time, "America/New_York") + 4 : hour(time, "UTC")) - h - kzShift
-    sesVisible and mstB and (x + 48) % 24 < n
-bool[] kzIn = array.from(f_kzIn(0, 4), f_kzIn(6, 3), f_kzIn(11, 3), f_kzIn(14, 2))
+    (x + 48) % 24 < n
 bool newDay = ta.change(time("D")) != 0
 if newDay
     dayNum += 1
@@ -755,7 +760,8 @@ f_kzNew(bool on, color col, string txt) =>
 var array<KZ> kzs = array.from(f_kzNew(mstB, color.teal, "ASIA"), f_kzNew(mstB, color.blue, "LONDON"), f_kzNew(mstB, color.purple, "NEW YORK"), f_kzNew(mstB, color.maroon, "LDN CLOSE"))
 
 if not onClose or barstate.isconfirmed
-    if sesVisible and (last_bar_index - bar_index) <= _keepSesBars
+    if mstB and sesVisible and (last_bar_index - bar_index) <= _keepSesBars
+        bool[] kzIn = array.from(f_kzIn(0, 4), f_kzIn(6, 3), f_kzIn(11, 3), f_kzIn(14, 2))
         if newDay
             for z in kzs
                 while array.size(z.qd) > 0 and array.get(z.qd, 0) <= dayNum - vpSesDays
@@ -780,7 +786,7 @@ if not onClose or barstate.isconfirmed
                     zc.hi := math.max(zc.hi, high)
                     zc.lo := math.min(zc.lo, low)
 
-if barstate.islast and sesVisible
+if barstate.islast and mstB and sesVisible
     for z in kzs
         while array.size(z.qv) > 0
             box.delete(array.pop(z.qv))
@@ -1003,32 +1009,36 @@ f_tfPack() =>
     _pd := _d
     [_ra, _rc, _rd]
 
-int _capSec = timeframe.in_seconds(chS >= 7200 ? "1M" : chS == 900 ? "1W" : chS <= 300 ? "240" : "1D")
+// Everything that only matters at the right edge (table, day / week / month levels) is requested for the last 100
+// candles only - the same values there, and the older history does not pay for it.
+bool RECENT = bar_index >= last_bar_index - 100
 
-// The multi-timeframe engine is compiled ONCE: one request inside a loop (dynamic requests)
-// instead of 8 separate request calls, each of which compiled its own copy of f_tfPack.
-// A row that is switched off is not requested (it was requested with the engine off before; its values were never shown).
-string[] _mtS = array.from("1", "5", "15", "60", "240", "1D", "1W", "1M")
-string[] _mtD = array.from("1m", "5m", "15m", "1h", "4h", "1D", "1W", "1M")
-bool[]   _mtU = array.new_bool(8, false)
-int      _tblRows = 0
-for [_k, _t] in _mtS
-    int _s = timeframe.in_seconds(_t)
-    if tblMaster and _s >= chS and _s <= _capSec
-        array.set(_mtU, _k, true)
-        _tblRows += 1
-int[]    _mtT = array.new_int(8, 0)
-int[]    _mtI = array.new_int(8, 0)
-int[]    _mtN = array.new_int(8, 0)
+// One request inside a loop (dynamic requests). A row that is switched off is not requested. Each row's engine runs on
+// the last 5000 candles of its timeframe - enough to give the same trends as the full history.
+var string[] _mtS = array.from("1", "5", "15", "60", "240", "1D", "1W", "1M")
+var string[] _mtD = array.from("1m", "5m", "15m", "1h", "4h", "1D", "1W", "1M")
+var bool[]   _mtU = array.new_bool(8, false)
+var int      _tblRows = 0
+if barstate.isfirst and tblMaster
+    int _capSec = timeframe.in_seconds(chS >= 7200 ? "1M" : chS == 900 ? "1W" : chS <= 300 ? "240" : "1D")
+    for [_k, _t] in _mtS
+        int _s = timeframe.in_seconds(_t)
+        if _s >= chS and _s <= _capSec
+            array.set(_mtU, _k, true)
+            _tblRows += 1
+var int[]    _mtT = array.new_int(8, 0)
+var int[]    _mtI = array.new_int(8, 0)
+var int[]    _mtN = array.new_int(8, 0)
 f_mtFetch() =>
     for _k = 0 to 7
         if array.get(_mtU, _k)
-            [_a, _c, _d] = request.security(syminfo.tickerid, array.get(_mtS, _k), f_tfPack(), lookahead = barmerge.lookahead_on)
+            [_a, _c, _d] = request.security(syminfo.tickerid, array.get(_mtS, _k), f_tfPack(), lookahead = barmerge.lookahead_on, calc_bars_count = 5000)
             array.set(_mtT, _k, _a)
             array.set(_mtI, _k, _c)
             array.set(_mtN, _k, _d)
     true
-f_mtFetch()
+if RECENT and tblMaster
+    f_mtFetch()
 
 
 gArm = "Arm status readout"
@@ -1092,8 +1102,8 @@ if almOk and barstate.isrealtime
 
 var array<string> almQC = array.new<string>()
 var array<string> almQB = array.new<string>()
-string tfTxt = syminfo.ticker + " - " + timeframe.period + " - " + str.tostring(close, format.mintick)
-if almOk
+string tfTxt = not barstate.isrealtime ? "" : syminfo.ticker + " - " + timeframe.period + " - " + str.tostring(close, format.mintick)
+if almOk and barstate.isrealtime
     // 12 events: main, internal, inner x bullish BOS, bearish BOS, bullish CHOCH, bearish CHOCH
     for [k, c] in array.from(evBosUp, evBosDn, evChoUp, evChoDn, evIBosUp, evIBosDn, evIChoUp, evIChoDn, evNBosUp, evNBosDn, evNChoUp, evNChoDn)
         int q = k % 4
@@ -1102,7 +1112,7 @@ if almOk
     if (evSwpHi or evSwpLo) and aSW and aMn
         array.push(almQC, "Liquidity sweep - " + tfTxt)
 
-if almOk and ((rtMainRet and aMn) or (rtIntRet and aIn) or (rtNnRet and aNn))
+if almOk and barstate.isrealtime and ((rtMainRet and aMn) or (rtIntRet and aIn) or (rtNnRet and aNn))
     float[]  lv = array.from(mLvl, iLvl, nLvl)
     string[] nm = array.from("BOS*/CHOCH*", "iBOS/iCHOCH", "nBOS/nCHOCH")
     for [k, c] in array.from(rtMainRet and aMn, rtIntRet and aIn, rtNnRet and aNn)
@@ -1646,10 +1656,9 @@ type ObCore
     float[] avg
     float[] dV
     float[] cV
-    int  [] wM
-    int  [] blVP
-    int  [] brVP
+    int  [] born
     int  [] dir
+    float g
 
 type ObDraw
     box [] ob
@@ -1812,25 +1821,29 @@ f_zSty(bool isChart, bool bull) =>
     color bd = fvgCol(color.new(k, 50), bull)
     ZStyle.new(fvgCol(color.new(k, 90), bull), isChart ? bd : color(na), isChart ? fvgCol(k, bull) : bd, i_dark ? (bull ? #00e5ff : #ffffff) : color.black, i_dark ? (bull ? #00e5ff : #ffffff) : color.gray, isChart ? 1 : 0, isChart ? size.small : size.normal, isChart ? text.align_right : text.align_center, isChart ? i_cu_max : i_hu_max, isChart ? i_cm_max : i_hm_max)
 
+// One zone: top, bottom, left time, right time, OD-FVG
+type Zb
+    float t
+    float l
+    int   x
+    int   r
+    bool  od
+
+// u = untouched, m = touched, r = removed zones; dr = the boxes on the chart; cT / cB / cL = zones to create;
+// g = the nearest edge of the untouched zones (nothing to test while price stays away from it)
 type ZSet
-    array<box>   uB
-    array<float> uT
-    array<float> uL
-    array<box>   mB
-    array<float> mT
-    array<float> mL
-    array<box>   xB
+    array<Zb>    u
+    array<Zb>    m
+    array<Zb>    r
+    array<box>   dr
     array<float> cT
     array<float> cB
     array<int>   cL
     array<int>   od
+    float        g
 
 f_zSet() =>
-    ZSet.new(array.new_box(), array.new_float(), array.new_float(), array.new_box(), array.new_float(), array.new_float(), array.new_box(), array.new_float(), array.new_float(), array.new_int(), array.new_int())
-
-// box text: an OD-FVG (left time in z.od) gets ' OD-FVG'
-f_odTx(ZSet z, int lt, string txt) =>
-    array.includes(z.od, lt) ? txt + " OD-FVG" : txt
+    ZSet.new(array.new<Zb>(), array.new<Zb>(), array.new<Zb>(), array.new_box(), array.new_float(), array.new_float(), array.new_int(), array.new_int(), na)
 
 // queue one zone for creation: top, bottom, left time
 f_zQ(ZSet z, float t, float b, int l) =>
@@ -1838,37 +1851,36 @@ f_zQ(ZSet z, float t, float b, int l) =>
     array.push(z.cB, b)
     array.push(z.cL, l)
 
-// drop the oldest zones above mx; true when any went
-f_zTrim(box[] bs, float[] t, float[] l, int mx) =>
-    bool r = false
-    while array.size(bs) > mx
-        box.delete(array.shift(bs))
-        array.shift(t)
-        array.shift(l)
-        r := true
-    r
-
-// the newest mx zones visible, the rest colourless
-f_zPaint(box[] bs, int mx, color f, color bd, int bw, string sty, color tx) =>
-    int hide = math.max(0, array.size(bs) - mx)
-    for i = 0 to array.size(bs) - 1
-        box bx = array.get(bs, i)
-        bool v = i >= hide
-        box.set_bgcolor(bx, v ? f : na)
-        box.set_border_color(bx, v ? bd : na)
-        box.set_text_color(bx, v ? tx : na)
-        if v
-            box.set_border_width(bx, bw)
-            box.set_border_style(bx, sty)
+// drop the oldest zones above mx
+f_zTrim(array<Zb> a, int mx) =>
+    while array.size(a) > mx
+        array.shift(a)
     true
 
-// mitigated / invalidated look: dotted border + text
-f_zTx(box bx, ZStyle st, string t) =>
-    box.set_border_style(bx, line.style_dotted)
-    box.set_text(bx, t)
-    box.set_text_size(bx, st.sz)
-    box.set_text_halign(bx, text.align_left)
-    box.set_text_valign(bx, text.align_center)
+// one box on the chart
+f_zBox(ZSet z, Zb b, ZStyle st, int rt, color f, color bd, int bw, string sty, color tx, string t, string ha) =>
+    array.push(z.dr, box.new(b.x, b.t, rt, b.l, xloc = xloc.bar_time, border_color = bd, border_width = bw, bgcolor = f, border_style = sty, text = t, text_size = st.sz, text_color = tx, text_halign = ha, text_valign = text.align_center, text_wrap = text.wrap_none, text_font_family = FONT))
+    true
+
+// the newest zones of a set as boxes (last candle only: older candles never create a box)
+f_zDraw(ZSet z, ZStyle st, ZCtx cx, string txt) =>
+    while array.size(z.dr) > 0
+        box.delete(array.pop(z.dr))
+    int ext = time + cx.extMs
+    if array.size(z.r) > 0
+        for b in z.r
+            f_zBox(z, b, st, b.r, color.new(st.zFill, 92), color.new(st.mBdr, 70), 2, line.style_dotted, color.new(st.mTxt, 40), txt + (b.od ? " OD-FVG (X)" : " (X)"), text.align_left)
+    int n = array.size(z.m)
+    if n > 0
+        for i = math.max(n - st.mMax, 0) to n - 1
+            Zb b = array.get(z.m, i)
+            f_zBox(z, b, st, cx.shortMode or cx.htfStop ? b.r : ext, st.zFill, st.mBdr, 2, line.style_dotted, st.mTxt, txt + (b.od ? " OD-FVG (M)" : " (M)"), text.align_left)
+    n := array.size(z.u)
+    if n > 0
+        for i = math.max(n - st.uMax, 0) to n - 1
+            Zb b = array.get(z.u, i)
+            f_zBox(z, b, st, cx.shortMode ? b.r : ext, st.zFill, st.uBdr, st.uBw, line.style_solid, st.uTxt, txt + (b.od ? " OD-FVG" : ""), st.uHa)
+    true
 
 color VOB_BULL = i_dark ? color.new(#00e676, color.t(ob_bull_css)) : ob_bull_css
 color VOB_BEAR = i_dark ? color.new(#ff5252, color.t(ob_bear_css)) : ob_bear_css
@@ -1885,9 +1897,9 @@ tfActive(m, en) =>
     en and (not i_auto_tf or tfOrd(m) >= CH_ORD)
 
 // the 17 fractal timeframes (the fetch loop below reads the same lists)
-string[] FX_TF = array.from("1", "2", "3", "5", "10", "15", "30", "60", "120", "180", "240", "360", "480", "720", "D", "W", "M")
-float[]  FX_M  = array.from(1.0, 2.0, 3.0, 5.0, 10.0, 15.0, 30.0, 60.0, 120.0, 180.0, 240.0, 360.0, 480.0, 720.0, 1440.0, 10080.0, 43200.0)
-bool[]   FX_EN = array.from(i_tf_1m, i_tf_2m, i_tf_3m, i_tf_5m, i_tf_10m, i_tf_15m, i_tf_30m, i_tf_1h, i_tf_2h, i_tf_3h, i_tf_4h, i_tf_6h, i_tf_8h, i_tf_12h, i_tf_1d, i_tf_1w, i_tf_1M)
+var string[] FX_TF = array.from("1", "2", "3", "5", "10", "15", "30", "60", "120", "180", "240", "360", "480", "720", "D", "W", "M")
+var float[]  FX_M  = array.from(1.0, 2.0, 3.0, 5.0, 10.0, 15.0, 30.0, 60.0, 120.0, 180.0, 240.0, 360.0, 480.0, 720.0, 1440.0, 10080.0, 43200.0)
+var bool[]   FX_EN = array.from(i_tf_1m, i_tf_2m, i_tf_3m, i_tf_5m, i_tf_10m, i_tf_15m, i_tf_30m, i_tf_1h, i_tf_2h, i_tf_3h, i_tf_4h, i_tf_6h, i_tf_8h, i_tf_12h, i_tf_1d, i_tf_1w, i_tf_1M)
 // 'chart timeframe + the next 3': the chart's own timeframe + the first 3 steps of 1m 5m 15m 1h 4h 1D 1W 1M above it
 f_n3(float m) =>
     int n = 0
@@ -1898,13 +1910,19 @@ f_n3(float m) =>
             if v == m
                 ok := true
     ok
-if i_tf_n3
+// Worked out once, on the first candle. FX_RQ = timeframes whose candles cannot be built from the chart's own candles
+// (below the chart, or not a multiple of it): only those are requested.
+var int TF_ON = 0
+var int[] FX_RQ = array.new_int()
+if barstate.isfirst
     for k = 0 to 16
-        array.set(FX_EN, k, f_n3(array.get(FX_M, k)))
-int TF_ON = 0
-for k = 0 to 16
-    if tfActive(array.get(FX_M, k), array.get(FX_EN, k))
-        TF_ON += 1
+        float m  = array.get(FX_M, k)
+        bool  on = tfActive(m, i_tf_n3 ? f_n3(m) : array.get(FX_EN, k))
+        if on
+            TF_ON += 1
+            if m < CH_MIN or m % CH_MIN != 0 or tfOrd(m) == CH_ORD and m != CH_MIN
+                array.push(FX_RQ, k)
+        array.set(FX_EN, k, on and i_m_fvg)
 
 // 70 boxes are kept free for the killzone boxes of part 1 (15 days x 4 sessions + the live ones).
 int BOX_FREE = 400 - (ob_num * 8)
@@ -1927,139 +1945,66 @@ int DEPTH    = i_auto_budget ? math.max(1, math.min(i_depth, int(BOX_FREE / math
 // the queue is emptied on every call. A zone created on this candle is tested
 // for mitigation on this candle too (Dynamic: one candle can tap an FVG and its order
 // blocks). Mitigated FVGs report their left time in mitOut (Dynamic mode).
-// Speed: right edges only move on the last candle (cx.live) - the picture is
-// the same, but history no longer pays for one box update per zone per candle.
+// Speed: zones are plain numbers; boxes are made on the last candle only (f_zDraw), and the
+// zones are looked through only when price reaches the nearest edge (z.g).
 
 zoneEngine(ZSet z, ZStyle st, ZCtx cx, bool bull, bool on, bool mEn, string txt, string mitMsg, bool signal, int[] mitOut) =>
-    box[]   uB = z.uB
-    float[] uT = z.uT
-    float[] uL = z.uL
-    box[]   mB = z.mB
-    float[] mT = z.mT
-    float[] mL = z.mL
-    box[]   xB = z.xB
-    float[] cT = z.cT
-    float[] cB = z.cB
-    int[]   cL = z.cL
-    if not on
-        f_zTrim(uB, uT, uL, 0)
-        f_zTrim(mB, mT, mL, 0)
-        while array.size(xB) > 0
-            box.delete(array.shift(xB))
-        array.clear(cT)
-        array.clear(cB)
-        array.clear(cL)
-
+    int nNew = array.size(z.cT)
     if on
-        bool dirty = false
-
         // -- invalidate mitigated zones on a fresh source-TF candle
-        if cx.newBar and array.size(mB) > 0
-            for i = array.size(mB) - 1 to 0
-                float lvl = bull ? array.get(mL, i) : array.get(mT, i)
-                bool kill = bull ? (cx.c1 > cx.o1 or (cx.c1 < cx.o1 and cx.c1 < lvl)) : (cx.c1 < cx.o1 or (cx.c1 > cx.o1 and cx.c1 > lvl))
-                if kill
-                    box bx = array.get(mB, i)
+        if cx.newBar and array.size(z.m) > 0
+            for i = array.size(z.m) - 1 to 0
+                Zb b = array.get(z.m, i)
+                if bull ? (cx.c1 > cx.o1 or (cx.c1 < cx.o1 and cx.c1 < b.l)) : (cx.c1 < cx.o1 or (cx.c1 > cx.o1 and cx.c1 > b.t))
                     if cx.showInv
-                        box.set_right(bx, cx.shortMode ? box.get_left(bx) + cx.shortMs : time)
-                        box.set_bgcolor(bx, color.new(st.zFill, 92))
-                        box.set_border_color(bx, color.new(st.mBdr, 70))
-                        box.set_border_width(bx, 2)
-                        box.set_text_color(bx, color.new(st.mTxt, 40))
-                        f_zTx(bx, st, f_odTx(z, box.get_left(bx), txt) + " (X)")
-                        array.push(xB, bx)
-                    else
-                        box.delete(bx)
-                    array.remove(mB, i)
-                    array.remove(mT, i)
-                    array.remove(mL, i)
-                    dirty := true
-        while array.size(xB) > cx.invMax
-            box.delete(array.shift(xB))
+                        b.r := cx.shortMode ? b.x + cx.shortMs : time
+                        array.push(z.r, b)
+                        f_zTrim(z.r, cx.invMax)
+                    array.remove(z.m, i)
 
         // -- create every queued zone
-        int nNew = array.size(cT)
         if nNew > 0
             for k = 0 to nNew - 1
-                float zTop = array.get(cT, k)
-                float zBot = array.get(cB, k)
-                box b = box.new(array.get(cL, k), zTop, cx.shortMode ? time : time + cx.extMs, zBot, xloc = xloc.bar_time, border_color = st.uBdr, border_width = st.uBw, bgcolor = st.zFill, border_style = line.style_solid, text = f_odTx(z, array.get(cL, k), txt), text_size = st.sz, text_color = st.uTxt, text_halign = st.uHa, text_valign = text.align_center, text_wrap = text.wrap_none, text_font_family = FONT)
-                array.push(uB, b)
-                array.push(uT, zTop)
-                array.push(uL, zBot)
-            array.clear(cT)
-            array.clear(cB)
-            array.clear(cL)
-            dirty := true
+                int x = array.get(z.cL, k)
+                array.push(z.u, Zb.new(array.get(z.cT, k), array.get(z.cB, k), x, time, array.includes(z.od, x)))
 
-        // -- extend right edge (last candle only) + test for mitigation
-        int lim = array.size(uB)
-        if lim > 0
-            for i = lim - 1 to 0
-                box  bx = array.get(uB, i)
-                float t = array.get(uT, i)
-                float b2 = array.get(uL, i)
-                if bull ? low <= t : high >= b2
+        // -- test for mitigation
+        if array.size(z.u) > 0 and (nNew > 0 or (bull ? low <= z.g : high >= z.g))
+            float g = na
+            for i = array.size(z.u) - 1 to 0
+                Zb b = array.get(z.u, i)
+                if bull ? low <= b.t : high >= b.l
                     if not cx.shortMode
-                        box.set_right(bx, time)
-                    array.remove(uB, i)
-                    array.remove(uT, i)
-                    array.remove(uL, i)
-                    dirty := true
+                        b.r := time
+                    array.remove(z.u, i)
                     if signal
-                        array.push(mitOut, box.get_left(bx))
+                        array.push(mitOut, b.x)
                         alert(mitMsg, alert.freq_once_per_bar)
                     if mEn
-                        f_zTx(bx, st, f_odTx(z, box.get_left(bx), txt) + " (M)")
-                        array.push(mB, bx)
-                        array.push(mT, t)
-                        array.push(mL, b2)
-                    else
-                        box.delete(bx)
-                else if not cx.shortMode and cx.live
-                    box.set_right(bx, time + cx.extMs)
-
-        // -- trim to memory depth, then repaint only when the set changed
-        dirty := f_zTrim(uB, uT, uL, math.max(st.uMax, cx.depth)) or dirty
-
-        if dirty and array.size(uB) > 0
-            f_zPaint(uB, st.uMax, st.zFill, st.uBdr, st.uBw, line.style_solid, st.uTxt)
-
-        // -- mitigated set: extend (last candle only), trim, repaint
-        if mEn and array.size(mB) > 0
-            if not cx.htfStop and not cx.shortMode and cx.live
-                for i = 0 to array.size(mB) - 1
-                    box.set_right(array.get(mB, i), time + cx.extMs)
-            dirty := f_zTrim(mB, mT, mL, math.max(st.mMax, cx.depth)) or dirty
-            if dirty and array.size(mB) > 0
-                f_zPaint(mB, st.mMax, st.zFill, st.mBdr, 2, line.style_dotted, st.mTxt)
+                        array.push(z.m, b)
+                else
+                    g := na(g) ? (bull ? b.t : b.l) : bull ? math.max(g, b.t) : math.min(g, b.l)
+            z.g := g
+            f_zTrim(z.u, math.max(st.uMax, cx.depth))
+            f_zTrim(z.m, math.max(st.mMax, cx.depth))
+        if cx.live
+            f_zDraw(z, st, cx, txt)
+    if nNew > 0
+        array.clear(z.cT)
+        array.clear(z.cB)
+        array.clear(z.cL)
     true
 
 
-// FVG streak: remove the zone with left time lt (unmitigated or mitigated set) and repaint
-f_zDrop(ZSet z, ZStyle st, int lt) =>
-    bool hit = false
-    if array.size(z.uB) > 0
-        for i = array.size(z.uB) - 1 to 0
-            if box.get_left(array.get(z.uB, i)) == lt
-                box.delete(array.get(z.uB, i))
-                array.remove(z.uB, i)
-                array.remove(z.uT, i)
-                array.remove(z.uL, i)
-                hit := true
-    if array.size(z.mB) > 0
-        for i = array.size(z.mB) - 1 to 0
-            if box.get_left(array.get(z.mB, i)) == lt
-                box.delete(array.get(z.mB, i))
-                array.remove(z.mB, i)
-                array.remove(z.mT, i)
-                array.remove(z.mL, i)
-                hit := true
-    if hit and array.size(z.uB) > 0
-        f_zPaint(z.uB, st.uMax, st.zFill, st.uBdr, st.uBw, line.style_solid, st.uTxt)
-    if hit and array.size(z.mB) > 0
-        f_zPaint(z.mB, st.mMax, st.zFill, st.mBdr, 2, line.style_dotted, st.mTxt)
-    hit
+// FVG streak: remove the zone with left time lt (untouched or touched)
+f_zDrop(ZSet z, int lt) =>
+    for a in array.from(1, 2)
+        array<Zb> q = a == 1 ? z.u : z.m
+        if array.size(q) > 0
+            for i = array.size(q) - 1 to 0
+                if array.get(q, i).x == lt
+                    array.remove(q, i)
+    true
 
 // Dynamic mode: each mitigated FVG (left time) releases its own order block
 // into the order-block creation queue. The map keeps at most 60 waiting order
@@ -2090,8 +2035,9 @@ dynRelease(int[] mit, map<int, float> mT, map<int, float> mB, ZSet z) =>
 // ============================================================================
 // 7 - DATA FETCH
 // ============================================================================
-// Chart TF reads native history. Higher TFs use lookahead_on against already
-// offset [1]..[3] values - the standard non-repainting HTF pattern.
+// The candles of a timeframe are built from the chart's own candles (fxTF). Only a timeframe
+// that cannot be built that way is requested: lookahead_on against already offset [1]..[3]
+// values - the standard non-repainting HTF pattern.
 
 fetchTF(tf) =>
     if tfOrd(tfMinutes(tf)) == CH_ORD
@@ -2099,40 +2045,79 @@ fetchTF(tf) =>
     else
         request.security(syminfo.tickerid, tf, [open[1], high[1], low[1], close[1], high[3], low[3], open[3], close[3]], lookahead = barmerge.lookahead_on, gaps = barmerge.gaps_off)
 
-// All 17 timeframes are fetched by ONE request inside a loop (dynamic requests), so the
-// request code is compiled once. Each timeframe then runs its own FVG / OB processor.
-// 8 values per timeframe k (at k * 8): open, high, low, close of candle 1, then high, low, open, close of candle 3
-float[] fxV = array.new_float(136, na)
+// 8 values per requested timeframe k (at k * 8): open, high, low, close of candle 1, then high, low, open, close of candle 3
+var float[] fxV = array.new_float(136, na)
 fxFetch() =>
-    for k = 0 to 16
-        if tfActive(array.get(FX_M, k), array.get(FX_EN, k))
-            [o1, h1, l1, c1, h3, l3, o3, c3] = fetchTF(array.get(FX_TF, k))
-            for [j, v] in array.from(o1, h1, l1, c1, h3, l3, o3, c3)
-                array.set(fxV, k * 8 + j, v)
+    for k in FX_RQ
+        [o1, h1, l1, c1, h3, l3, o3, c3] = fetchTF(array.get(FX_TF, k))
+        for [j, v] in array.from(o1, h1, l1, c1, h3, l3, o3, c3)
+            array.set(fxV, k * 8 + j, v)
     true
-fxFetch()
+if array.size(FX_RQ) > 0
+    fxFetch()
 
 // One timeframe: run the FVG / OB processor on its last closed candles.
 fxTF(int k, float m, bool en, string tf, string lbl) =>
-    bool newBar = ta.change(time(tf)) != 0
-    if tfActive(m, array.get(FX_EN, k))
-        int b = k * 8
-        float o1 = array.get(fxV, b)
-        float h1 = array.get(fxV, b + 1)
-        float l1 = array.get(fxV, b + 2)
-        float c1 = array.get(fxV, b + 3)
-        float h3 = array.get(fxV, b + 4)
-        float l3 = array.get(fxV, b + 5)
-        float o3 = array.get(fxV, b + 6)
-        float c3 = array.get(fxV, b + 7)
-        float tfm     = tfMinutes(tf)
-        bool  isChart = tfOrd(tfm) == CH_ORD
-        bool  active  = i_m_fvg and (not i_auto_tf or tfOrd(tfm) >= CH_ORD)
+    if array.get(FX_EN, k)
+        // a new candle of this timeframe (same as ta.change(time(tf)) != 0)
+        var int pT = na
+        int  tt = time(tf)
+        bool newBar = not na(pT) and tt != pT
+        pT := tt
+        bool isChart = tfOrd(m) == CH_ORD
+        // candles of this timeframe from the chart's candles: r = the running one (na until a full one starts), 1 / 2 / 3 = the last closed
+        var float ro = isChart ? open : na
+        var float rh = high
+        var float rl = low
+        var float rc = close
+        var float o1 = na
+        var float h1 = na
+        var float l1 = na
+        var float c1 = na
+        var float o2 = na
+        var float h2 = na
+        var float l2 = na
+        var float c2 = na
+        var float o3 = na
+        var float h3 = na
+        var float l3 = na
+        var float c3 = na
+        if array.includes(FX_RQ, k)
+            int b = k * 8
+            o1 := array.get(fxV, b)
+            h1 := array.get(fxV, b + 1)
+            l1 := array.get(fxV, b + 2)
+            c1 := array.get(fxV, b + 3)
+            h3 := array.get(fxV, b + 4)
+            l3 := array.get(fxV, b + 5)
+            o3 := array.get(fxV, b + 6)
+            c3 := array.get(fxV, b + 7)
+        else if newBar
+            o3 := o2
+            h3 := h2
+            l3 := l2
+            c3 := c2
+            o2 := o1
+            h2 := h1
+            l2 := l1
+            c2 := c1
+            bool ok = not na(ro)
+            o1 := ro
+            h1 := ok ? rh : na
+            l1 := ok ? rl : na
+            c1 := ok ? rc : na
+            ro := open
+            rh := high
+            rl := low
+        else
+            rh := math.max(rh, high)
+            rl := math.min(rl, low)
+        rc := close
 
         var ZStyle stBull = f_zSty(isChart, true)
         var ZStyle stBear = f_zSty(isChart, false)
 
-        var ZCtx cx = ZCtx.new(newBar = false, c1 = na, o1 = na, shortMode = i_m_short_fvg, extMs = EXT_MS, shortMs = int(tfm * 120000.0), htfStop = tf == "D" or tf == "W" or tf == "M", showInv = i_show_inv, invMax = i_inv_max, depth = DEPTH, live = false)
+        var ZCtx cx = ZCtx.new(newBar = false, c1 = na, o1 = na, shortMode = i_m_short_fvg, extMs = EXT_MS, shortMs = int(m * 120000.0), htfStop = tf == "D" or tf == "W" or tf == "M", showInv = i_show_inv, invMax = i_inv_max, depth = DEPTH, live = false)
 
         cx.newBar := newBar
         cx.c1     := c1
@@ -2150,8 +2135,8 @@ fxTF(int k, float m, bool en, string tf, string lbl) =>
             t3 := t4
             t4 := time
 
-        bool bullFvg = active and newBar and not na(l1) and not na(h3) and l1 > h3
-        bool bearFvg = active and newBar and not na(h1) and not na(l3) and h1 < l3
+        bool bullFvg = newBar and not na(l1) and not na(h3) and l1 > h3
+        bool bearFvg = newBar and not na(h1) and not na(l3) and h1 < l3
 
         if bullFvg
             FLAGS.bullFvg := true
@@ -2172,8 +2157,8 @@ fxTF(int k, float m, bool en, string tf, string lbl) =>
 
         bool uEn = isChart ? i_cu_en : i_hu_en
         bool mEn = isChart ? i_cm_en : i_hm_en
-        bool onF = active and SHOW_FVG and uEn
-        bool onO = active and SHOW_OB and uEn
+        bool onF = SHOW_FVG and uEn
+        bool onO = SHOW_OB and uEn
 
         var string obLbl   = lbl + " OB"
         var string msgBull = "Bull FVG Mitigated " + lbl + " | " + syminfo.ticker
@@ -2289,8 +2274,8 @@ fxTF(int k, float m, bool en, string tf, string lbl) =>
             // a new gap right after the previous one: the previous one goes unless it is the first or an OD-FVG
             if bullFvg
                 if pvBull and not na(pbT) and not pbK
-                    f_zDrop(zFb, stBull, pbT)
-                    f_zDrop(zOb, stBull, pbT)
+                    f_zDrop(zFb, pbT)
+                    f_zDrop(zOb, pbT)
                     if map.contains(dbT, pbT)
                         map.remove(dbT, pbT)
                         map.remove(dbB, pbT)
@@ -2302,8 +2287,8 @@ fxTF(int k, float m, bool en, string tf, string lbl) =>
                         array.shift(zFb.od)
             if bearFvg
                 if pvBear and not na(psT) and not psK
-                    f_zDrop(zFs, stBear, psT)
-                    f_zDrop(zOs, stBear, psT)
+                    f_zDrop(zFs, psT)
+                    f_zDrop(zOs, psT)
                     if map.contains(dsT, psT)
                         map.remove(dsT, psT)
                         map.remove(dsB, psT)
@@ -2335,11 +2320,14 @@ fxTF(int k, float m, bool en, string tf, string lbl) =>
         zoneEngine(zFs, stBear, cx, false, onF, mEn, lbl, msgBear, true, mitBe)
 
         // Dynamic: a tapped FVG releases its own order block (tested on the same candle: the FVG lies in front of it)
-        if DYN
-            dynRelease(mitBu, dbT, dbB, zOb)
-            dynRelease(mitBe, dsT, dsB, zOs)
-        array.clear(mitBu)
-        array.clear(mitBe)
+        if array.size(mitBu) > 0 or bullOb
+            if DYN
+                dynRelease(mitBu, dbT, dbB, zOb)
+            array.clear(mitBu)
+        if array.size(mitBe) > 0 or bearOb
+            if DYN
+                dynRelease(mitBe, dsT, dsB, zOs)
+            array.clear(mitBe)
 
         zoneEngine(zOb, stBull, cx, true,  onO, mEn, obLbl, "", false, mitNo)
         zoneEngine(zOs, stBear, cx, false, onO, mEn, obLbl, "", false, mitNo)
@@ -2381,18 +2369,16 @@ method eB(box[] bx, bool ext, color css) =>
     bx.unshift(box.new(na, na, na, na, xloc = xloc.bar_time, text_font_family = font.family_monospace, extend = ext ? extend.right : extend.none, border_color = color.new(color.white, 100), bgcolor = css, border_width = 1))
 
 method dropVOB(ObCore o, int i) =>
-    o.wM.remove(i)
     o.cV.remove(i)
     o.dir.remove(i)
     o.top.remove(i)
     o.avg.remove(i)
     o.btm.remove(i)
     o.left.remove(i)
-    o.blVP.remove(i)
-    o.brVP.remove(i)
+    o.born.remove(i)
 
 method drawVOB(bool cdn, bool bull, color css, int loc) =>
-    var ObCore obj = ObCore.new(array.new<float>(), array.new<float>(), array.new<int>(), array.new<float>(), array.new<float>(), array.new<float>(), array.new<int>(), array.new<int>(), array.new<int>(), array.new<int>())
+    var ObCore obj = ObCore.new(array.new<float>(), array.new<float>(), array.new<int>(), array.new<float>(), array.new<float>(), array.new<float>(), array.new<int>(), array.new<int>(), na)
     var ObDraw draw = ObDraw.new(array.new<box>(), array.new<box>(), array.new<box>(), array.new<box>(), array.new<line>())
 
     if barstate.isfirst
@@ -2427,9 +2413,7 @@ method drawVOB(bool cdn, bool bull, color css, int loc) =>
             array.set(bull ? obj.top : obj.btm, 0, obj.avg.get(0))
             obj.avg.set(0, math.avg(obj.top.first(), obj.btm.first()))
 
-        obj.blVP.unshift(0)
-        obj.brVP.unshift(0)
-        obj.wM.unshift(1)
+        obj.born.unshift(bar_index)
 
         if use_overlap and obj.avg.size() > 1
             if bull ? obj.btm.first() < obj.top.get(1) : obj.top.first() > obj.btm.get(1)
@@ -2439,12 +2423,17 @@ method drawVOB(bool cdn, bool bull, color css, int loc) =>
         if obj.avg.size() > 100
             obj.dropVOB(obj.avg.size() - 1)
 
-    // Mitigation - single reverse pass so removals never skip an entry.
-    if barstate.isconfirmed and obj.avg.size() > 0
+    // Mitigation - single reverse pass so removals never skip an entry; looked through only when a block was
+    // added or the close passed the nearest level (g).
+    if barstate.isconfirmed and obj.avg.size() > 0 and (cdn or (bull ? close < obj.g : close > obj.g))
+        float g = na
         for i = obj.avg.size() - 1 to 0
             float pt = ob_mitigation == "Middle" ? obj.avg.get(i) : (bull ? obj.btm.get(i) : obj.top.get(i))
             if bull ? close < pt : close > pt
                 obj.dropVOB(i)
+            else
+                g := na(g) ? pt : bull ? math.max(g, pt) : math.min(g, pt)
+        obj.g := g
 
     if LIVE and obj.avg.size() > 0
         int seq = math.min(ob_num - 1, obj.avg.size() - 1)
@@ -2476,10 +2465,14 @@ method drawVOB(bool cdn, bool bull, color css, int loc) =>
             if ob_metrics_show
                 box dblB = draw.blB.get(i)
                 box dbrB = draw.brB.get(i)
+                // of the candles since the block was made, every third one counts for one side, the others for the other side
+                int nB = bar_index - obj.born.get(i)
+                int n3 = int(nB / 3)
+                bool up = obj.dir.get(i) == 1
                 dblB.set_lefttop(lf, tp)
-                dblB.set_rightbottom(lf + span * obj.blVP.get(i), av)
+                dblB.set_rightbottom(lf + span * (up ? nB - n3 : n3), av)
                 dbrB.set_lefttop(lf, av)
-                dbrB.set_rightbottom(lf + span * obj.brVP.get(i), bt)
+                dbrB.set_rightbottom(lf + span * (up ? n3 : nB - n3), bt)
 
             if use_show_metric
                 float v = obj.cV.get(i)
@@ -2488,16 +2481,6 @@ method drawVOB(bool cdn, bool bull, color css, int loc) =>
                 deOB.set_text_size(size.auto)
                 deOB.set_text_halign(text.align_left)
                 deOB.set_text_color(color.new(use_grayscale ? color.silver : css, 0))
-
-    if ob_metrics_show and barstate.isconfirmed and obj.wM.size() > 0
-        for i = 0 to obj.avg.size() - 1
-            bool up = obj.dir.get(i) == 1
-            int  w  = obj.wM.get(i)
-            if (w == 3) == up
-                obj.brVP.set(i, obj.brVP.get(i) + 1)
-            else
-                obj.blVP.set(i, obj.blVP.get(i) + 1)
-            obj.wM.set(i, w == 3 ? 1 : w + 1)
 
 // Break of a prior pivot arms a block. Pivot lists are bounded so they cannot
 // grow for the life of the chart.
@@ -2557,11 +2540,6 @@ if ob_show and i_m_vob
 // Values come from the last CLOSED day / week / month (no repaint). Each line
 // covers the last 5 candles and reaches 5 candles into the
 // future; it is redrawn only on the last candle, so it moves with every new one.
-[pdh, pdl] = request.security(syminfo.tickerid, "D", [high[1], low[1]], lookahead = barmerge.lookahead_on)
-[pwh, pwl] = request.security(syminfo.tickerid, "W", [high[1], low[1]], lookahead = barmerge.lookahead_on)
-[pmh, pml] = request.security(syminfo.tickerid, "M", [high[1], low[1]], lookahead = barmerge.lookahead_on)
-float pd50 = (pdh + pdl) / 2
-
 // Daily lines: charts up to 1D. Weekly: 1H .. 1W. Monthly: 4H .. 1M.
 bool SHOW_D = i_m_htf and CH_MIN <= 1440
 bool SHOW_W = i_m_htf and CH_MIN >= 60 and CH_MIN <= 10080
@@ -2570,6 +2548,29 @@ bool SHOW_M = i_m_htf and CH_MIN >= 240 and CH_MIN <= 43200
 // The lines and labels are made again on every update, so they are always the
 // newest drawings: part 1 lets TradingView remove its oldest lines / labels at
 // 500, and a line made on the first candle would be the first to go.
+// Only the levels this chart shows are requested, for the last candles only.
+float pdh = na
+float pdl = na
+float pwh = na
+float pwl = na
+float pmh = na
+float pml = na
+f_hl(string tf) =>
+    request.security(syminfo.tickerid, tf, [high[1], low[1]], lookahead = barmerge.lookahead_on)
+if RECENT and SHOW_D
+    [a, b] = f_hl("D")
+    pdh := a
+    pdl := b
+if RECENT and SHOW_W
+    [a, b] = f_hl("W")
+    pwh := a
+    pwl := b
+if RECENT and SHOW_M
+    [a, b] = f_hl("M")
+    pmh := a
+    pml := b
+float pd50 = na(pdh) ? na : (pdh + pdl) / 2
+
 var line[]  LQ_LN = array.new_line(7)
 var label[] LQ_LB = array.new_label(7)
 
