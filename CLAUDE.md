@@ -24,7 +24,20 @@
   Real strategy on 15m, FxPro Jan 2021 - Sep 2026, full 1m data, TP1-4 before the stop, R after costs at 2R: H 90 trades 62 / 44 / 38 / 31 +0.26R (2024 -0.38, 2026
   -0.11); I 30 trades 63 / 47 / 43 / 30 +0.37R (too few); default trades 681 52 / 34 / 24 / 20 -0.05R (own target -0.01R); with the VWAP
   filter 201 54 / 37 / 30 / 25 +0.04R (own target +0.12R; 2025 -0.26). Same data the ideas were found on = leads, not proof.
-- **NEWEST - DELIVERED (24 Dec 2026): FRACTAL STRATEGY v2.4 FIX 3 = SPEED, the calculation rebuilt (same file `SMC_Fractal_Strategy_by_EnthraX_v2.4.txt`, short
+- **NEWEST - DELIVERED (24 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.5.txt` + EAs `SMC_Fractal_EA_by_EnthraX_v2.5.mq5`, `SMC_OB_FVG_EA_v1.0.mq5`** (user's written OK
+  'Yes, you have my permission ... give me the latest version of those EA'; 3rd EA = SMC OrderFlow, see the open item). v2.4 kept.
+  v2.5 = v2.4 fix 3 + (1) iEnd 'A setup ends at the next BOS of its CHOCH timeframe' (ON, end of section 4; 110 inputs), (2) the 2nd CHOCH's swing candle must open after the
+  1st CHOCH, (3) signal date + time (IST) on the trade label. Checks: iEnd OFF + old 2nd CHOCH = v2.4 108 of 108 runs; separate rules 108 of 108 0 diff (a first
+  test script had a wrong context for 31 runs - repaired, all repeated); the user's 22 Dec sell at 3611.21 (4h leg, 15m chart, OANDA csv) gone; parser OK, order OK, inline 0,
+  shadowing = v2.4, ASCII, token worst 99,364 (limit 100,256). Defaults 2021 - Oct 2026 v2.4 -> v2.5: 15m 691 trades -0.031R -> 439 -0.057R; 5m 574 -0.033 -> 368 -0.087;
+  1m leg 15m 697 -0.034 -> 447 -0.042; 1h 135 -0.039 -> 85 +0.033 = a third fewer trades, not better.
+  EAs = made by a program from the Pine files (`tools/ea_gen/README.md`): same rules + settings, no drawings except entry / SL / TP lines + a small table; orders directly in
+  MT5 (limit orders waiting at the broker), own magic number (2512xxx), hedging account needed, no late trades after a sleep / restart, broker clock inputs UTC+2 EU DST.
+  Checks: converted core = the strategy's own Pine run (Fractal 108 of 108, OB + FVG 35 of 35); whole EA in a fake MT5 vs the strategy: Fractal 105 of 108 settings identical
+  (11,238 of 11,240 trades), OB + FVG 31 of 35 (20,524 of 20,530; the rest = gaps over entry AND stop, zero-move trades the EA mostly does not open); restarts = same trades (OBs older than
+  'History candles to read' 20,000 are forgotten); sleeps: only missed trades; memory checker clean. NOT compiled by MetaEditor.
+  OB + FVG defaults 2021 - Oct 2026 (cost 0.13/oz only): 1m 27,629 trades 30% -0.74R, 5m 4,929 32% -0.28R, 15m 1,441 33% -0.16R, 1h 339 37% +0.05R = loses; told the user: demo only.
+- **DELIVERED (24 Dec 2026): FRACTAL STRATEGY v2.4 FIX 3 = SPEED, the calculation rebuilt (same file `SMC_Fractal_Strategy_by_EnthraX_v2.4.txt`, short
   title 'SMC FS2.4c' so a screenshot shows the version)**. The user's plan = TradingView BASIC: 20 seconds, ~5,000 chart candles, 100K smaller candles. v2.4,
   fix 1 (23 Dec) and fix 2 (24 Dec) all said 'Script takes too long to calculate' on EVERY timeframe: too much work; the requests inside `if` of fix 1 / 2 (=
   dynamic mode) were our own mistake. Same trading rules, trades and drawings as v2.4. 109 inputs; end of section 1: iLtN 25000 'smaller candles to read' (0 =
@@ -42,8 +55,6 @@
   NOT compiled / timed by TradingView here (its sites are blocked). LESSONS: my line counts are not TradingView's time; requests stay static at global scope and
   csec / kC / kG / kB / nL / tfL / nReq simple (never var); comparisons with older results need iLtN = iCbN = iSec = 0. Pine docs copy (outside the project):
   /home/user/traderspost/pinescript-agents/docs/docs/.
-  STILL WAITING for a written yes: v2.5 (a setup ends at the next BOS of its CHOCH timeframe, checkbox ON by default; the 2nd CHOCH needs a new swing; signal
-  date + time on the trade label).
 - **POI TAP + ORDER FLOW TEST - DELIVERED (22 Dec 2026): 9 new red sheets 'POI tap - ...' in `SMC_Order_Flow_Study.xlsx`** (28 sheets; analysis
   only, no strategy / indicator changed). User's rule: SMC structure file leg (main, no sweep check), price at 50% or beyond, a Fractal FVG / OB
   there is tapped, ONLY that tap candle (same tf) decides: closes with the trend + an order flow signal on it; entry next open, one trade per POI.
@@ -1393,6 +1404,8 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
+00000000000000. **EAs (24 Dec 2026)**: written OK given for 3 EAs; Fractal v2.5 + OB + FVG v1.0 delivered, `SMC_OrderFlow_EA_by_EnthraX_v1.0.mq5` (from
+   SMC_OrderFlow_Strategy_by_EnthraX_v1.0.txt) still to build with tools/ea_gen. The user compiles (MetaEditor F7) and sends errors.
 0000000000000. **SMC Fractal Strategy v2.4 FIX 3 DELIVERED (24 Dec 2026)**: the user tests it on an EMPTY chart (Basic allows 2 indicators) and sends the last table
    row (candles worked out, seconds). Still 'takes too long' -> ask whether the chart is empty, try iSec 8, iLtN 10000, iCbN 2000; the seconds in the table = the
    first real time measurement. Unknown: whether the indicator v2.0 fix 2 loads now on the user's plan.
