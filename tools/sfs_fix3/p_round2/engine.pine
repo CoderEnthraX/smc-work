@@ -1,0 +1,241 @@
+// =====================================================================
+// MAIN STRUCTURE ENGINE (rule for rule the indicator's main structure, fed with this timeframe's candles)
+// =====================================================================
+// the pullback rule of a swing high for candle n (a low: every price with a minus sign). sw = the opposite live level (rule 3). True = this candle confirms the
+// swing: it is in cP / cB and the search starts again from this candle
+method upd(SwingTracker t, int n, float o, float h, float l, float c, float sw) =>
+    bool ok = false
+    bool pb = c < o and (not PB1 or o - c > math.max(h - o, c - l))
+    if h >= t.potential
+        t.potential    := h
+        t.potentialBar := n
+        t.swept        := false
+        t.count        := pb ? 1 : 0
+        t.refLevel     := pbR2 ? c : l
+    else
+        if l < sw
+            t.swept := true
+        if pb and (t.count == 0 or c < t.refLevel)
+            if t.count == 2 or (t.count == 1 and t.swept)
+                ok := true
+                t.cP := t.potential
+                t.cB := t.potentialBar
+                t.potential    := h
+                t.potentialBar := n
+                t.swept        := false
+                t.count        := 0
+            t.count    += 1
+            t.refLevel := pbR2 ? c : l
+    ok
+
+// brings a swing tracker (d 1 = of highs, -1 = of lows) up to candle e.n. all = every confirmed swing is needed, else it starts at the newest candle that is
+// surely a new high / low for it. True = candle e.n confirmed a swing
+method sync(SwingTracker t, Eng e, int d, bool all) =>
+    bool ok = false
+    int  z = e.n - e.off
+    int  i = t.at + 1 - e.off
+    if i <= z
+        array<float> H = d == 1 ? e.bH : e.bL
+        array<float> L = d == 1 ? e.bL : e.bH
+        if i < z and not all
+            array<float> w = H.slice(i, z + 1)
+            float x = d == 1 ? w.max() : w.min()
+            if x * d >= t.potential
+                i += w.lastindexof(x)
+        int m = t.wN.size()
+        int q = 0
+        for j = i to z
+            // the opposite level when candle j closed
+            while q < m and t.wN.get(q) < j + e.off
+                q += 1
+            ok := t.upd(j + e.off, d * e.bO.get(j), d * H.get(j), d * L.get(j), d * e.bC.get(j), q < m ? t.wV.get(q) : t.sw)
+            if ok
+                t.cL.push(t.cB)
+                if t.cL.size() > 300
+                    t.cL.shift()
+        t.at := e.n
+        if m > 0
+            t.wN.clear()
+            t.wV.clear()
+    ok
+
+// the opposite level of a tracker is v from now on (candle n): a tracker that is behind keeps the old one for the candles up to n
+method swp(SwingTracker t, int n, float v) =>
+    if t.sw != v
+        if t.at < n
+            t.wN.push(n)
+            t.wV.push(t.sw)
+        t.sw := v
+    true
+
+// oldest candle the searches use (about the last 5000)
+f_base(int n) =>
+    n < 5150 ? 0 : 251 * (1 + int((n - 5150) / 251))
+
+// highest high / lowest low from the candle after fromBar to the previous candle (inc = to this candle)
+f_retExt(Eng e, int fromBar, bool findHigh, bool inc) =>
+    int   en = inc ? e.n : e.n - 1
+    float p = na
+    int   b = na
+    if en >= 0
+        int st = math.max(f_base(e.n), math.min(fromBar + 1, en))
+        array<float> src = findHigh ? e.bH : e.bL
+        array<float> w = src.slice(st - e.off, en - e.off + 1)
+        p := findHigh ? w.max() : w.min()
+        b := st + w.lastindexof(p)
+    [p, b]
+
+// is candle b a red one (d = 1) / a green one (d = -1)? No when it is not kept any more
+f_anti(Eng e, int b, int d) =>
+    bool ok = b >= f_base(e.n) and b <= e.n
+    ok and (e.bC.get(b - e.off) - e.bO.get(b - e.off)) * d < 0
+
+// first candle of the search for the new opposite level (f_retExt starts after it): the broken swing's own candle b counts only
+// when its other wick came after the swing: a green swing low (we need the high) or a red swing high (we need the low)
+f_srcB(Eng e, int b, int d) =>
+    f_anti(e, b, d) ? b - 1 : b
+
+// close time of candle number b (na when it is no longer kept)
+f_bTm(Eng e, int b) =>
+    na(b) or b < f_base(e.n) or b > e.n ? na : e.bT.get(b - e.off)
+
+// a new level: price p, swing candle b; sid 0 / 2 = a ceiling, 1 / 3 = a floor. Its inducement (IDM) = the newest minor swing before b (a ceiling: a low below
+// both neighbours, a floor: a high above both; only the newest 200 minor swings count); did price take it since?
+f_idm(Eng e, int b, bool up) =>
+    array<float> A = up ? e.bL : e.bH
+    int   d = up ? 1 : -1
+    float p = na
+    bool  ih = false
+    int   i = b - 1 - e.off
+    while na(p) and i > 0
+        float v = A.get(i)
+        if (A.get(i - 1) - v) * d > 0 and (A.get(i + 1) - v) * d > 0
+            p := v
+        i -= 1
+    // (they are at least 2 candles apart: 200 newer ones need 399 candles)
+    if not na(p) and e.n - b >= 399
+        int m = 0
+        for x = b - e.off to e.n - 1 - e.off
+            if (A.get(x - 1) - A.get(x)) * d > 0 and (A.get(x + 1) - A.get(x)) * d > 0
+                m += 1
+        if m >= 200
+            p := na
+    if not na(p)
+        [xp, xb] = f_retExt(e, math.min(b, e.n - 2), not up, true)
+        ih := up ? xp < p : xp > p
+    [p, ih]
+
+f_sl(Eng e, float p, int b, int sid) =>
+    [ip, ih] = f_idm(e, b, sid % 2 == 0)
+    SLine.new(x1 = b, price = p, sid = sid, born = e.n, idmP = ip, idmHit = ih)
+
+// the prices beyond which a candle has to be looked at: a level, an IDM not taken yet, the end of a running sweep
+f_gate(Eng e) =>
+    SLine c = e.cl
+    SLine f = e.fl
+    float u = 1e18
+    float d = -1e18
+    if not na(c)
+        u := c.price
+        if not c.idmHit and not na(c.idmP)
+            d := c.idmP
+        if e.tr == 1 and not na(c.refP)
+            d := math.max(d, c.refP)
+    e.lT.swp(e.n, pbR3 ? -u : -1e18)
+    e.hT.swp(e.n, pbR3 and not na(f) ? f.price : -1e18)
+    if not na(f)
+        d := math.max(d, f.price)
+        if not f.idmHit and not na(f.idmP)
+            u := math.min(u, f.idmP)
+        if e.tr == -1 and not na(f.refP)
+            u := math.min(u, f.refP)
+    e.up := u
+    e.dn := d
+    true
+
+// candle e.n as a whole
+f_put(Eng e) =>
+    int j = e.n - e.off
+    e.o := e.bO.get(j)
+    e.h := e.bH.get(j)
+    e.l := e.bL.get(j)
+    e.c := e.bC.get(j)
+    e.t := e.bT.get(j)
+    e.ch := true
+    true
+
+// this candle confirmed a swing (d 1 = a high): it becomes the ceiling / floor when that side has none (before the first break: when it is the highest /
+// lowest so far)
+f_mAdopt(Eng e, SwingTracker t, int d) =>
+    float p = t.cP * d
+    SLine s = d == 1 ? e.cl : e.fl
+    if d == 1
+        e.swH  := p
+        e.swHt := e.t
+    else
+        e.swL  := p
+        e.swLt := e.t
+    bool ok = na(s)
+    if e.tr == 0
+        ok := (d == 1 ? p >= math.max(e.hi, e.h) : p <= math.min(e.lo, e.l)) and (na(s) or (na(s.swpP) and p != s.price))
+    if ok
+        SLine r = f_sl(e, p, t.cB, (e.tr == -d ? 2 : 0) + (d == 1 ? 0 : 1))
+        if d == 1
+            e.cl := r
+        else
+            e.fl := r
+        f_gate(e)
+    true
+
+// the ceiling (d = 1) or floor (d = -1) at this candle. upC = close of the next-timeframe candle that holds this candle (na = not needed): a break it does not
+// confirm is handled as a sweep. Returns 0 = no break, 1 = BOS, 2 = CHOCH, 3 = a strong CHOCH
+f_mSide(Eng e, int d, float upC) =>
+    SLine s = d == 1 ? e.cl : e.fl
+    int  ek = 0
+    if e.n > s.born
+        bool cho = e.tr == -d
+        bool cb = (e.c - s.price) * d > 0
+        bool ok = cb and (cho or not altMode or s.idmHit or na(s.idmP))
+        if ok and not na(upC) and (upC - s.price) * d <= 0 and (cho ? iChkC : iChkB)
+            // the leg timeframe with 'Weak leg': the failed break counts, the leg is weak
+            if iWeak and e.k == kG
+                e.wkN := true
+            else
+                ok := false
+                cb := false
+        if ok
+            ek := cho ? (s.sg ? 3 : 2) : 1
+            [rp, rb] = f_retExt(e, f_srcB(e, s.x1, d), d == -1, true)
+            SLine o = f_sl(e, rp, rb, d == 1 ? 3 : 2)
+            o.sg := not cho and s.idmHit
+            e.tr := d
+            e.cl := d == 1 ? na : o
+            e.fl := d == 1 ? o : na
+        else
+            float ex = d == 1 ? e.h : e.l
+            if (ex - s.price) * d > 0
+                if na(s.swpP) or (ex - s.swpP) * d > 0
+                    s.swpP := ex
+                    s.swpB := e.n
+                    s.swpT := false
+                if altMode and not s.idmHit and not na(s.idmP) and cb
+                    s := f_sl(e, s.swpP, s.swpB, s.sid)
+            if not na(s.swpP) and na(s.refP)
+                [rfp, rfb] = f_retExt(e, s.x1, d == -1, false)
+                s.refP := rfp
+            if e.tr == d and not na(s.swpP) and (d == 1 ? e.l < s.refP : e.h > s.refP)
+                if s.swpB == e.n
+                    s.swpT := true
+                bool mv = not s.swpT
+                if s.swpT
+                    // the sweep and the reference price on the same candle: only when the sweep candle is one of the last 300 confirmed swings
+                    SwingTracker t = d == 1 ? e.hT : e.lT
+                    t.sync(e, d, s.swpB != e.n)
+                    mv := t.cL.includes(s.swpB)
+                if mv
+                    s := f_sl(e, s.swpP, s.x1, s.sid)
+            if d == 1
+                e.cl := s
+            else
+                e.fl := s
+    ek

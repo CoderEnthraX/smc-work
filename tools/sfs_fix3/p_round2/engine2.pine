@@ -1,0 +1,122 @@
+// a candle at a level, part 2: the breaks (CHOCH / BOS), the leg high / low since the last event and their candles
+f_brk(Eng e, float upC) =>
+    e.wkN := false
+    SLine c = e.cl
+    SLine f = e.fl
+    int d = 1
+    int r = 0
+    if not na(c) and (e.h > c.price or not na(c.swpP))
+        r := f_mSide(e, 1, upC)
+    if r == 0 and not na(f) and (e.l < f.price or not na(f.swpP))
+        r := f_mSide(e, -1, upC)
+        d := -1
+    if r > 0
+        e.hi  := e.h
+        e.lo  := e.l
+        e.hiB := e.n
+        e.loB := e.n
+        e.ev  += 1
+        e.wk    := e.wkN
+        e.lastE := math.min(r, 2)
+        e.lastD := d
+        e.lastS := r == 3
+        if full
+            // the event, its swing (the new opposite level: the high / low the break came from) and the broken level
+            SLine sw = d == 1 ? e.fl : e.cl
+            SLine br = d == 1 ? c : f
+            EV.push(Ev.new(e.k, d, e.lastE, r == 3, e.t, sw.price, f_bTm(e, sw.x1), br.price, f_bTm(e, br.x1), e.wkN))
+    else
+        if e.h > e.hi
+            e.hi  := e.h
+            e.hiB := e.n
+        if e.l < e.lo
+            e.lo  := e.l
+            e.loB := e.n
+    if e.iOn
+        SLine an = e.tr == 1 ? e.cl : e.fl
+        f_tier(e, e.I, r > 0, e.tr == 0 or na(an) ? na : an.x1, false)
+        f_tier(e, e.N, r > 0 or e.I.ev, e.I.tr == 1 ? e.I.c.b : e.I.tr == -1 ? e.I.f.b : na, true)
+    f_gate(e)
+
+// the next candle of a timeframe. key = the next-timeframe candle that holds it (na = not needed): a break that needs that candle's close waits for it. upC =
+// that close when it is known. First the swings (only when a side has no level, or before the first break), then the levels
+method step(Eng e, int key, float upC) =>
+    e.n += 1
+    bool w = iTrOn or e.tr == 0
+    bool a = false
+    bool b = false
+    if w or na(e.cl)
+        a := e.hT.sync(e, 1, iTrOn)
+    if w or na(e.fl)
+        b := e.lT.sync(e, -1, iTrOn)
+    if a or b
+        f_put(e)
+        if a
+            f_mAdopt(e, e.hT, 1)
+        if b
+            f_mAdopt(e, e.lT, -1)
+    float h = e.bH.get(e.n - e.off)
+    float l = e.bL.get(e.n - e.off)
+    if h > e.up or l < e.dn or e.iOn
+        f_put(e)
+        SLine s = e.cl
+        SLine f = e.fl
+        if not na(s) and not s.idmHit and l < s.idmP
+            s.idmHit := true
+        if not na(f) and not f.idmHit and h > f.idmP
+            f.idmHit := true
+        if e.iOn
+            f_alt(e)
+        // (a ceiling break that needs no check always happens and replaces the floor, so then the floor cannot break on this candle)
+        bool wt = false
+        if na(upC) and e.k < 7 and not na(key)
+            if not na(s) and e.n > s.born and e.c > s.price and (e.tr == -1 or not altMode or s.idmHit or na(s.idmP))
+                wt := e.tr == -1 ? iChkC : iChkB
+            else if not na(f) and e.n > f.born and e.c < f.price and (e.tr == 1 or not altMode or f.idmHit or na(f.idmP))
+                wt := e.tr == 1 ? iChkC : iChkB
+        if wt
+            e.pend := true
+            e.pKey := key
+            e.pC   := e.c
+        else
+            f_brk(e, upC)
+    else
+        if h > e.hi
+            e.hi  := h
+            e.hiB := e.n
+            e.ch  := true
+        if l < e.lo
+            e.lo  := l
+            e.loB := e.n
+            e.ch  := true
+    true
+
+// internal breaks and the sweep check: a break that needs none counts now, the others when the next-timeframe candle that holds
+// them (key) closed beyond the level at upC (na upC = none closed now) and the internal trend is still that way. old = a newer
+// next-timeframe candle started and theirs never came (missing data): they count
+f_iChk(Eng e, int key, float upC, bool old) =>
+    int i = 0
+    while i < e.iq.size()
+        Iv v = e.iq.get(i)
+        bool chk = (v.kind == 4 ? iChkC : iChkB) and e.k < 7 and not na(v.key)
+        bool hit = chk and (old ? na(key) or v.key != key : not na(upC) and v.key == key)
+        bool keep = chk and not hit
+        if keep
+            i += 1
+        if not keep
+            if (not hit or old or (upC - v.p) * v.d > 0) and e.I.tr == v.d and full
+                EV.push(Ev.new(e.k, v.d, v.kind, v.sg, v.t, v.sp, v.sw, v.p, v.bt, false))
+            e.iq.remove(i)
+    true
+
+// the next-timeframe candle closed: finish the held candle and the ones that waited behind it with its close
+f_resolve(Eng e, float upC) =>
+    e.ch := true
+    f_brk(e, upC)
+    int m = e.q
+    e.q    := 0
+    e.pend := false
+    if m > 0
+        for i = 1 to m
+            e.step(na, upC)
+    true

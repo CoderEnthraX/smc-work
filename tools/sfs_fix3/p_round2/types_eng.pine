@@ -1,0 +1,163 @@
+// the main structure engine of one timeframe. bO / bH / bL / bC / bT = its candles (T = close time): candle number b is at place b - off; n = the last
+// candle worked out, q = newer ones that wait for a sweep check; o / h / l / c / t = the candle at a level (or the one that confirmed a swing); up / dn =
+// the prices beyond which a candle can do something (a level, an IDM, the end of a sweep); ch = the levels or the leg changed; hi / lo / hiB / loB = leg high /
+// low since the last break and their candles; swH / swL = the last swing confirmed by the 3-candle pullback rule and the close time of the candle that confirmed
+// it (kept only for the trailing stop); pend = a break waits for the close of the next-timeframe candle pKey
+type Eng
+    int   k
+    int   n = -1
+    int   q = 0
+    int   off = 0
+    array<float> bO
+    array<float> bH
+    array<float> bL
+    array<float> bC
+    array<int>   bT
+    float o
+    float h
+    float l
+    float c
+    int   t
+    SwingTracker hT
+    SwingTracker lT
+    int   tr = 0
+    SLine cl
+    SLine fl
+    float up = 1e18
+    float dn = -1e18
+    bool  ch = true
+    float hi = -1e18
+    float lo = 1e18
+    int   hiB = -1
+    int   loB = -1
+    int   ev = 0
+    int   lastE = 0
+    int   lastD = 0
+    bool  lastS = false
+    float swH
+    int   swHt
+    float swL
+    int   swLt
+    bool  pend = false
+    int   pKey
+    float pC
+    bool  wkN = false
+    bool  wk  = false
+    bool  iOn = false
+    int   key
+    bool  huH = true
+    bool  huL = true
+    float laH
+    float laL
+    float nPh
+    int   nPhB
+    float nPl
+    int   nPlB
+    SwingTracker aHT
+    SwingTracker aLT
+    array<float> pvHP
+    array<int>   pvHB
+    array<float> pvLP
+    array<int>   pvLB
+    Tier  I
+    Tier  N
+    array<Iv> iq
+
+// an event: timeframe, direction, kind (1 BOS, 2 CHOCH, 3 / 4 the same of the internal structure), strong, close time of its candle, the swing it came from
+// (price, time), the broken level (price, swing time), weak leg
+type Ev
+    int   k
+    int   d
+    int   kind
+    bool  sg
+    int   t
+    float sp
+    int   st
+    float bp
+    int   bt
+    bool  wk
+
+// the candle of a higher timeframe being built: st = its bucket (time(tf)), cl = the bucket's close time. The chart's candles go into the next timeframe,
+// a finished candle goes one timeframe further up
+type Ag
+    int   st
+    int   cl
+    bool  op = false
+    float o
+    float h
+    float l
+    float v = 0.0
+
+// a candle of the leg timeframe for the order flow (ts / te = open / close time)
+type Cd
+    float o
+    float h
+    float l
+    float c
+    int   ts
+    int   te
+    float v = 0.0
+
+// a POI zone = an FVG + its order block (candle 1). d 1 = demand (buy POI), -1 = supply. Demand: FVG mid..top, order
+// block bot..mid; supply: FVG bot..mid, order block mid..top. ob = it has an order block. ne = near edge (where price arrives first: the FVG, or the order
+// block when FVGs are off), fe = far edge (a close of the zone's own timeframe beyond it = the zone dies). t0 = candle 1 open, te = made
+// (candle 3 close). ot = a candle of the leg timeframe since then touched its order block part (og = the last one looked at). fU / oU = FVG / order block part traded,
+// fA / oA = a reaction of that part runs, aS / aO = entry A of the FVG / order block part spent. Entries H / I: sF / sO = the tap of
+// the FVG / order block part (0 not yet, 1 tapped, 2 over: a candle closed with the zone or through the part), tU = traded
+type Zn
+    float top
+    float bot
+    float mid
+    int   d
+    int   k
+    int   t0
+    int   te
+    bool  ob
+    int   uid
+    float ne
+    float fe
+    bool  ot = false
+    int   og
+    bool  fU = false
+    bool  oU = false
+    bool  fA = false
+    bool  oA = false
+    bool  aS = false
+    bool  aO = false
+    bool  dead = false
+    int   sF = 0
+    int   sO = 0
+    bool  tU = false
+
+// the zones of one timeframe: dm = demand, sp = supply (oldest first); t1 / t2 = open times of the last two candles; gD / gS = the nearest far edge of the
+// demand / supply zones (only a close beyond it can end one)
+type ZS
+    array<Zn> dm
+    array<Zn> sp
+    int   t1
+    int   t2
+    float gD = -1e18
+    float gS = 1e18
+
+// the G leg: d = direction, S = start (CHOCH* level), X = newest extreme, ln = the line, T = BOS* level or X, SB / XB =
+// candle numbers of S / X, lq = the liquidity level nearest X (sell: lowest high, buy: highest low), rx = the retracement's
+// extreme since X, runX = X on the lowest timeframe, cH / cL = the G candle forming now, rSt = retracement start time
+type Lg
+    int    d = 0
+    int    ev = -1
+    int    uid = 0
+    float  S
+    float  X
+    float  ln
+    float  T
+    bool   Tf = false
+    int    SB
+    int    XB
+    float  lq
+    int    lqS
+    int    lqX
+    // the liquidity has to be looked for again (from candle lqB on)
+    bool   lqN = false
+    int    lqB
+    // the next smaller candle of the price path
+    int    pn = 0

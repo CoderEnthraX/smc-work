@@ -1,0 +1,72 @@
+// =====================================================================
+// POI ZONES OF EVERY TIMEFRAME
+// =====================================================================
+// the zones of timeframe p in direction d
+f_zl(int p, int d) =>
+    ZS s = ZT.get(p)
+    d == 1 ? s.dm : s.sp
+
+// the order block part was touched, the G candle forming now included (that ends the FVG part)
+f_obT(Zn z) =>
+    if not z.ot
+        // the G candles since the last look
+        Eng g = EN.get(kG)
+        int a = z.og + 1 - g.off
+        int b = g.bH.size()
+        if a < b
+            z.ot := z.d == 1 ? g.bL.slice(a, b).min() <= z.mid : g.bH.slice(a, b).max() >= z.mid
+            z.og := b - 1 + g.off
+    float x = z.d == -1 ? LG.cH : LG.cL
+    z.ot or (not na(x) and (x - z.mid) * z.d <= 0)
+
+// zones die when a candle of their own timeframe closes (c) beyond the far edge. Returns the nearest far edge that is left
+f_zDie(array<Zn> L, int d, float c) =>
+    float g = -1e18
+    int i = L.size() - 1
+    while i >= 0
+        Zn z = L.get(i)
+        if (c - z.fe) * d < 0
+            z.dead := true
+            L.remove(i)
+        else
+            g := math.max(g, z.fe * d)
+        i -= 1
+    g * d
+
+// the zone that the gap between the candles i - 2 and i (places) makes, d 1 = an up gap. Candle i - 2 is its order block: on the first gap of a move always,
+// later only when it has the opposite colour
+f_zNew(Eng e, int i, int d, int t0, int id) =>
+    array<float> A = d == 1 ? e.bL : e.bH
+    array<float> B = d == 1 ? e.bH : e.bL
+    float x   = A.get(i)
+    float y   = A.get(i - 2)
+    float mid = B.get(i - 2)
+    bool  ob  = i < 3 or (A.get(i - 1) - B.get(i - 3)) * d <= 0 or (e.bC.get(i - 2) - e.bO.get(i - 2)) * d < 0
+    Zn.new(d == 1 ? x : y, d == 1 ? y : x, mid, d, e.k, t0, e.bT.get(i), ob, id, iFvg ? x : mid, iOb and ob ? y : mid)
+
+// a candle (place j, open time ts): its close can end zones, a gap to the candle two before it makes a new one
+f_zStep(Eng e, int j, int ts) =>
+    ZS s = ZT.get(e.k)
+    float c = e.bC.get(j)
+    if c < s.gD
+        s.gD := f_zDie(s.dm, 1, c)
+    if c > s.gS
+        s.gS := f_zDie(s.sp, -1, c)
+    if j > 1
+        int d = e.bL.get(j) > e.bH.get(j - 2) ? 1 : e.bH.get(j) < e.bL.get(j - 2) ? -1 : 0
+        if d != 0
+            UID.set(0, UID.get(0) + 1)
+            Zn z = f_zNew(e, j, d, s.t2, UID.get(0))
+            Eng g = EN.get(kG)
+            z.og := g.bH.size() - 1 + g.off
+            array<Zn> L = d == 1 ? s.dm : s.sp
+            L.push(z)
+            if L.size() > iZCap
+                L.shift()
+            if d == 1
+                s.gD := math.max(s.gD, z.fe)
+            else
+                s.gS := math.min(s.gS, z.fe)
+    s.t2 := s.t1
+    s.t1 := ts
+    true

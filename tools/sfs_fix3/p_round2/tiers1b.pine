@@ -1,0 +1,13 @@
+
+method lvClr(TLvl l) =>
+    l.p    := na
+    l.b    := na
+    l.born := na
+    l.swp  := na
+    l.swpB := na
+    l.ref  := na
+    l.idmP   := na
+    l.idmHit := false
+    l.sg     := false
+    true
+

@@ -1,0 +1,32 @@
+// a main structure level (ceiling / floor); sg = stamped by a BOS that took its IDM first (a strong high / low)
+type SLine
+    int   x1
+    float price
+    int   sid
+    int   born
+    float swpP
+    int   swpB
+    float refP
+    float idmP
+    bool  idmHit = false
+    bool  swpT = false
+    bool  sg = false
+
+// a swing high being tracked: its price and candle, the pullback candles so far, the level the next one has to close beyond, the opposite level was swept;
+// cP / cB = the last confirmed one. A swing low uses the same rule with a minus sign on every price. The two trackers of the main structure work only when a
+// swing is needed: at = the last candle they looked at, sw = the opposite level now, wV / wN = earlier ones and the last candle each was valid for, cL = the
+// confirmed swings they saw
+type SwingTracker
+    float potential = -1e18
+    int   potentialBar
+    int   count = 0
+    float refLevel
+    bool  swept = false
+    float cP
+    int   cB
+    int   at = -1
+    float sw = -1e18
+    array<int>   wN
+    array<float> wV
+    array<int>   cL
+

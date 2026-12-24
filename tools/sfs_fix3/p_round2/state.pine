@@ -1,0 +1,13 @@
+f_swNew() =>
+    SwingTracker.new(wN = array.new_int(), wV = array.new_float(), cL = array.new_int())
+
+var Eng[] EN = array.new<Eng>()
+var Ag[]  AG = array.new<Ag>()
+var ZS[]  ZT = array.new<ZS>()
+var Lg LG = Lg.new(mH = array.new_float(), mL = array.new_float())
+var Rc[] RC = array.new<Rc>()
+// events of one moment
+var Ev[] EV = array.new<Ev>()
+var Iv[] MQ = array.new<Iv>()
+// zones below the leg timeframe: kept in lists for the entries C and F, else found from the candles when a 2nd CHOCH asks for them
+bool zAll = iEC or iEF

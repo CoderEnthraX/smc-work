@@ -24,6 +24,15 @@
   Real strategy on 15m, FxPro Jan 2021 - Sep 2026, full 1m data, TP1-4 before the stop, R after costs at 2R: H 90 trades 62 / 44 / 38 / 31 +0.26R (2024 -0.38, 2026
   -0.11); I 30 trades 63 / 47 / 43 / 30 +0.37R (too few); default trades 681 52 / 34 / 24 / 20 -0.05R (own target -0.01R); with the VWAP
   filter 201 54 / 37 / 30 / 25 +0.04R (own target +0.12R; 2025 -0.26). Same data the ideas were found on = leads, not proof.
+- **CHECKPOINT (24 Dec 2026, the user asked to stop because of the usage limit): speed FIX 3 of the Fractal strategy v2.4 is IN WORK, NOT
+  DELIVERED. READ `tools/sfs_fix3/README.md` FIRST.** The delivered file is still fix 2; the user reports 'takes too long' with it on EVERY timeframe.
+  The user's plan = TradingView BASIC (20 seconds, ~5,000 chart candles, 100K smaller candles). Fix 1 / 2 did not help: the requests inside `if` = dynamic mode
+  (our own mistake). Round 1 of fix 3 = complete, results identical to v2.4 (108 + 5 + 8 runs), about half the work of fix 2, but its size estimate may be
+  over the token limit (worst 100,809 of 100,256). Round 2 (smaller, faster) = code blocks written, never built or run.
+  LESSON: my line counts are not TradingView's time; requests stay static at global scope. Pine docs copy:
+  /home/user/traderspost/pinescript-agents/docs/docs/ (outside the project).
+  STILL WAITING for a written yes: v2.5 (a setup ends at the next BOS of its CHOCH timeframe, checkbox ON by default; the 2nd CHOCH needs a new swing; signal
+  date + time on the trade label).
 - **FRACTAL STRATEGY v2.4 FIX 2 = SPEED (24 Dec 2026, same file, short title now 'SMC FS2.4b' so a screenshot shows the version; user's 4h chart still said
   'takes too long')**: 107 inputs. NEW iLtN (end of section 1) 'Smaller candles to read (0 = all)' 50000: a chart that needs intrabars (15m, 1h, 4h, 1D, 5m)
   reads them only for its newest iLtN / (intrabars per candle) candles (rdL; 4h 3,125, 1h 4,166, 15m 3,333, 5m 10,000), trades start there; higher

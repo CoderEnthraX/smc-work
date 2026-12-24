@@ -1,0 +1,47 @@
+// =====================================================================
+// THIS CHART CANDLE: the candles of every timeframe that end in it, moment by moment
+// =====================================================================
+// close and close time of the last chart candle; the first chart candle with smaller candles
+var float pC1 = na
+var int   pT1 = na
+var int   dA0 = na
+bool run = bar_index >= goB
+if run
+    if bar_index == goB
+        // the start, or a new start after skipped candles
+        f_new()
+        LG := f_lgNew()
+        OF := f_ofNew()
+        RC.clear()
+        full := false
+    for r in RC
+        r.dNow := false
+    TQ.clear()
+    TQp.clear()
+    if dStudy or dInt or dInn
+        cbT.push(time)
+        cbH.push(high)
+        cbL.push(low)
+        int cbN = cbT.size()
+        if cbN > 9000
+            cbT := cbT.slice(cbN - 7000, cbN).copy()
+            cbH := cbH.slice(cbN - 7000, cbN).copy()
+            cbL := cbL.slice(cbN - 7000, cbN).copy()
+    int mS = nL == 0 or na(uC) ? 0 : uC.size()
+    // legs, reactions and orders run from the first chart candle with all its smaller candles on (or where they should have started)
+    if not full and (nL == 0 or (mS > 0 ? bar_index == 0 or uE.first() - lenB <= time : bar_index >= last_bar_index - nReq * lenB / (csec * 1000)))
+        full := true
+        f_lgUpd()
+        Eng g = EN.get(kG)
+        g.ch := false
+        // the retracement so far
+        if LG.d != 0 and LG.XB < g.n
+            array<float> w = LG.d == 1 ? g.bL : g.bH
+            array<float> v = w.slice(LG.XB + 1 - g.off, g.n + 1 - g.off)
+            LG.rx := LG.d == 1 ? v.min() : v.max()
+    if full and mS > 0 and na(dA0)
+        dA0 := time
+    f_chart(pC1, pT1, full and mS > 0)
+    pC1 := close
+    pT1 := time_close
+

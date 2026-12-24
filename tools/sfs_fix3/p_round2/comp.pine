@@ -1,0 +1,172 @@
+// long lists: only the newest candles stay (more of them below the leg's timeframe: their zones are found from the candles)
+f_trim(Eng e) =>
+    int z = e.bH.size()
+    int k = e.k < kG and not zAll ? 20000 : 6000
+    int m = z - e.q - k
+    if z > 2 * k and m > 0
+        e.hT.sync(e, 1, true)
+        e.lT.sync(e, -1, true)
+        if e.k == kG
+            f_lqUpd()
+            for p = kG to 7
+                for d = 0 to 1
+                    for u in f_zl(p, 1 - 2 * d)
+                        f_obT(u)
+        e.off += m
+        e.bO := e.bO.slice(m, z).copy()
+        e.bH := e.bH.slice(m, z).copy()
+        e.bL := e.bL.slice(m, z).copy()
+        e.bC := e.bC.slice(m, z).copy()
+        e.bT := e.bT.slice(m, z).copy()
+    true
+
+// one completed candle of timeframe k (ts / te = open / close time, key = open time of the next timeframe's candle that holds it): zones, the sweep check of
+// the timeframe below, the structure engine
+f_comp(int k, float o, float h, float l, float c, int ts, int te, int key, float v) =>
+    Eng e = EN.get(k)
+    if k == kG
+        LG.cH := na
+        LG.cL := na
+        if vwOn or tapOn
+            Cd x = Cd.new(o, h, l, c, ts, te, v)
+            f_ofStep(x)
+            if tapOn
+                f_tapQ(x)
+    else if tpOn and k == 0
+        OF.fH.push(h)
+        OF.fL.push(l)
+        OF.fV.push(v)
+    if e.bH.size() > 12000
+        f_trim(e)
+    int j = e.bH.size()
+    e.bO.push(o)
+    e.bH.push(h)
+    e.bL.push(l)
+    e.bC.push(c)
+    e.bT.push(te)
+    if k >= kG or zAll
+        f_zStep(e, j, ts)
+    // the minor swings of the leg timeframe (stop of entry A)
+    if iEA and k == kG and j > 1
+        float h1 = e.bH.get(j - 1)
+        float l1 = e.bL.get(j - 1)
+        if h1 > h and h1 > e.bH.get(j - 2)
+            LG.mH.push(h1)
+            if LG.mH.size() > 200
+                LG.mH.shift()
+        if l1 < l and l1 < e.bL.get(j - 2)
+            LG.mL.push(l1)
+            if LG.mL.size() > 200
+                LG.mL.shift()
+    if k > 0
+        Eng p = EN.get(k - 1)
+        if p.pend and p.pKey == ts
+            f_resolve(p, c)
+        if p.iOn
+            f_iChk(p, ts, c, false)
+    // it waits while a check runs, else it is worked out. A candle of a newer next-timeframe candle while a check waits = that candle never came (missing
+    // data): the break counts
+    if e.pend and (na(key) or key != e.pKey)
+        f_resolve(e, e.pC)
+    if e.iOn
+        f_iChk(e, key, na, true)
+    e.key := key
+    if e.pend
+        e.q += 1
+    else
+        e.step(key, na)
+    if e.iOn
+        f_iChk(e, na, na, false)
+    true
+
+// after the candles of one moment: the leg, the events in time order (same time: the higher timeframe first), the reactions that end
+f_group() =>
+    Eng g = EN.get(kG)
+    if g.ch
+        g.ch := false
+        f_lgUpd()
+    if EV.size() > 0
+        int[] ky = array.new_int()
+        for v in EV
+            ky.push((v.t * 8 + 7 - v.k) * 2 + (v.d == 1 ? 0 : 1))
+        for i in ky.sort_indices(order.ascending)
+            f_event(EV.get(i))
+        EV.clear()
+    if RC.size() > 0
+        f_rcChk()
+    // the internal / inner lines of the leg timeframe
+    if MQ.size() > 0
+        for v in MQ
+            f_mkLine(f_xi(kG, v.bt, v.d == 1), f_ix(v.t), v.p, TFN.get(kG) + (v.n ? " n" : " i") + (v.kind == 4 ? "CHOCH" : "BOS") + (v.sg ? " (strong)" : ""), v.d == 1, v.n ? color.yellow : color.aqua, false, v.n ? mNl : mIl, v.n ? mNt : mIt, dInK)
+        MQ.clear()
+    true
+
+// =====================================================================
+// THE PRICE PATH ON THE SMALLEST TIMEFRAME
+// =====================================================================
+// the next part of the path (its high h and low l): the candles at the places a..b of e, or one candle that closes at te (a = -1). It gives the G candle forming
+// now and the retracement's extreme since X
+f_path(Eng e, int a, int b, float h, float l, int te) =>
+    LG.cH := na(LG.cH) ? h : math.max(LG.cH, h)
+    LG.cL := na(LG.cL) ? l : math.min(LG.cL, l)
+    int d = LG.d
+    if d != 0
+        float ex = d == 1 ? h : l
+        if na(LG.runX) or (ex - LG.runX) * d > 0
+            // a new extreme: only the candles after the first one that made it count for the retracement
+            int i = a < 0 ? b : a + (d == 1 ? e.bH.slice(a, b + 1).indexof(h) : e.bL.slice(a, b + 1).indexof(l))
+            LG.runX := ex
+            LG.tX   := a < 0 ? te : e.bT.get(i)
+            LG.rx   := i >= b ? na : d == 1 ? e.bL.slice(i + 1, b + 1).min() : e.bH.slice(i + 1, b + 1).max()
+        else
+            float rv = d == 1 ? l : h
+            LG.rx := na(LG.rx) ? rv : d == 1 ? math.min(LG.rx, rv) : math.max(LG.rx, rv)
+    true
+
+// reactions of an FVG part whose order block was touched end
+f_rcOb() =>
+    for r in RC
+        if r.on and r.src == 0 and iOb and r.zn.ob and f_obT(r.zn)
+            r.rOff()
+    true
+
+// the path up to the smaller candle at place b. While reactions run they are checked at the candle before it (the last one is checked with its events)
+f_walk(Eng e, int b) =>
+    int a = LG.pn
+    if b >= a
+        if b > a and RC.size() > 0
+            f_path(e, a, b - 1, e.bH.slice(a, b).max(), e.bL.slice(a, b).min(), na)
+            f_rcOb()
+            a := b
+        f_path(e, a, b, e.bH.slice(a, b + 1).max(), e.bL.slice(a, b + 1).min(), na)
+        LG.pn := b + 1
+    true
+
+// =====================================================================
+// THE CANDLES OF EVERY TIMEFRAME
+// =====================================================================
+// a finished or chart candle goes into the candle of a higher timeframe
+f_fold(Ag a, float o, float h, float l, float v) =>
+    if a.op
+        a.h := math.max(a.h, h)
+        a.l := math.min(a.l, l)
+        a.v += v
+    else
+        a.op := true
+        a.o  := o
+        a.h  := h
+        a.l  := l
+        a.v  := v
+    true
+
+// the candle of timeframe k ends (close c, close time te): it is worked out and goes into the next timeframe (a day also into the month)
+f_agEnd(int k, float c, int te) =>
+    Ag a = AG.get(k)
+    if k >= kB
+        f_comp(k, a.o, a.h, a.l, c, a.st, te, k < 7 ? AG.get(k + 1).st : na, a.v)
+    if k <= 5
+        f_fold(AG.get(k + 1), a.o, a.h, a.l, a.v)
+    if k == 5
+        f_fold(AG.get(7), a.o, a.h, a.l, a.v)
+    a.op := false
+    true

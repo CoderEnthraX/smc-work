@@ -1,0 +1,42 @@
+// did the swing sp (its candle closed at st) reach a zone of timeframe p (below the leg's) between lo and hi? Those zones are found from the candles when they
+// are needed, from the newest back: exactly the ones a list of the newest iZCap living zones would hold
+f_zHit(int p, int d, float lo, float hi, float sp, int st) =>
+    Eng e = EN.get(p)
+    array<float> A = d == 1 ? e.bL : e.bH
+    array<float> B = d == 1 ? e.bH : e.bL
+    int  z = e.n + e.q - e.off
+    int  i = z
+    // x = the lowest (highest) close after candle i, m = zones made after it, v = the living ones of them
+    float x = 1e18 * d
+    int  m = 0
+    int  v = 0
+    bool ok = false
+    while i > 1 and v < iZCap
+        if (A.get(i) - B.get(i - 2)) * d > 0
+            Zn y = f_zNew(e, i, d, na, na)
+            if (x - y.fe) * d >= 0
+                v += 1
+                if y.te < st and (sp - y.ne) * d <= 0 and f_inLeg(y, lo, hi)
+                    v  := iZCap
+                    ok := true
+                    if m >= iZCap
+                        // many newer ones: it is gone when iZCap of them lived at the same time
+                        array<float> F = array.new_float()
+                        for j = i + 1 to z
+                            float c = e.bC.get(j)
+                            if F.size() > 0
+                                for u = F.size() - 1 to 0
+                                    if (c - F.get(u)) * d < 0
+                                        F.remove(u)
+                            if (A.get(j) - B.get(j - 2)) * d > 0
+                                Zn w = f_zNew(e, j, d, na, na)
+                                F.push(w.fe)
+                                if F.size() >= iZCap
+                                    ok := false
+                                    break
+            m += 1
+        if (e.bC.get(i) - x) * d < 0
+            x := e.bC.get(i)
+        i -= 1
+    ok
+

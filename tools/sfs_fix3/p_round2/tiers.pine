@@ -1,0 +1,14 @@
+
+// ---- internal and inner structure (rule for rule the indicator's)
+method lvSet(TLvl l, Eng e, float p, int b, bool up) =>
+    [ip, ih] = f_idm(e, b, up)
+    l.p    := p
+    l.b    := b
+    l.born := e.n
+    l.swp  := na
+    l.swpB := na
+    l.ref  := na
+    l.idmP   := ip
+    l.idmHit := ih
+    l.sg     := false
+    true

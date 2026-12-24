@@ -1,0 +1,16 @@
+// the smaller candles (lowest timeframe kB) of each chart candle: ONE request, always asked for in the same way, only the newest nReq of them. A chart that
+// needs none asks for a few of its own candles and does not use them
+int nReq = nL == 0 ? 100 : iLtN == 0 ? 200000 : iLtN
+string tfL = nL == 0 ? timeframe.period : kB == 0 ? "1" : kB == 1 ? "5" : kB == 2 ? "15" : kB == 3 ? "60" : "240"
+[uO, uH, uL, uC, uE, uV] = request.security_lower_tf(syminfo.tickerid, tfL, [open, high, low, close, time_close, tpOn ? nz(volume) : 0.0], calc_bars_count = nReq)
+// length of a smaller candle, of the candle between it and the chart's (nL = 2) and how many smaller ones that one has
+var int lenB = timeframe.in_seconds(tfL) * 1000
+var int lenM = kC > 0 ? timeframe.in_seconds(f_tfS(kC - 1)) * 1000 : lenB
+var int rat  = int(lenM / lenB)
+
+// SPEED. goB = the first chart candle that is worked out (iCbN, or moved by the time limit), full = the legs, reactions and orders run: from the first chart
+// candle with smaller candles on (before that only the structure and the zones of the chart's timeframe and higher). T0 = start, T1 = the time used
+var int  T0   = timenow
+var int  T1   = na
+var int  goB  = iCbN > 0 ? math.max(0, last_bar_index - iCbN) : 0
+var bool full = false
