@@ -14,6 +14,7 @@ BAR='// =====================================================================\n'
 # ---- header
 rep('fix 2: again much less calculation work, smaller candles read only for the newest part of the chart','fix 3: the calculation rebuilt for speed, one request, a time limit')
 rep('"SMC FS2.4b"','"SMC FS2.4c"')
+rep('calc_on_every_tick = false, process_orders_on_close = false)','calc_on_every_tick = false, process_orders_on_close = false, dynamic_requests = false)')
 rep('//   the 1-2 timeframes below it come from intrabar data (request.security_lower_tf).','//   the 1-2 timeframes below it come from smaller candles (request.security_lower_tf), only for the newest part of the chart.')
 # ---- inputs
 cut('iLtN   = input.int(','\ngB = ',P('inputs_speed'))
@@ -25,13 +26,15 @@ old_tier=get('// the internal (iBOS / iCHOCH, inside the main leg)','// the main
 cut('// a main structure level (ceiling / floor); sg','    float  rx\n    float  runX\n',P('types_a')+old_tier+P('types_eng'))
 rep('    line   h50\n    float  hY\n','    line   h50\n    float  hY\n    // the newest minor swing highs / lows of the leg timeframe (entry A)\n    array<float> mH\n    array<float> mL\n')
 # ---- state
-cut('f_eNew(int k) =>\n','var int[]   UID = array.from(0)',P('state').replace('var Lg LG = Lg.new(mH = array.new_float(), mL = array.new_float())\n','f_lgNew() =>\n    Lg.new(mH = array.new_float(), mL = array.new_float())\nvar Lg LG = f_lgNew()\n'))
+cut('f_eNew(int k) =>\n','var int[]   UID = array.from(0)',P('state'))
 rep('var Of      OF  = Of.new(','f_ofNew() =>\n    Of.new(')
 rep('fV = array.new_float())\n// the POI parts','fV = array.new_float())\nvar Of OF = f_ofNew()\n// the POI parts')
 # ---- engine
 old_t2=get('// at a new anchor: the first stored swing after it that the close has not passed becomes the level\n','// liquidity of the left leg (candles after S, before X)')
 old_t2=old_t2.replace('            if e.k == kG and (inn ? dInn : dInt)\n','            if full and e.k == kG and (inn ? dInn : dInt)\n')
 assert 'if full and e.k == kG' in old_t2
+assert old_t2.count('f_swpConf(d == 1 ? e.pvHB : e.pvLB, l.swpB)')==1
+old_t2=old_t2.replace('f_swpConf(d == 1 ? e.pvHB : e.pvLB, l.swpB)','array.includes(d == 1 ? e.pvHB : e.pvLB, l.swpB)')
 cut(BAR+'// MAIN STRUCTURE ENGINE',BAR+'// THE G LEG, LIQUIDITY, RETRACEMENT, REACTIONS',P('engine')+'\n'+P('tiers')+P('tiers1b')+P('tiers2')+'\n'+old_t2+P('liq')+P('engine2')+'\n'+P('zones'))
 # ---- the leg and the reactions
 rep('            LG.rSt := e.t\n','            LG.rSt := f_bTm(e, e.n)\n')
@@ -40,7 +43,7 @@ cut('// the lowest timeframe candle of a moment: the G candle forming now','// a
 cut('f_inLeg(Zn z, int d, float lo, float hi) =>\n','// did the retracement reach','''f_inLeg(Zn z, float lo, float hi) =>
     (iFvg or (iOb and z.ob)) and math.max(z.ne, z.fe) >= lo and math.min(z.ne, z.fe) <= hi
 
-''')
+'''+P('zhit'))
 cut('// one event in time order\nf_event(','    int ld = LG.d\n    line mk','''// one event in time order
 f_event(Ev v) =>
     int   k    = v.k
@@ -59,7 +62,20 @@ u=t[a:]
 u=re.sub(r'f_ne\((\w+)\)',r'\1.ne',u); u=re.sub(r'f_fe\((\w+)\)',r'\1.fe',u)
 t=t[:a]+u
 i=t.index('f_r2(Rc r, int k'); j=t.index('f_spt(Rc r',i)
-t=t[:i]+t[i:j].replace('for z in ZT.get(p).z','for z in f_zl(p, r.d)')+t[j:]
+r2=t[i:j]
+x='''                for z in ZT.get(p).z
+                    if f_inLeg(z, lo, hi) and z.te < st and (sp - z.ne) * r.d <= 0
+                        ok := true
+'''
+assert r2.count(x)==1 or print(r2)
+r2=r2.replace(x,'''                if p < kG and not zAll
+                    ok := f_zHit(p, r.d, lo, hi, sp, st)
+                else
+                    for z in f_zl(p, r.d)
+                        if f_inLeg(z, lo, hi) and z.te < st and (sp - z.ne) * r.d <= 0
+                            ok := true
+''')
+t=t[:i]+r2+t[j:]
 t=t.replace('for z in ZT.get(p).z','for z in f_zl(p, d)')
 assert t.count('ZT.get(kG).z\n')==1 and 'f_ne(' not in t and 'f_fe(' not in t
 # ---- order flow: the tap states of both sides
@@ -132,7 +148,7 @@ cut('if xFcOn and xFcM >= 0 and not na(time_close)\n','var int xFrM = ',"""if xF
     xPc := time_close
 """)
 # ---- the main part
-cut(BAR+'// THIS CHART CANDLE',BAR+'// ORDERS',P('main'))
+cut(BAR+'// THIS CHART CANDLE',BAR+'// ORDERS',P('low')+P('main'))
 # ---- orders: only when there is something to do
 rep('bool LIVE = bar_index >= last_bar_index\n','bool LIVE = bar_index >= last_bar_index\n// entries held back by the VWAP filter\nvar Od[] CV  = array.new<Od>()\n')
 rep('    Eng e = EN.get(kG)\n    array<float> src = d == -1 ? e.msHP : e.msLP\n','    array<float> src = d == -1 ? LG.mH : LG.mL\n')
@@ -155,7 +171,11 @@ if run and (RC.size() > 0 or WO.size() > 0 or WK.size() > 0 or TQ.size() > 0 or 
 rep('TFN.get(kS)','TFN.get(kC)')
 rep('SMC Fractal Strategy v2.4 | leg ','SMC Fractal Strategy v2.4c | leg ')
 i=t.index('        TB.cell(1, r + 5, nL == 0 ?'); j=t.index('\n',i)
-t=t[:i]+"""        TB.cell(1, r + 5, (nL == 0 ? "all timeframes from the chart's candles" : "smaller candles (" + TFN.get(kB) + ") and trades from " + (na(dA0) ? "- none" : str.format_time(dA0, "yyyy-MM-dd", IST))) + " | worked out " + str.tostring(last_bar_index - goB + 1) + " of " + str.tostring(last_bar_index + 1) + " candles in " + str.tostring((timenow - T0) / 1000, "#.#") + " s", text_color = goB > 0 ? color.orange : color.gray, text_size = tsz, text_halign = text.align_left)"""+t[j:]
+t=t[:i]+"""        TB.cell(1, r + 5, (nL == 0 ? "all timeframes from the chart's candles" : "smaller candles (" + TFN.get(kB) + ") and trades from " + (na(dA0) ? "- none" : str.format_time(dA0, "yyyy-MM-dd", IST))) + " | worked out " + str.tostring(last_bar_index - goB + 1) + " of " + str.tostring(last_bar_index + 1) + " candles in " + str.tostring(nz(ck1, timenow - ck0) / 1000, "#.#") + " s", text_color = goB > 0 ? color.orange : color.gray, text_size = tsz, text_halign = text.align_left)"""+t[j:]
 t=t.rstrip('\n')+'\n'+P('clock')
 open('new3.txt','w').write(t)
+U=set(re.findall(r'\b(f_\w+)\(',re.sub(r'//.*|"[^"]*"','',t)))-set(re.findall(r'^(?:method )?(f_\w+)\(',t,re.M))
+assert not U,('not declared',U)
+D_=[n for n in re.findall(r'^(?:method )?(\w+)\(.*=>$',t,re.M) if len(re.findall(r'\b'+n+r'\(',t))==1]
+print('never called:',D_)
 print(len(t.split('\n')),'lines',len(t),'bytes; ascii',all(ord(c)<128 for c in t))

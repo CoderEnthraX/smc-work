@@ -9,8 +9,8 @@ var int lenM = kC > 0 ? timeframe.in_seconds(f_tfS(kC - 1)) * 1000 : lenB
 var int rat  = int(lenM / lenB)
 
 // SPEED. goB = the first chart candle that is worked out (iCbN, or moved by the time limit), full = the legs, reactions and orders run: from the first chart
-// candle with smaller candles on (before that only the structure and the zones of the chart's timeframe and higher). T0 = start, T1 = the time used
-var int  T0   = timenow
-var int  T1   = na
+// candle with smaller candles on (before that only the structure and the zones of the chart's timeframe and higher). ck0 = start, ck1 = the time used
+var int  ck0   = timenow
+var int  ck1   = na
 var int  goB  = iCbN > 0 ? math.max(0, last_bar_index - iCbN) : 0
 var bool full = false

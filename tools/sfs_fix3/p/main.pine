@@ -1,10 +1,15 @@
 // =====================================================================
 // THIS CHART CANDLE: the candles of every timeframe that end in it, moment by moment
 // =====================================================================
-// close and close time of the last chart candle; the first chart candle with smaller candles
+// close and close time of the last chart candle, had it smaller candles; the first chart candle with smaller candles
 var float pC1 = na
 var int   pT1 = na
+var bool  pS1 = true
 var int   dA0 = na
+// chart candles worked out so far without (nP) and with (nS) smaller candles; the clock at the first one with them
+var int   nP = 0
+var int   nS = 0
+var int   cS = na
 bool run = bar_index >= goB
 if run
     if bar_index == goB
@@ -20,6 +25,7 @@ if run
         OF := f_ofNew()
         RC.clear()
         full := false
+        pS1  := bar_index == 0
     for r in RC
         r.dNow := false
     TQ.clear()
@@ -35,16 +41,18 @@ if run
             cbL := cbL.slice(cbN - 7000, cbN).copy()
     int mS = nL == 0 or na(uC) ? 0 : uC.size()
     // legs, reactions and orders run from the first chart candle with all its smaller candles on (or where they should have started)
-    if not full and (nL == 0 or (mS > 0 ? bar_index == 0 or uE.first() - lenB <= time : bar_index >= last_bar_index - nReq * lenB / (csec * 1000)))
-        full := true
-        f_lgUpd()
-        Eng g = EN.get(kG)
-        g.ch := false
-        // the retracement so far
-        if LG.d != 0 and LG.XB < g.n
-            array<float> w = LG.d == 1 ? g.bL : g.bH
-            array<float> v = w.slice(LG.XB + 1 - g.off, g.n + 1 - g.off)
-            LG.rx := LG.d == 1 ? v.min() : v.max()
+    if not full
+        if nL == 0 or (mS > 0 ? pS1 or uE.first() - lenB <= time : bar_index >= last_bar_index - nReq * lenB / (csec * 1000))
+            full := true
+            f_lgUpd()
+            Eng g = EN.get(kG)
+            g.ch := false
+            // the retracement so far
+            if LG.d != 0 and LG.XB < g.n
+                array<float> w = LG.d == 1 ? g.bL : g.bH
+                array<float> v = w.slice(LG.XB + 1 - g.off, g.n + 1 - g.off)
+                LG.rx := LG.d == 1 ? v.min() : v.max()
+        pS1 := mS > 0
     // 1. higher timeframes whose candle ended before this chart candle: it ends with the previous chart candle, a new one starts. A timeframe above one that
     // goes on goes on too (only a month can end inside a week)
     Ag a1 = AG.get(kC + 1)
@@ -74,7 +82,6 @@ if run
         if e.bH.size() > 12000
             f_trim(e)
         int i = e.bH.size()
-        int z = i + mS - 1
         e.bO.concat(uO)
         e.bH.concat(uH)
         e.bL.concat(uL)
@@ -85,61 +92,9 @@ if run
             OF.fL.concat(uL)
             OF.fV.concat(uV)
         LG.pn := i
-        int y = time_close
-        while i <= z
-            // the candles that share one next-timeframe candle: x / y = its open / close time, b = the last one of them, h / l = their high / low
-            int a = i
-            int b = z
-            int x = time
-            if nL == 2
-                x := time + int((e.bT.get(i) - 1 - time) / lenM) * lenM
-                y := math.min(x + lenM, time_close)
-                b := math.min(i + rat - 1, z)
-                while e.bT.get(b) > y
-                    b -= 1
-            array<float> hs = e.bH.slice(a, b + 1)
-            array<float> ls = e.bL.slice(a, b + 1)
-            float h = hs.max()
-            float l = ls.min()
-            if e.pend and e.pKey != x
-                f_resolve(e, e.pC)
-            if h <= e.up and l >= e.dn and not e.pend and e.tr != 0 and not na(e.cl) and not na(e.fl) and EV.size() == 0 and not zAll and not iTrOn
-                // none of them reaches a level: all at once
-                if h > e.hi
-                    e.hi  := h
-                    e.hiB := e.n + 1 + hs.indexof(h)
-                if l < e.lo
-                    e.lo  := l
-                    e.loB := e.n + 1 + ls.indexof(l)
-                e.n += b - a + 1
-                i := b + 1
-            while i <= b
-                if zAll
-                    f_zStep(e, i, na)
-                if e.pend
-                    e.q += 1
-                else
-                    e.step(x, na)
-                if EV.size() > 0 and e.bT.get(i) < y
-                    f_walk(e, i)
-                    f_group()
-                i += 1
-            if nL == 2
-                // the candle between the smaller ones and the chart's (it ends later than they do when the last ones are missing)
-                if e.bT.get(b) < y
-                    f_walk(e, b)
-                    f_rcOb()
-                    f_path(e, -1, -1, h, l, y)
-                f_comp(kC - 1, e.bO.get(a), h, l, e.bC.get(b), x, y, time, 0.0)
-                if EV.size() > 0 and y < time_close
-                    f_walk(e, b)
-                    f_group()
-        f_walk(e, z)
-        own := (nL == 2 ? y : e.bT.get(z)) < time_close
-        if own
-            f_rcOb()
+        own := f_low(e, i, i + mS - 1)
     if own
-        f_path(na, -1, -1, high, low, time_close)
+        f_path(EN.get(kB), -1, -1, high, low, time_close)
     // 3. the chart candle itself, then the higher candles that end with it
     if kC >= kB
         f_comp(kC, open, high, low, close, time, time_close, a1.st, nz(volume))
@@ -157,4 +112,9 @@ if run
         f_group()
     pC1 := close
     pT1 := time_close
+    if full and mS > 0
+        cS := nz(cS, timenow)
+        nS += 1
+    else
+        nP += 1
 

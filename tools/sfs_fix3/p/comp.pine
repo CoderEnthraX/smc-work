@@ -4,8 +4,8 @@ f_trim(Eng e) =>
     int k = e.k < kG and not zAll ? 20000 : 6000
     int m = z - e.q - k
     if z > 2 * k and m > 0
-        e.hT.sync(e, 1, true)
-        e.lT.sync(e, -1, true)
+        e.hT.sync(e, 1, not na(e.cl) and e.cl.swpT)
+        e.lT.sync(e, -1, not na(e.fl) and e.fl.swpT)
         if e.k == kG
             f_lqUpd()
             for p = kG to 7

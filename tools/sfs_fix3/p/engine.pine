@@ -28,6 +28,48 @@ method upd(SwingTracker t, int n, float o, float h, float l, float c, float sw) 
             t.refLevel := pbR2 ? c : l
     ok
 
+// brings a swing tracker (d 1 = of highs, -1 = of lows) up to candle e.n. all = every confirmed swing is needed, else it goes on at the newest candle that is
+// surely a new high / low for it. True = candle e.n confirmed a swing
+method sync(SwingTracker t, Eng e, int d, bool all) =>
+    bool ok = false
+    int  z = e.n - e.off
+    int  i = t.at + 1 - e.off
+    if i <= z
+        array<float> H = d == 1 ? e.bH : e.bL
+        array<float> L = d == 1 ? e.bL : e.bH
+        int m = t.wN.size()
+        int q = 0
+        ok := true
+        while i <= z
+            if ok and i < z and not all
+                array<float> w = H.slice(i, z + 1)
+                float x = d == 1 ? w.max() : w.min()
+                if x * d >= t.potential
+                    i += w.lastindexof(x)
+            // the opposite level when candle i closed
+            while q < m and t.wN.get(q) < i + e.off
+                q += 1
+            ok := t.upd(i + e.off, d * e.bO.get(i), d * H.get(i), d * L.get(i), d * e.bC.get(i), q < m ? t.wV.get(q) : t.sw)
+            if ok
+                t.cL.push(t.cB)
+                if t.cL.size() > 300
+                    t.cL.shift()
+            i += 1
+        t.at := e.n
+        if m > 0
+            t.wN.clear()
+            t.wV.clear()
+    ok
+
+// the opposite level of a tracker is v from now on (candle n): a tracker that is behind keeps the old one for the candles up to n
+method setSw(SwingTracker t, int n, float v) =>
+    if t.sw != v
+        if t.at < n
+            t.wN.push(n)
+            t.wV.push(t.sw)
+        t.sw := v
+    true
+
 // oldest candle the searches use (about the last 5000)
 f_base(int n) =>
     n < 5150 ? 0 : 251 * (1 + int((n - 5150) / 251))
@@ -59,25 +101,13 @@ f_srcB(Eng e, int b, int d) =>
 f_bTm(Eng e, int b) =>
     na(b) or b < f_base(e.n) or b > e.n ? na : e.bT.get(b - e.off)
 
-// is swpB one of the last 300 confirmed swings?
-f_swpConf(array<int> arrB, int swpB) =>
-    bool ok = false
-    int  m  = arrB.size()
-    if not na(swpB) and m > 0
-        for i = m - 1 to math.max(0, m - 300)
-            int cb = arrB.get(i)
-            if cb == swpB
-                ok := true
-                break
-            if cb < swpB
-                break
-    ok
-
-// the newest minor swing before candle b (up: a low below both neighbours, else a high above both). Only the newest 200 minor swings count
-f_minor(Eng e, int b, bool up) =>
+// a new level: price p, swing candle b; sid 0 / 2 = a ceiling, 1 / 3 = a floor. Its inducement (IDM) = the newest minor swing before b (a ceiling: a low below
+// both neighbours, a floor: a high above both; only the newest 200 minor swings count); did price take it since?
+f_idm(Eng e, int b, bool up) =>
     array<float> A = up ? e.bL : e.bH
     int   d = up ? 1 : -1
     float p = na
+    bool  ih = false
     int   i = b - 1 - e.off
     while na(p) and i > 0
         float v = A.get(i)
@@ -92,18 +122,11 @@ f_minor(Eng e, int b, bool up) =>
                 m += 1
         if m >= 200
             p := na
-    p
-
-// the inducement (IDM) of a level whose swing is candle b (up = a ceiling): the newest minor swing before it; did price take it since?
-f_idm(Eng e, int b, bool up) =>
-    float ip = f_minor(e, b, up)
-    bool  ih = false
-    if not na(ip)
+    if not na(p)
         [xp, xb] = f_retExt(e, math.min(b, e.n - 2), not up, true)
-        ih := up ? xp < ip : xp > ip
-    [ip, ih]
+        ih := up ? xp < p : xp > p
+    [p, ih]
 
-// a new level: price p, swing candle b; sid 0 / 2 = a ceiling, 1 / 3 = a floor
 f_sl(Eng e, float p, int b, int sid) =>
     [ip, ih] = f_idm(e, b, sid % 2 == 0)
     SLine.new(x1 = b, price = p, sid = sid, born = e.n, idmP = ip, idmHit = ih)
@@ -120,26 +143,26 @@ f_gate(Eng e) =>
             d := c.idmP
         if e.tr == 1 and not na(c.refP)
             d := math.max(d, c.refP)
-    e.cP := pbR3 ? u : 1e18
+    e.lT.setSw(e.n, pbR3 ? -u : -1e18)
+    e.hT.setSw(e.n, pbR3 and not na(f) ? f.price : -1e18)
     if not na(f)
-        e.fP := pbR3 ? f.price : -1e18
         d := math.max(d, f.price)
         if not f.idmHit and not na(f.idmP)
             u := math.min(u, f.idmP)
         if e.tr == -1 and not na(f.refP)
             u := math.min(u, f.refP)
-    else
-        e.fP := -1e18
     e.up := u
     e.dn := d
     true
 
-f_put(Eng e, float o, float h, float l, float c) =>
-    e.o := o
-    e.h := h
-    e.l := l
-    e.c := c
-    e.t := e.bT.get(e.n - e.off)
+// candle e.n as a whole
+f_put(Eng e) =>
+    int j = e.n - e.off
+    e.o := e.bO.get(j)
+    e.h := e.bH.get(j)
+    e.l := e.bL.get(j)
+    e.c := e.bC.get(j)
+    e.t := e.bT.get(j)
     e.ch := true
     true
 
@@ -149,11 +172,9 @@ f_mAdopt(Eng e, SwingTracker t, int d) =>
     float p = t.cP * d
     SLine s = d == 1 ? e.cl : e.fl
     if d == 1
-        e.mnHB.push(t.cB)
         e.swH  := p
         e.swHt := e.t
     else
-        e.mnLB.push(t.cB)
         e.swL  := p
         e.swLt := e.t
     bool ok = na(s)
@@ -207,7 +228,13 @@ f_mSide(Eng e, int d, float upC) =>
             if e.tr == d and not na(s.swpP) and (d == 1 ? e.l < s.refP : e.h > s.refP)
                 if s.swpB == e.n
                     s.swpT := true
-                if not s.swpT or f_swpConf(d == 1 ? e.mnHB : e.mnLB, s.swpB)
+                bool mv = not s.swpT
+                if s.swpT
+                    // the sweep and the reference price on the same candle: only when the sweep candle is one of the last 300 confirmed swings
+                    SwingTracker t = d == 1 ? e.hT : e.lT
+                    t.sync(e, d, s.swpB != e.n)
+                    mv := t.cL.includes(s.swpB)
+                if mv
                     s := f_sl(e, s.swpP, s.x1, s.sid)
             if d == 1
                 e.cl := s

@@ -7,7 +7,7 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **NEWEST - DELIVERED (22 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.4.txt`** (v2.3 kept; user's written OK 'Yes, go ahead'). 5 new inputs
+- **DELIVERED (22 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.4.txt`** (v2.3 kept; user's written OK 'Yes, go ahead'). 5 new inputs
   (106), all OFF = v2.3. Everything on the LEG timeframe's candles (15m chart = 1m chart with leg 15m), day = 17:00 New York.
   (1) end of section 4: vwOn 'VWAP filter' + vwN 6: only CHOCH entries (kind 0; not A / G0 / H / I): an order waits only while a daily VWAP
   bounce was in the last 6 closed leg candles and the last close is on the right side of the weekly VWAP; price at the entry while held back =
@@ -24,36 +24,26 @@
   Real strategy on 15m, FxPro Jan 2021 - Sep 2026, full 1m data, TP1-4 before the stop, R after costs at 2R: H 90 trades 62 / 44 / 38 / 31 +0.26R (2024 -0.38, 2026
   -0.11); I 30 trades 63 / 47 / 43 / 30 +0.37R (too few); default trades 681 52 / 34 / 24 / 20 -0.05R (own target -0.01R); with the VWAP
   filter 201 54 / 37 / 30 / 25 +0.04R (own target +0.12R; 2025 -0.26). Same data the ideas were found on = leads, not proof.
-- **CHECKPOINT (24 Dec 2026, the user asked to stop because of the usage limit): speed FIX 3 of the Fractal strategy v2.4 is IN WORK, NOT
-  DELIVERED. READ `tools/sfs_fix3/README.md` FIRST.** The delivered file is still fix 2; the user reports 'takes too long' with it on EVERY timeframe.
-  The user's plan = TradingView BASIC (20 seconds, ~5,000 chart candles, 100K smaller candles). Fix 1 / 2 did not help: the requests inside `if` = dynamic mode
-  (our own mistake). Round 1 of fix 3 = complete, results identical to v2.4 (108 + 5 + 8 runs), about half the work of fix 2, but its size estimate may be
-  over the token limit (worst 100,809 of 100,256). Round 2 (smaller, faster) = code blocks written, never built or run.
-  LESSON: my line counts are not TradingView's time; requests stay static at global scope. Pine docs copy:
-  /home/user/traderspost/pinescript-agents/docs/docs/ (outside the project).
+- **NEWEST - DELIVERED (24 Dec 2026): FRACTAL STRATEGY v2.4 FIX 3 = SPEED, the calculation rebuilt (same file `SMC_Fractal_Strategy_by_EnthraX_v2.4.txt`, short
+  title 'SMC FS2.4c' so a screenshot shows the version)**. The user's plan = TradingView BASIC: 20 seconds, ~5,000 chart candles, 100K smaller candles. v2.4,
+  fix 1 (23 Dec) and fix 2 (24 Dec) all said 'Script takes too long to calculate' on EVERY timeframe: too much work; the requests inside `if` of fix 1 / 2 (=
+  dynamic mode) were our own mistake. Same trading rules, trades and drawings as v2.4. 109 inputs; end of section 1: iLtN 25000 'smaller candles to read' (0 =
+  all; trades only in the newest 5,000 candles on 5m, 1,660 on 15m, 2,080 on 1h, 1,560 on 4h; structure + POIs of the chart timeframe and higher = whole chart),
+  iCbN 0 'chart candles to calculate', iSec 12 'time limit in seconds' (the script reads timenow, which moves about once a second in the history run; when the
+  whole chart would need > 1.4 x iSec it skips old candles; the last table row shows the seconds + candles worked out; 0 for Deep Backtesting).
+  How (details `tools/sfs_fix3/README.md`): ONE static request + dynamic_requests = false; swing trackers only when a level is missing (sync / setSw); smaller candles
+  in groups, in a function instead of the main block (f_low); zones below the leg from the candles only when a 2nd CHOCH asks (f_zHit; lists only for entries C /
+  F); f_obT on demand; higher candles folded from finished lower ones (f_fold / f_agEnd); legs / reactions / orders start at the first candle with smaller ones.
+  Pine lines per chart candle v2.4 -> fix 2 -> fix 3: 1m 890 / 481 / 206, 5m 2,282 / 1,209 / 319, 15m 6,099 / 2,857 / 810, 1h 5,421 / 2,574 / 710, 4h 6,248 / 2,910 /
+  678. Checks on the final file: 108 suite runs, 5 small-memory, 8 live, 24 runs with 21% of the minutes missing = 0 diff; f_zHit vs the lists ~62,000 questions
+  0 wrong; late start 8 runs same trades (except trades open / POIs used before the start); pretend slow computer 8 runs: trades after a skip = a run started
+  there (a chart needing 320 s still took 36 s); 34 planted bugs 29 caught, 5 cannot change a result (by reading); parser PARSED OK, order OK, inline 0, no new
+  shadowing, ASCII; token worst ~98,980. Found + fixed on the way: a 1D chart with the smaller-candle limit never traded (pS1).
+  NOT compiled / timed by TradingView here (its sites are blocked). LESSONS: my line counts are not TradingView's time; requests stay static at global scope and
+  csec / kC / kG / kB / nL / tfL / nReq simple (never var); comparisons with older results need iLtN = iCbN = iSec = 0. Pine docs copy (outside the project):
+  /home/user/traderspost/pinescript-agents/docs/docs/.
   STILL WAITING for a written yes: v2.5 (a setup ends at the next BOS of its CHOCH timeframe, checkbox ON by default; the 2nd CHOCH needs a new swing; signal
   date + time on the trade label).
-- **FRACTAL STRATEGY v2.4 FIX 2 = SPEED (24 Dec 2026, same file, short title now 'SMC FS2.4b' so a screenshot shows the version; user's 4h chart still said
-  'takes too long')**: 107 inputs. NEW iLtN (end of section 1) 'Smaller candles to read (0 = all)' 50000: a chart that needs intrabars (15m, 1h, 4h, 1D, 5m)
-  reads them only for its newest iLtN / (intrabars per candle) candles (rdL; 4h 3,125, 1h 4,166, 15m 3,333, 5m 10,000), trades start there; higher
-  timeframes + the leg keep the full history; 0 = fix 1's results. Same results otherwise: swing trackers / breaks worked out only when the candle can
-  change them (f_pre returns hit), previous highs / lows in fields, zStep without loops (nB / nS), f_group only when something to do, order keys KY.
-  Lines per candle (main loop included now): 4h 3,732 -> 2,981, 15m 3,586 -> 2,881, 5m 1,407 -> 1,183; a candle without smaller candles 435; estimate
-  for 20,000 4h candles 43M -> 17M steps. LESSON: zones BELOW the leg timeframe are needed (f_r2, the 2nd CHOCH) - skipping them lost a label.
-  Checks (opt3/build2.py, all.py, win.py, live.py, trim.py, pl.py): 108 suite runs iLtN 0 vs the old v2.4 0 diff; iLtN = N vs the old file with that
-  intrabar limit 5 charts 0 diff; live 8 runs, trimming 5 runs 0 diff; 15 planted bugs 14 caught; parser PARSED OK; token worst ~97,030. NOT compiled /
-  timed by TradingView here. tools/sfs_test runs need iLtN = 0 to match older results.
-- **FRACTAL STRATEGY v2.4 FIX 1 = SPEED (23 Dec 2026, same file; user: 'Script takes too long to calculate')**: same 106 inputs, same trades /
-  orders / drawings. (a) request.security_lower_tf only inside `if nL == 2` / `if nL >= 1` (a 1m chart asked for its own candles twice; NOT confirmed by
-  the docs that lower_tf may sit in an if - if TradingView refuses, move both back out). (b) time(tf) / time_close(tf) asked again only when the bucket is
-  over (Ag.cl, agStep pushes the finished candles to CL). (c) zones looked through only when a close / wick reaches the nearest edge (ZS gD / gS / mD /
-  mS, zGate); Zn.zx -> ot (order block part touched). (d) f_mSide only when price passed the level or a sweep runs; f_retExt = slice + max / min +
-  lastindexof; f_lgUpd only when the leg timeframe moved (LG.mv); liquidity on demand (f_lqUpd, LG.lqN, also before the candle memory is cut).
-  (e) IST day = number, fixed texts once (var), reaction text cached, trade boxes moved on the last candle / at the close only (nOp = open trades).
-  Pine lines run per chart candle (translated): 1m 725 -> 373, 5m 2,080 -> 1,181, 15m 5,469 -> 3,062; built-in calls about half. Checks (scratchpad opt3/:
-  build.py, cmp.py, all.py, live.py, trim.py, pl.py): 108 runs of suites 2 / 23 / 24 old = new (calls, fills, drawings, table, trades; state every 7th
-  candle in half of them), 8 runs drawing every candle 0 diff, small candle memory 5 runs 0 diff, 17 planted bugs 14 caught (mv, otte, pv never came up in the data);
-  parser PARSED OK, order OK, inline 0, no new shadowing, ASCII. NOT compiled / timed by TradingView here.
 - **POI TAP + ORDER FLOW TEST - DELIVERED (22 Dec 2026): 9 new red sheets 'POI tap - ...' in `SMC_Order_Flow_Study.xlsx`** (28 sheets; analysis
   only, no strategy / indicator changed). User's rule: SMC structure file leg (main, no sweep check), price at 50% or beyond, a Fractal FVG / OB
   there is tapped, ONLY that tap candle (same tf) decides: closes with the trend + an order flow signal on it; entry next open, one trade per POI.
@@ -1403,7 +1393,9 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
-0000000000000. **SMC Fractal Strategy v2.4 DELIVERED (22 Dec 2026)**: the user adds it as a NEW strategy and reports TradingView errors / warnings.
+0000000000000. **SMC Fractal Strategy v2.4 FIX 3 DELIVERED (24 Dec 2026)**: the user tests it on an EMPTY chart (Basic allows 2 indicators) and sends the last table
+   row (candles worked out, seconds). Still 'takes too long' -> ask whether the chart is empty, try iSec 8, iLtN 10000, iCbN 2000; the seconds in the table = the
+   first real time measurement. Unknown: whether the indicator v2.0 fix 2 loads now on the user's plan.
 000000000000. **SMC Fractal Strategy v2.3 DELIVERED (22 Dec 2026, see Versions)**: the user adds it as a NEW strategy and reports
    TradingView errors / warnings. ANSWERED by the user: 50% line inside a 4h POI (15m leg) = the 4h POI's aligned CHOCH trade, NOT the
    50% line trade -> iLnF stays OFF (default), no file change. Kill zones final wording: no boxes, only entry times, on every chart; a valid setup carries over to the next zone.

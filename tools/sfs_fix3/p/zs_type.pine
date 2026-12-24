@@ -1,0 +1,15 @@
+// the zones of one timeframe: b = demand, s = supply (newest last); gN = the last candle that left a gap, gB = an up gap; t1 / t2 = open times of the last two
+// candles; gD / gS = the nearest far edge of the demand / supply zones (a close beyond it = look for dead ones), mD / mS = the nearest order block edge not
+// touched yet
+type ZS
+    array<Zn> b
+    array<Zn> s
+    int       gN = -9
+    bool      gB = false
+    int       t1
+    int       t2
+    float     gD = -1e18
+    float     gS = 1e18
+    float     mD = -1e18
+    float     mS = 1e18
+

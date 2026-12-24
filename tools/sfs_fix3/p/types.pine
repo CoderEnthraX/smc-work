@@ -1,0 +1,11 @@
+// a swing being tracked: its extreme and candle, the pullback candles so far, the level the next one has to close beyond, the opposite level
+// was swept; cP / cB = the last confirmed swing. Lows use the same rule with a minus sign on every price
+type SwingTracker
+    float potential = -1e18
+    int   potentialBar
+    int   count = 0
+    float refLevel
+    bool  swept = false
+    float cP
+    int   cB
+

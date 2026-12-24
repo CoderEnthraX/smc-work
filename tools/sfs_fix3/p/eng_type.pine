@@ -1,0 +1,96 @@
+// the main structure engine of one timeframe. bO / bH / bL / bC / bT = its candles (T = close time), candle number b is at place b - off; n = the last
+// candle worked out, q = newer ones that wait for the sweep check; o / h / l / c / t = the candle being looked at; msLB / msHB = minor swings, mnHB /
+// mnLB = confirmed swings (candle numbers); cP / fP = price of the ceiling / floor, up / dn = the prices from which on a candle has to be looked at
+// (beyond a level, an IDM, the end of a sweep), ch = the levels changed; hiB / loB = candle of the leg high / low; swH / swL = the last swing confirmed
+// by the 3-candle pullback rule and the close time of the candle that confirmed it
+type Eng
+    int   k
+    int   n = -1
+    int   q = 0
+    int   off = 0
+    array<float> bO
+    array<float> bH
+    array<float> bL
+    array<float> bC
+    array<int>   bT
+    array<int>   msLB
+    array<int>   msHB
+    array<int>   mnHB
+    array<int>   mnLB
+    float o
+    float h
+    float l
+    float c
+    int   t
+    SwingTracker hT
+    SwingTracker lT
+    int   tr = 0
+    SLine cl
+    SLine fl
+    float cP = 1e18
+    float fP = -1e18
+    float up = 1e18
+    float dn = -1e18
+    bool  ch = false
+    float hi = -1e18
+    float lo = 1e18
+    int   hiB = -1
+    int   loB = -1
+    int   ev = 0
+    int   lastE = 0
+    int   lastD = 0
+    bool  lastS = false
+    float swH
+    int   swHt
+    float swL
+    int   swLt
+    bool  pend = false
+    int   pKey
+    float pC
+    bool  wkN = false
+    bool  wk  = false
+    bool  iOn = false
+    int   key
+    bool  huH = true
+    bool  huL = true
+    float laH
+    float laL
+    float nPh
+    int   nPhB
+    float nPl
+    int   nPlB
+    SwingTracker aHT
+    SwingTracker aLT
+    array<float> pvHP
+    array<int>   pvHB
+    array<float> pvLP
+    array<int>   pvLB
+    Tier  I
+    Tier  N
+    array<Iv> iq
+
+// an event: 1 BOS, 2 CHOCH, 3 / 4 = of the internal structure; its timeframe, direction, strong, close time of its candle, the swing it came from (price,
+// time), the broken level (price, swing time), weak leg
+type Ev
+    int   k
+    int   d
+    int   kind
+    bool  sg
+    int   t
+    float sp
+    int   st
+    float bp
+    int   bt
+    bool  wk
+
+// the candle of a higher timeframe being built: st = its bucket (time(tf)), cl = the bucket's close time. The chart's candles go into the next
+// timeframe only, a finished candle goes one further up (1D into 1W and 1M)
+type Ag
+    int   st
+    int   cl
+    bool  op = false
+    float o
+    float h
+    float l
+    float v = 0.0
+
