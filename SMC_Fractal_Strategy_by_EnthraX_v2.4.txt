@@ -1,6 +1,6 @@
 //@version=6
-// SMC Fractal Strategy by EnthraX - v2.4 (Dec 2026; fix 1: much less calculation work, same trades and drawings): order flow options, all OFF: a VWAP filter for the CHOCH trades and two tap-candle entries without a CHOCH (H = thin prints + day POC moving, I = opening range break + day POC moving); v2.3 = weak legs (a break that is only a sweep on the next timeframe needs a CHOCH first), two rules for overlapping POIs, the internal and inner structure of SMC Structure + Fractal FVG + OB v2.0, kill zones for the entries; v2.2 = Study mode (the higher timeframe leg and its trades on the lower chart, every line with its timeframe name) + the CHOCH* fix of the SMC indicator (a swing candle counts for the opposite level only when its other wick came after the swing); v2.1 = v2.0 + the POI box of every reaction, the remaining POIs (how many), the leg's CHOCH* / BOS* lines; v2.0 = every rule relative to the leg timeframe (the chart by default): main BOS / CHOCH of every timeframe 1m..1M (higher ones built from the chart's candles, the 1-2 below the chart from intrabar data) + the next-timeframe sweep check, retracement CHOCH one timeframe below, FVG + order block zones and the 50% line as POIs, liquidity (IDM swings + trapped candles), the aligned reaction CHOCH (smallest POI decides), entries A-G, stop at the leg swing + buffer, structure / R targets, break-even / partial close / trailing stop, risk sizing, account floor, loss pause, daily loss limit, time exits, TheConnector messages (never closeall), entry / stop / target boxes on the chart.
-strategy("SMC Fractal Strategy by EnthraX v2.4", "SMC FS2", overlay = true, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 500, initial_capital = 10000, currency = currency.USD, default_qty_type = strategy.fixed, default_qty_value = 1, commission_type = strategy.commission.cash_per_contract, commission_value = 0.13, margin_long = 0, margin_short = 0, pyramiding = 20, close_entries_rule = "ANY", calc_on_every_tick = false, process_orders_on_close = false)
+// SMC Fractal Strategy by EnthraX - v2.4 (Dec 2026; fix 2: again much less calculation work, smaller candles read only for the newest part of the chart): order flow options, all OFF: a VWAP filter for the CHOCH trades and two tap-candle entries without a CHOCH (H = thin prints + day POC moving, I = opening range break + day POC moving); v2.3 = weak legs (a break that is only a sweep on the next timeframe needs a CHOCH first), two rules for overlapping POIs, the internal and inner structure of SMC Structure + Fractal FVG + OB v2.0, kill zones for the entries; v2.2 = Study mode (the higher timeframe leg and its trades on the lower chart, every line with its timeframe name) + the CHOCH* fix of the SMC indicator (a swing candle counts for the opposite level only when its other wick came after the swing); v2.1 = v2.0 + the POI box of every reaction, the remaining POIs (how many), the leg's CHOCH* / BOS* lines; v2.0 = every rule relative to the leg timeframe (the chart by default): main BOS / CHOCH of every timeframe 1m..1M (higher ones built from the chart's candles, the 1-2 below the chart from intrabar data) + the next-timeframe sweep check, retracement CHOCH one timeframe below, FVG + order block zones and the 50% line as POIs, liquidity (IDM swings + trapped candles), the aligned reaction CHOCH (smallest POI decides), entries A-G, stop at the leg swing + buffer, structure / R targets, break-even / partial close / trailing stop, risk sizing, account floor, loss pause, daily loss limit, time exits, TheConnector messages (never closeall), entry / stop / target boxes on the chart.
+strategy("SMC Fractal Strategy by EnthraX v2.4", "SMC FS2.4b", overlay = true, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 500, initial_capital = 10000, currency = currency.USD, default_qty_type = strategy.fixed, default_qty_value = 1, commission_type = strategy.commission.cash_per_contract, commission_value = 0.13, margin_long = 0, margin_short = 0, pyramiding = 20, close_entries_rule = "ANY", calc_on_every_tick = false, process_orders_on_close = false)
 
 // HOW IT WORKS (short)
 // - Leg timeframe G = the chart (or a higher one). Every timeframe 1m..1M has its own MAIN structure (the BOS / CHOCH engine
@@ -33,6 +33,7 @@ pbR2   = input.bool(false, "Pullback rule 2 - close beyond the previous candle's
 pbR3   = input.bool(true, "Pullback rule 3 - two candles after a sweep of the opposite level", group = gA, tooltip = "Two pullback candles are enough once the pullback took out the opposite live level (the indicator's default is OFF).")
 dStudy = input.bool(false, "Study mode: show the higher timeframe's trades on this chart", group = gA, tooltip = "ON: the leg timeframe is picked from the chart (the setting 'Leg timeframe' above is ignored): 1m chart = 15m leg, 5m = 1h, 15m = 4h, 1h = 1D; 4h, 1D and 1W charts keep their own. Two colours: the leg's timeframe (4h CHOCH, 4h BOS, 50% line) and the chart's own structure (15m CHOCH, 15m BOS). The CHOCH of a reaction is thicker, the one that gave a trade the thickest. Colours and how many: end of section 12.")
 iWeak  = input.bool(false, "Weak leg: trade a failed (sweep) break only after a CHOCH", group = gA, tooltip = "For a CHOCH / BOS of the leg timeframe that fails the sweep check above.\n\nOFF = the failed break is ignored and the old leg stays.\nON = the newest break is always the leg. A failed one is a WEAK leg: no direct entry (A, G on the leg), only the CHOCH entries (B - F, G) after a reaction CHOCH at the 50% line or a POI beyond it, and one trade only, win or loss. No CHOCH = no trade until the next BOS / CHOCH.\n\nThe CHOCH for a weak leg: 15m leg 1m or higher, 1h leg 5m, 4h leg 15m, 1D leg 1h (the overlapping POI rules of section 3 go first when they are ON).\n\nExample: 15m closes above 4,100, the 1h candle closes at 4,097 = weak: price comes back to a POI, a 1m CHOCH up, then the buy.")
+iLtN   = input.int(50000, "Smaller candles to read (0 = all)", minval = 0, step = 10000, group = gA, tooltip = "SPEED. A 5m, 15m, 1h or 4h chart also reads the 1-2 timeframes below it; that is most of the work. Only the newest part of the chart reads them, and trades need them, so trades start there. 50000 = about 3100 candles on a 4h chart (2 years), 4100 on 1h (8 months), 3300 on 15m (7 weeks), 10000 on 5m (7 weeks). 'Script takes too long to calculate': try 20000. Longer backtest: raise it. A chart that needs no smaller candles (1m, or Study mode) is not limited.")
 
 gB = "STRATEGY 2. Retracement"
 iRtS   = input.bool(true, "Retracement CHOCH must be strong", group = gB, tooltip = "Retracement started = a CHOCH AGAINST the leg on the timeframe one below G (1D -> 4h, 4h -> 1h, 1h -> 15m, 15m -> 5m, 5m -> 1m), with its own sweep check. On a 1m leg = the 3-candle pullback that confirms the leg's swing. Strong = it breaks a strong high / low (the swing of a BOS that took its IDM first). OFF = any valid CHOCH. A CHOCH back with the leg before price reached the line or a POI ends it.")
@@ -201,6 +202,8 @@ var int TGM = iTgM == "Structure" ? 0 : iTgM == "R multiple" ? 1 : 2
 // intrabar candles of the timeframes below the chart (not requested when not needed)
 string tfA = nL == 2 ? f_tfS(kB) : timeframe.period
 string tfB = nL >= 1 ? f_tfS(kC - 1) : timeframe.period
+// they are read only for the newest chart candles (setting 'Smaller candles to read')
+bool rdL = nL > 0 and (iLtN == 0 or last_bar_index - bar_index < iLtN * timeframe.in_seconds(nL == 2 ? tfA : tfB) / csec)
 var array<float> uO = array.new_float()
 var array<float> uH = array.new_float()
 var array<float> uL = array.new_float()
@@ -215,7 +218,7 @@ var array<float> wC = array.new_float()
 var array<int> wT = array.new_int()
 var array<int> wE = array.new_int()
 var array<float> wV = array.new_float()
-if nL == 2
+if nL == 2 and rdL
     [aO, aH, aL, aC, aT, aE, aV] = request.security_lower_tf(syminfo.tickerid, tfA, [open, high, low, close, time, time_close, volume])
     uO := aO
     uH := aH
@@ -224,7 +227,7 @@ if nL == 2
     uT := aT
     uE := aE
     uV := aV
-if nL >= 1
+if nL >= 1 and rdL
     [bO, bH, bL, bC, bT, bE, bV] = request.security_lower_tf(syminfo.tickerid, tfB, [open, high, low, close, time, time_close, volume])
     wO := bO
     wH := bH
@@ -350,6 +353,11 @@ type Eng
     bool  wkN = false
     bool  wk  = false
     bool  iOn = false
+    float h1
+    float h2
+    float l1
+    float l2
+    bool  pbk = false
     int   key
     bool  huH = true
     bool  huL = true
@@ -429,6 +437,8 @@ type ZS
     Cd        p2
     bool      pB = false
     bool      pS = false
+    int       nB = 0
+    int       nS = 0
     float     gD = -1e18
     float     gS = 1e18
     float     mD = -1e18
@@ -599,6 +609,8 @@ if EN.size() == 0
 var Lg LG = Lg.new()
 // the candles that end in this chart candle
 var Cd[] CL = array.new<Cd>()
+// their order: close time, then timeframe
+var int[] KY = array.new_int()
 var Rc[] RC = array.new<Rc>()
 // events of one moment: timeframe, direction, kind (1 BOS, 2 CHOCH), strong, candle close time, swing price / time
 var int[]   evK = array.new_int()
@@ -649,7 +661,7 @@ method tReset(SwingTracker t, Eng e, bool pb, float rf) =>
 method update(SwingTracker t, Eng e, float swpLvl) =>
     float confP = na
     int   confB = na
-    bool  pb    = (t.isHigh ? e.c < e.o : e.c > e.o) and (not PB1 or math.abs(e.c - e.o) > math.max(e.h - math.max(e.o, e.c), math.min(e.o, e.c) - e.l))
+    bool  pb    = e.pbk and (t.isHigh ? e.c < e.o : e.c > e.o)
     float rf    = pbR2 ? (t.isHigh ? math.min(e.o, e.c) : math.max(e.o, e.c)) : (t.isHigh ? e.l : e.h)
     if na(t.potential) or (t.isHigh ? e.h >= t.potential : e.l <= t.potential)
         t.tReset(e, pb, rf)
@@ -760,11 +772,6 @@ f_mAdopt(Eng e, SLine s, float p, int b, int d) =>
             r := mkSLine(e, p, b, (e.tr == -d ? 2 : 0) + (d == 1 ? 0 : 1))
             r.armIdm(e)
     r
-
-f_idmChk(Eng e, SLine s, int d) =>
-    if not na(s) and not s.idmHit and not na(s.idmP) and (d == 1 ? e.l < s.idmP : e.h > s.idmP)
-        s.idmHit := true
-    true
 
 // the ceiling (d = 1) or floor (d = -1). upC = close of the next-timeframe candle that holds this candle (na = not
 // needed): a break it does not confirm is handled as a sweep. Returns [level, other level, trend, event, strong CHOCH]
@@ -1031,6 +1038,7 @@ f_pre(Eng e, float o, float h, float l, float c, int t) =>
     e.bL.push(l)
     e.bT.push(t)
     e.bS.push(c > o ? 1 : c < o ? -1 : 0)
+    e.pbk := not PB1 or math.abs(c - o) > math.max(h - math.max(o, c), math.min(o, c) - l)
     int sz = e.bH.size()
     if sz > 5150
         if e.k == kG
@@ -1043,37 +1051,57 @@ f_pre(Eng e, float o, float h, float l, float c, int t) =>
     if e.tr == 0
         e.aH := na(e.aH) ? h : math.max(e.aH, h)
         e.aL := na(e.aL) ? l : math.min(e.aL, l)
-    int m = e.bH.size()
-    if m >= 3
-        float l1 = e.bL.get(m - 2)
-        if l1 < e.bL.get(m - 3) and l1 < l
-            f_pq(e.msLP, e.msLB, l1, e.n - 1, 200)
-        float h1 = e.bH.get(m - 2)
-        if h1 > e.bH.get(m - 3) and h1 > h
-            f_pq(e.msHP, e.msHB, h1, e.n - 1, 200)
-    [phP, phB] = e.hT.update(e, na(e.fl) ? na : e.fl.price)
-    [plP, plB] = e.lT.update(e, na(e.cl) ? na : e.cl.price)
-    if not na(phP)
-        e.mnHB.push(phB)
-        if e.mnHB.size() > 300
-            e.mnHB.shift()
-        e.swH := phP
-        e.swHt := t
-    if not na(plP)
-        e.mnLB.push(plB)
-        if e.mnLB.size() > 300
-            e.mnLB.shift()
-        e.swL := plP
-        e.swLt := t
-    if not na(phP)
-        e.cl := f_mAdopt(e, e.cl, phP, phB, 1)
-    if not na(plP)
-        e.fl := f_mAdopt(e, e.fl, plP, plB, -1)
-    f_idmChk(e, e.cl, 1)
-    f_idmChk(e, e.fl, -1)
+    // minor swings (the candle before this one)
+    if e.l1 < e.l2 and e.l1 < l
+        f_pq(e.msLP, e.msLB, e.l1, e.n - 1, 200)
+    if e.h1 > e.h2 and e.h1 > h
+        f_pq(e.msHP, e.msHB, e.h1, e.n - 1, 200)
+    e.h2 := e.h1
+    e.h1 := h
+    e.l2 := e.l1
+    e.l1 := l
+    // a swing tracker is worked out only when this candle can change it: a new extreme, a pullback candle that counts, a sweep
+    SwingTracker th = e.hT
+    SwingTracker tl = e.lT
+    SLine sc = e.cl
+    SLine sf = e.fl
+    float fp = na(sf) ? na : sf.price
+    float cp = na(sc) ? na : sc.price
+    if na(th.potential) or h >= th.potential or (c < o and (th.count == 0 or c < th.refLevel)) or (pbR3 and not th.swept and l < fp)
+        [phP, phB] = th.update(e, fp)
+        if not na(phP)
+            e.mnHB.push(phB)
+            if e.mnHB.size() > 300
+                e.mnHB.shift()
+            e.swH := phP
+            e.swHt := t
+            sc := f_mAdopt(e, sc, phP, phB, 1)
+            e.cl := sc
+    if na(tl.potential) or l <= tl.potential or (c > o and (tl.count == 0 or c > tl.refLevel)) or (pbR3 and not tl.swept and h > cp)
+        [plP, plB] = tl.update(e, cp)
+        if not na(plP)
+            e.mnLB.push(plB)
+            if e.mnLB.size() > 300
+                e.mnLB.shift()
+            e.swL := plP
+            e.swLt := t
+            sf := f_mAdopt(e, sf, plP, plB, -1)
+            e.fl := sf
+    // can this candle do something at a level (the ceiling / the floor passed, or a sweep of it runs)?
+    bool hit = e.iOn or na(e.hi)
+    if not na(sc)
+        if not sc.idmHit and l < sc.idmP
+            sc.idmHit := true
+        if h > sc.price or not na(sc.swpP)
+            hit := true
+    if not na(sf)
+        if not sf.idmHit and h > sf.idmP
+            sf.idmHit := true
+        if l < sf.price or not na(sf.swpP)
+            hit := true
     if e.iOn
         f_alt(e)
-    true
+    hit
 
 // does this candle close beyond a level in a way that needs the next timeframe's close? (a ceiling break that needs no
 // check always happens and replaces the floor, so then the floor cannot break on this candle)
@@ -1193,27 +1221,34 @@ f_resolve(Eng e, float upC) =>
 
 // a completed candle: queued while a check waits, else processed (or held when it needs the next timeframe's close). A
 // candle of a newer next-timeframe candle while a check waits = that candle never came (missing data): the break counts.
-f_cand(Eng e, float o, float h, float l, float c, int t, int key, bool hasU) =>
+f_cand(Eng e, Cd c) =>
+    int key = c.tu
     if e.pend and (na(key) or key != e.pKey)
         f_resolve(e, e.pC)
-    if e.iq.size() > 0
+    if e.iOn and e.iq.size() > 0
         f_iChk(e, key, na, true)
     e.key := key
     if e.pend
-        e.qO.push(o)
-        e.qH.push(h)
-        e.qL.push(l)
-        e.qC.push(c)
-        e.qT.push(t)
+        e.qO.push(c.o)
+        e.qH.push(c.h)
+        e.qL.push(c.l)
+        e.qC.push(c.c)
+        e.qT.push(c.te)
     else
-        f_pre(e, o, h, l, c, t)
-        if hasU and f_probe(e)
+        if not f_pre(e, c.o, c.h, c.l, c.c, c.te)
+            if c.h > e.hi
+                e.hi  := c.h
+                e.hiB := e.n
+            if c.l < e.lo
+                e.lo  := c.l
+                e.loB := e.n
+        else if e.k < 7 and not na(key) and f_probe(e)
             e.pend := true
             e.pKey := key
-            e.pC   := c
+            e.pC   := c.c
         else
             f_brk(e, na)
-    if e.iq.size() > 0
+    if e.iOn and e.iq.size() > 0
         f_iChk(e, na, na, false)
     true
 
@@ -1231,6 +1266,7 @@ method agStep(Ag a, int k, Ag u, float c1, int t1, bool slb) =>
         a.cl := time_close(tf)
         if a.op and not na(a.st) and s != a.st
             CL.push(Cd.new(k, a.o, a.h, a.l, c1, a.st, t1, k < 7 ? u.pv : na, a.v))
+            KY.push(t1 * 8 + k)
             a.op := false
     if a.op
         if high > a.h
@@ -1247,6 +1283,7 @@ method agStep(Ag a, int k, Ag u, float c1, int t1, bool slb) =>
         a.op := true
     if (not na(a.cl) and time_close >= a.cl) or slb
         CL.push(Cd.new(k, a.o, a.h, a.l, close, a.st, time_close, k < 7 ? u.st : na, a.v))
+        KY.push(time_close * 8 + k)
         a.op := false
     true
 
@@ -1289,35 +1326,43 @@ method zStep(ZS s, Cd c) =>
             if (c.c - f_fe(z)) * z.d < 0
                 z.dead := true
                 s.z.remove(i)
+                if z.d == 1
+                    s.nB -= 1
+                else
+                    s.nS -= 1
             i -= 1
         s.zGate()
     Cd a = s.p2
-    if not na(a)
+    if not na(a) and (c.l > a.h or c.h < a.l)
         bool bu = c.l > a.h
-        bool be = c.h < a.l
-        if bu or be
-            int d = bu ? 1 : -1
-            // candle 1 is the order block on the first gap of a move, later only when it has the opposite colour
-            bool ob = bu ? not s.pB or a.c < a.o : not s.pS or a.c > a.o
-            UID.set(0, UID.get(0) + 1)
-            s.z.push(Zn.new(bu ? c.l : a.h, bu ? a.l : c.h, bu ? a.h : a.l, d, c.k, a.ts, c.te, ob, UID.get(0)))
-            int cnt = 0
-            for z in s.z
-                cnt += z.d == d ? 1 : 0
-            if cnt > iZCap
-                for [j, z] in s.z
-                    if z.d == d
-                        s.z.remove(j)
-                        break
-            // the new zone's edges (after a removal the old ones stay: they only cause a look too many)
+        // candle 1 is the order block on the first gap of a move, later only when it has the opposite colour
+        bool ob = bu ? not s.pB or a.c < a.o : not s.pS or a.c > a.o
+        int id = UID.get(0) + 1
+        UID.set(0, id)
+        s.z.push(Zn.new(bu ? c.l : a.h, bu ? a.l : c.h, bu ? a.h : a.l, bu ? 1 : -1, c.k, a.ts, c.te, ob, id))
+        // the new zone's edges (after a removal the old ones stay: they only cause a look too many)
+        if bu
+            s.nB += 1
+            s.gD := math.max(s.gD, iOb and ob ? a.l : a.h)
+            s.mD := math.max(s.mD, a.h)
+        else
+            s.nS += 1
+            s.gS := math.min(s.gS, iOb and ob ? a.h : a.l)
+            s.mS := math.min(s.mS, a.l)
+        if (bu ? s.nB : s.nS) > iZCap
+            for [j, z] in s.z
+                if (z.d == 1) == bu
+                    s.z.remove(j)
+                    break
             if bu
-                s.gD := math.max(s.gD, iOb and ob ? a.l : a.h)
-                s.mD := math.max(s.mD, a.h)
+                s.nB -= 1
             else
-                s.gS := math.min(s.gS, iOb and ob ? a.h : a.l)
-                s.mS := math.min(s.mS, a.l)
+                s.nS -= 1
         s.pB := bu
-        s.pS := be
+        s.pS := not bu
+    else if s.pB or s.pS
+        s.pB := false
+        s.pS := false
     s.p2 := s.p1
     s.p1 := c
     true
@@ -1922,26 +1967,27 @@ f_tapQ(Cd c) =>
 // one completed candle: zones, the sweep check of the timeframe below, the structure engine
 f_comp(Cd c) =>
     int k = c.k
-    if tpOn and k == 0
+    if k >= kG
+        if k <= kG + 1
+            LG.mv := true
+        if k == kG
+            f_zOt(c)
+            if vwOn or tapOn
+                f_ofStep(c)
+            if tapOn
+                f_tapQ(c)
+    else if tpOn and k == 0
         OF.fH.push(c.h)
         OF.fL.push(c.l)
         OF.fV.push(c.v)
-    if k == kG or k == kG + 1
-        LG.mv := true
-    if k == kG
-        f_zOt(c)
-        if vwOn or tapOn
-            f_ofStep(c)
-        if tapOn
-            f_tapQ(c)
     ZT.get(k).zStep(c)
     if k > 0
         Eng p = EN.get(k - 1)
         if p.pend and p.pKey == c.ts
             f_resolve(p, c.c)
-        if p.iq.size() > 0
+        if p.iOn and p.iq.size() > 0
             f_iChk(p, c.ts, c.c, false)
-    f_cand(EN.get(k), c.o, c.h, c.l, c.c, c.te, c.tu, k < 7 and not na(c.tu))
+    f_cand(EN.get(k), c)
     true
 
 // after the candles of one moment: the leg, then the events in time order (same time: the higher timeframe first)
@@ -2092,6 +2138,7 @@ if dStudy or dInt or dInn
         cbH := cbH.slice(cbN - 7000, cbN).copy()
         cbL := cbL.slice(cbN - 7000, cbN).copy()
 CL.clear()
+KY.clear()
 var float pC1 = na
 var int pT1 = na
 for kk = 7 to kS
@@ -2106,36 +2153,32 @@ if nL == 2
         while hj + 1 < wT.size() and wT.get(hj + 1) <= t1
             hj += 1
         int hk = hj >= 0 ? wT.get(hj) : na
-        CL.push(Cd.new(kB, uO.get(j), uH.get(j), uL.get(j), uC.get(j), t1, uE.get(j), hk, nz(uV.get(j))))
+        CL.push(Cd.new(kB, uO.get(j), uH.get(j), uL.get(j), uC.get(j), t1, uE.get(j), hk, tpOn ? nz(uV.get(j)) : 0.0))
+        KY.push(uE.get(j) * 8 + kB)
     if uT.size() > 0 and na(dA0)
         dA0 := time
 if nL >= 1
     for [j, t1] in wT
-        CL.push(Cd.new(kC - 1, wO.get(j), wH.get(j), wL.get(j), wC.get(j), t1, wE.get(j), time, nz(wV.get(j))))
+        CL.push(Cd.new(kC - 1, wO.get(j), wH.get(j), wL.get(j), wC.get(j), t1, wE.get(j), time, tpOn ? nz(wV.get(j)) : 0.0))
+        KY.push(wE.get(j) * 8 + kC - 1)
     if wT.size() > 0 and na(dB0)
         dB0 := time
-int nCd = CL.size()
-if nCd > 0
-    int[] ky = array.new_int()
-    for c in CL
-        ky.push(c.te * 8 + c.k)
-    int[] ix = ky.sort_indices(order.ascending)
-    int g0 = 0
-    while g0 < nCd
-        Cd c0 = CL.get(ix.get(g0))
-        int g1 = g0
-        while g1 + 1 < nCd and CL.get(ix.get(g1 + 1)).te == c0.te
-            g1 += 1
-        // the price path: the lowest timeframe candle of this moment (a late higher candle adds nothing new)
-        if c0.k <= kC
-            f_step(c0)
+if CL.size() > 0
+    int te = na
+    for i in KY.sort_indices(order.ascending)
+        Cd c = CL.get(i)
+        if na(te) or c.te != te
+            // the moment before is complete: the leg, events, reactions (when there is something to do)
+            if LG.mv or evK.size() > 0 or RC.size() > 0 or MQ.size() > 0
+                f_group()
+            te := c.te
+            // the price path: the lowest timeframe candle of this moment (a late higher candle adds nothing new)
+            if c.k <= kC
+                f_step(c)
         // timeframes below kB are not needed (a 1m chart with a 1h leg: from 5m up)
-        for gi = g0 to g1
-            Cd cc = CL.get(ix.get(gi))
-            if cc.k >= kB
-                f_comp(cc)
-        f_group()
-        g0 := g1 + 1
+        if c.k >= kB
+            f_comp(c)
+    f_group()
 
 // =====================================================================
 // ORDERS

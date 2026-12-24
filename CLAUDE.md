@@ -24,6 +24,16 @@
   Real strategy on 15m, FxPro Jan 2021 - Sep 2026, full 1m data, TP1-4 before the stop, R after costs at 2R: H 90 trades 62 / 44 / 38 / 31 +0.26R (2024 -0.38, 2026
   -0.11); I 30 trades 63 / 47 / 43 / 30 +0.37R (too few); default trades 681 52 / 34 / 24 / 20 -0.05R (own target -0.01R); with the VWAP
   filter 201 54 / 37 / 30 / 25 +0.04R (own target +0.12R; 2025 -0.26). Same data the ideas were found on = leads, not proof.
+- **FRACTAL STRATEGY v2.4 FIX 2 = SPEED (24 Dec 2026, same file, short title now 'SMC FS2.4b' so a screenshot shows the version; user's 4h chart still said
+  'takes too long')**: 107 inputs. NEW iLtN (end of section 1) 'Smaller candles to read (0 = all)' 50000: a chart that needs intrabars (15m, 1h, 4h, 1D, 5m)
+  reads them only for its newest iLtN / (intrabars per candle) candles (rdL; 4h 3,125, 1h 4,166, 15m 3,333, 5m 10,000), trades start there; higher
+  timeframes + the leg keep the full history; 0 = fix 1's results. Same results otherwise: swing trackers / breaks worked out only when the candle can
+  change them (f_pre returns hit), previous highs / lows in fields, zStep without loops (nB / nS), f_group only when something to do, order keys KY.
+  Lines per candle (main loop included now): 4h 3,732 -> 2,981, 15m 3,586 -> 2,881, 5m 1,407 -> 1,183; a candle without smaller candles 435; estimate
+  for 20,000 4h candles 43M -> 17M steps. LESSON: zones BELOW the leg timeframe are needed (f_r2, the 2nd CHOCH) - skipping them lost a label.
+  Checks (opt3/build2.py, all.py, win.py, live.py, trim.py, pl.py): 108 suite runs iLtN 0 vs the old v2.4 0 diff; iLtN = N vs the old file with that
+  intrabar limit 5 charts 0 diff; live 8 runs, trimming 5 runs 0 diff; 15 planted bugs 14 caught; parser PARSED OK; token worst ~97,030. NOT compiled /
+  timed by TradingView here. tools/sfs_test runs need iLtN = 0 to match older results.
 - **FRACTAL STRATEGY v2.4 FIX 1 = SPEED (23 Dec 2026, same file; user: 'Script takes too long to calculate')**: same 106 inputs, same trades /
   orders / drawings. (a) request.security_lower_tf only inside `if nL == 2` / `if nL >= 1` (a 1m chart asked for its own candles twice; NOT confirmed by
   the docs that lower_tf may sit in an if - if TradingView refuses, move both back out). (b) time(tf) / time_close(tf) asked again only when the bucket is
