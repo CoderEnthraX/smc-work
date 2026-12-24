@@ -44,10 +44,10 @@ void LoadBar(const MqlRates &r)
    b_high=r.high;
    b_low=r.low;
    b_close=r.close;
-   b_vol=(double)r.tick_volume;
+   b_vol=VolOf(r);
 }
 // the smaller candles of the candle being worked on
-void FeedLtf(string tf,ArrD *&o,ArrD *&h,ArrD *&l,ArrD *&c,ArrD *&e,ArrD *&v)
+void FeedLtf(string sy,string tf,ArrD *&o,ArrD *&h,ArrD *&l,ArrD *&c,ArrD *&e,ArrD *&v)
 {
    o=NewArrD(0.0,0.0);
    h=NewArrD(0.0,0.0);
@@ -57,7 +57,7 @@ void FeedLtf(string tf,ArrD *&o,ArrD *&h,ArrD *&l,ArrD *&c,ArrD *&e,ArrD *&v)
    v=NewArrD(0.0,0.0);
    int      s=TfSecs0(tf);
    MqlRates r[];
-   int      n=CopyRates(g_sym,TfEnum(s),g_barSrv,g_barEnd-1,r);
+   int      n=CopyRates(sy=="" ? g_sym : sy,TfEnum(s),g_barSrv,g_barEnd-1,r);
    for (int i=0; i<n; i++)
    {
       if (r[i].time<g_barSrv || r[i].time>=g_barEnd) continue;
@@ -66,9 +66,29 @@ void FeedLtf(string tf,ArrD *&o,ArrD *&h,ArrD *&l,ArrD *&c,ArrD *&e,ArrD *&v)
       l->push(r[i].low);
       c->push(r[i].close);
       e->push((double)SrvToUtc(r[i].time+s)*1000.0);
-      v->push((double)r[i].tick_volume);
+      v->push(VolOf(r[i]));
    }
    if (g_ltf0==0 && o->n>0) g_ltf0=(long)g_barSrv;
+}
+
+// the candles of a higher timeframe before the first candle that was read; the last one is the candle it lies in
+void FeedPre(string tf,ArrD *&o,ArrD *&h,ArrD *&l,ArrD *&c)
+{
+   o=NewArrD(0.0,0.0);
+   h=NewArrD(0.0,0.0);
+   l=NewArrD(0.0,0.0);
+   c=NewArrD(0.0,0.0);
+   int      s=TfSecs0(tf);
+   MqlRates r[];
+   int      n=CopyRates(g_sym,s>604800 ? PERIOD_MN1 : TfEnum(s),g_barSrv,3000,r);
+   for (int i=0; i<n; i++)
+   {
+      if (r[i].time>g_barSrv) continue;
+      o->push(r[i].open);
+      h->push(r[i].high);
+      l->push(r[i].low);
+      c->push(r[i].close);
+   }
 }
 
 //+------------------------------------------------------------------+

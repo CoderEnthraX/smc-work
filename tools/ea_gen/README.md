@@ -9,3 +9,7 @@ book and the MT5 trading. Work folder = a scratchpad copy with sister folders `v
 - `eas_suite.py exe "" W N` (env DD=dato for O) = the whole EA vs the strategy on every setting; `rs.py exe` = restarts and sleeps.
 - `m1v.bin` = tools/data/gold_m1_utc.npz as records (int64 time, o h l c v as doubles).
 - `v25/ind25b.py` = the v2.5 rules written again (on top of tools/sfs_test); `ob/` = the OB + FVG strategy's own Pine in Python.
+- OrderFlow EA (config W): `ofsrc.py` writes of_src.txt (= the strategy, for `mkcore.py S` -> core_of) and of_src_ea.txt (stops rounded to the
+  tick, rebuilt trades never reset the loss streak), `dumpof.py W N` = its own Pine run on 66 settings (datf/), `rsf.py` = restarts vs an
+  uninterrupted EA run, `refz.py` = comparison without the trades that open at / beyond their stop (needs easim_wz: easim.cpp + ea_of.inc
+  with the 'late' line, see the CLAUDE.md entry).

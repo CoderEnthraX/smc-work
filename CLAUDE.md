@@ -25,7 +25,7 @@
   -0.11); I 30 trades 63 / 47 / 43 / 30 +0.37R (too few); default trades 681 52 / 34 / 24 / 20 -0.05R (own target -0.01R); with the VWAP
   filter 201 54 / 37 / 30 / 25 +0.04R (own target +0.12R; 2025 -0.26). Same data the ideas were found on = leads, not proof.
 - **NEWEST - DELIVERED (24 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.5.txt` + EAs `SMC_Fractal_EA_by_EnthraX_v2.5.mq5`, `SMC_OB_FVG_EA_v1.0.mq5`** (user's written OK
-  'Yes, you have my permission ... give me the latest version of those EA'; 3rd EA = SMC OrderFlow, see the open item). v2.4 kept.
+  'Yes, you have my permission ... give me the latest version of those EA'; 3rd EA = SMC OrderFlow, see the next entry). v2.4 kept.
   v2.5 = v2.4 fix 3 + (1) iEnd 'A setup ends at the next BOS of its CHOCH timeframe' (ON, end of section 4; 110 inputs), (2) the 2nd CHOCH's swing candle must open after the
   1st CHOCH, (3) signal date + time (IST) on the trade label. Checks: iEnd OFF + old 2nd CHOCH = v2.4 108 of 108 runs; separate rules 108 of 108 0 diff (a first
   test script had a wrong context for 31 runs - repaired, all repeated); the user's 22 Dec sell at 3611.21 (4h leg, 15m chart, OANDA csv) gone; parser OK, order OK, inline 0,
@@ -37,6 +37,14 @@
   (11,238 of 11,240 trades), OB + FVG 31 of 35 (20,524 of 20,530; the rest = gaps over entry AND stop, zero-move trades the EA mostly does not open); restarts = same trades (OBs older than
   'History candles to read' 20,000 are forgotten); sleeps: only missed trades; memory checker clean. NOT compiled by MetaEditor.
   OB + FVG defaults 2021 - Oct 2026 (cost 0.13/oz only): 1m 27,629 trades 30% -0.74R, 5m 4,929 32% -0.28R, 15m 1,441 33% -0.16R, 1h 339 37% +0.05R = loses; told the user: demo only.
+- **DELIVERED (24 Dec 2026): `SMC_OrderFlow_EA_by_EnthraX_v1.0.mq5`** from SMC_OrderFlow_Strategy_by_EnthraX_v1.0.txt (magic 2512201; no v2.5 fix needed: it has no reaction / 2nd
+  CHOCH). Left out: footprint (F33), drawings, alerts, TheConnector, seconds timeframes; 'Other symbol' = the broker's own name, manual news times as text (UTC). FxPro tick volume, so
+  its trades differ from TradingView's OANDA volume. Checks: converted core = the strategy's own Pine run 66 of 66 settings (26 by hand + 40 random, 1m .. 1D); whole EA in the fake MT5
+  50,299 trades: identical on all 66 when the trades that open at / beyond their own stop (zero-move, the EA does not send them) are left out on both sides; with them 31 of 66
+  (later sizes / pauses shift). Restarts = no restarts (one setting: 2 trades 1 oz different); sleeps: only missed trades, never two at once; memory checker + warnings clean.
+  BUG found by the restart test + fixed: rebuilt zero-result trades reset the losing streak of the pause (Fractal EA not affected: 0 changes nothing there; OB + FVG has no pause).
+  Defaults 2021 - Oct 2026, $50 risk, cost 0.13/oz only, no swap: 1m from Jun 2024: 10,000 gone by Dec 2024 (1,169 trades 20% -0.17R), 5m gone by Dec 2025 (1,958, 21%, -0.10R), 15m 583
+  trades 20% -0.11R, 1h 165 24% +0.11R (few) = loses; demo only. NOT compiled by MetaEditor.
 - **DELIVERED (24 Dec 2026): FRACTAL STRATEGY v2.4 FIX 3 = SPEED, the calculation rebuilt (same file `SMC_Fractal_Strategy_by_EnthraX_v2.4.txt`, short
   title 'SMC FS2.4c' so a screenshot shows the version)**. The user's plan = TradingView BASIC: 20 seconds, ~5,000 chart candles, 100K smaller candles. v2.4,
   fix 1 (23 Dec) and fix 2 (24 Dec) all said 'Script takes too long to calculate' on EVERY timeframe: too much work; the requests inside `if` of fix 1 / 2 (=
@@ -1404,8 +1412,8 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
-00000000000000. **EAs (24 Dec 2026)**: written OK given for 3 EAs; Fractal v2.5 + OB + FVG v1.0 delivered, `SMC_OrderFlow_EA_by_EnthraX_v1.0.mq5` (from
-   SMC_OrderFlow_Strategy_by_EnthraX_v1.0.txt) still to build with tools/ea_gen. The user compiles (MetaEditor F7) and sends errors.
+00000000000000. **EAs (24 Dec 2026)**: all 3 delivered (Fractal v2.5, OB + FVG v1.0, OrderFlow v1.0). The user compiles them (MetaEditor F7) and sends errors / warnings;
+   fix in tools/ea_gen (shared runtime = check all 3). Then demo account.
 0000000000000. **SMC Fractal Strategy v2.4 FIX 3 DELIVERED (24 Dec 2026)**: the user tests it on an EMPTY chart (Basic allows 2 indicators) and sends the last table
    row (candles worked out, seconds). Still 'takes too long' -> ask whether the chart is empty, try iSec 8, iLtN 10000, iCbN 2000; the seconds in the table = the
    first real time measurement. Unknown: whether the indicator v2.0 fix 2 loads now on the user's plan.

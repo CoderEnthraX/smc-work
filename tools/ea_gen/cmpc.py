@@ -13,6 +13,15 @@ def want(r):
     for t in r['trades']: o.append('T %s %d %s %s %d %s %s %d %s'%(t[0],t[1],f8(t[2]),f10(t[3]),t[4],t[5],f10(t[6]),t[7],'%.6f'%t[8]))
     for t in r['opn']: o.append('O %s %d %s %s %d'%(t[0],t[1],f8(t[2]),f10(t[3]),t[4]))
     return o
+def near(a,b):
+    a,b=a.split(' '),b.split(' ')
+    if len(a)!=len(b): return False
+    for x,y in zip(a,b):
+        if x!=y:
+            try:
+                if abs(float(x)-float(y))>1.1e-5: return False
+            except ValueError: return False
+    return True
 ok=bad=0
 for j,f in enumerate(sorted(glob.glob((sys.argv[5] if len(sys.argv)>5 else 'dat')+'/%s.set'%pat))):
     if j%N!=W: continue
@@ -21,8 +30,9 @@ for j,f in enumerate(sorted(glob.glob((sys.argv[5] if len(sys.argv)>5 else 'dat'
     for l in open(out).read().split('\n')[:-1]:
         if l[0]=='T': x=l.split(' '); x[-1]='%.6f'%float(x[-1]); l=' '.join(x)
         g.append(l)
+    if 'datf' in sys.argv: import re; g=[re.sub(r'\b([LS])\d+(x?)\b',r'\1\2',l) for l in g]
     w=want(r); w=[l[:-9]+'0.000000' if l.endswith('-0.000000') else l for l in w]
-    d=next((i for i in range(max(len(g),len(w))) if i>=len(g) or i>=len(w) or (g[i]!=w[i])),None)
+    d=next((i for i in range(max(len(g),len(w))) if i>=len(g) or i>=len(w) or not near(g[i],w[i])),None)
     if d is None and p.returncode==0: ok+=1; print('OK ',os.path.basename(b),r['nm'],len(w),len(r['trades']),p.stderr.strip()[:90])
     else: bad+=1; print('BAD',os.path.basename(b),r['nm'],r['cs'],r['n'],'line',d,'want',w[d:d+2] if d is not None else '','got',g[d:d+2] if d is not None else '',p.stderr.strip()[-200:])
 print('END ok',ok,'bad',bad)

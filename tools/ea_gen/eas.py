@@ -77,5 +77,52 @@ void StratRows()
 }
 '''
 O.out='SMC_OB_FVG_EA_v1.0.mq5'; O.cpp='ea_ob.inc'
+W=EA(); W.src='of_src_ea.txt'; W.subs=(); W.cut=None; W.pyr=1; W.magic=2512201; W.warm=20000
+W.head='''//+------------------------------------------------------------------+
+//| SMC OrderFlow EA by EnthraX - v1.0 (Dec 2026)                     |
+//| The TradingView strategy 'SMC OrderFlow Strategy by EnthraX v1.0' |
+//| for MetaTrader 5: the same rules and settings.                    |
+//+------------------------------------------------------------------+'''
+W.ver='1.00'; W.name='SMC OrderFlow EA v1.0'; W.d1='SMC OrderFlow EA by EnthraX v1.0 - the rules of the TradingView strategy v1.0 in MetaTrader 5.'; W.d2='Charts: M1 to W1. Hedging account. Test it on a demo account first.'
+W.fixed={'xCs':'g_contract','xStep':'MathMax(In_xStep,g_volStep)'}; W.fixin=('xStep',); W.grp={}
+W.titles={'xFcT':'- force close time (IST, HH:MM)','xFriT':'- Friday close time (New York, HH:MM)','tp1R':'TP1 (in R)','tp2R':'TP2 (in R)','tp3R':'TP3 (in R)','tp4R':'TP4 (in R)','ltfIn':'Smaller candles for delta (Auto: up to M30 = M1, H1 = M5, H4 = M15)','hbTf':'Higher timeframe: 1, 5, 15, 60, 240, D, W, M (blank = auto)'}
+W.hooks='''
+double VolOf(const MqlRates &r)
+{
+   if (StringFind(g_dMode,"Futures")==0 && r.real_volume>0) return((double)r.real_volume);
+   return((double)r.tick_volume);
+}
+string LtfName()
+{
+   int s=(g_cs<=60 ? 0 : (g_cs<=1800 ? 1 : (g_cs<=7200 ? 5 : (g_cs<=14400 ? 15 : 60))));
+   if (g_ltfIn=="1m") s=1;
+   if (g_ltfIn=="5m") s=5;
+   if (g_ltfIn=="15m") s=15;
+   if (s==0 || s*60>=g_cs) return("");
+   return(IntegerToString(s));
+}
+string StratCheck()
+{
+   if (g_cs>604800) return("charts from M1 to W1 only");
+   if (InWarm<1000) return("History candles to read: 1,000 or more");
+   if (g_hbTf!="") TfSecs0(g_hbTf);
+   if (g_rtErr) return("HTF bias: "+g_rtMsg);
+   if (g_oSymOn && g_oSym=="") return("Other symbol: its name is missing");
+   if (g_oSymOn && !SymbolSelect(g_oSym,true)) return("Other symbol: your broker has no "+g_oSym);
+   return("");
+}
+void StratRows()
+{
+   string t="higher timeframe ("+g_HTF+"): ";
+   if (g_qTr>0.0) t+="up";
+   if (g_qTr<0.0) t+="down";
+   if (g_qTr==0.0) t+="none yet";
+   Row(t);
+   Row("points now: buy "+TS(g_toB)+", sell "+TS(g_toS)+" (a signal needs "+TS(g_scMin)+")");
+   Row("order flow part: buy "+TS(g_ofB)+", sell "+TS(g_ofS)+" (needs "+TS(g_ofMin)+")");
+   if (g_xBlk) Row("no new trades now (floor, pause, daily limit or time exit)");
+}
+'''
+W.out='SMC_OrderFlow_EA_by_EnthraX_v1.0.mq5'; W.cpp='ea_of.inc'
 if __name__=='__main__':
     for c in [globals()[x] for x in sys.argv[1:]]: write(c); print(c.out)

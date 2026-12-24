@@ -65,7 +65,7 @@ input bool InLin=true; // Show the entry / stop / target lines
     ban=lambda s:'//+------------------------------------------------------------------+\n//| %-65s|\n//+------------------------------------------------------------------+\n'%s
     ea=open('rt_ea.mqh').read(); i=ea.index('//+---',5); j=ea.index('// the smaller candles of the candle'); 
     body=[enumsec(enums),dst,ban('SETTINGS (the same as in the TradingView strategy)')+'\n'.join(inp)+'\n'+own,sec['BASE1'],ban('STRATEGY: objects')+sec['CLS'],sec['BODY'],sec['BOOK'],ban('STRATEGY: variables')+glob,
-      ban('MT5: hooks')+c.hooks.strip('\n')+'\n',ea,ban('STRATEGY: rules (converted from the TradingView file)')+sec['FUNC'],ban('MT5: settings')+'\n'.join(rest),open('rt_main.mqh').read()]
+      ban('MT5: hooks')+(c.hooks if 'double VolOf(' in c.hooks else 'double VolOf(const MqlRates &r) { return((double)r.tick_volume); }\n'+c.hooks.strip('\n')).strip('\n')+'\n',ea,ban('STRATEGY: rules (converted from the TradingView file)')+sec['FUNC'],ban('MT5: settings')+'\n'.join(rest),open('rt_main.mqh').read()]
     txt=head+'\n'+'\n'.join(body); return t,txt,keep
 def enumsec(e): return '//---- choices\n'+'\n'.join(e)+'\n'
 def write(c):

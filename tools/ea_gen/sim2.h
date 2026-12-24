@@ -247,6 +247,7 @@ inline int CopyRatesIdx(ENUM_TIMEFRAMES tf, int first, int last, MqlArr<MqlRates
    for (int i = first; i <= last; i++) { SimBar b = VisibleBar(tf, i); out.v.push_back(MqlRates{b.t, b.o, b.h, b.l, b.c, b.v, 0, 0}); }
    return (int)out.v.size();
 }
+inline bool SymbolSelect(const string &s, bool) { return s=="XAUUSD"; }
 inline int CopyRates(const string &, ENUM_TIMEFRAMES tf, int start, int count, MqlArr<MqlRates> &out)
 {
    int n = VisibleCount(tf);

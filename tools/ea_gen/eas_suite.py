@@ -10,7 +10,7 @@ def go(f,extra=extra,exe=exe,tag=''):
     r=subprocess.run([exe,'m1v.bin',s,'ew/%s.r'%b]+a+['ref=1'],capture_output=True,text=True); e=subprocess.run([exe,'m1v.bin',s,'ew/%s.e'%(b+tag)]+a+extra,capture_output=True,text=True)
     A,B=set(rd('ew/%s.r'%b)),set(rd('ew/%s.e'%(b+tag))); return b,len(A),len(B),len(A&B),(r.stderr+e.stderr).strip().replace('\n',' | ')
 if __name__=='__main__':
-    F=sorted(glob.glob(D+'/[or][0-9]*.set'))[W::N]; R=list(X(2).map(go,F))
+    F=sorted(glob.glob(D+'/[ors][0-9]*.set'))[W::N]; R=list(X(2).map(go,F))
     print('runs',len(R),'identical',sum(r[1]==r[2]==r[3] for r in R),'trades',sum(r[1] for r in R),'EA',sum(r[2] for r in R),'same',sum(r[3] for r in R))
     for r in R:
         if not r[1]==r[2]==r[3]: print(r)

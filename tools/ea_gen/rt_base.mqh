@@ -144,6 +144,14 @@ double TStamp(string z,double y,double mo,double d,double h,double mi)
    return((double)LocUtc(loc,z)*1000.0);
 }
 // trading days: 17:00 New York to 17:00 New York
+// "YYYY.MM.DD HH:MM" (UTC) -> milliseconds
+double XTime(string s)
+{
+   if (StringLen(s)<16) return(NA);
+   double y=SNum(StringSubstr(s,0,4)),m=SNum(StringSubstr(s,5,2)),d=SNum(StringSubstr(s,8,2)),h=SNum(StringSubstr(s,11,2)),n=SNum(StringSubstr(s,14,2));
+   if (IsNa(y+m+d+h+n)) return(NA);
+   return((double)(DaysOf((long)y,(long)m,(long)d)*86400+(long)(h*3600.0+n*60.0))*1000.0);
+}
 long DayStart(long u) { long l=u+NyOff(u); long d=FDiv(l-61200,86400)*86400+61200; return(LocUtc(d,"America/New_York")); }
 long NextDay(long u) { long l=u+NyOff(u); long d=FDiv(l-61200,86400)*86400+61200+86400; return(LocUtc(d,"America/New_York")); }
 int  TfSecs0(string tf)

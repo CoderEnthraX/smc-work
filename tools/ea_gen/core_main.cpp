@@ -1,5 +1,8 @@
 #include "shim.h"
 #include <map>
+#include <array>
+#include <fstream>
+#include <sstream>
 FILE *g_lf=nullptr;
 double lr(double x);
 void LogE(string id,double d,double q,double lim); void LogX(string id,string fr,double sl,double tp); void LogQ(string id,string cm); void LogC(string id);
@@ -13,7 +16,13 @@ void LogQ(string id,string cm) { if (g_lf) fprintf(g_lf,"%d Q %s %s\n",(int)b_in
 void LogC(string id) { if (g_lf) fprintf(g_lf,"%d C %s\n",(int)b_index,id.c_str()); }
 std::vector<double> LT_[6]; std::vector<int> LN;
 int g_bar=0; long g_lp=0;
-void FeedLtf(string tf,ArrD *&o,ArrD *&h,ArrD *&l,ArrD *&c,ArrD *&e,ArrD *&v)
+std::map<std::string,std::vector<std::array<double,4>>> PRE;
+void FeedPre(string tf,ArrD *&o,ArrD *&h,ArrD *&l,ArrD *&c)
+{
+   ArrD **p[4]={&o,&h,&l,&c};
+   for (int k=0;k<4;k++) { *p[k]=NewArrD(0.0,0.0); for (auto &x:PRE[tf]) (*p[k])->push(x[k]); }
+}
+void FeedLtf(string sy,string tf,ArrD *&o,ArrD *&h,ArrD *&l,ArrD *&c,ArrD *&e,ArrD *&v)
 {
    ArrD **p[6]={&o,&h,&l,&c,&e,&v};
    int n=LN[g_bar];
@@ -29,6 +38,7 @@ int main(int argc,char **argv)
    for (auto &b:LT_) { b.resize(hd[2]); if (fread(b.data(),8,hd[2],f)!=(size_t)hd[2]) return 1; } fclose(f);
    b_csec=hd[1]; b_per=hd[1]==60?"1":hd[1]==300?"5":hd[1]==900?"15":hd[1]==3600?"60":hd[1]==14400?"240":hd[1]==86400?"D":"W"; b_last=(double)(n-1);
    DefaultInputs();
+   { std::ifstream pf(std::string(argv[1])+".pre"); std::string t; long m; while (pf>>t>>m) for (long i=0;i<m;i++) { std::array<double,4> x; for (auto &y:x) pf>>y; PRE[t].push_back(x); } }
    FILE *s=fopen(argv[2],"r"); char k[100],v[200];
    while (fscanf(s,"%99s %199[^\n]",k,v)==2) if (!SetInput(k,v)) fprintf(stderr,"unknown input %s\n",k);
    fclose(s);

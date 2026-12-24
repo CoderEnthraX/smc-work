@@ -156,7 +156,7 @@ class T:
             if n in s.funcs: return s.funcs[n]['rt']
             if n in('na',): return 'bool'
             if n in('nz','fixnan'): return s.et(e[2][0][1])
-            if n in('int','float','time','time_close','hour','minute','second','dayofweek','dayofmonth','month','year','timestamp','weekofyear'): return 'num'
+            if n in('int','float','time','time_close','hour','minute','second','dayofweek','dayofmonth','month','year','timestamp','weekofyear','x_time'): return 'num'
             if n=='bool': return 'bool'
             if n=='string': return 'string'
             if n in('max_bars_back','alert','alertcondition','plot','plotshape','bgcolor','barcolor','hline','fill'): return 'draw'
@@ -347,6 +347,7 @@ class T:
             if n=='string': return s.tt(a0,'string'),'string'
             if n=='time':
                 if len(args)==1: return 'TfOpen(%s)'%s.tt(a0),'num'
+            if n=='x_time': return 'XTime(%s)'%s.tt(a0),'num'
             if n=='time_close' : return 'TfClose(%s)'%s.tt(a0),'num'
             if n in('hour','minute','second','dayofweek','dayofmonth','month','year'): return 'Cal_%s(%s,%s)'%(n,s.unp(s.tt(a0,'num')),s.tt(args[1][1]) if len(args)>1 else '"America/New_York"'),'num'
             if n=='timestamp' and s.et(a0)=='string' and len(args)>=6: return 'TStamp(%s)'%', '.join(s.unp(s.tt(a)) for _,a in args[:6]),'num'
@@ -544,7 +545,10 @@ class T:
             if e[0]!='call': raise E('tuple source')
             if e[1]==('attr',('id','request'),'security_lower_tf'):
                 for n in ns: s.g[n]='arr:num'; s.glob_decl.append((n,'arr:num'))
-                s.emit('FeedLtf(%s, %s);'%(s.tt(e[2][1][1]),', '.join('g_'+n for n in ns))); return
+                s.emit('FeedLtf(%s, %s, %s);'%(s.tt(e[2][0][1]),s.tt(e[2][1][1]),', '.join('g_'+n for n in ns))); return
+            if e[1]==('id','x_pre'):
+                for n in ns: s.g[n]='arr:num'; s.glob_decl.append((n,'arr:num'))
+                s.emit('FeedPre(%s, %s);'%(s.tt(e[2][0][1]),', '.join('g_'+n for n in ns))); return
             f=e[1]
             if f[0]=='id' and f[1] in s.funcs: nm,first=f[1],[]
             elif f[0]=='attr' and s.root(f)!='request': 

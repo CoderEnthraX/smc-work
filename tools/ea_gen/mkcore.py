@@ -15,9 +15,10 @@ def build(src,out,subs=(),cut=None,pyr=20):
     a=h.index('class ArrD;'); b=h.index('//| RUNTIME: the orders'); c=h.index('Book bk;'); lit=lambda x:'\n'.join(l if l.lstrip().startswith(('//','#')) else STR.sub(lambda q:'S_('+q.group()+')',l) for l in x.split('\n')); c=h.index('void GcRoots()'); h=h[:c]+lit(h[c:]); h=cpp(h)
     k=h.index('void GcRoots()'); 
     hs='\n'.join('   h_%s.Push(g_%s);'%(n,n) for n in t.hist)
-    extra='void FeedLtf(string tf,ArrD *&o,ArrD *&h,ArrD *&l,ArrD *&c,ArrD *&e,ArrD *&v);\n'
+    extra='void FeedPre(string tf,ArrD *&o,ArrD *&h,ArrD *&l,ArrD *&c);\nvoid FeedLtf(string sy,string tf,ArrD *&o,ArrD *&h,ArrD *&l,ArrD *&c,ArrD *&e,ArrD *&v);\n'
     used|=set(re.findall(r'\\bg_\\w+',h)); i=h.index('void GcRoots()'); h=h[:i]+extra+h[i:]
     if '../v25' in src: h=h.replace('return(NormalizeDouble(MathFloor(a/b_tick+0.5)*b_tick,8))','return(MathFloor(a/b_tick+0.5)*b_tick)')   # the older reference runs used this
     open(out,'w').write('#define PYR %d\n'%pyr+h+'\n'+inputs_cpp(t,set(re.findall(r'^(?:double |bool |string )(g_\w+)=',h,re.M)))); return t
-if __name__=='__main__' and sys.argv[1:]==['O']: build('ob_src.txt','core_ob.inc',pyr=100)
+if __name__=='__main__' and sys.argv[1:]==['S']: build('of_src.txt','core_of.inc',pyr=1)
+elif __name__=='__main__' and sys.argv[1:]==['O']: build('ob_src.txt','core_ob.inc',pyr=100)
 elif __name__=='__main__': build('../v25/new25.txt','core.inc',FR,cut='// =====================================================================\n// DISPLAY (leg')

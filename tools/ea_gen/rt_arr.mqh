@@ -33,6 +33,7 @@ public:
    double sum();
    double avg() { if (n<1) return(NA); return(sum()/n); }
    ArrD  *sort_indices(double ord);
+   void   sort(double ord=1.0);
 //@end
    virtual void Mark();
 };
@@ -114,6 +115,16 @@ double @A@::sum()
    double r=0.0;
    for (int i=0; i<n; i++) { double x=v[h+i]; if (MathIsValidNumber(x)) r+=x; }
    return(r);
+}
+void @A@::sort(double ord)
+{
+   for (int i=1; i<n; i++)
+   {
+      double x=v[h+i];
+      int    j=i-1;
+      while (j>=0 && (v[h+j]-x)*ord>0.0) { v[h+j+1]=v[h+j]; j--; }
+      v[h+j+1]=x;
+   }
 }
 ArrD *@A@::sort_indices(double ord)
 {
