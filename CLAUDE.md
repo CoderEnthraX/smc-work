@@ -7,6 +7,10 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
+- **IN PROGRESS (28 Dec 2026): new indicator `Major_Minor_Signals_by_EnthraX_v1.0.txt`** (user's written OK 'Give me the trading view indicator. Pine script in a
+  text file. With the same looking layout.'): copies the arrows + look of an indicator the user showed in 46 pictures (OANDA XAUUSD 15m). Rules FOUND (25 of 25
+  arrows, 0 extra) + the whole layout measured: read `tools/mm_signals/README.md`. Next: write / test / deliver the file. Honest facts to tell: the arrows whose
+  swing breaks are deleted (69% of all), all arrows together lose a little (2R 33% wins, -0.04R).
 - **DELIVERED (22 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.4.txt`** (v2.3 kept; user's written OK 'Yes, go ahead'). 5 new inputs
   (106), all OFF = v2.3. Everything on the LEG timeframe's candles (15m chart = 1m chart with leg 15m), day = 17:00 New York.
   (1) end of section 4: vwOn 'VWAP filter' + vwN 6: only CHOCH entries (kind 0; not A / G0 / H / I): an order waits only while a daily VWAP

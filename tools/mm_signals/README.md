@@ -1,0 +1,43 @@
+# Major Minor Signals by EnthraX - rules read from the user's 40 + 6 pictures (28 Dec 2026)
+
+Job: a Pine v6 indicator (.txt) that gives the same BUY / SELL arrows and the same look as an indicator on the user's chart
+(OANDA XAUUSD, 15m). Written OK: "Give me the trading view indicator. Pine script in a text file. With the same looking layout."
+Own name only (EnthraX), never the other author's name. File: `Major_Minor_Signals_by_EnthraX_v1.0.txt` (repo root).
+
+## The rule (25 of 25 arrows, 16 Nov - 28 Dec 2026, 0 extra)
+- Minor swing = zigzag of new highs / lows of the last 100 candles (99..120 fit). A further extreme moves the swing and DELETES its arrow
+  (that is how losers vanish).
+- Major swing (star) = the same zigzag with a rolling 7-days-by-time window (5.25 .. 21.75 days fit).
+- BO price = swing +- 1.0 x WMA(true range, 14) of the candle BEFORE the swing candle.
+- Signal = first CLOSED candle after the swing that closes beyond the BO price while WMA(close, 14) turns / runs that way (= close beyond SMA 15).
+- Main trade = last Major signal: SL = swing -/+ 3 ticks, TP = week low + 62.5% of the 7-day range at the signal (SELL mirrored),
+  entry = round number (3580.000; my best guess: last round 10 between the BO price and the close, else the close).
+- Range % = (last closed close - week low) / (week range); ATR % = WMA(TR, 14) incl. the live candle / price; zones = outer 12.5%;
+  "Next" = the nearer zone (guess); bars = last closed bar - signal bar; 1 "pip" = 0.001; hover times = New York.
+- Real result of ALL arrows (FxPro 15m 2021 - Oct 2026, costs in): 69% of the arrows are deleted later; 1R 49.0% win -0.058R,
+  2R 33.3% -0.039R, 3R 25.1% -0.033R = loses a little. Only the arrows left on the chart: 1R 95.5%, 2R 85.3%, 3R 71.5%.
+  On the user's candles since 16 Nov: 55 shown live, 30 deleted, 25 kept.
+
+## Layout (measured)
+- Table top left, 3 columns, 6 rows, size 8, bold except row 4, rows 1-4 merged: "XAUUSD  .  M15   8m 51s" #F2F5FE on #1B1D24; "MAIN BUY  +8565
+  pips" #FF5D73 on #16070C; "Next  LONG zone" white on #080609; "Range 21.2%  ATR 0.12%" #C2C5CD on #111015; "Major | BUY | 285 bars", "Minor |
+  BUY | 21 bars" white on #0B0B0F, BUY cell #DDE8FF / #050D1F (SELL cell guess #FFDDE4 / #1F050B).
+- Arrows label.style_arrowup / down size normal, BUY #26E3B0, SELL #FF4D64; tip BUY = min(low - 0.38 ATR, min(low before, low after) - 1.5% of the
+  visible price range), SELL mirrored.
+- Signal candle body blue (#2586FA; a line open -> close, 4 px at ~7.6 px per bar).
+- Dot "." size 10 / star U+2721 size 12, label.style_none at the swing price, grey.
+- Entry line white solid 2, SL #FF5D73 dashed 2, TP green dashed 2 + band +-0.6% of the visible range, all from one bar before the signal, extend
+  right; Major High / Low grey-blue dashed 1 from the swing, text light blue; PDH / PDL orange dotted 1 from the day's first bar.
+- Line texts bold size 8 on chart.bg_color: last bar + 2 (label_left) when the last candle is visible, else at the right visible bar (label_right);
+  minimum gap 4.7% of the visible price range, thin leader line in the live view.
+- Name at the bottom centre, small bold grey, about 4% above the bottom.
+- Hover texts: arrow "Minor BO BUY  3588.546 / Pivot 3581.675  2026-12-28 08:30 / BO confirmation only"; dot "Minor BUY / 3581.675"; BUY + SL text "MAIN BUY
+  3580.000 / SL 3567.927   TP 3667.158 / ACTIVE"; TP "PROGRESS TARGET / 3667.158 / TRACKING // 10% // TO TP 78698.0 PIPS / ANCHOR 3580.000 // RANGE
+  87158.0P"; "Last Major Low / 3567.930"; "PDL / 3606.640"; table row 2 "MAIN BUY active +12420 pips" + the main text; row 3 "Next: LONG reversal zone /
+  Waiting for the current directional reversal zone."; row 4 "1W / from - to / Low High / Long zone 11.5% away / Spread --"; bars cells "BO confirmation
+  2026-12-28 09:00".
+
+## Files
+base.py (candles + lists S / S23 of the signals), eng.py (the rule), win.py (7-day window), all.py (CSV + picture candles, signals 23-25), chk25.py,
+joint.py (search over triggers), rules.py, life.py (arrows shown / deleted), perf.py + perf.out (real result), tbl.py (ATR %).
+m15.csv.gz = the user's OANDA 15m candles (unpack to m15.csv), px_candles.csv = candles read from the pictures (px.pkl).

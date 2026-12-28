@@ -1,0 +1,22 @@
+DatetimeIndex(['2021-01-03 23:00:00', '2026-10-02 20:59:00'], dtype='datetime64[s]', freq=None) spread mean 20.222377148062314
+length 100 | arrows shown live 2619 | later deleted 1801 (69%)
+  all arrows                                     1R: 2618 trades, win 49.0%, avg -0.058R 2021 -0.09 2022 -0.04 2023 -0.07 2024 -0.02 2025 -0.10 2026 -0.03
+  all arrows                                     2R: 2617 trades, win 33.3%, avg -0.039R 2021 -0.08 2022 -0.03 2023 +0.02 2024 -0.04 2025 -0.02 2026 -0.10
+  all arrows                                     3R: 2616 trades, win 25.1%, avg -0.033R 2021 -0.16 2022 -0.02 2023 -0.01 2024 -0.01 2025 +0.04 2026 -0.05
+  only the ones that stay (what the chart shows) 1R: 817 trades, win 95.5%, avg +0.880R 2021 +0.86 2022 +0.84 2023 +0.92 2024 +0.88 2025 +0.85 2026 +0.94
+  only the ones that stay (what the chart shows) 2R: 816 trades, win 85.3%, avg +1.529R 2021 +1.43 2022 +1.54 2023 +1.59 2024 +1.47 2025 +1.62 2026 +1.53
+  only the ones that stay (what the chart shows) 3R: 815 trades, win 71.5%, avg +1.831R 2021 +1.37 2022 +1.89 2023 +1.95 2024 +1.81 2025 +2.02 2026 +2.01
+length 110 | arrows shown live 2505 | later deleted 1746 (70%)
+  all arrows                                     1R: 2504 trades, win 49.1%, avg -0.056R 2021 -0.08 2022 -0.03 2023 -0.06 2024 -0.02 2025 -0.10 2026 -0.04
+  all arrows                                     2R: 2503 trades, win 33.1%, avg -0.044R 2021 -0.08 2022 -0.01 2023 +0.01 2024 -0.06 2025 -0.03 2026 -0.13
+  all arrows                                     3R: 2502 trades, win 25.3%, avg -0.027R 2021 -0.13 2022 -0.01 2023 -0.00 2024 -0.01 2025 +0.06 2026 -0.10
+  only the ones that stay (what the chart shows) 1R: 758 trades, win 96.0%, avg +0.891R 2021 +0.86 2022 +0.86 2023 +0.95 2024 +0.91 2025 +0.85 2026 +0.93
+  only the ones that stay (what the chart shows) 2R: 757 trades, win 85.9%, avg +1.546R 2021 +1.40 2022 +1.58 2023 +1.61 2024 +1.48 2025 +1.67 2026 +1.54
+  only the ones that stay (what the chart shows) 3R: 756 trades, win 73.1%, avg +1.896R 2021 +1.45 2022 +1.96 2023 +2.01 2024 +1.83 2025 +2.17 2026 +2.03
+length 120 | arrows shown live 2407 | later deleted 1701 (71%)
+  all arrows                                     1R: 2406 trades, win 48.9%, avg -0.059R 2021 -0.08 2022 -0.03 2023 -0.07 2024 -0.02 2025 -0.11 2026 -0.04
+  all arrows                                     2R: 2405 trades, win 33.1%, avg -0.044R 2021 -0.08 2022 -0.01 2023 +0.01 2024 -0.06 2025 -0.03 2026 -0.12
+  all arrows                                     3R: 2404 trades, win 25.2%, avg -0.030R 2021 -0.13 2022 -0.01 2023 -0.02 2024 -0.01 2025 +0.05 2026 -0.09
+  only the ones that stay (what the chart shows) 1R: 705 trades, win 96.3%, avg +0.897R 2021 +0.84 2022 +0.89 2023 +0.95 2024 +0.90 2025 +0.89 2026 +0.93
+  only the ones that stay (what the chart shows) 2R: 704 trades, win 86.5%, avg +1.566R 2021 +1.36 2022 +1.60 2023 +1.69 2024 +1.50 2025 +1.71 2026 +1.55
+  only the ones that stay (what the chart shows) 3R: 703 trades, win 74.0%, avg +1.930R 2021 +1.48 2022 +1.99 2023 +2.07 2024 +1.83 2025 +2.22 2026 +2.06
