@@ -99,8 +99,9 @@ float hiN  = ta.highest(high, iMin)
 float loN  = ta.lowest(low, iMin)
 float avg  = ta.wma(close, iAvg)
 float atr  = ta.wma(ta.tr(true), iAtr)
-bool  avUp = avg > avg[1]
-bool  avDn = avg < avg[1]
+float avS  = avg - avg[1]                                            // slope of the average (exactly flat = no signal)
+bool  avUp = avS > syminfo.mintick * 0.0001
+bool  avDn = avS < -syminfo.mintick * 0.0001
 float atrP = atr[1]
 float loP  = low[1]
 float hiP  = high[1]
@@ -338,7 +339,10 @@ f_put(array<Row> a, Row r, bool on, float p, int b, int xR, string tx, string ti
         int k = 0
         while k < a.size() and a.get(k).p <= p
             k += 1
-        a.insert(k, r)
+        if k < a.size()
+            a.insert(k, r)
+        else
+            a.push(r)
     else
         r.lb.set_xy(na, na)
     v
@@ -373,6 +377,7 @@ f_last(int r, string nm, array<Sig> q, string tip) =>
     else
         f_cell(1, r, "--", color.white, #0B0B0F, text.align_center, "No signal yet")
         f_cell(2, r, "--", color.white, #0B0B0F, text.align_center, "No signal yet")
+    r
 
 if barstate.isfirst
     if sTbl
@@ -390,21 +395,22 @@ if barstate.isfirst
 if barstate.islast
     // main trade
     bool   mV  = not na(mt)
+    Trd    m0  = mV ? mt : Trd.new(1, bar_index, close, close, close)
     bool   op  = not barstate.isconfirmed
     float  pip = iPip > 0 ? iPip : syminfo.mintick
-    bool   hit = mV and (mt.hit or (op and mt.d * ((mt.d == 1 ? high : low) - mt.tp) >= 0))
-    bool   out = mV and op and mt.d * ((mt.d == 1 ? low : high) - mt.sl) <= 0
-    string sd  = mV ? f_sd(mt.d) : ""
+    bool   hit = mV and (m0.hit or (op and m0.d * ((m0.d == 1 ? high : low) - m0.tp) >= 0))
+    bool   out = mV and op and m0.d * ((m0.d == 1 ? low : high) - m0.sl) <= 0
+    string sd  = mV ? f_sd(m0.d) : ""
     string sT  = hit ? "TP HIT" : out ? "SL HIT" : "ACTIVE"
-    float  gn  = mV ? mt.d * (close - mt.en) / pip : 0.0
-    float  gt  = mV ? mt.d * (mt.tp - mt.en) / pip : 1.0
+    float  gn  = mV ? m0.d * (close - m0.en) / pip : 0.0
+    float  gt  = mV ? m0.d * (m0.tp - m0.en) / pip : 1.0
     string gnT = (gn >= 0 ? "+" : "") + str.tostring(math.round(gn)) + " pips"
-    string mTx = mV ? "MAIN " + sd + "  " + f_px(mt.en) + "\nSL " + f_px(mt.sl) + "   TP " + f_px(mt.tp) + "\n" + sT : "No main trade now: waiting for the next Major signal"
-    string tTx = mV ? "PROGRESS TARGET\n" + f_px(mt.tp) + "\n" + (hit ? "HIT" : "TRACKING") + " // " + str.tostring(gn / gt * 100, "0") + "% // TO TP " + str.tostring(gt - gn, "0.0") + " PIPS\nANCHOR " + f_px(mt.en) + " // RANGE " + str.tostring(gt, "0.0") + "P" : ""
+    string mTx = mV ? "MAIN " + sd + "  " + f_px(m0.en) + "\nSL " + f_px(m0.sl) + "   TP " + f_px(m0.tp) + "\n" + sT : "No main trade now: waiting for the next Major signal"
+    string tTx = mV ? "PROGRESS TARGET\n" + f_px(m0.tp) + "\n" + (hit ? "HIT" : "TRACKING") + " // " + str.tostring(gn / gt * 100, "0") + "% // TO TP " + str.tostring(gt - gn, "0.0") + " PIPS\nANCHOR " + f_px(m0.en) + " // RANGE " + str.tostring(gt, "0.0") + "P" : ""
     // lines
     bool  live = na(vR) or chart.right_visible_bar_time >= nz(tP, time)
     int   xR   = live ? bar_index : vR
-    int   b0   = mV ? math.max(mt.b - 1, 0) : na
+    int   b0   = mV ? math.max(m0.b - 1, 0) : na
     float jHi  = zJ.d == 1 ? zJ.p : zJ.pp
     float jLo  = zJ.d == -1 ? zJ.p : zJ.pp
     bool  pd   = sPd and timeframe.in_seconds() < 86400
@@ -414,9 +420,9 @@ if barstate.islast
     f_put(al, rJl, sMaj, jLo, zJ.d == -1 ? zJ.b : zJ.pb, xR, "Major Low", "Last Major Low\n" + f_px(jLo))
     f_put(al, rPh, pd, pdH, pdB, xR, "PDH", "PDH\n" + f_px(pdH))
     f_put(al, rPl, pd, pdL, pdB, xR, "PDL", "PDL\n" + f_px(pdL))
-    f_put(al, rTp, sTrd and mV, mV ? mt.tp : na, b0, xR, mV ? "TP " + f_px(mt.tp) : "", tTx)
-    f_put(al, rSl, sTrd and mV, mV ? mt.sl : na, b0, xR, mV ? "SL " + f_px(mt.sl) : "", mTx)
-    f_put(al, rEn, sTrd and mV, mV ? mt.en : na, b0, xR, mV ? sd + " " + f_px(mt.en) : "", mTx)
+    f_put(al, rTp, sTrd and mV, mV ? m0.tp : na, b0, xR, mV ? "TP " + f_px(m0.tp) : "", tTx)
+    f_put(al, rSl, sTrd and mV, mV ? m0.sl : na, b0, xR, mV ? "SL " + f_px(m0.sl) : "", mTx)
+    f_put(al, rEn, sTrd and mV, mV ? m0.en : na, b0, xR, mV ? sd + " " + f_px(m0.en) : "", mTx)
     f_gap(al, gap)
     for r in al
         r.lb.set_y(r.y)
@@ -430,8 +436,8 @@ if barstate.islast
             r.lb.set_xloc(chart.right_visible_bar_time, xloc.bar_time)
             r.lb.set_style(label.style_label_right)
     bool bv = sTrd and mV and nz(b0) <= xR
-    bTp.set_lefttop(bv ? math.max(b0, bar_index - 9000) : na, bv ? mt.tp + vr * 0.006 : na)
-    bTp.set_rightbottom(bv ? (live ? bar_index + 2 : xR) : na, bv ? mt.tp - vr * 0.006 : na)
+    bTp.set_lefttop(bv ? math.max(b0, bar_index - 9000) : na, bv ? m0.tp + vr * 0.006 : na)
+    bTp.set_rightbottom(bv ? (live ? bar_index + 2 : xR) : na, bv ? m0.tp - vr * 0.006 : na)
     // table
     if sTbl
         float  wHi = f_top(qH, high, 1)

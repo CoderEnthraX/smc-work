@@ -41,3 +41,15 @@ Own name only (EnthraX), never the other author's name. File: `Major_Minor_Signa
 base.py (candles + lists S / S23 of the signals), eng.py (the rule), win.py (7-day window), all.py (CSV + picture candles, signals 23-25), chk25.py,
 joint.py (search over triggers), rules.py, life.py (arrows shown / deleted), perf.py + perf.out (real result), tbl.py (ATR %).
 m15.csv.gz = the user's OANDA 15m candles (unpack to m15.csv), px_candles.csv = candles read from the pictures (px.pkl).
+
+## The file + its tests (29 Dec 2026)
+`Major_Minor_Signals_by_EnthraX_v1.0.txt` (462 lines, 36 inputs). tests/ runs the file's OWN Pine as Python (needs side by side: gk/ = this folder with
+m15.csv unpacked + px.pkl, m3/ ob/ of12/ = tools/sfs_test, mm/ = tests).
+- t25.py: 25 of 25 arrows on the exact candle, 0 extra, 3 stars, BO / SL / TP / range / ATR / bars / hover texts of the live picture.
+- cmp.py 0..5: every candle against ref.py (the rules written again): 16 runs 1m .. 1D, history + live, changed settings = 0 wrong; max 93 lines / 179
+  labels, nothing auto-deleted. Found + fixed: an exactly flat average was decided by rounding (now flat = no signal).
+- last.py 0..3: main trade, table, lines, texts at 640 random moments with the newest candle open = 0 wrong; rare.py = new week high / low and the target
+  reached on the open candle + a 101-candle window.
+- plant.py: 16 planted mistakes, all caught (3 of them only by rare.py).
+- draw.py: draws the output as a picture (compared with the user's screenshot).
+Not compiled by TradingView here (parser only).

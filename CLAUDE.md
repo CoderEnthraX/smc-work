@@ -7,10 +7,15 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **IN PROGRESS (28 Dec 2026): new indicator `Major_Minor_Signals_by_EnthraX_v1.0.txt`** (user's written OK 'Give me the trading view indicator. Pine script in a
-  text file. With the same looking layout.'): copies the arrows + look of an indicator the user showed in 46 pictures (OANDA XAUUSD 15m). Rules FOUND (25 of 25
-  arrows, 0 extra) + the whole layout measured: read `tools/mm_signals/README.md`. Next: write / test / deliver the file. Honest facts to tell: the arrows whose
-  swing breaks are deleted (69% of all), all arrows together lose a little (2R 33% wins, -0.04R).
+- **NEWEST - DELIVERED (29 Dec 2026): new indicator `Major_Minor_Signals_by_EnthraX_v1.0.txt`** (user's written OK 'Give me the trading view indicator. Pine script in a
+  text file. With the same looking layout.'): copies the arrows + look of an indicator the user showed in 46 pictures (OANDA XAUUSD 15m). 36 inputs, no requests, light (Basic plan).
+  Rules: Minor = new high / low of 100 candles, Major = of 7 days (at least 200 candles); BO price = swing +- 1 x WMA(TR 14) of the candle before the swing; arrow = first CLOSED candle beyond it
+  with WMA(close 14) running that way; a further extreme DELETES the arrow (= its stop loss). Main trade = last Major signal: entry = round number (guess), SL = swing - 3 steps, TP = 62.5% of the
+  week range. OFF by default: grey removed arrows, count row. Details + tests: `tools/mm_signals/README.md`.
+  Checks: 25 of 25 arrows of the pictures, 0 extra; file's own Pine vs separate rules 1m .. 1D 0 wrong; table / lines / trade 640 moments 0 wrong; 16 of 16 planted mistakes caught; parser PARSED OK, order OK,
+  inline 0. NOT compiled by TradingView here. Guesses told the user: entry rounding, 'Next zone' text, SELL cell colours, other timeframes than 15m, 'MAIN WAIT'.
+  Honest facts told: 69% of all arrows are deleted later; ALL arrows (FxPro 15m 2021 - Oct 2026, costs in) 1R 49% -0.06R, 2R 33% -0.04R, 3R 25% -0.03R = loses a little; the arrows left on the
+  chart 85% at 2R = only because the losers are gone.
 - **DELIVERED (22 Dec 2026): `SMC_Fractal_Strategy_by_EnthraX_v2.4.txt`** (v2.3 kept; user's written OK 'Yes, go ahead'). 5 new inputs
   (106), all OFF = v2.3. Everything on the LEG timeframe's candles (15m chart = 1m chart with leg 15m), day = 17:00 New York.
   (1) end of section 4: vwOn 'VWAP filter' + vwN 6: only CHOCH entries (kind 0; not A / G0 / H / I): an order waits only while a daily VWAP
