@@ -10,7 +10,7 @@ class CL:
             D,ix=daily(B);dtr=trange(D['h'],D['l'],D['c']);da=lag(sma(dtr,14),1);da=np.where(np.isnan(da),np.nanmean(dtr[:14]),da)
             _L[k]=dict(B=B,at=at,A=da[ix],y=yr(B['t']),M=data(nm),nm=nm,sec=sec)
         s.__dict__.update(_L[k])
-def comm(nm): return .07 if nm in('OLD','NEW','OANDA') else EJS[nm[3:].split(':')[0]][2] if nm[:3]=='EJ_' else MK[nm.split(':')[0]][1]
+def comm(nm): return .07 if nm in('OLD','NEW','OANDA') or nm[:3]=='XK:' else EJS[nm[3:].split(':')[0]][2] if nm[:3]=='EJ_' else MK[nm.split(':')[0]][1]
 def run2(sec,fn,eras,stop=('low',100,0.),cool=32,maxbars=1440*40):
     """like rules.run, but for any market; eras = {label:(name,first year,last year)}"""
     out={};ev={}

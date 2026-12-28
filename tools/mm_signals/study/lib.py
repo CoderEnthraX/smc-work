@@ -56,9 +56,17 @@ def lon_off(t):
         off[(t>=a.timestamp())&(t<b.timestamp())]=3600
     return off
 
+# 15m candles 2004-06 .. 2025-09 (BaseMax/XAUUSD-LSTM on GitHub): 'XK:from:to' (months 'YYYY-MM' or years). clock before May 2011 = UTC+1 with European summer time, later UTC+2 with it (weeks checked in xkclock2.py). cost = 0.012% of the price
+# everything before May 2011 = second hidden exam: closed unless EXAM2=1
+def _xk(name):
+    _,a,b=name.split(':');z=np.load(f'{S}/ej/XK.npz');u=z['t'];m=u.astype('datetime64[s]').astype('datetime64[M]');cut=np.datetime64('2011-05')
+    f=lambda x:np.datetime64(x if '-' in x else x+'-01');e=np.datetime64(b) if '-' in b else np.datetime64(b+'-12')
+    q=(m>=f(a))&(m<=e);t=u-np.where(m<cut,3600,7200);t=t-lon_off(t)
+    if os.environ.get('EXAM2')!='1': assert not ((m<cut)&q).any(),'second exam years'
+    r={x:z[x][q] for x in 'ohlc'};r['t']=t[q];r['v']=z['v'][q];r['sp']=r['o']*.00012-.07;return r
 @functools.lru_cache(None)
 def data(name):
-    r=_old() if name=='OLD' else _new() if name=='NEW' else _oanda() if name=='OANDA' else _ej(name) if name[:3]=='EJ_' else _mk(name)
+    r=_xk(name) if name[:3]=='XK:' else _old() if name=='OLD' else _new() if name=='NEW' else _oanda() if name=='OANDA' else _ej(name) if name[:3]=='EJ_' else _mk(name)
     r['ny']=r['t']+ny_off(r['t']); r['ld']=r['t']+lon_off(r['t'])
     r['day']=(r['ny']-61200)//86400      # trading day: starts 17:00 New York
     return r
