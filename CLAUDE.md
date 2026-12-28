@@ -1421,6 +1421,11 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
+000000000000000. **Major Minor Signals v1.0 - PAUSED (29 Dec 2026)**: user: 'It's a good start. Few of the signals match, and few of it doesn't on different chart time frames.
+   We'll work on this after some time.' (which timeframes: not said yet). Only 15m was measured from pictures; the other timeframes are my guess. First suspects: my own rule 'Major at least 200
+   candles' (changes the Major swing on 1h and above; 7 days = ~115 candles on 1h, ~30 on 4h), then the windows themselves (on 15m Minor 99..120 candles and Major 5.25..21.75 days all fit).
+   Ask per timeframe: chart picture with the original's arrows, hover on its 'Range' row (shows the window + from - to dates), hover on 3-4 arrows (BO price, pivot, time), a CSV of the candles if
+   possible. Then fit the windows per timeframe with tools/mm_signals (tests/ too) and build v1.1 after the user's OK.
 00000000000000. **EAs (24 Dec 2026)**: all 3 delivered (Fractal v2.5, OB + FVG v1.0, OrderFlow v1.0). The user compiles them (MetaEditor F7) and sends errors / warnings;
    fix in tools/ea_gen (shared runtime = check all 3). Then demo account.
 0000000000000. **SMC Fractal Strategy v2.4 FIX 3 DELIVERED (24 Dec 2026)**: the user tests it on an EMPTY chart (Basic allows 2 indicators) and sends the last table
