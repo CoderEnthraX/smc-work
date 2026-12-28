@@ -140,10 +140,10 @@ def build(name,sec):
     names=list(F);X=np.stack([np.asarray(F[k],'f4') for k in names],1);X[~np.isfinite(X)]=np.nan
     return names,X,at,A
 def feats(name,sec):
-    p=f'{S}/F_{name}_{sec}.npz'
+    p=f'{S}/F_{name.replace(":","_")}_{sec}.npz'
     if os.path.exists(p): z=np.load(p,allow_pickle=True);return list(z['names']),z['X'],z['at'],z['A']
     names,X,at,A=build(name,sec);np.savez(p,names=np.array(names),X=X,at=at,A=A);return names,X,at,A
 if __name__=='__main__':
     import time
     for a in sys.argv[1:]:
-        nm,s=a.split(':');t=time.time();N,X,at,A=feats(nm,int(s));print(nm,s,X.shape,'nan share max',np.round(np.isnan(X).mean(0).max(),3),N[int(np.isnan(X).mean(0).argmax())],round(time.time()-t,1),'s',flush=True)
+        nm,s=a.rsplit(':',1);t=time.time();N,X,at,A=feats(nm,int(s));print(nm,s,X.shape,'nan share max',np.round(np.isnan(X).mean(0).max(),3),N[int(np.isnan(X).mean(0).argmax())],round(time.time()-t,1),'s',flush=True)

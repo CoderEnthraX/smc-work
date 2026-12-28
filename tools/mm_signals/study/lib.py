@@ -16,6 +16,28 @@ def _new():
     for k in 'ohlc': r[k]=np.round(r[k]+r['sp']/2,3)     # mid price
     return r
 
+# other markets (Dukascopy ticks, same source): name = 'XAG' or 'XAG:2011:2014' ; files mk/<name>_<year>.bin ; factor to the normal price, commission of a round trip in price units
+MK={'XAG':(100.,.0014),'EUR':(1.,.00007),'GBP':(1.,.00007),'JPY':(1.,.007)}
+def _mk(name):
+    k,a,b=(name.split(':')+['2000','2100'])[:3] if ':' in name else (name,'2000','2100');f=MK[k][0]
+    D=np.dtype([('t','i8'),('o','f8'),('h','f8'),('l','f8'),('c','f8'),('ao','f8'),('ah','f8'),('al','f8'),('ac','f8'),('sp','f8'),('n','i4'),('pad','i4')])
+    a=np.concatenate([np.fromfile(f'{S}/mk/{k}_{y}.bin',D) for y in range(int(a),int(b)+1) if os.path.exists(f'{S}/mk/{k}_{y}.bin') and os.path.getsize(f'{S}/mk/{k}_{y}.bin')>10**6])
+    r={q:(a[q]+a['a'+q])*.5*f for q in 'ohlc'};r['t']=a['t'];r['v']=a['n'].astype(float);r['sp']=(a['ao']-a['o'])*f;r['sp']=np.where(r['sp']>0,r['sp'],a['sp']*f)
+    w=(r['t']+ny_off(r['t'])-61200)//86400;w=(w+3)%7;k=(w!=4)&(w!=5);return {q:v[k] for q,v in r.items()}    # no weekend quotes: trading days start Sun .. Thu 17:00 New York
+
+# ejtraderLabs 15m candles (UTC+2, European summer time): 'EJ_<SYMBOL>:from:to'. The years 2015-2020 are hidden for every symbol unless EXAM=1 is set
+EJS={'XAUUSD':(100.,.30,.07),'EURUSD':(1e5,.00010,.00007),'GBPUSD':(1e5,.00015,.00007),'USDJPY':(1e3,.012,.007),'AUDUSD':(1e5,.00013,.00007),'USDCAD':(1e5,.00016,.00007),'USDCHF':(1e5,.00016,.00007),'EURGBP':(1e5,.00013,.00007),'EURJPY':(1e3,.016,.007),'GBPJPY':(1e3,.024,.007),'AUDJPY':(1e3,.018,.007),'EURCHF':(1e5,.00018,.00007)}
+def _ej(name):
+    k,a,b=name[3:].split(':');z=np.load(f'{S}/ej/{k}.npz');f,sp,_=EJS[k];t=z['t']-7200;t=t-lon_off(t)                       # broker clock -> UTC
+    y=t.astype('datetime64[s]').astype('datetime64[Y]').astype(int)+1970;q=(y>=int(a))&(y<=int(b))
+    if os.environ.get('EXAM')!='1': assert not ((y>=2015)&(y<=2020)&q).any(),'hidden years'
+    r={x:z[x][q]/f+sp/2 for x in 'ohlc'};r['t']=t[q];r['v']=z['v'][q];r['sp']=np.full(q.sum(),sp);return r
+# the user's own OANDA 15m chart file (Feb - 22 Dec 2026): 'OANDA'
+def _oanda():
+    import csv
+    r=[];
+    for x in list(csv.reader(open('/root/.claude/uploads/eb6486b2-7cf2-5248-a237-c428eec1f5b4/11d7eed7-OANDA_XAUUSD__15_1.csv')))[1:]: r.append((dt.datetime.fromisoformat(x[0]).timestamp(),float(x[1]),float(x[2]),float(x[3]),float(x[4]),float(x[5] or 0)))
+    a=np.array(r);return dict(t=a[:,0].astype('int64'),o=a[:,1],h=a[:,2],l=a[:,3],c=a[:,4],v=a[:,5],sp=np.full(len(a),.30))
 def ny_off(t):
     """New York UTC offset in seconds for every time (vectorised through DST change dates)"""
     ys=range(int(np.datetime64(int(t[0]),'s').astype('datetime64[Y]').astype(int))+1970,int(np.datetime64(int(t[-1]),'s').astype('datetime64[Y]').astype(int))+1971)
@@ -36,7 +58,7 @@ def lon_off(t):
 
 @functools.lru_cache(None)
 def data(name):
-    r=_old() if name=='OLD' else _new()
+    r=_old() if name=='OLD' else _new() if name=='NEW' else _oanda() if name=='OANDA' else _ej(name) if name[:3]=='EJ_' else _mk(name)
     r['ny']=r['t']+ny_off(r['t']); r['ld']=r['t']+lon_off(r['t'])
     r['day']=(r['ny']-61200)//86400      # trading day: starts 17:00 New York
     return r
