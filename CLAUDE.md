@@ -1421,6 +1421,13 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
+0000000000000000. **ACCURACY STUDY for Major Minor Signals - IN PROGRESS (29 Dec 2026, user: 'do whatever analysis you want ... find me the way so that you can make the signals more accurate';
+   agents + any method allowed; new version needs the WRITTEN OK)**. Scripts + results: `tools/mm_signals/study/` (README: data, rules). Data: FxPro 2021 - Oct 2026 + Dukascopy ticks May 2011 - Jun 2018
+   (GitHub FX-Data / FX-Data-XAUUSD-DS). FINAL EXAM = 2015 - Jun 2018 + OANDA Oct - Dec 2026, open only once with ONE finished design (not opened yet).
+   So far: arrows as they are = coin flip (15m, all counted, costs in: 1R 48-52%, 2R 32-35%, 3R 25%; 63-72% deleted later). What works: trend of the last 10-60 days (vote of the closes 10, 15, 20,
+   30, 40, 60 days ago) + quiet rest (no new 50 / 100 / 150 / 200-candle high or low for >= 90% of that window) + last new 500-candle extreme on the trend side + close in the outer
+   quarter of the last 50 candles, stop = other side of the 100-candle range: 15m 668 signals in 9.4 years: 1R 65% +0.27R, 2R 45% +0.31R, 3R 34% +0.35R (one trade at a time 405: 60 / 43 / 32%);
+   works the same on 5m / 30m / 1h with the same HOURS; sells weak in 2024-26, 2021 the weak year. Buying the low of the range = nothing.
 000000000000000. **Major Minor Signals v1.0 - PAUSED (29 Dec 2026)**: user: 'It's a good start. Few of the signals match, and few of it doesn't on different chart time frames.
    We'll work on this after some time.' (which timeframes: not said yet). Only 15m was measured from pictures; the other timeframes are my guess. First suspects: my own rule 'Major at least 200
    candles' (changes the Major swing on 1h and above; 7 days = ~115 candles on 1h, ~30 on 4h), then the windows themselves (on 15m Minor 99..120 candles and Major 5.25..21.75 days all fit).
