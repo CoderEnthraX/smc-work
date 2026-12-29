@@ -37,3 +37,10 @@ Pictures: /root/.claude/uploads/eb6486b2-7cf2-5248-a237-c428eec1f5b4/. Times IST
   Same cause as on 1m: Minor window a bit longer than 100. The high of 18 Sep (4400) has the higher high of 11 Sep 18:30 (4403) ~109 candles back -> window >= ~110. TRY 120 on every timeframe
   (15m fits 99..120, 1m ~104..~186).
 - Star / dot: star (Major) only 25 Aug and 22 Dec; dot (Minor) 6 Jul, 17 Jul, 23 Jul, 29 Jul. Ours called 6 Jul and 17 Jul Major.
+
+## 1h part 2 (6 pictures, 40963..40968 = files 17869993 .. e72e3f1e) = 1h COMPLETE
+- Arrows: 6 of 6 the same time, none extra: BUY 8 Oct 05:30, SELL 12 Oct 09:30, BUY 2 Nov 10:30, SELL 10 Nov 07:30, BUY 25 Nov 22:30, SELL 10 Dec 06:30 (+ BUY 22 Dec 19:30).
+- Star: 25 Nov, 10 Dec, 22 Dec. DOT: 2 Nov and 10 Nov (ours M). Major High line starts at the 10 Dec swing (3854.375 = the high in the TP rule, so the TP range reached back to 10 Dec 01:30 - 03:30).
+- PUZZLE for the data test: the low of 1 Nov (3871, lowest for months) and the high of 10 Nov (4150, highest since about 21 Oct = ~20 days) are 2W extremes and still only dots. Idea A: the Major leg is a zigzag with
+  its own look-back longer than the displayed 2W (> ~20 days, < ~22 days because of 10 Dec); then 10 Nov is no Major, and the lower low of 25 Nov takes the star away from 1 Nov (the arrow stays as Minor). The
+  same would explain 6 Jul (star moved to 25 Aug). Same hint on 5m: low of 23 Dec 21:00 is a dot, the lower low is ~26 h before (1D would make it Major). Idea B: windows counted in calendar days / in candles.
