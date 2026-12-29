@@ -16,6 +16,9 @@
   NOT in v1.5: 'CONT BUY' = a second trade type of the original, seen ONCE (EURUSD 1m: BUY 1.06621, SL = Major Low - 3 pips); entry rule unknown -> asked for the hover of that row.
   NEXT: user checks v1.5 (add as a NEW indicator) + sends the CONT hover and BTCUSD 1m 5m 15m 2h 1D pictures with the mouse on the MAIN row -> then STEP 2 (study findings as optional settings, OFF) -> then TEACH everything.
   Cloud environment 'smc-work' allows api.exchange.coinbase.com (Bitcoin candles).
+- **MAIN TRADE TEST (29 Dec 2026, user asked; analysis only): `Major_Minor_Main_Trade_Test_2021-2026.xlsx`** (v1.5 main trade on gold, 8 chart timeframes, every month / year / all; scripts tools/mm_signals/maintrade: run.py -> chk.py (second
+  count, same) -> wb.py). Reached 1R / 2R / 3R / 5R before the stop: 15m 923 trades 56 / 38 / 28 / 18%, net after costs ~0R; 30m 492 59 / 39 / 30 / 19% about +0.10R a trade; 1h 251 61 / 38 / 31 / 19% +0.16R at 1R (95% +0.04..+0.28);
+  2h - 4h 74 - 130 trades (few); 5m -0.08..-0.13R, 1m -0.32..-0.44R (costs). The indicator's OWN far TP loses on every timeframe (15m 13% hit, -0.28R a trade). 30m / 1h = lead, not proof (best of 40 combinations).
 - **DELIVERED (29 Dec 2026, trade rule replaced by v1.5 above): `Major_Minor_Signals_by_EnthraX_v1.3.txt`** (v1.2 kept; user: 'give me the perfect file'): the original's MAIN TRADE RULE found from 92 pictures: no arrow needed; after a
   Major swing the first close through a round number = waiting order (one per swing), its TP (62.5% of the range) MOVES until the fill, a new extreme or the target reached first removes it; range 2h-4h 1 month,
   1D and higher 90 days of daily candles (one static daily request). Table row 3 'Breakout @' fixed, 1W Plan TP 3745.000 + 1M 3833.352 exact, star before its arrow, star 2x bigger. 48 inputs. Checks: every trade of the
