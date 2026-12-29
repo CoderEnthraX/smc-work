@@ -61,3 +61,17 @@ Pictures: /root/.claude/uploads/eb6486b2-7cf2-5248-a237-c428eec1f5b4/. Times IST
   arrow: original 17 x 34 px, tip y 711; ours 11 x 18 px, tip y 742 (candle low about 704) -> our size 32 is too small (about 60 needed) and the arrow sits ~30 px too far away.
   TP text: original 58 px wide / 8 high, ours about 51 px -> text size 10 -> about 11-12. Blue body: original 3 px, ours 2 px wide at this zoom.
   Entry / SL / TP lines: original from the 1 Dec fill, ours from the swing.
+
+## 1D (16 pictures, 41059..41074 = files 58168173 .. 4df1dffd) = COMPLETE
+- Original Range tooltip: "90D, 2026-09-29 18:00 - 2026-12-28 17:00, Low 3426.805 High 4227.530, Long zone 8.4% away". Range so far: 1m 1D, 5m 1D, 1h 2W, 4h 1M, 1D 90D. Header "1D" (ours "D1"), clock "899m 17s". ATR 1.83% vs ours 1.85%.
+- Main trade: "Scanning"; last one MAIN SELL 4400.000, SL 4550.153, TP 4093.447, status SL. SL = swing high 4550.150 (end of Dec 2025); TP -> range low about 3819 (early Oct 2025) = 90D rule confirmed.
+  That signal's arrow is gone (new high in Jan 2026) but the trade stays in the tooltip until its own end. No trade from SELL 2 Feb 2026: its TP would be ~4530 and the signal candle's low 4402 is already beyond -> idea: TP already reached = no trade.
+- Arrows same: SELL 11 Aug 2020 (star), BUY 16 Mar 2021, SELL 14 Mar 2022, BUY 3 Oct 2022 (star), SELL 2 Feb 2026 (star), BUY 3 Dec 2026 (DOT in the original, ours Major). Extra in ours: SELL 3 Jun 2021, BUY 16 Aug 2021. No pictures of 2023 - 2025.
+- When Major SELL is older than Minor BUY both rows are shown; Major High line only (no Major Low line, because the 25 Nov low is Minor here).
+
+## STAR / DOT RULE FOUND (tested on candles, back.py: FxPro to Oct 2026 + OANDA 15m to 22 Dec 2026)
+- NOT the Range window. Major = zigzag with a look-back in CANDLES, the same number on every timeframe: 1h dot needs > 327, 1h star needs <= 363, 1D dot (25 Nov 2026) needs > 320 -> 328 .. 363 candles
+  (candidates 336 / 350 / 360 = 3 x 120; 5m and 15m ranges read earlier fit too, still to be tested there).
+- With two Major swings of the same side in a row (no Major swing of the other side between) only the more extreme one keeps the star; the other arrow stays with a dot.
+  Explains 1h 7 Oct + 1 Nov lows, 4h 22 Apr 2025 + 23 Mar 2026, 1D 8 Mar 2022. All 28 checked swings of 1h / 4h / 1D fit.
+- Minor window: dots with 125 / 126 candles exist -> about 115 .. 125; 120 fits.
