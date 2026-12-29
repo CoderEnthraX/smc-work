@@ -13,7 +13,7 @@
   'Cancel when the target is reached first' (my own invention) now OFF. New: ARM / WAIT look (dotted Plan SL, no band), row 3 rule, range window from the candle's close, own arrow for a rare Major signal (2 of 1,034) that had
   none. 48 inputs. Checks: 13 of 13 picture states (10 gold timeframes + BTC 30m / 1h / 4h), 56 of 57 arrows, own Pine = separate rules on 140,000 candles + 830 live moments 0 wrong, 30 of 30 planted mistakes caught, parser OK;
   NOT compiled by TradingView here, NO EURUSD candles here (tested with gold candles at EURUSD prices). Rules + facts: tools/mm_signals/match/NOTES.md (end), tests: tools/mm_signals/tests15/.
-  NOT in v1.5: 'CONT BUY' = a second trade type of the original, seen ONCE (EURUSD 1m: BUY 1.06621, SL = Major Low - 3 pips); entry rule unknown -> asked for the hover of that row.
+  NOT in v1.5: 'CONT BUY' = a second trade type of the original, seen ONCE (EURUSD 1m: BUY 1.06621, SL = Major Low - 3 pips); hover seen: TP = entry + exactly 50 pips (1.07121), a Major SELL does not end it; entry rule still unknown -> asked for O H L C of the 13:33 - 13:36 IST candles of 29 Dec.
   NEXT: user checks v1.5 (add as a NEW indicator) + sends the CONT hover and BTCUSD 1m 5m 15m 2h 1D pictures with the mouse on the MAIN row -> then STEP 2 (study findings as optional settings, OFF) -> then TEACH everything.
   Cloud environment 'smc-work' allows api.exchange.coinbase.com (Bitcoin candles).
 - **MAIN TRADE TEST (29 Dec 2026, user asked; analysis only): `Major_Minor_Main_Trade_Test_2021-2026.xlsx`** (v1.5 main trade on gold, 8 chart timeframes, every month / year / all; scripts tools/mm_signals/maintrade: run.py -> chk.py (second

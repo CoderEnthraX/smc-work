@@ -171,3 +171,7 @@ Look of a planned trade: ARM / WAIT text in the colour of its side, Plan SL DOTT
 CONT (seen once in ~130 pictures, px2.py measured it): lines start at the 13:34 candle, one before the star (13:35, low 1.06616), two before the arrow; SL = Major Low of that moment (13:26, 1.06619) - 3 pips = the MAIN rule;
 entry 1.06621 = no round number, 0.2 pips above that low; the setup of 13:26 was not armed by then (its high 1.06649). A MAIN BUY may have been stopped at 13:26. Asked the user for the hover of the 'CONT BUY' row.
 Own bug found by the tests (since v1.0): a Major signal on a candle that already turns the Minor zigzag (2 of 1,034) had a table row + alert but no arrow and no star -> gets its own arrow (list xg).
+
+CONT BUY, second picture = its hover (bbc7acff, EURUSD 1m, 29 Dec about 18:25 IST if the file name 125511 is UTC): 'CONT BUY active +3 pips / CONT BUY 1.06621 / SL 1.06589 TP 1.07121 / ACTIVE'. Same trade as in 8416a6cf (15:45 IST).
+TP = entry + 0.00500 = exactly 50 pips (NOT the 62.5% range level). Pips shown = 0.0001 (2.6 -> +3). Still running with 'Major SELL 65 bars' in the table = a Major SELL does not end it, only SL / TP (same as MAIN).
+OPEN: entry rule (1.06621; idea: close / open of the 13:34 candle), when a CONT starts, 50 pips on gold / BTC (0.05 with the 0.001 step = makes no sense -> other size or no CONT there). Asked for O H L C of the candles 13:33 - 13:36 IST.
