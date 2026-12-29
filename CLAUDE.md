@@ -7,7 +7,12 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **NEWEST - DELIVERED (29 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.5.txt`** (v1.4 kept, its replacement rule was WRONG; user: 'analyze all these together and then give me the best solution' = gold + BTC + 5 EURUSD
+- **NEWEST - DELIVERED (29 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.6.txt`** (v1.5 kept; user's written OK 'you have my permission to build v1.6'; built by tools/mm_signals/tests16/build16.py). 53 inputs.
+  Main trade changes: Major only when the chart has 360 candles (BTC 1M: 'Major --', no trade); a candle that fills the order AND makes a new Major swing counts as a trade; a waiting order ends after 50 candles (iExp,
+  true limit is 42 .. 58) or when its target is reached first (iCan now ON); a running MAIN trade ends when a new setup of the SAME side is armed; CONT trades = setting iCon (OFF: distance 0.3 ATR / age 7 are guesses).
+  Checks: 16 of 16 picture states (10 gold, 4 BTC, 2 EURUSD), own Pine = separate rules 0 wrong, 31 of 32 planted mistakes caught (1 cannot change a result), parser OK; NOT compiled by TradingView here.
+  The main trade test workbook below was made with the v1.5 rule. NEXT: user checks v1.6 (new indicator) + EURUSD 15m, BTC 3M / 1D / 2h pictures, CONT examples -> STEP 2 (study findings, OFF) after the OK.
+- **DELIVERED (29 Dec 2026, trade rule improved by v1.6 above): `Major_Minor_Signals_by_EnthraX_v1.5.txt`** (v1.4 kept, its replacement rule was WRONG; user: 'analyze all these together and then give me the best solution' = gold + BTC + 5 EURUSD
   pictures). FINAL MAIN TRADE RULE: Major swing -> ARM = first close beyond the whole swing candle (no arrow needed; step 2 x ATR -> 1-2-5 fixed there, number = first one beyond the swing price) -> WAIT = a close beyond the
   number -> trade when price comes back. An arrow on the other side or a new Major swing removes a waiting order; a running trade ends only at SL / TP. SL = swing -/+ 3 PIPS (forex 0.0001, yen 0.01, else the smallest step).
   'Cancel when the target is reached first' (my own invention) now OFF. New: ARM / WAIT look (dotted Plan SL, no band), row 3 rule, range window from the candle's close, own arrow for a rare Major signal (2 of 1,034) that had

@@ -216,3 +216,10 @@ OPEN: exact trigger. Asked for EURUSD 1m + 5m chart data (CSV).
   Only its 5m gold example (29 Dec 05:55, by reasoning, no candles) speaks for it.
 - MAJOR needs 360 loaded candles: BTC 1M has about 150 -> no Major swing, line, star or MAIN trade. v1.5 starts Major at 120 candles (a guess, wrong). Same expected for BTC 3M.
 - Not built: waiting for the OK (v1.6 = RX2, FO, EXP 50, TF 1, Major from 360 candles, CONT as an option OFF).
+
+## v1.6 BUILT (29 Dec 2026, user's written OK): Major_Minor_Signals_by_EnthraX_v1.6.txt, made by tests16/build16.py from v1.5
+Changes: Major only from 360 candles; fill checked before a new swing removes the order; order ends after 50 candles (setting); 'target reached first' ON; a same-side ARM ends a running MAIN trade (alert 'ended at', not kept as
+'Last trade'); CONT as a setting (OFF; age 7, distance 0.3 ATR, target 50 pips); 53 inputs. The opposite-arrow cancel is KEPT (fits all pictures too).
+Checks (tests16/): own Pine = separate rules (ref16.py) 0 wrong on gold 1m .. 1W, BTC 15m .. 4h, EURUSD 1m .. 4h, CONT ON, other settings, live; 500 moments inside open candles 0 wrong; 16 of 16 picture states;
+BTC 1W own Pine = the original's hover exact, BTC 1M 'Major --' + Scanning; 31 of 32 planted mistakes caught (the last one changes nothing: ta.highest is na before 360 candles). 'range' differs only on the first candles of the 1D / 1M data (same in v1.5).
+Gold 1M / 3M: my data has fewer than 360 candles, so there the start rule was relaxed in the test; on TradingView the history is long enough.
