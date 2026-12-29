@@ -15,3 +15,13 @@ Pictures: /root/.claude/uploads/eb6486b2-7cf2-5248-a237-c428eec1f5b4/. Times IST
 - Row "Next": "SELL Conqueror" while waiting for a sell; after the swing "Breakout @ 3616.000", tooltip "Prospective BO watch only. No entry queued. RN spacing 2.000" (3615 at 12:46, 3618 at 12:47-48,
   3616 at 12:51 -> RN = round number spacing, changes).
 - Line starts: BUY / TP lines drawn across the whole visible chart. Green zone box at 3620.0-3620.3 = short zone edge / TP.
+
+## 5m (12 pictures, 40925..40936 = files 569f05fb .. a0ea5996, 12:40 - 12:46 IST)
+- Original Range tooltip: "1D, 12-28 02:10 - 12-29 02:14, Low 3581.675 High 3619.470, Inside short zone" -> Major window on 5m = 1 DAY (ours 1W).
+- Arrows: 5 of 5 the same, none extra: SELL 23 14:45, BUY 23 21:10, SELL 24 14:55, BUY 28 19:10, SELL 29 12:25. Major (star) in the original: 24 14:55 and 28 19:10; Minor (dot): the other three.
+  Table: Major BUY 197 bars (tooltip 12-28 08:40 NY), Minor SELL 2 bars. Ours: Major BUY 989 bars (12-22 08:25 NY) = 1W window.
+- Main trade row: "Scanning SELL zone", tooltip "MAIN BUY 3590.000, SL 3585.207, TP 3621.582, SL" = the last main trade was STOPPED (swing 3585.210, morning of 28 Dec); no trade lines drawn after the stop.
+  Ours: BUY 3580.000 / 3567.927 / 3667.158 still active.
+- TP rule CONFIRMED on two timeframes: TP = low + 62.5% x (1D high - low): 5m 3585.210 + 0.625 x 58.195, 1m 3581.675 + 0.625 x 61.73 -> both give the same high 3643.405 (= PDH line).
+- OPEN: the 5m Major BUY of 28 19:10 (low 3581.675) made NO new main trade on 5m, but on 1m the same low made BUY 3585.000. Find the entry rule (round number, "RN spacing", "entry queued").
+- "Next SELL Conqueror", tooltip "Next: SELL Major Conqueror / Waiting for a qualified visible BO confirmation." Major High / Major Low lines start at the starred swings.
