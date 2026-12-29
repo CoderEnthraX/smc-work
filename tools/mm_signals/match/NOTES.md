@@ -125,3 +125,6 @@ Look measured: arrow tip about 7 px beyond the extreme of the signal candle + th
 - Cause: 'no new order while a trade runs'. In the original an OPPOSITE Major swing (High of 26 Dec) makes its own trade and the running one goes away. No gold picture had this case: the three versions of
   tests13/refv.py (V 0 = v1.3, V 1 = the old trade ends at the opposite Major swing, V 2 = at the new order) give the same current + last trade on 15m 30m 1h 2h 3h 4h 1D 1W 1M (var.py; 3M not run).
 - OPEN: when exactly the old trade ends (new swing / close through the number / retest). Asked the user for a picture (or replay) between the new star and the new order. v1.4 waits for the OK.
+- v1.4 BUILT (tests13/build14.py): the order of an opposite Major swing replaces the running trade at the close that places it (V 2, a guess for the moment; status REPLACED). Checks: c14.py 20 runs vs refv.py V 2 = 0 wrong
+  except the old rounding tie (5m) and the unfinished last week / month (1W / 1M); v1.3 caught by the same test; picture states (t13) and 56 of 57 arrows = v1.3; rep.py = table after a replacement.
+  Not checked on Bitcoin candles (none here) and not compiled by TradingView.

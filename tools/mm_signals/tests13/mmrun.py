@@ -4,7 +4,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 for p in ('../m3', '../ob', '../of12', '../gk'): sys.path.insert(0, os.path.join(HERE, p))
 import bench as B, p2p as P, ofrun as O
-SRC = '/home/user/smc-work/Major_Minor_Signals_by_EnthraX_v1.3.txt'
+SRC = '/home/user/smc-work/Major_Minor_Signals_by_EnthraX_v1.4.txt'
 NAN = float('nan'); isna = B.isna; EXTRA = []
 B.NEWARGS['label'] = ('x', 'y', 'text', 'xloc', 'yloc', 'color', 'style', 'textcolor', 'size', 'textalign', 'tooltip', 'text_font_family', 'force_overlay', 'text_formatting')
 

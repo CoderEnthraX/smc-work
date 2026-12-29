@@ -11,7 +11,7 @@ def states(r,k,TICK,A=120,N=360,V=0,log=None):
         if nd!=d or (d==1 and r.h[i]>r.h[e]) or (d==-1 and r.l[i]<r.l[e]): 
                 p=None;flip=nd!=d;d=nd;e=i;done=False
                 if flip and t and t['d']==d and V==1:
-                    t['st']=9;last=t;t=None;log is not None and log.append((i,'end'))
+                    t['st']=4;last=t;t=None;log is not None and log.append((i,'end'))
         q=t or p
         if q:
             g=q['d'];lo,hi=(r.l[i],r.h[i]) if g==1 else (-r.h[i],-r.l[i]);en,sl,tp=(g*q[z] for z in('en','sl','tp'));eps=1e-9
@@ -31,7 +31,7 @@ def states(r,k,TICK,A=120,N=360,V=0,log=None):
                 if t:
                     log is not None and log.append((i,'end'))
                     if V==2:
-                        t['st']=9;last=t;t=None
+                        t['st']=4;last=t;t=None
         z=t or p;f=lambda z:z and (z['d'],z['en'],z['sl'],z['tp'],z['st'],int(r.t[z['t']].value//10**6))
         out[i]=(f(z),f(last),hh,ll,s10[i],d,e)
     return out

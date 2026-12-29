@@ -7,8 +7,8 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **v1.3 RULE WRONG, found on BTCUSD 1h (29 Dec 2026)**: an opposite Major swing replaces the RUNNING main trade in the original; v1.3 keeps the old one until SL / TP. Gold pictures never showed the case (checked, 9 timeframes the same). Fix = v1.4, asked the user for the OK; when exactly the old trade ends is open (NOTES.md, end).
-- **NEWEST - DELIVERED (29 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.3.txt`** (v1.2 kept; user: 'give me the perfect file'): the original's MAIN TRADE RULE found from 92 pictures: no arrow needed; after a
+- **NEWEST - DELIVERED (29 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.4.txt`** (v1.3 kept; user's OK): one fix, found on BTCUSD 1h: the order of an OPPOSITE Major swing replaces the RUNNING main trade (v1.3 kept it until SL / TP). The moment (at the close through the number) = guess. All gold picture states same as v1.3; checks in NOTES.md (end). 48 inputs. NEXT: user checks BTC 1h (expect MAIN SELL 50000 / 50681.36 / 45536.75), then STEP 2, then teach.
+- **DELIVERED (29 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.3.txt`** (v1.2 kept; user: 'give me the perfect file'): the original's MAIN TRADE RULE found from 92 pictures: no arrow needed; after a
   Major swing the first close through a round number = waiting order (one per swing), its TP (62.5% of the range) MOVES until the fill, a new extreme or the target reached first removes it; range 2h-4h 1 month,
   1D and higher 90 days of daily candles (one static daily request). Table row 3 'Breakout @' fixed, 1W Plan TP 3745.000 + 1M 3833.352 exact, star before its arrow, star 2x bigger. 48 inputs. Checks: every trade of the
   pictures 15m .. 3M exact, own Pine = separate rules, 56 of 57 arrows, parser OK; NOT compiled by TradingView. Rules: tools/mm_signals/match/NOTES.md (end). OPEN: the 2020 SELL 2000 in the 1M / 3M hover.
