@@ -7,7 +7,10 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **NEWEST - DELIVERED (29 Dec 2026, evening): `Major_Minor_Signals_by_EnthraX_v1.7.txt`** (v1.6 kept; user's written OK 'Yes. Build it.'; built by tools/mm_signals/tests17/build17.py). 53 inputs, same names / order / defaults.
+- **CHECKPOINT (30 Dec 2026, night): `Major_Minor_Signals_by_EnthraX_v1.8.txt` = built, last rule open** (user's OK 'This time I want a perfect working indicator'; built by tools/mm_signals/tests18/build18.py from v1.7).
+  Range counts the open candle, trades go away at once at SL / TP, real CONT rule (4 examples; forex only, never XAUUSD), armed setups stay until the next one. LEFT: put the CONT hours 02:00-05:00 + 08:00-12:00 New York,
+  'CONT ends with the trading day' and 'an armed setup blocks a CONT' into build18.py + ref18.py, rerun tests18 (c18 0-25, own18, pics18, states18), parser, order, deliver. Facts: tools/mm_signals/match/NOTES.md (end).
+- **DELIVERED (29 Dec 2026, evening): `Major_Minor_Signals_by_EnthraX_v1.7.txt`** (v1.6 kept; user's written OK 'Yes. Build it.'; built by tools/mm_signals/tests17/build17.py). 53 inputs, same names / order / defaults.
   4 corrections after the user's check of v1.6 (12 pictures): (1) a waiting order's 50 candles count from the STAR candle, a star that old makes no order; (2) range 2h - 4h = 30 DAYS, not a calendar month; (3) a new same-side
   setup ends a running trade only when its star is beyond the trade's own star (rests on 2 charts: EURUSD 15m, BTC 3m); (4) CONT only on forex pairs, also when ON.
   Checks: 18 of 18 picture states, own Pine on the user's BTC 2h + 3m charts = the original exact, own Pine = separate rules 0 wrong (100 runs, ~1,150 open-candle moments), 40 of 41 planted mistakes caught (1 cannot change a result),

@@ -265,3 +265,18 @@ OPEN: row 3 'Breakout @' for a star older than 50 candles (left as it was, no pi
    My old guess (star 7 candles old, 0.3 ATR from it) is WRONG (3rd and 4th trade).
 5. OPEN: 1h Minor SELL arrow 301 bars (original) against 299 (ours).
 Data: user's M1 file Oct - 29 Dec 19:23 IST; 3m candles 19:24 - 22:09 read from the photo e5273ab9 (error 0.1 - 0.2 pip on 18 known candles).
+
+## v1.8 (29 - 30 Dec 2026) - built, CONT hours being settled (CHECKPOINT)
+File made by tests18/build18.py from v1.7. Scripts of the CONT search: cont18/ (they read the user's EURUSD M1 export, kept only in the session).
+- RANGE on EURUSD: the original counts the candle that is still open (high / low), ours only closed ones. Fixed in v1.8 (below 1D). Plan TP stays closed-candle only (gold 1W 3745.000, 1M 3833.352).
+- MAIN: an ARMED setup stays until the next ARM replaces it or its star is 50 candles old. A new Major swing does NOT remove it. 18 of 18 known states + EURUSD 5m 23:50 ('Wait MAIN BUY 1.06350').
+- BO price never moves back inside one leg (ratchet; one example: EURUSD 1h arrow 10 Dec 07:30).
+- ROW 3 'Breakout @' in a zone when the newest Major star (younger than 50 candles) has its arrow on the zone's side or a MAIN plan is shown on that side.
+- Trades go away at once (open candle) at SL / TP.
+- CONT = forex pairs only (never XAUUSD), intraday. Side = newest Major swing; trigger = closed candle in the own half of the range, star at least 1 candle old, 7 candles after the last CONT exit;
+  entry = open of the next candle, SL = trigger candle's low / high -+ 3 pips, TP = 50 pips. 4 examples: 1m BUY 13:33 1.06621 / 1.06589 / 1.07121, 5m BUY 18:25 1.06634 / 1.06589 / 1.07134,
+  3m SELL 21:00 1.06765 / 1.06815 / 1.06265, 5m BUY 22:05 1.06436 / 1.06383 / 1.06936 (SL 22:25; still the last trade at 23:50 = no CONT after 22:30 IST).
+- CONT hours: the first choice 19:00-05:00 + 08:00-12:00 New York is WRONG (4h photo 15:45: MAIN BUY 1.07000 TP 1.08883 impossible with it). Best now: 02:00-05:00 + 08:00-12:00 New York
+  (London + New York), a CONT ends with the trading day, an ARMED MAIN setup blocks a CONT (score -1.73; other ideas -1.99 or worse). Edges fit: start 01:30-02:00, end 03:15-05:00, start 08:00, end 11:45-12:30.
+- Photo times: e125fdb6 = 1m 18:34:43, df4c7629 = 15m 15:45:36 (I had noted both one candle too early). Our 15m low in the 22:13 photo = 1.06393.
+- Original's sign: '+0 pips' when the result is a little above 0, '0 pips' when it is 0 or a little below.
