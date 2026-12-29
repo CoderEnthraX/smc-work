@@ -10,7 +10,7 @@ s=s.replace("not (t and BLK):","not (t and BLK and not(RX==3 and t['d']==g)):",1
 s=s.replace("e=e);done=True","e=e);done=True;t=None if RX==3 else t",1)
 s=s.replace("        hh,ll=q['H'][i],q['L'][i];TPf","        if RX==5 and X[i] and t and t['d']==-d:t['st']=4;t['x']=i;tr.append(t);t=None\n        hh,ll=q['H'][i],q['L'][i];TPf",1)
 assert s.count('RX')==7
-ns=m5.__dict__;exec(compile(s,'m5x','exec'),ns)
+ns=m5.__dict__;ns['_S']=s;exec(compile(s,'m5x','exec'),ns)
 os.chdir(B+'mm15')
 from score7 import *
 import score7

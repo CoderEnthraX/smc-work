@@ -16,6 +16,8 @@
   NOT in v1.5: 'CONT BUY' = a second trade type of the original, seen ONCE (EURUSD 1m: BUY 1.06621, SL = TRIGGER candle's low - 3 pips); hover seen: TP = entry + exactly 50 pips (1.07121), a Major SELL does not end it; entry = OPEN of the candle after the trigger candle (13:33, its low = the old Major Low again; retest = guess, one example) ; SECOND example EURUSD 5m 18:30: 1.06634 / 1.06589 / 1.07134 = same rules, trigger low 0.3 pips above the Major Low; EURUSD MT5 data received (0.5 pip below OANDA): v1.5's own Pine
   0 wrong on 1m .. 4h; trigger LEAD = Major swing 6 / 7+ candles old, no MAIN running, low within ~0.2-0.4 ATR of the Major Low (2 examples, distance open).
   GAP IN v1.5: a running MAIN trade must end when a new setup of the SAME side ARMS (EURUSD 15m; 13 of 13 old states stay right). Both NOT built: waiting for the user's 15m EURUSD picture + written OK (v1.6).
+  BTC 1W + 1M pictures = 4 more v1.6 rules (16 of 16 states): waiting order filled BEFORE a new swing of the same candle removes it; order expires after ~50 candles (42 - 58); target reached first removes it
+  (when not reached yet at the start); Major only from 360 candles of history (BTC 1M: 'Major --', no trade); the opposite-arrow cancel is no longer needed.
   Details: tools/mm_signals/match/NOTES.md (end), scripts tools/mm_signals/cont/.
   NEXT: user checks v1.5 (add as a NEW indicator) + sends the CONT hover and BTCUSD 1m 5m 15m 2h 1D pictures with the mouse on the MAIN row -> then STEP 2 (study findings as optional settings, OFF) -> then TEACH everything.
   Cloud environment 'smc-work' allows api.exchange.coinbase.com (Bitcoin candles).

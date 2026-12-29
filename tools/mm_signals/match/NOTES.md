@@ -202,3 +202,17 @@ OPEN: exact trigger. Asked for EURUSD 1m + 5m chart data (CSV).
   or 0.4 - 2 pips cannot be told apart. Without an age every version fires too early on 1m (13:28 - 13:32). The age rests on ONE example (1m) = lead, not proof. A new ARM of the same side does NOT end a CONT (1m 13:36).
 - RESULTS of the fitting versions (cost 1 pip, few weeks, few trades): 1m 24 - 58 trades, 1 - 5 TP, mostly a loss (-162 .. 0 pips); 5m (3 months) 22 - 44 trades, 4 - 6 TP, +51 .. +168 pips; 15m / 30m / 1h mostly a loss. No proof.
 - TEST for the user: 15m EURUSD, original vs v1.5: RX2 says the original shows MAIN BUY 1.06800 (SL 1.06586, TP 1.06966), v1.5 the old BUY near 1.0665 / 1.0670.
+
+## 29 Dec 2026, 19:11 - 19:14 IST: BTCUSD Coinbase 1W + 1M, original vs v1.5 (7 pictures) = THREE MORE RULES (scripts ../cont/w*.py, daily Coinbase candles by gb.py)
+| BTC | original | v1.5 |
+|---|---|---|
+| 1W | Scanning, no lines; hover: last MAIN SELL 120000.00 / 123231.10 / 107602.28, SL | Wait MAIN SELL 120000 / 126296.03 / 58225.06, last SELL 100000 / 109358.04 / 83151.46 TP |
+| 1M | Scanning, no lines, hover only 'Scanning' (never a MAIN trade); 'Major --', Minor SELL 12 bars | Wait MAIN SELL 100000 / 126296.03 / 67215.13, Major SELL 12 bars |
+- FILL FIRST (FO): a waiting order is filled / stopped BEFORE a new Major swing of the same candle removes it. Week 11 Aug 2025: touch of 120000 + new high 124533 = filled + SL. TP 107602.28 = the plan of the week before, to the cent.
+- EXPIRY (EXP): a waiting order goes after about 50 candles. Bounds: gold 1W still waits at 41 candles, BTC 1W (placed 3 Nov 2025) gone at 59 -> 42 .. 58; 50 = guess (round number).
+- TARGET FIRST (TF 1): an order whose target was not yet reached when placed goes when price reaches the target first (order of 18 Aug 2025: next week's low 107370 < 108090; else the last trade would be SELL 120000 / 124533.03).
+  So this v1.4 setting was right in this form after all. The other explanation that fits: no second order at the same number within 2 candles of the stopped one.
+- With these + RX2 (same-side ARM ends a running trade): 16 of 16 states (13 old + BTC 1W + EURUSD 15m / 4h), with AND without the opposite-arrow rule -> that rule is no longer needed (BTC 1h 45000 and EURUSD 1W 1.0000 = expiry).
+  Only its 5m gold example (29 Dec 05:55, by reasoning, no candles) speaks for it.
+- MAJOR needs 360 loaded candles: BTC 1M has about 150 -> no Major swing, line, star or MAIN trade. v1.5 starts Major at 120 candles (a guess, wrong). Same expected for BTC 3M.
+- Not built: waiting for the OK (v1.6 = RX2, FO, EXP 50, TF 1, Major from 360 candles, CONT as an option OFF).
