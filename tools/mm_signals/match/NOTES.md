@@ -128,3 +128,20 @@ Look measured: arrow tip about 7 px beyond the extreme of the signal candle + th
 - v1.4 BUILT (tests13/build14.py): the order of an opposite Major swing replaces the running trade at the close that places it (V 2, a guess for the moment; status REPLACED). Checks: c14.py 20 runs vs refv.py V 2 = 0 wrong
   except the old rounding tie (5m) and the unfinished last week / month (1W / 1M); v1.3 caught by the same test; picture states (t13) and 56 of 57 arrows = v1.3; rep.py = table after a replacement.
   Not checked on Bitcoin candles (none here) and not compiled by TradingView.
+
+## 29 Dec 2026, 15:35 IST: BTCUSD 30m + 4h pictures = v1.4 RULE WRONG, REAL RULE FOUND on real Coinbase candles (cloud environment 'smc-work' allows api.exchange.coinbase.com; 15m + 1h candles, IST = chart)
+| BTC | original | v1.4 |
+|---|---|---|
+| 30m | BUY 45000 / 40810.63 / 53700.94 still running after the opposite Major High of 26 Dec | SELL 50000 |
+| 1h | SELL 50000 / 50681.36 / 45536.75 (no BUY left) | SELL 50000 (right for the wrong reason) |
+| 4h | BUY 50000 / 40810.63 / 62459.62 | BUY 45000 / 58041.50 |
+- WRONG in v1.4: 'an opposite Major swing replaces a running trade'. A running trade ends only at its SL / TP (as v1.3).
+- RULE A (step): the round-number step is FIXED for the whole swing: 2 x SMA(TR,10) -> 1-2-5 of the first candle after the swing candle that closes beyond the BO price (swing +- 1 x WMA(TR 14) of the candle before the swing,
+  no slope needed); numbers count from that candle on. 30m step 5000 -> 45000, 4h step 10000 -> 50000 (v1.4 took the step of the crossing candle: 2000 / 5000).
+- RULE B (drop): an arrow on the other side (Minor or Major) removes a WAITING order; no second order for that swing. 1h: BUY 45000 waited from 6 Dec, SELL arrow of 10 Dec, price came back only on 15 Dec. A time limit
+  (fewer than 202 candles, more than 40) would explain the pictures too = guess.
+- RULE C (range 2h - 4h): 1 month before the CLOSE of the candle, down to the chart timeframe's grid from midnight, not midnight itself: 4h needs a high of 75449.00, Coinbase from 9 Nov 16:00 UTC = 75448.99. Fits the gold
+  hovers 2h '11-29 02:00' and 4h '11-29 00:00'.
+- tests13/refv.py: S=4, X=1, WC=1 = A, B, C (defaults = old modes, unchanged); var.py TF or BTF (B1h = Bitcoin, needs ../btc/*.npy + sim.py): all main trades of the gold pictures 15m .. 1M and of BTC 30m / 1h / 4h come out;
+  the lowest price differs a little (chart 40810.66, exchange API 40787.96), so SL / TP of BTC 30m / 4h differ by that. The old 2020 SELL 2000 (1M / 3M hover) is still not made. 3M not run.
+- NEXT: v1.5 with A, B, C after the user's OK.
