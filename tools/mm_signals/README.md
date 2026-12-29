@@ -79,3 +79,17 @@ Not compiled by TradingView here (parser only).
 tests13/ (put next to gk/ m3/ ob/ of12/ fit/): t13 = state per timeframe as in the pictures; c13 0..19 = own Pine vs ref13 (separate rules) every candle 1m .. 1M: 0 wrong (one 0.001 tie on 5m; 1W / 1M only the
 unfinished last candle of the test data); pics13 56 of 57 arrows; last13 0..7 open candle ~380 moments: only half-pip ties; fday = the file's daily window 5,593 days 0 wrong; plant13 / pl2: 13 of 15 planted
 mistakes caught, "number beyond the swing" can never matter, stop + target in one candle of a running trade never came up (by reading). of12/ofrun.py line 281 must use d.TCl when present. Parser OK, not compiled by TradingView.
+
+## v1.4 (29 Dec 2026)
+Rule wrong (an opposite Major swing replaced a running trade); see match/NOTES.md. Replaced by v1.5.
+
+## v1.5 (29 Dec 2026) - final main trade rule from gold + BTC + EURUSD (rules: match/NOTES.md, last part)
+`Major_Minor_Signals_by_EnthraX_v1.5.txt` (48 inputs). New: ARM -> WAIT -> trade, stop in pips (forex 0.0001), opposite arrow ends the setup, a running trade ends only at SL / TP, range window from the candle's close, row 3,
+look of planned trades, own arrow for the rare Major signal without a Minor one. 'Cancel when the target is reached first' is OFF now.
+tests15/ (put next to gk/ m3/ ob/ of12/ fit/ and the files of tests13/ + tests/cmp.py; btc/ = get.py, sim.py + 15m.npy / 1h.npy made from btc_coinbase.npz: t = seconds, p = o h l c x 100):
+- build15.py = v1.4 -> v1.5; ref15.py = the rules written again; c15.py 0..25 = the file's own Pine against ref15 after every candle: user's candles 15m 1h 4h 1D 1W 1M 5m 1m, FxPro gold 1m .. 4h (5 live), Coinbase
+  15m .. 4h = 140,000 candles 0 wrong, nothing auto-deleted (range only: first 61 candles of 1D, 9 months that end on a weekend = the reference counts from the calendar month end).
+- last15.py 0..11 = open candle, table, lines, texts, styles, colours, arrows, 830 moments incl. EURUSD-like prices with 5 decimals: 0 wrong. set15.py = 12 setting sets, history + live.
+- pic15.py = state per picture: 10 gold timeframes + BTC 30m / 1h / 4h as in the original; pics15.py = 56 of 57 arrows. No EURUSD candles here (network).
+- plant15.py / plant15b.py / both15.py = 30 planted mistakes, 30 caught (the last two look for / make the rare moments). cntx.py = how often a Major signal has no Minor arrow.
+- m5, score5 / 7 / 8 / 9, tfchk, trg = search of the trigger; px2.py = CONT BUY measured. Parser OK, declared before use OK, not compiled by TradingView.

@@ -7,11 +7,16 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **NEWEST (29 Dec 2026): v1.4's replacement rule is WRONG (BTC 30m + 4h pictures); the real rule is FOUND, v1.5 waits for the user's OK**: step fixed at the first close beyond the BO price; an opposite arrow removes a
-  WAITING order; a running trade ends only at SL / TP; range 2h-4h = 1 month before the candle's close. Tested on real Coinbase candles + all gold pictures: tools/mm_signals/match/NOTES.md (end). Cloud environment
-  'smc-work' allows api.exchange.coinbase.com (Bitcoin candles).
-- **DELIVERED (29 Dec 2026, rule wrong, see above): `Major_Minor_Signals_by_EnthraX_v1.4.txt`** (v1.3 kept; user's OK): one fix, found on BTCUSD 1h: the order of an OPPOSITE Major swing replaces the RUNNING main trade (v1.3 kept it until SL / TP). The moment (at the close through the number) = guess. All gold picture states same as v1.3; checks in NOTES.md (end). 48 inputs. NEXT: user checks BTC 1h (expect MAIN SELL 50000 / 50681.36 / 45536.75), then STEP 2, then teach.
-- **DELIVERED (29 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.3.txt`** (v1.2 kept; user: 'give me the perfect file'): the original's MAIN TRADE RULE found from 92 pictures: no arrow needed; after a
+- **NEWEST - DELIVERED (29 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.5.txt`** (v1.4 kept, its replacement rule was WRONG; user: 'analyze all these together and then give me the best solution' = gold + BTC + 5 EURUSD
+  pictures). FINAL MAIN TRADE RULE: Major swing -> ARM = first close beyond the whole swing candle (no arrow needed; step 2 x ATR -> 1-2-5 fixed there, number = first one beyond the swing price) -> WAIT = a close beyond the
+  number -> trade when price comes back. An arrow on the other side or a new Major swing removes a waiting order; a running trade ends only at SL / TP. SL = swing -/+ 3 PIPS (forex 0.0001, yen 0.01, else the smallest step).
+  'Cancel when the target is reached first' (my own invention) now OFF. New: ARM / WAIT look (dotted Plan SL, no band), row 3 rule, range window from the candle's close, own arrow for a rare Major signal (2 of 1,034) that had
+  none. 48 inputs. Checks: 13 of 13 picture states (10 gold timeframes + BTC 30m / 1h / 4h), 56 of 57 arrows, own Pine = separate rules on 140,000 candles + 830 live moments 0 wrong, 30 of 30 planted mistakes caught, parser OK;
+  NOT compiled by TradingView here, NO EURUSD candles here (tested with gold candles at EURUSD prices). Rules + facts: tools/mm_signals/match/NOTES.md (end), tests: tools/mm_signals/tests15/.
+  NOT in v1.5: 'CONT BUY' = a second trade type of the original, seen ONCE (EURUSD 1m: BUY 1.06621, SL = Major Low - 3 pips); entry rule unknown -> asked for the hover of that row.
+  NEXT: user checks v1.5 (add as a NEW indicator) + sends the CONT hover and BTCUSD 1m 5m 15m 2h 1D pictures with the mouse on the MAIN row -> then STEP 2 (study findings as optional settings, OFF) -> then TEACH everything.
+  Cloud environment 'smc-work' allows api.exchange.coinbase.com (Bitcoin candles).
+- **DELIVERED (29 Dec 2026, trade rule replaced by v1.5 above): `Major_Minor_Signals_by_EnthraX_v1.3.txt`** (v1.2 kept; user: 'give me the perfect file'): the original's MAIN TRADE RULE found from 92 pictures: no arrow needed; after a
   Major swing the first close through a round number = waiting order (one per swing), its TP (62.5% of the range) MOVES until the fill, a new extreme or the target reached first removes it; range 2h-4h 1 month,
   1D and higher 90 days of daily candles (one static daily request). Table row 3 'Breakout @' fixed, 1W Plan TP 3745.000 + 1M 3833.352 exact, star before its arrow, star 2x bigger. 48 inputs. Checks: every trade of the
   pictures 15m .. 3M exact, own Pine = separate rules, 56 of 57 arrows, parser OK; NOT compiled by TradingView. Rules: tools/mm_signals/match/NOTES.md (end). OPEN: the 2020 SELL 2000 in the 1M / 3M hover.

@@ -144,4 +144,30 @@ Look measured: arrow tip about 7 px beyond the extreme of the signal candle + th
   hovers 2h '11-29 02:00' and 4h '11-29 00:00'.
 - tests13/refv.py: S=4, X=1, WC=1 = A, B, C (defaults = old modes, unchanged); var.py TF or BTF (B1h = Bitcoin, needs ../btc/*.npy + sim.py): all main trades of the gold pictures 15m .. 1M and of BTC 30m / 1h / 4h come out;
   the lowest price differs a little (chart 40810.66, exchange API 40787.96), so SL / TP of BTC 30m / 4h differ by that. The old 2020 SELL 2000 (1M / 3M hover) is still not made. 3M not run.
-- NEXT: v1.5 with A, B, C after the user's OK.
+- (done: v1.5, next part)
+
+## 29 Dec 2026, 15:43 - 15:46 IST: EURUSD 1W / 4h / 15m / 1m pictures; gold + BTC + EURUSD together = FINAL MAIN TRADE RULE, v1.5 BUILT (tests15/)
+| EURUSD | original | v1.4 | why / v1.5 |
+|---|---|---|---|
+| 1W | Scanning BUY zone, Next BUY, Range 6.1%, ATR 1.16%, Major BUY 215, Minor SELL 42 bars, no lines | Wait MAIN BUY 1.00000, Breakout @ 1.10000 | the order was ended by the Minor SELL arrow |
+| 4h | MAIN BUY 1.07000 / SL 1.06598 / TP 1.08883 running, Range 2.3%, ATR 0.16%, Major SELL 543, Minor SELL 221 | Scanning | stop = 3 PIPS (0.0003), ours was 3 smallest steps and got hit by the low 1.06616 |
+| 15m | Wait MAIN BUY 1.06800; lines ARM BUY 1.06800, Plan TP 1.06966, Plan SL 1.06586 from the 13:45 candle, Next LONG zone, Range 17.1%, ATR 0.06%, Major BUY 8 bars | Scanning, Range 16.5% | state ARM was missing; the range window starts one candle later |
+| 1m | CONT BUY +10 pips: BUY 1.06621, SL 1.06589, no TP seen, Next LONG zone, Range 31.8%, Major SELL 63 bars | Scanning | a second TYPE of trade, rule unknown, NOT in v1.5 |
+FINAL RULE, order inside one CLOSED candle:
+1. Major swing (360) new or at a further extreme: setup starts again, a WAITING order goes. A running trade is not touched.
+2. ARM = first close after the swing candle beyond the FAR END of the swing candle (above its high for a Major Low); no arrow needed. Step = 2 x SMA(TR,10) of that candle, up to 1-2-5-10; number = first multiple beyond
+   the SWING price. (Replaces rule A above = BO price: that one is wrong on 1W; T3 = 13 of 13 known states, score9.py. Other triggers that fit as well: T3b, T6, T7, T8 in score5 / score7 - pictures cannot decide.)
+3. An arrow on the other side (Minor or Major) ends the setup, armed or waiting, checked BEFORE the fill of the same candle (5m gold 29 Dec 05:55: SELL arrow on the candle of the first touch = no trade).
+4. Running trade: SL first, then TP. Waiting order: fill = touch on a later candle while the plan TP is on the right side. 5. The plan TP moves at every close (62.5% of the range), fixed at the fill.
+6. WAIT: armed, not ended, no order yet for this swing, nothing waiting or running, close at / beyond the number (the ARM candle itself counts). SL = swing -/+ 3 pips: forex 0.0001, yen pairs 0.01, else the smallest step.
+'Target reached first cancels the order' was MY invention: tfchk.py OFF 13 of 13, always 10 of 13 (1W, 1M, 3M wrong) -> setting stays, now OFF.
+ARM candles (IST; 2 x ATR -> step -> number): gold 15m 22 Dec 18:45 (14.87 -> 20 -> 3580) | 30m 19:30 (20.18 -> 50 -> 3600) | 1h 19:30 (35.14 -> 50 -> 3600) | 2h 23 Nov 03:30 (76.79 -> 100 -> 3600) | 3h 25 Nov 21:30 (102.68
+-> 200 -> 3600) | 4h 25 Nov 23:30 (103.64 -> 200 -> 3600) | 1D 29 Dec 2025 (172.89 -> 200 -> 4400) | 1W 28 Dec 2025 (354 -> 500 -> 4500), 16 Mar 2026 (809 -> 1000 -> 5000) | 1M Nov 2020 (328 -> 500 -> 2000, filled Mar
+2022), Jun 2026 (1316 -> 2000 -> 4000, WAIT from Oct) | 3M Q1 2021 (374 -> 500 -> 2000), Q2 2026 (1187 -> 2000 -> 4000, ARM) | BTC 30m 5 Dec 19:00 (2697 -> 5000 -> 45000) | 1h 5 Dec 19:30 (3005 -> 5000 -> 45000, ended by
+the SELL arrow of 10 Dec), 25 Dec 18:30 (960 -> 1000 -> SELL 50000) | 4h 6 Dec 05:30 (5838 -> 10000 -> 50000). The old SELL 2000 of 1M / 3M is made now too (a 1M SELL 2000 / 2081.783 more = the FxPro high of May 2023).
+Range: 1m - 5m 1 day, 15m - 30m 1 week, start = CLOSE of the last closed candle minus that time; 1h 2 weeks from midnight; 2h - 4h 1 month before the close on the timeframe's grid; the start never goes back (month ends).
+Row 3 inside a zone: 'Breakout @ N' when the setup of the newest Major swing is that way, armed and not ended (also while a trade runs), N = next number from the last close with the step of now; else 'Next BUY / SELL ...'. Red.
+Look of a planned trade: ARM / WAIT text in the colour of its side, Plan SL DOTTED, Plan TP without the thick band; ARM lines from the ARM candle and only when the swing has its arrow (3M: no arrow = no lines, a guess).
+CONT (seen once in ~130 pictures, px2.py measured it): lines start at the 13:34 candle, one before the star (13:35, low 1.06616), two before the arrow; SL = Major Low of that moment (13:26, 1.06619) - 3 pips = the MAIN rule;
+entry 1.06621 = no round number, 0.2 pips above that low; the setup of 13:26 was not armed by then (its high 1.06649). A MAIN BUY may have been stopped at 13:26. Asked the user for the hover of the 'CONT BUY' row.
+Own bug found by the tests (since v1.0): a Major signal on a candle that already turns the Minor zigzag (2 of 1,034) had a table row + alert but no arrow and no star -> gets its own arrow (list xg).
