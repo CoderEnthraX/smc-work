@@ -189,3 +189,16 @@ SECOND CONT BUY (EURUSD 5m, 29 Dec 18:38 IST; pictures 05eb9ef0, 2a05ed4d = orig
 - Why never seen on gold (inference): 1 pip there = 0.001, 50 pips = 0.05 -> a CONT would end within a candle.
 - Arrows 5m: the 4 of the original = ours; our extra grey ones = the user's 'Show the removed signals too' ON.
 OPEN: exact trigger. Asked for EURUSD 1m + 5m chart data (CSV).
+
+## 29 Dec 2026, evening: the user's EURUSD MT5 files (M1 from 1 Dec, M5 from 1 Oct; server = UTC+2). Scripts: ../cont/ (they read m1.csv / m5.csv = the user's files, not saved here; paths = the old scratchpad)
+- PRICES: MT5 = 0.3 - 0.6 pips (mostly 0.5) below the OANDA candles read from the pictures (16 values) -> all tests use MT5 + 0.5 pip; what is left = about 0.1 - 0.2 pip. M5 = built from M1, 0 different of 5,608.
+- v1.5's OWN PINE = separate rules on 1m 5m 15m 30m 1h 4h: 0 wrong. Arrows of the pictures: 1m BUY* 13:36, SELL* 17:19, BUY 18:45; 5m BUY 00:05, SELL 07:40, BUY* 13:35, SELL 17:20.
+- 4h MAIN BUY 1.07000 / 1.06597 / 1.08882 = the original (1.06598 / 1.08883).
+- NEW GAP IN v1.5 (15m, 15:43): original ARM BUY 1.06800 from 13:45; v1.5 = the old BUY of 17 Dec (1.0665, SL 1.06597) still running, because today's lower Major Low 1.06615 stayed above that stop (possible only with the 3-pip stop).
+  RULE RX2: a running MAIN trade ends when a new setup of the SAME side ARMS (not at the new swing itself: then the 4h trade would be gone; not at the WAIT: then 15m would still show the old one). h.py: RX 0 / 2 / 3 / 5
+  all 13 of 13 old states; only RX 2 gives EURUSD 15m AND 4h. An opposite swing does not end it (BTC 30m). One example of the replacement.
+- CONT TRIGGER (k.py, one engine, MAIN + CONT share one slot, a running MAIN blocks a CONT and a running CONT blocks a MAIN): newest Major swing at least 6 or 7 candles old, no MAIN running, low within a small distance of
+  the Major Low -> entry next open, SL trigger low - 3 pips, TP + 50 pips; SELL mirrored (not seen). Of 630 settings (age 1-30, distance in ATR or pips) only age 6 / 7 fits 1m + 5m + 15m + 4h; distance 0.2 - 0.4 x ATR(14)
+  or 0.4 - 2 pips cannot be told apart. Without an age every version fires too early on 1m (13:28 - 13:32). The age rests on ONE example (1m) = lead, not proof. A new ARM of the same side does NOT end a CONT (1m 13:36).
+- RESULTS of the fitting versions (cost 1 pip, few weeks, few trades): 1m 24 - 58 trades, 1 - 5 TP, mostly a loss (-162 .. 0 pips); 5m (3 months) 22 - 44 trades, 4 - 6 TP, +51 .. +168 pips; 15m / 30m / 1h mostly a loss. No proof.
+- TEST for the user: 15m EURUSD, original vs v1.5: RX2 says the original shows MAIN BUY 1.06800 (SL 1.06586, TP 1.06966), v1.5 the old BUY near 1.0665 / 1.0670.
