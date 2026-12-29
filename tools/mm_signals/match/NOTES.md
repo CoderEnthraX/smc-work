@@ -54,3 +54,10 @@ Pictures: /root/.claude/uploads/eb6486b2-7cf2-5248-a237-c428eec1f5b4/. Times IST
   EXTRA in ours: SELL 3 Apr 25 10:30, BUY 9 Apr 25 06:30, BUY 3 Feb 26 11:30, SELL 3 Mar 26 11:30.
   Minor window: low 7 Apr 25 has a lower low ~10-13 Mar (~115 candles back) -> window >= ~115; low 30 Jun 25 (3247) has 29 May (3245) ~132 candles back and still counts -> window < ~132. 120 fits again.
 - Header clock of the original counts minutes above 60 ("173m 42s"); ours "2h 53m".
+
+## 4h part 2 (7 pictures, 41016..41023 = files 8e80db69 .. 01e15586) = 4h COMPLETE
+- Arrows May - Nov 2026: only BUY 1 Jul 14:30 (star, swing 30 Jun) and SELL 26 Aug 02:30 (star), the same in both, none extra. Major High line from the 25 Aug swing.
+- Original alone (01e15586) vs ours alone (5b7290e2, compare mode OFF, same zoom) = first REAL measurement of our v1.1 look on TradingView:
+  arrow: original 17 x 34 px, tip y 711; ours 11 x 18 px, tip y 742 (candle low about 704) -> our size 32 is too small (about 60 needed) and the arrow sits ~30 px too far away.
+  TP text: original 58 px wide / 8 high, ours about 51 px -> text size 10 -> about 11-12. Blue body: original 3 px, ours 2 px wide at this zoom.
+  Entry / SL / TP lines: original from the 1 Dec fill, ours from the swing.
