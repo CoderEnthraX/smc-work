@@ -1421,7 +1421,10 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
-0000000000000000. **ACCURACY STUDY for Major Minor Signals - FINISHED (29 Dec 2026); v2.0 WAITS FOR THE USER'S WRITTEN OK** (user: 'do whatever analysis you want ... find me the way so
+00000000000000000. **Major Minor Signals - ORDER OF WORK decided by the user (29 Dec 2026)**: v2.0 plan below NOT approved ('No, save this research for now'). STEP 1: match the ORIGINAL
+   indicator on every timeframe; the user sends more data of other timeframes -> fit the rules per timeframe (see 'PAUSED' item: what to ask), new version after the OK. STEP 2, only after that: add
+   the study's findings (new star / dot etc.) as OPTIONAL settings, all OFF by default: OFF = works like the original, ON = adds them to it.
+0000000000000000. **ACCURACY STUDY for Major Minor Signals - FINISHED, SAVED FOR LATER (29 Dec 2026)** (user: 'do whatever analysis you want ... find me the way so
    that you can make the signals more accurate'). All notes, numbers, scripts: `tools/mm_signals/study/README.md` (exact rule: `study/final/separate_program/RULE2.md` + `RULE3.md`). Report page
    (private): https://claude.ai/artifact/FpZ3GCrdxfC83BqXo6dVWg (source `study/final/page/`).
    RULE (15m close): DOT = price above (below) the closes of 60, 120 AND 250 days ago + close in the top (bottom) 10% of the last 50 candles (>= 0.4 - 1e-9), pause 16 candles; STAR = dot + year move >= 0.8

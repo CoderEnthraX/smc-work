@@ -69,7 +69,9 @@ The old sixth fact 'upper 40% of the last 20 days' was dropped: with (c) it chan
 - EJ = gold and currencies, GitHub ejtraderLabs/historical-data (`ejload.py`). Futures of 63 markets: robcarver17/pysystemtrade (`exam2/fut.py`).
 - US summer time before 2007 is handled in `lib.py`; the clock was checked against the time zone database (`final/clock.py`).
 
-## 7. Plan for v2.0 (needs the user's OK)
+## 7. Plan (saved for later)
+User, 29 Dec 2026: first match the original indicator on all timeframes; then add these findings as OPTIONAL settings (OFF by default) on top of it.
+The earlier v2.0 idea below had it the other way round (old arrows as the option) and was not approved.
 Same look. Star = five facts, dot = direction + timing, never deleted. Entry / stop / 1R - 3R lines of the last signal. Table with the five facts (yes / no, why no
 star) and the real win rate of all signals on the chart. 15m and higher charts use their own candles, smaller charts show the closed 15m signals. Old arrows as an
 option (OFF). Light for the Basic plan: one static request.security of the daily values ([1] + lookahead_on: closes 60 / 120 / 250 days ago, mean |ln change| of 60 days,
