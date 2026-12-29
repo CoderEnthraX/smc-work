@@ -44,3 +44,13 @@ Pictures: /root/.claude/uploads/eb6486b2-7cf2-5248-a237-c428eec1f5b4/. Times IST
 - PUZZLE for the data test: the low of 1 Nov (3871, lowest for months) and the high of 10 Nov (4150, highest since about 21 Oct = ~20 days) are 2W extremes and still only dots. Idea A: the Major leg is a zigzag with
   its own look-back longer than the displayed 2W (> ~20 days, < ~22 days because of 10 Dec); then 10 Nov is no Major, and the lower low of 25 Nov takes the star away from 1 Nov (the arrow stays as Minor). The
   same would explain 6 Jul (star moved to 25 Aug). Same hint on 5m: low of 23 Dec 21:00 is a dot, the lower low is ~26 h before (1D would make it Major). Idea B: windows counted in calendar days / in candles.
+
+## 4h part 1 (20 pictures, 41022..41042 = files 948d47ca .. 3242f3c9; 7 more to come)
+- Original Range tooltip: "1M, 11-29 00:00 - 12-29 02:05, Low 3567.930 High 3854.375, Long zone 4.4% away" -> Major window on 4h = 1 MONTH (calendar month, start 00:00 NY). Ours 200 candles from 11-10.
+- Main trade: BUY 3600.000, SL 3426.802, TP 3877.996 (ours 3580.000 / same SL / 3920.924). 62.5% rule -> range high 4148.71 = the 10 Nov high (inside 1M before 25 Nov).
+- ENTRY CLUE: signal 25 Nov 23:30 (close about 3590), but the BUY / SL / TP lines start only about 1 Dec, when price came BACK to 3600 after trading up to ~3700. 1h: signal closed ~3607, entry 3600 two candles later
+  = also a pullback. So: entry = limit at a round number, waits for the pullback; lines start at the fill. (5m 28 Dec: maybe never filled.) Round-number spacing depends on the timeframe / range.
+- Arrows (IST) same: SELL 22 Apr 25 22:30, BUY 15 May 18:30, SELL 16 Jun 18:30, BUY 30 Jun 22:30, SELL 23 Jul 18:30, BUY 1 Aug 14:30, SELL 30 Jan 26 03:30 (star), BUY 24 Mar 22:30, SELL 20 Apr 02:30, BUY 25 Nov 23:30 (star).
+  EXTRA in ours: SELL 3 Apr 25 10:30, BUY 9 Apr 25 06:30, BUY 3 Feb 26 11:30, SELL 3 Mar 26 11:30.
+  Minor window: low 7 Apr 25 has a lower low ~10-13 Mar (~115 candles back) -> window >= ~115; low 30 Jun 25 (3247) has 29 May (3245) ~132 candles back and still counts -> window < ~132. 120 fits again.
+- Header clock of the original counts minutes above 60 ("173m 42s"); ours "2h 53m".
