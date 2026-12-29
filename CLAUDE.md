@@ -7,9 +7,13 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **CHECKPOINT (30 Dec 2026, night): `Major_Minor_Signals_by_EnthraX_v1.8.txt` = built, last rule open** (user's OK 'This time I want a perfect working indicator'; built by tools/mm_signals/tests18/build18.py from v1.7).
-  Range counts the open candle, trades go away at once at SL / TP, real CONT rule (4 examples; forex only, never XAUUSD), armed setups stay until the next one. LEFT: put the CONT hours 02:00-05:00 + 08:00-12:00 New York,
-  'CONT ends with the trading day' and 'an armed setup blocks a CONT' into build18.py + ref18.py, rerun tests18 (c18 0-25, own18, pics18, states18), parser, order, deliver. Facts: tools/mm_signals/match/NOTES.md (end).
+- **NEWEST - DELIVERED (30 Dec 2026, night): `Major_Minor_Signals_by_EnthraX_v1.8.txt`** (v1.7 kept; user's OK 'This time I want a perfect working indicator'; built by tools/mm_signals/tests18/build18.py from v1.7). 56 inputs.
+  (1) range counts the open candle (EURUSD range row was different), (2) a trade goes away at once at its SL / TP, (3) an armed MAIN setup stays until the next one or 50 candles after its star, (4) real CONT rule from 4 photos, ON by
+  default: only forex pairs, 1m - 4h, never gold / silver / BTC (that check was broken in v1.7); side = newest Major swing, own half of the range, 8 candles after the last CONT, entry = next open, SL = candle before -+ 3 pips, TP 50 pips,
+  entry 02:00-05:00 or 08:00-12:00 New York, ends with the trading day; (5) row 3 rule, (6) BO price never moves back. Checks: 18 of 18 states, 15 of 16 EURUSD photos, 905 open-candle moments 0 wrong, 22 of 22 planted
+  mistakes caught, parser OK; NOT compiled by TradingView here. CONT loses on the user's data (5m: 77 trades, 2 TP, 63 SL). Guesses: exact CONT hours + day end, BO rule (1 example). Details: match/NOTES.md (end).
+  NEXT: user adds v1.8 as a NEW indicator and checks EURUSD (all timeframes) + gold -> STEP 2 (study findings as optional settings, OFF) after the OK -> teach. OPEN: a 98 MB file (tests18/cache.pkl) went into commit 29c4f53
+  by my mistake (removed after it, still in the history): cleaning needs the user's OK (forced update of both branches).
 - **DELIVERED (29 Dec 2026, evening): `Major_Minor_Signals_by_EnthraX_v1.7.txt`** (v1.6 kept; user's written OK 'Yes. Build it.'; built by tools/mm_signals/tests17/build17.py). 53 inputs, same names / order / defaults.
   4 corrections after the user's check of v1.6 (12 pictures): (1) a waiting order's 50 candles count from the STAR candle, a star that old makes no order; (2) range 2h - 4h = 30 DAYS, not a calendar month; (3) a new same-side
   setup ends a running trade only when its star is beyond the trade's own star (rests on 2 charts: EURUSD 15m, BTC 3m); (4) CONT only on forex pairs, also when ON.

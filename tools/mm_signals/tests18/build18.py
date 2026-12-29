@@ -9,13 +9,14 @@ r('main trade (waiting order, SL, TP), range table\n','main trade (waiting order
 r('One order for each Major swing. It is removed by an arrow on the other side, a new Major swing, its target reached first, or when it gets too old (settings below). While it waits, its target moves with the range.',
   'A new Major swing alone does not remove an armed setup or its waiting order. They stay until the next setup is armed, price reaches the target first, or the star is too old (settings below). One order for each setup. While it waits, its target moves with the range.')
 i=s.index('bool   iCon  = input.bool(');j=s.index('float  iCoT  = input.float(')
-s=s[:i]+'''bool   iCon  = input.bool(true, "CONT trades (second trade type, only forex pairs, 1m to 4h)", group = G2, tooltip = "A second kind of trade with a small stop. It goes the way of the newest Major swing: Major Low = BUY, Major High = SELL.\\n\\nOnly on forex pairs (EURUSD ...) and only below 1D. On gold, Bitcoin and everything else this setting does nothing.\\n\\nIt starts when a candle closes and\\n- no main order waits, no main trade and no other CONT runs\\n- the last CONT ended some candles before (setting below)\\n- BUY: price is in the lower half of the range, SELL: in the upper half\\n- the next candle opens inside the CONT hours\\n\\nEntry: open of the next candle.\\nSL: low of the candle before the entry (SELL: its high) and the stop pips from above.\\nTP: a fixed number of pips.\\nIt ends only at its SL or TP. No main order is made while it runs.\\n\\nExample EURUSD 5m: the candle before has its low at 1.06619 -> CONT BUY 1.06634, SL 1.06589, TP 1.07134.")
+s=s[:i]+'''bool   iCon  = input.bool(true, "CONT trades (second trade type, only forex pairs, 1m to 4h)", group = G2, tooltip = "A second kind of trade with a small stop. It goes the way of the newest Major swing: Major Low = BUY, Major High = SELL.\\n\\nOnly on forex pairs (EURUSD ...) and only below 1D. On gold, Bitcoin and everything else this setting does nothing.\\n\\nIt starts when a candle closes and\\n- no main trade and no other CONT runs (a waiting main order is removed)\\n- the last CONT ended some candles before (setting below)\\n- BUY: price is in the lower half of the range, SELL: in the upper half\\n- the next candle opens inside the CONT hours\\n\\nEntry: open of the next candle.\\nSL: low of the candle before the entry (SELL: its high) and the stop pips from above.\\nTP: a fixed number of pips.\\nIt ends at its SL, at its TP or with the trading day. No main order is made while it runs.\\n\\nExample EURUSD 5m: the candle before has its low at 1.06619 -> CONT BUY 1.06634, SL 1.06589, TP 1.07134.")
 int    iCoP  = input.int(8, "CONT: earliest N candles after the last one ended", minval = 1, maxval = 1000, group = G2, tooltip = "Example: the stop is hit in candle 100 -> the next CONT can start at the open of candle 108.")
 float  iCoH  = input.float(50, "CONT: part of the range (%)", minval = 1, maxval = 100, step = 5, group = G2, tooltip = "50 = BUY only in the lower half of the range, SELL only in the upper half. 100 = everywhere.")
 '''+s[j:]
 r('float  iCoT  = input.float(50, "CONT: target in pips", minval = 1, maxval = 100000, group = G2)\n','''float  iCoT  = input.float(50, "CONT: target in pips", minval = 1, maxval = 100000, group = G2)
-string iCo1  = input.session("1900-0500", "CONT hours 1 (New York time)", group = G2, tooltip = "The entry candle must open inside CONT hours 1 or CONT hours 2.\\n\\n1900-0500 = 05:30 to 15:30 IST in winter, 04:30 to 14:30 IST in summer\\n0800-1200 = 18:30 to 22:30 IST in winter, 17:30 to 21:30 IST in summer\\n0000-0000 = the whole day")
+string iCo1  = input.session("0200-0500", "CONT hours 1 (New York time)", group = G2, tooltip = "The entry candle must open inside CONT hours 1 or CONT hours 2.\\n\\n0200-0500 = London morning: 12:30 to 15:30 IST in winter, 11:30 to 14:30 IST in summer\\n0800-1200 = New York morning: 18:30 to 22:30 IST in winter, 17:30 to 21:30 IST in summer\\n0000-0000 = the whole day")
 string iCo2  = input.session("0800-1200", "CONT hours 2 (New York time)", group = G2)
+bool   iCoD  = input.bool(true, "CONT ends with the trading day (17:00 New York)", group = G2, tooltip = "17:00 New York = 03:30 IST in winter, 02:30 IST in summer. A CONT that still runs then is over, with the price it has at that moment.")
 ''')
 r('SELL: high of the range - this part. The range is the one in the table.")','SELL: high of the range - this part. It is worked out when a candle closes.")')
 r('daily and higher = 90 days (daily candles).")','daily and higher = 90 days (daily candles).\\n\\nThe table also counts the high and low of the candle that is still open (below 1D). Its % shows where the last closed price is.")')
@@ -71,7 +72,13 @@ s=s[:i]+'''    // main trade: 1. a new Major swing can arm a new setup. The setu
             suB := zJ.b
             suU := false
 '''+s[j:]
-r('    // 4. the running trade reaches its stop or target; the waiting order is filled or cancelled\n    bool fr = na(mt)                                                    // nothing waits or runs\n','    // 3. the running trade reaches its stop or target; the waiting order is filled or cancelled\n')
+r('    // 4. the running trade reaches its stop or target; the waiting order is filled or cancelled\n    bool fr = na(mt)                                                    // nothing waits or runs\n','''    // 3. the running trade reaches its stop or target; the waiting order is filled or cancelled
+    if iCoD and nwDay and not na(mt)
+        if mt.co and mt.t < time                                        // first candle of a new trading day: the CONT is over
+            aT  := "CONT " + f_sd(mt.d) + " " + who + " " + f_px(mt.en) + " ended at " + f_px(open) + ": the trading day is over"
+            coE := bar_index - 1
+            mt  := na
+''')
 r('''            ml := mt
             mt := na
 ''','''            if mt.co
@@ -101,11 +108,12 @@ r('''        else if not na(suT) and not suX and not dnJ and not f_old(zJ.b, bar
                 nw.sp := rn ? suP : zJ.p
 ''')
 i=s.index('    // 6. CONT (setting, only forex pairs)');j=s.index('    stC := f_step()\n')
-s=s[:i]+'''    // 5. CONT (setting, only forex pairs below 1D): no order waits, no trade runs, enough candles after the last CONT, price in its half of the range, the next candle opens inside the hours
-    if iCon and fxP and tfS < 86400 and na(mt) and sB != 0 and zJ.b < bar_index and (na(coE) or bar_index - coE >= iCoP - 1)
+s=s[:i]+'''    // 5. CONT (setting, only forex pairs below 1D): no trade runs (a waiting order is removed), enough candles after the last CONT, price in its half of the range, the next candle opens inside the hours
+    if iCon and fxP and tfS < 86400 and (na(mt) or mt.st == 0) and sB != 0 and zJ.b < bar_index and (na(coE) or bar_index - coE >= iCoP - 1)
         int mNy = hour(time_close, "America/New_York") * 60 + minute(time_close, "America/New_York")
         if sB * (close - (sB == 1 ? wL : wH)) <= (wH - wL) * iCoH / 100 + syminfo.mintick * 0.001 and (f_in(iCo1, mNy) or f_in(iCo2, mNy))
             coD := sB
+            mt  := na
             coS := math.round_to_mintick((sB == 1 ? low : high) - sB * iSl * pipA)
             aT  := (aT == "" ? "" : aT + " // ") + "CONT " + f_sd(sB) + " " + who + " | entry at the open of the next candle, now " + f_px(close) + " | SL " + f_px(coS) + " | TP " + str.tostring(iCoT) + " pips"
 '''+s[j:]
@@ -123,6 +131,8 @@ s=s[:i]+'''    // main trade, with the candle that is still open: a stop or targ
         tHt := mt.d * ((mt.d == 1 ? high : low) - mt.tp) >= 0
         fil := mt.st == 0 and mt.d * ((mt.d == 1 ? low : high) - mt.en) <= 0 and mt.d * (mt.tp - mt.en) > 0
         sN  := mt.st == 1 or fil ? (sHt ? 3 : tHt ? 2 : 1) : iCan and mt.ck and tHt ? 4 : 0
+        if iCoD and nwDay and mt.co and mt.t < time
+            sN := 9                                                     // the trading day of this CONT is over
     bool   mV  = sN <= 1
     bool   arm = not mV and iEnt == "Round number" and not suU and not f_old(suB, nC + 1)      // the setup is armed, its order can still come
     Trd    m0  = mV ? mt : arm ? f_trd(suD, suN, suP, rHi, rLo, 0) : Trd.new(1, time, close, close, close, 3)
@@ -154,5 +164,6 @@ r('''            bool sm = zJ.d == -dZ and not na(suT) and not suX              
 ''')
 r('f_nm(m0) + sd + "  " + (st == 2 ? "TP hit" : st == 3 ? "SL hit" : gnT)','f_nm(m0) + sd + "  " + gnT')
 r('not mV and not arm ? scn + (na(ml) ? "\\n" + mTx : lTx) : wai','not mV and not arm ? scn + lTx : wai')
+r('string gnT = (gn >= 0 ? "+" : "")','string gnT = (gn > 0 ? "+" : "")')
 open(R+'Major_Minor_Signals_by_EnthraX_v1.8.txt','w',encoding='utf-8').write(s)
 print(s.count('\n'),'lines',s.count('= input.')+s.count('=input.'),'inputs')

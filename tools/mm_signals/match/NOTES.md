@@ -266,7 +266,7 @@ OPEN: row 3 'Breakout @' for a star older than 50 candles (left as it was, no pi
 5. OPEN: 1h Minor SELL arrow 301 bars (original) against 299 (ours).
 Data: user's M1 file Oct - 29 Dec 19:23 IST; 3m candles 19:24 - 22:09 read from the photo e5273ab9 (error 0.1 - 0.2 pip on 18 known candles).
 
-## v1.8 (29 - 30 Dec 2026) - built, CONT hours being settled (CHECKPOINT)
+## v1.8 (29 - 30 Dec 2026) - DELIVERED
 File made by tests18/build18.py from v1.7. Scripts of the CONT search: cont18/ (they read the user's EURUSD M1 export, kept only in the session).
 - RANGE on EURUSD: the original counts the candle that is still open (high / low), ours only closed ones. Fixed in v1.8 (below 1D). Plan TP stays closed-candle only (gold 1W 3745.000, 1M 3833.352).
 - MAIN: an ARMED setup stays until the next ARM replaces it or its star is 50 candles old. A new Major swing does NOT remove it. 18 of 18 known states + EURUSD 5m 23:50 ('Wait MAIN BUY 1.06350').
@@ -276,7 +276,12 @@ File made by tests18/build18.py from v1.7. Scripts of the CONT search: cont18/ (
 - CONT = forex pairs only (never XAUUSD), intraday. Side = newest Major swing; trigger = closed candle in the own half of the range, star at least 1 candle old, 7 candles after the last CONT exit;
   entry = open of the next candle, SL = trigger candle's low / high -+ 3 pips, TP = 50 pips. 4 examples: 1m BUY 13:33 1.06621 / 1.06589 / 1.07121, 5m BUY 18:25 1.06634 / 1.06589 / 1.07134,
   3m SELL 21:00 1.06765 / 1.06815 / 1.06265, 5m BUY 22:05 1.06436 / 1.06383 / 1.06936 (SL 22:25; still the last trade at 23:50 = no CONT after 22:30 IST).
-- CONT hours: the first choice 19:00-05:00 + 08:00-12:00 New York is WRONG (4h photo 15:45: MAIN BUY 1.07000 TP 1.08883 impossible with it). Best now: 02:00-05:00 + 08:00-12:00 New York
-  (London + New York), a CONT ends with the trading day, an ARMED MAIN setup blocks a CONT (score -1.73; other ideas -1.99 or worse). Edges fit: start 01:30-02:00, end 03:15-05:00, start 08:00, end 11:45-12:30.
+- CONT hours (final): the entry candle opens 02:00-05:00 or 08:00-12:00 New York (IST winter 12:30-15:30 and 18:30-22:30); a CONT that still runs ends with the trading day (17:00 New York = 03:30 IST winter);
+  a running MAIN trade blocks a CONT, a waiting MAIN order does not (it is removed when the CONT starts); no new MAIN order while a CONT runs. The first choice 19:00-05:00 was wrong (4h photo 15:45, TP 1.08883).
+  Fit over all EURUSD photos: -1.91 (next idea, 22:00-05:00 without a day end, -1.99; same hours without a day end -4.5). Edges that fit: start 01:30-02:00, end 03:15-05:00, start 08:00, end 11:45-12:30.
+  GUESSES: no photo shows the day end itself nor the exact edges of the hours.
+- CHECKS v1.8: 18 of 18 known states, 15 of 16 EURUSD photos (the last one only 0.1 pip in the range high = other broker), own Pine = separate rules on 26 gold / BTC charts, 8 EURUSD timeframes, 7 other setting sets,
+  a yen pair, gold and silver called 'forex' (0 CONT), 905 random moments inside open candles: 0 wrong; 22 of 22 planted mistakes caught; parser OK, order OK.
+- CONT on the user's EURUSD candles (Oct - 29 Dec): 5m 77 trades, 2 TP, 63 SL; 15m 74 / 1 / 62; 1h 40 / 3 / 27 (the rest ended with the day) = loses.
 - Photo times: e125fdb6 = 1m 18:34:43, df4c7629 = 15m 15:45:36 (I had noted both one candle too early). Our 15m low in the 22:13 photo = 1.06393.
 - Original's sign: '+0 pips' when the result is a little above 0, '0 pips' when it is 0 or a little below.
