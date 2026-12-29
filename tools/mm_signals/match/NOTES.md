@@ -223,3 +223,18 @@ Changes: Major only from 360 candles; fill checked before a new swing removes th
 Checks (tests16/): own Pine = separate rules (ref16.py) 0 wrong on gold 1m .. 1W, BTC 15m .. 4h, EURUSD 1m .. 4h, CONT ON, other settings, live; 500 moments inside open candles 0 wrong; 16 of 16 picture states;
 BTC 1W own Pine = the original's hover exact, BTC 1M 'Major --' + Scanning; 31 of 32 planted mistakes caught (the last one changes nothing: ta.highest is na before 360 candles). 'range' differs only on the first candles of the 1D / 1M data (same in v1.5).
 Gold 1M / 3M: my data has fewer than 360 candles, so there the start rule was relaxed in the test; on TradingView the history is long enough.
+
+## 29 Dec 2026, 19:55 - 20:00 IST: v1.6 checked by the user (12 pictures) = THREE CORRECTIONS (scripts ../fix17/, not built yet, waiting for the OK for v1.7)
+Same as the original: EURUSD 1m, 5m, 15m, 1W; BTC 1W, 1M; gold 1W (also the hover), gold 1M (order the same). v1.6 compiles on TradingView (loaded on all these charts). Different:
+| chart | original | v1.6 |
+|---|---|---|
+| BTC 2h | Scanning; last BUY 60000.00 / 55105.97 / 71891.00 SL | MAIN BUY 50000 / 40810.63 / 62397.72 running |
+| BTC 3m | MAIN BUY 48000.00 / 47646.43 / 49337.63 running (from 28 Dec 13:51 IST) | MAIN BUY 48200 / 48067.18 / 48800.20 |
+| gold 1M hover | last SELL 2000.000 / 2075.285 / 1836.101 TP | last CONT SELL 2036.165 / 2052.063 / 2036.115 SL (the user has CONT ON) |
+1. RANGE 2h - 4h = 30 DAYS, not 1 calendar month (Oct has 31 days): only then TP 71891.00 at the fill of 21 Nov 19:30 IST (1 month: 73699.79). All older pictures are from December = no difference there.
+2. ORDER AGE counts from the SWING candle (star), 50 candles; not from the candle that placed the order, and no order is placed after it. Limits: 48, 49, 50 fit; 47 loses gold 1W (waits at age 47), 51 makes BTC 2h BUY 50000 (star 5 Dec
+   17:30, close beyond the number at age 49, back at age 51). Age from the ARM candle does not fit.
+3. A same-side ARM ends a running trade only when the new Major swing is BEYOND the swing of that trade (EURUSD 15m 1.06615 < 1.06627 = ended; BTC 3m 48067.21 > 47646.46 = goes on). Fits as well: 'no opposite Major swing in between'.
+   Inside the 3 pips up to the stop, so in practice only on forex.
+score2.py: 18 of 18 states (16 old + these 2). Still needed: target reached first, fill first (BTC 1W). The opposite-arrow cancel is not needed by any picture (kept).
+CONT: on gold the original shows none although our guessed rule makes one -> plan: CONT only on forex pairs.
