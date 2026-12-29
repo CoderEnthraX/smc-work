@@ -12,7 +12,8 @@
   1-2-5) -> order WAITS there -> trade starts when price comes back; TP 62.5% of the range (5m 1D, 15m 1W, 1h 2W, 4h 1M, 1D 90D); table like the original (Wait MAIN / Scanning / Breakout @, red SELL cell);
   3m runtime error fixed (lines by time, never bar_index far back). 48 inputs. Checks: 56 of 57 checkable arrows + stars (57th = feed difference), main trades 15m / 1h / 4h exact, own Pine = separate rules
   0 wrong on 20 runs; parser OK, NOT compiled by TradingView here. Rules + open points: tools/mm_signals/match/NOTES.md (end). OPEN: 1W / 1M range window (1W TP differs: ~3,530 vs 3745), windows of 3m /
-  30m / 2h / 3h guessed, 'cancel in the opposite zone' guessed, arrow size 56 not seen. NEXT: user's check, then STEP 2 (study findings as optional settings, OFF).
+  30m / 2h / 3h guessed, 'cancel in the opposite zone' guessed, arrow size 56 not seen. SEEN on TradingView 1m: compiles, arrows + trade equal;
+  row 3 differs ('Breakout @' also while a trade runs). NEXT: user sends Range / MAIN hovers of 3m 30m 2h 3h 1W 1M 3M -> v1.3 (row 3 + windows), then STEP 2 (study findings as optional settings, OFF).
 - **DELIVERED (29 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.1.txt`** (v1.0 kept; look only, signals identical): arrows with the same screen size at every zoom (text U+1F805 / U+1F807,
   size 32; types Triangle / Chart arrow), signal candle completely blue (line as wide as the body, goes away with the arrow like the original; option 'Painted for ever'), line texts 8 -> 10, setting for the
   distance of the signs, COMPARE MODE (section 6, OFF): own signs / colours so both indicators can be on one chart. 47 inputs. Details + checks: tools/mm_signals/README.md. Not seen on TradingView yet.

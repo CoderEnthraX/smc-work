@@ -94,3 +94,11 @@ Pictures: /root/.claude/uploads/eb6486b2-7cf2-5248-a237-c428eec1f5b4/. Times IST
 - Range windows: <= 5m 1D, 15m 1W, 1h 2W from midnight NY, 4h 1 month from midnight NY, 1D 90D. Guess: 30m 1W, 2h 2W, 3h 1M. OPEN: 1W and 1M. 1W 655 / 1M 620 days are chosen from Range % and
   the 1M TP; 1W TP comes out as ~3,530 against 3745.000 (no window explains both numbers). A Range-row tooltip on 1W and 1M would solve it.
 - Range %, zones, rows = last closed candle. Row 3: "Breakout @" while a Major signal waits for its number, else "SELL Major" / "BUY Major" inside a zone, else the nearer zone.
+
+## v1.2 seen on TradingView, 1m, 29 Dec 2026 14:08 + 14:14 IST (2 pictures, 63aa7239 + a2232091)
+- Compiles. Visible arrows at the same candles, main SELL 3620 and TP 3596.818 the same, Range %, ATR %, bars of Major / Minor the same.
+- DIFFERENCE, row 3: 14:08 original "Breakout @ 3615.000" while MAIN SELL 3620 RUNS (Major SELL 11 bars ago, Range 89.1% = SELL zone); ours "Next SELL Major" (watch ends when the order is made).
+  14:14 (Major BUY 1083 bars, SELL zone) original "Next SELL Conqueror", ours "Next SELL Major" = same meaning, own wording.
+- RULE that fits every picture so far, for v1.3: price in the SELL (BUY) zone and the last Major signal is a SELL (BUY) -> "Breakout @ next round number", also while a trade runs or waits; in the zone but the
+  last Major is the other way -> "Next SELL / BUY Major"; outside the zones -> the nearer zone. OPEN: number counted from the signal close or from the current price; row 3 outside the zone while waiting.
+- Asked for: hover of the Range row and of the MAIN row on 3m, 30m, 2h, 3h, 1W, 1M, 3M. Then v1.3 = row 3 + the real range windows in one file (not built yet).
