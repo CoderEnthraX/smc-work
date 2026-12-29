@@ -25,3 +25,15 @@ Pictures: /root/.claude/uploads/eb6486b2-7cf2-5248-a237-c428eec1f5b4/. Times IST
 - TP rule CONFIRMED on two timeframes: TP = low + 62.5% x (1D high - low): 5m 3585.210 + 0.625 x 58.195, 1m 3581.675 + 0.625 x 61.73 -> both give the same high 3643.405 (= PDH line).
 - OPEN: the 5m Major BUY of 28 19:10 (low 3581.675) made NO new main trade on 5m, but on 1m the same low made BUY 3585.000. Find the entry rule (round number, "RN spacing", "entry queued").
 - "Next SELL Conqueror", tooltip "Next: SELL Major Conqueror / Waiting for a qualified visible BO confirmation." Major High / Major Low lines start at the starred swings.
+
+## 1h part 1 (20 pictures, 40969..40988 = files 9722a24e .. 320025f1; 6 more to come)
+- Original Range tooltip: "2W, 12-15 00:00 - 12-29 02:09, Low 3567.930 High 3726.695, Long zone 17.0% away" -> Major window on 1h = 2 WEEKS (1m / 5m = 1D, 15m = 1W?). Start at 00:00 NY, not 02:09.
+  Ours: 200 candles from 12-15 07:00, same low / high.
+- Main trade: BUY 3600.000, SL 3567.927, TP 3746.958 (ours 3739.899). 62.5% rule -> original range high at the signal 3854.375, ours 3843.08 (= 2W window reaches further back). ATR 0.32% vs ours 0.30%.
+  Trade lines / TP box start 2 candles after the signal candle.
+- Arrows (IST, 2026): same: SELL 6 Jul 07:30, SELL 23 Jul 01:30, BUY 29 Jul 21:30, SELL 25 Aug 07:30, BUY 22 Dec 19:30.
+  BUY 17 Jul: original ONE CANDLE EARLIER (18:30), on the swing candle itself (low 3960, body 3965 - 3998); ours 19:30. -> the original allows the signal on the swing's own candle.
+  EXTRA in ours: SELL 13 Aug 06:30, BUY 14 Aug 12:30, BUY 17 Sep 10:30, SELL 18 Sep 17:30, BUY 29 Sep 06:30, SELL 2 Oct 19:30.
+  Same cause as on 1m: Minor window a bit longer than 100. The high of 18 Sep (4400) has the higher high of 11 Sep 18:30 (4403) ~109 candles back -> window >= ~110. TRY 120 on every timeframe
+  (15m fits 99..120, 1m ~104..~186).
+- Star / dot: star (Major) only 25 Aug and 22 Dec; dot (Minor) 6 Jul, 17 Jul, 23 Jul, 29 Jul. Ours called 6 Jul and 17 Jul Major.
