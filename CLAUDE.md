@@ -7,10 +7,13 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **v1.6 CHECKED BY THE USER (29 Dec 2026, evening): 3 corrections found, v1.7 NOT built, waiting for the written OK.** Same as the original on EURUSD 1m 5m 15m 1W, BTC 1W 1M, gold 1W 1M (order); different: BTC 2h, BTC 3m.
-  (1) range 2h - 4h = 30 DAYS, not a calendar month; (2) an order's age (50 candles) counts from the STAR candle, not from the order; (3) a new same-side setup ends a running trade only when the new Major swing is beyond that
-  trade's own swing. 18 of 18 picture states right with these (tools/mm_signals/fix17/score2.py). (4) CONT only on forex pairs (gold 1M: the original has none, ours with CONT ON shows one). Details: match/NOTES.md (end).
-- **NEWEST - DELIVERED (29 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.6.txt`** (v1.5 kept; user's written OK 'you have my permission to build v1.6'; built by tools/mm_signals/tests16/build16.py). 53 inputs.
+- **NEWEST - DELIVERED (29 Dec 2026, evening): `Major_Minor_Signals_by_EnthraX_v1.7.txt`** (v1.6 kept; user's written OK 'Yes. Build it.'; built by tools/mm_signals/tests17/build17.py). 53 inputs, same names / order / defaults.
+  4 corrections after the user's check of v1.6 (12 pictures): (1) a waiting order's 50 candles count from the STAR candle, a star that old makes no order; (2) range 2h - 4h = 30 DAYS, not a calendar month; (3) a new same-side
+  setup ends a running trade only when its star is beyond the trade's own star (rests on 2 charts: EURUSD 15m, BTC 3m); (4) CONT only on forex pairs, also when ON.
+  Checks: 18 of 18 picture states, own Pine on the user's BTC 2h + 3m charts = the original exact, own Pine = separate rules 0 wrong (100 runs, ~1,150 open-candle moments), 40 of 41 planted mistakes caught (1 cannot change a result),
+  parser OK, declared-before-use OK (a real slip found + fixed there); NOT compiled by TradingView here. Confirmed by the user on v1.6 (unchanged in v1.7): EURUSD 1m 5m 15m 1W, BTC 1W 1M, gold 1W 1M.
+  NEXT: user checks v1.7 (new indicator; BTC 2h, 3m first, then BTC 3M / 1D, any CONT) -> STEP 2 (study findings as optional settings, OFF) after the OK -> teach. Details: match/NOTES.md (end).
+- **DELIVERED (29 Dec 2026, corrected by v1.7 above): `Major_Minor_Signals_by_EnthraX_v1.6.txt`** (v1.5 kept; user's written OK 'you have my permission to build v1.6'; built by tools/mm_signals/tests16/build16.py). 53 inputs.
   Main trade changes: Major only when the chart has 360 candles (BTC 1M: 'Major --', no trade); a candle that fills the order AND makes a new Major swing counts as a trade; a waiting order ends after 50 candles (iExp,
   true limit is 42 .. 58) or when its target is reached first (iCan now ON); a running MAIN trade ends when a new setup of the SAME side is armed; CONT trades = setting iCon (OFF: distance 0.3 ATR / age 7 are guesses).
   Checks: 16 of 16 picture states (10 gold, 4 BTC, 2 EURUSD), own Pine = separate rules 0 wrong, 31 of 32 planted mistakes caught (1 cannot change a result), parser OK; NOT compiled by TradingView here.

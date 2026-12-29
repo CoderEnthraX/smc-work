@@ -238,3 +238,12 @@ Same as the original: EURUSD 1m, 5m, 15m, 1W; BTC 1W, 1M; gold 1W (also the hove
    Inside the 3 pips up to the stop, so in practice only on forex.
 score2.py: 18 of 18 states (16 old + these 2). Still needed: target reached first, fill first (BTC 1W). The opposite-arrow cancel is not needed by any picture (kept).
 CONT: on gold the original shows none although our guessed rule makes one -> plan: CONT only on forex pairs.
+
+## v1.7 BUILT (29 Dec 2026, evening, user's written OK 'Yes. Build it.'): Major_Minor_Signals_by_EnthraX_v1.7.txt, made by tests17/build17.py from v1.6 (kept)
+Changes: (1) order age counts from the star (Trd.b = swing candle, f_old), a star that old makes no new order and an armed setup that can no longer get its order is not shown any more (logic, not seen in a picture);
+(2) range 2h - 4h = 30 days on the timeframe's grid; (3) a same-side ARM ends a running MAIN trade only when the new star is beyond the star of the trade (Trd.sp); (4) CONT only on forex pairs (fxP). 53 inputs, same names, order, defaults.
+Checks (tests17/, run from scratchpad mm17/, jobs = job.sh): own Pine = separate rules (ref17.py) 0 wrong on 100 runs (gold 1m .. 1W, BTC 15m .. 4h, EURUSD 1m .. 4h, 28 setting runs on gold + 28 on forex prices, live); about 1,150 moments
+inside open candles 0 wrong; own Pine on the user's BTC 2h and 3m charts = the original's table, lines and hover exact (user17.py); 18 of 18 picture states; BTC 1W / 1M as before; 40 of 41 planted mistakes caught (the last one,
+'Major from candle 120', cannot change a result); EURUSD 29 Dec afternoon: v1.6 and v1.7 the same (same67.py). FOUND + FIXED on the way: the first build read zJ above its declaration (pineorder.py).
+'range' differs only on the first candles of the 1D / 1M data (same since v1.5). Parser PARSED OK; NOT compiled by TradingView here.
+OPEN: row 3 'Breakout @' for a star older than 50 candles (left as it was, no picture).

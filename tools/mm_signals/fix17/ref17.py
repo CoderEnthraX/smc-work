@@ -1,4 +1,4 @@
-# separate rules of v1.6 (swings / range as ref15, trade part written new) (written from the rule text, not from the Pine file): arrows, range, armed setup, waiting order, trade - state after every closed candle
+# separate rules of v1.7 (switches D30 / AGE / RX2 / OPP / FO = older rules, defaults = v1.7) (written from the rule text, not from the Pine file): arrows, range, armed setup, waiting order, trade - state after every closed candle
 import math,numpy as np,pandas as pd,sys
 sys.path.insert(0,'../fit')
 from day90 import w90
@@ -83,6 +83,6 @@ def states(r,k,tick=.001,pip=1,A=120,N=360,tz='America/New_York',M=62.5,stop=3,c
             if side*(x-swing)<=cont[1]*wt(i)+tick*.001:todo=(side,rnd(x-side*stop*pip*tick))
         f=lambda x,s:(x['d'],x['en'],x['sl'],x['tp'],s,x['t'],x['kind']=='C')
         ready=setup['num'] is not None and not setup['dead']
-        out.append(dict(z=f(slot,0 if slot['kind']=='W' else 1) if slot else None,last=f(last,last['res']) if last else None,arm=(side,setup['num'],setup['bar']) if ready and not setup['used'] and not slot else None,
+        out.append(dict(z=f(slot,0 if slot['kind']=='W' else 1) if slot else None,last=f(last,last['res']) if last else None,arm=(side,setup['num'],setup['bar']) if ready and not setup['used'] and not slot and (AGE=='born' or not expiry or i+1-ma.e<expiry) else None,
             watch=side if ready else 0,hh=H[i],ll=L[i],maj=(ma.d,ma.e,ma.arrow),mi=(mi.d,mi.e,mi.arrow),ar=ar,aj=aj,xr=xr,todo=todo))
     return out
