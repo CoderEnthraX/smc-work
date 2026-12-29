@@ -1,0 +1,2 @@
+XK 2012-25   STAR n  336 | 1R real +0.34R, random timing -0.04R (95% below +0.10), as good by luck 0.02% | 2R real +0.69R, random timing -0.02R (95% below +0.23), as good by luck 0.00% | 3R real +0.87R, random timing -0.00R (95% below +0.33), as good by luck 0.00%
+XK 2012-25   DOT  n 2681 | 1R real +0.10R, random timing -0.05R (95% below +0.01), as good by luck 0.00% | 2R real +0.12R, random timing -0.03R (95% below +0.07), as good by luck 1.30% | 3R real +0.13R, random timing -0.02R (95% below +0.11), as good by luck 3.50%

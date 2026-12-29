@@ -45,6 +45,9 @@ def ny_off(t):
     for y in ys:
         a=dt.datetime(y,3,8,7,tzinfo=dt.timezone.utc); a+=dt.timedelta(days=(6-a.weekday())%7)
         b=dt.datetime(y,11,1,6,tzinfo=dt.timezone.utc); b+=dt.timedelta(days=(6-b.weekday())%7)
+        if y<2007:           # old US rule: first Sunday of April .. last Sunday of October (repaired after the second exam)
+            a=dt.datetime(y,4,1,7,tzinfo=dt.timezone.utc); a+=dt.timedelta(days=(6-a.weekday())%7)
+            b=dt.datetime(y,10,25,6,tzinfo=dt.timezone.utc); b+=dt.timedelta(days=(6-b.weekday())%7)
         off[(t>=a.timestamp())&(t<b.timestamp())]=-14400
     return off
 def lon_off(t):

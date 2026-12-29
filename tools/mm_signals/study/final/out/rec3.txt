@@ -1,0 +1,108 @@
+dots since then 74 n   74 | 60.0% +0.19R (+0.7) | 45.6% +0.36R (+0.8) | 19.6% -0.22R (-0.4)
+  buys n    3 | - | - | -
+  sells n   71 | 62.9% +0.25R (+0.9) | 48.1% +0.44R (+0.9) | 20.8% -0.17R (-0.3)
+Tue 08 Sep 2026 05:15 BUY  dot  60d +0.18 120d +0.03 1y +0.79 calm 0.97 place20  35% entry 4427.48 stop 4381.24 risk 46.2 | 1R lost 2R lost 3R lost
+Tue 08 Sep 2026 09:30 BUY  dot  60d +0.20 120d +0.04 1y +0.80 calm 0.97 place20  37% entry 4437.81 stop 4381.24 risk 56.6 | 1R lost 2R lost 3R lost
+Fri 11 Sep 2026 18:30 BUY  dot  60d +0.46 120d +0.02 1y +0.62 calm 0.92 place20  26% entry 4388.23 stop 4291.93 risk 96.3 | 1R lost 2R lost 3R lost
+Wed 14 Oct 2026 18:15 SELL dot  60d -0.08 120d -0.67 1y -0.02 calm 0.71 place20   8% entry 4093.45 stop 4190.88 risk 97.4 | 1R lost 2R lost 3R lost
+Wed 14 Oct 2026 22:45 SELL dot  60d -0.11 120d -0.70 1y -0.04 calm 0.71 place20   4% entry 4079.22 stop 4170.49 risk 91.3 | 1R lost 2R lost 3R lost
+Thu 29 Oct 2026 11:30 SELL dot  60d -0.50 120d -0.99 1y -0.11 calm 0.63 place20  19% entry 4024.95 stop 4082.82 risk 57.9 | 1R won 2R won 3R lost
+Thu 29 Oct 2026 17:30 SELL dot  60d -0.52 120d -1.00 1y -0.11 calm 0.63 place20  17% entry 4019.33 stop 4082.82 risk 63.5 | 1R won 2R won 3R lost
+Thu 29 Oct 2026 23:15 SELL dot  60d -0.53 120d -1.01 1y -0.12 calm 0.63 place20  15% entry 4013.51 stop 4082.82 risk 69.3 | 1R won 2R won 3R lost
+Fri 30 Oct 2026 05:30 SELL dot  60d -0.76 120d -0.84 1y -0.14 calm 0.63 place20  13% entry 4008.01 stop 4068.88 risk 60.9 | 1R won 2R won 3R lost
+Fri 30 Oct 2026 10:15 SELL dot  60d -0.80 120d -0.86 1y -0.16 calm 0.63 place20   6% entry 3991.26 stop 4050.42 risk 59.2 | 1R won 2R won 3R lost
+Fri 30 Oct 2026 17:30 SELL dot  60d -0.86 120d -0.91 1y -0.18 calm 0.63 place20  -4% entry 3966.60 stop 4039.41 risk 72.8 | 1R won 2R lost 3R lost
+Sat 31 Oct 2026 01:45 SELL dot  60d -1.06 120d -1.05 1y -0.28 calm 0.63 place20 -37% entry 3882.45 stop 4032.61 risk 150.2 | 1R lost 2R lost 3R lost
+Tue 03 Nov 2026 09:00 SELL dot  60d -0.96 120d -0.84 1y -0.26 calm 0.73 place20  19% entry 3937.49 stop 3970.31 risk 32.8 | 1R won 2R lost 3R lost
+Fri 06 Nov 2026 07:00 SELL dot  60d -0.67 120d -0.66 1y -0.00 calm 0.80 place20  56% entry 4064.14 stop 4146.92 risk 82.8 | 1R lost 2R lost 3R lost
+Fri 06 Nov 2026 19:45 SELL dot  60d -0.72 120d -0.70 1y -0.03 calm 0.80 place20  48% entry 4037.66 stop 4135.98 risk 98.3 | 1R lost 2R lost 3R lost
+Tue 10 Nov 2026 16:00 SELL dot  60d -0.54 120d -0.63 1y -0.00 calm 0.85 place20  63% entry 4077.18 stop 4148.71 risk 71.5 | 1R won 2R won 3R won
+Tue 10 Nov 2026 20:30 SELL dot  60d -0.63 120d -0.69 1y -0.04 calm 0.85 place20  51% entry 4039.32 stop 4148.71 risk 109.4 | 1R won 2R won 3R won
+Wed 11 Nov 2026 19:45 SELL dot  60d -1.01 120d -0.62 1y -0.04 calm 0.91 place20  49% entry 4030.77 stop 4081.01 risk 50.2 | 1R won 2R won 3R won
+Thu 12 Nov 2026 08:15 SELL dot  60d -1.18 120d -0.80 1y -0.18 calm 0.89 place20  32% entry 3976.23 stop 4067.10 risk 90.9 | 1R won 2R won 3R won
+Thu 12 Nov 2026 12:15 SELL dot  60d -1.19 120d -0.81 1y -0.18 calm 0.89 place20  31% entry 3971.72 stop 4067.10 risk 95.4 | 1R won 2R won 3R won
+Thu 12 Nov 2026 18:45 SELL dot  60d -1.30 120d -0.89 1y -0.24 calm 0.89 place20  16% entry 3923.05 stop 4056.17 risk 133.1 | 1R won 2R won 3R won
+Fri 13 Nov 2026 18:45 SELL dot  60d -1.50 120d -0.97 1y -0.26 calm 0.95 place20  10% entry 3886.77 stop 3949.30 risk 62.5 | 1R won 2R won 3R won
+Mon 16 Nov 2026 11:30 SELL dot  60d -1.74 120d -1.00 1y -0.36 calm 0.96 place20  -5% entry 3837.15 stop 3922.11 risk 85.0 | 1R won 2R won 3R won
+Wed 18 Nov 2026 05:45 SELL dot  60d -1.63 120d -0.93 1y -0.42 calm 0.95 place20   2% entry 3839.97 stop 3891.07 risk 51.1 | 1R won 2R won 3R won
+Wed 18 Nov 2026 11:15 SELL dot  60d -1.76 120d -1.01 1y -0.48 calm 0.95 place20 -14% entry 3788.71 stop 3891.07 risk 102.4 | 1R won 2R won 3R won
+Wed 18 Nov 2026 16:45 SELL dot  60d -1.82 120d -1.06 1y -0.51 calm 0.95 place20 -22% entry 3762.70 stop 3891.07 risk 128.4 | 1R won 2R won 3R open
+Wed 18 Nov 2026 21:45 SELL dot  60d -1.86 120d -1.09 1y -0.53 calm 0.95 place20 -27% entry 3746.21 stop 3891.07 risk 144.9 | 1R won 2R won 3R open
+Thu 19 Nov 2026 02:30 SELL dot  60d -1.91 120d -1.12 1y -0.56 calm 0.95 place20 -34% entry 3725.16 stop 3858.55 risk 133.4 | 1R won 2R won 3R open
+Thu 19 Nov 2026 08:30 SELL dot  60d -1.91 120d -1.17 1y -0.57 calm 1.01 place20  -3% entry 3709.24 stop 3830.58 risk 121.3 | 1R won 2R won 3R lost
+Thu 19 Nov 2026 21:00 SELL dot  60d -1.96 120d -1.21 1y -0.60 calm 1.01 place20  -8% entry 3687.17 stop 3790.59 risk 103.4 | 1R won 2R won 3R lost
+Fri 20 Nov 2026 01:30 SELL dot  60d -2.01 120d -1.25 1y -0.62 calm 1.01 place20 -12% entry 3667.78 stop 3758.72 risk 90.9 | 1R won 2R won 3R lost
+Fri 20 Nov 2026 08:45 SELL dot  60d -2.00 120d -1.24 1y -0.74 calm 1.00 place20 -18% entry 3523.53 stop 3756.66 risk 233.1 | 1R lost 2R lost 3R lost
+Fri 20 Nov 2026 23:45 SELL dot  60d -2.01 120d -1.24 1y -0.74 calm 1.00 place20 -19% entry 3521.84 stop 3692.36 risk 170.5 | 1R lost 2R lost 3R lost
+Tue 24 Nov 2026 12:00 SELL dot  60d -1.49 120d -0.96 1y -0.62 calm 1.09 place20  18% entry 3618.45 stop 3689.86 risk 71.4 | 1R won 2R won 3R lost
+Tue 24 Nov 2026 20:45 SELL dot  60d -1.53 120d -0.99 1y -0.63 calm 1.09 place20  15% entry 3602.94 stop 3689.86 risk 86.9 | 1R won 2R won 3R lost
+Wed 25 Nov 2026 05:15 SELL dot  60d -1.77 120d -0.81 1y -0.68 calm 1.09 place20   8% entry 3554.45 stop 3678.49 risk 124.0 | 1R won 2R lost 3R lost
+Wed 25 Nov 2026 11:15 SELL dot  60d -1.83 120d -0.85 1y -0.71 calm 1.09 place20   4% entry 3530.77 stop 3646.82 risk 116.0 | 1R lost 2R lost 3R lost
+Wed 25 Nov 2026 17:00 SELL dot  60d -1.86 120d -0.87 1y -0.73 calm 1.09 place20   2% entry 3518.58 stop 3646.82 risk 128.2 | 1R lost 2R lost 3R lost
+Thu 26 Nov 2026 16:15 SELL dot  60d -1.94 120d -1.01 1y -0.68 calm 1.15 place20  18% entry 3555.22 stop 3607.24 risk 52.0 | 1R lost 2R lost 3R lost
+Fri 27 Nov 2026 21:45 SELL dot  60d -1.73 120d -0.93 1y -0.63 calm 1.14 place20  27% entry 3620.89 stop 3685.39 risk 64.5 | 1R lost 2R lost 3R lost
+Mon 30 Nov 2026 17:30 SELL dot  60d -1.60 120d -0.99 1y -0.61 calm 1.17 place20  31% entry 3651.41 stop 3704.49 risk 53.1 | 1R won 2R lost 3R lost
+Tue 01 Dec 2026 06:00 SELL dot  60d -1.58 120d -1.08 1y -0.70 calm 1.15 place20  25% entry 3609.85 stop 3704.49 risk 94.6 | 1R lost 2R lost 3R lost
+Tue 01 Dec 2026 21:15 SELL dot  60d -1.57 120d -1.08 1y -0.70 calm 1.15 place20  25% entry 3610.57 stop 3677.56 risk 67.0 | 1R lost 2R lost 3R lost
+Wed 02 Dec 2026 05:00 SELL dot  60d -1.70 120d -1.00 1y -0.74 calm 1.15 place20  24% entry 3601.93 stop 3677.56 risk 75.6 | 1R lost 2R lost 3R lost
+Fri 04 Dec 2026 07:45 SELL dot  60d -1.30 120d -0.64 1y -0.59 calm 1.19 place20  42% entry 3726.72 stop 3778.11 risk 51.4 | 1R won 2R lost 3R lost
+Fri 04 Dec 2026 14:30 SELL dot  60d -1.49 120d -0.78 1y -0.69 calm 1.19 place20  30% entry 3641.72 stop 3778.11 risk 136.4 | 1R lost 2R lost 3R lost
+Fri 04 Dec 2026 18:45 SELL dot  60d -1.51 120d -0.79 1y -0.70 calm 1.19 place20  29% entry 3633.07 stop 3778.11 risk 145.0 | 1R lost 2R lost 3R lost
+Mon 07 Dec 2026 11:30 SELL dot  60d -1.13 120d -0.65 1y -0.59 calm 1.25 place20  45% entry 3754.84 stop 3823.34 risk 68.5 | 1R lost 2R lost 3R lost
+Mon 07 Dec 2026 17:45 SELL dot  60d -1.12 120d -0.64 1y -0.58 calm 1.25 place20  46% entry 3758.28 stop 3823.34 risk 65.1 | 1R lost 2R lost 3R lost
+Mon 07 Dec 2026 23:00 SELL dot  60d -1.14 120d -0.66 1y -0.59 calm 1.25 place20  45% entry 3749.55 stop 3823.34 risk 73.8 | 1R lost 2R lost 3R lost
+Tue 08 Dec 2026 19:00 SELL dot  60d -1.12 120d -0.53 1y -0.58 calm 1.27 place20  46% entry 3759.93 stop 3795.41 risk 35.5 | 1R lost 2R lost 3R lost
+Wed 09 Dec 2026 02:45 SELL dot  60d -1.12 120d -0.53 1y -0.58 calm 1.27 place20  46% entry 3759.84 stop 3801.34 risk 41.5 | 1R lost 2R lost 3R lost
+Wed 09 Dec 2026 08:15 SELL dot  60d -1.10 120d -0.40 1y -0.61 calm 1.20 place20  49% entry 3737.97 stop 3801.34 risk 63.4 | 1R lost 2R lost 3R lost
+Thu 10 Dec 2026 00:45 SELL dot  60d -1.13 120d -0.42 1y -0.63 calm 1.20 place20  46% entry 3723.68 stop 3816.86 risk 93.2 | 1R lost 2R lost 3R lost
+Thu 10 Dec 2026 15:30 SELL dot  60d -1.18 120d -0.40 1y -0.67 calm 1.19 place20  58% entry 3761.32 stop 3854.38 risk 93.1 | 1R won 2R won 3R open
+Thu 10 Dec 2026 21:00 SELL dot  60d -1.20 120d -0.41 1y -0.68 calm 1.19 place20  56% entry 3749.11 stop 3854.38 risk 105.3 | 1R won 2R open 3R open
+Fri 11 Dec 2026 06:45 SELL dot  60d -1.42 120d -0.62 1y -0.79 calm 1.20 place20  48% entry 3663.81 stop 3843.08 risk 179.3 | 1R open 2R open 3R open
+Fri 11 Dec 2026 11:15 SELL dot  60d -1.45 120d -0.64 1y -0.81 calm 1.20 place20  45% entry 3649.17 stop 3831.87 risk 182.7 | 1R open 2R open 3R open
+Mon 14 Dec 2026 13:30 SELL dot  60d -1.27 120d -0.46 1y -0.74 calm 1.16 place20  58% entry 3701.44 stop 3747.66 risk 46.2 | 1R won 2R won 3R open
+Mon 14 Dec 2026 21:00 SELL dot  60d -1.33 120d -0.50 1y -0.77 calm 1.16 place20  52% entry 3674.80 stop 3747.66 risk 72.9 | 1R won 2R open 3R open
+Tue 15 Dec 2026 04:45 SELL dot  60d -1.36 120d -0.50 1y -0.82 calm 1.13 place20  50% entry 3660.41 stop 3747.66 risk 87.2 | 1R won 2R open 3R open
+Wed 16 Dec 2026 07:45 SELL dot  60d -1.20 120d -0.51 1y -0.63 calm 1.06 place20  57% entry 3671.76 stop 3726.70 risk 54.9 | 1R won 2R open 3R open
+Wed 16 Dec 2026 13:45 SELL dot  60d -1.20 120d -0.51 1y -0.63 calm 1.06 place20  57% entry 3671.60 stop 3726.70 risk 55.1 | 1R won 2R open 3R open
+Wed 16 Dec 2026 19:00 SELL dot  60d -1.27 120d -0.56 1y -0.66 calm 1.06 place20  50% entry 3640.40 stop 3726.70 risk 86.3 | 1R open 2R open 3R open
+Wed 16 Dec 2026 23:45 SELL dot  60d -1.31 120d -0.59 1y -0.68 calm 1.06 place20  45% entry 3619.32 stop 3726.70 risk 107.4 | 1R open 2R open 3R open
+Fri 18 Dec 2026 11:00 SELL dot  60d -1.19 120d -0.70 1y -0.61 calm 1.04 place20  58% entry 3674.86 stop 3719.30 risk 44.4 | 1R won 2R won 3R open
+Fri 18 Dec 2026 16:45 SELL dot  60d -1.24 120d -0.73 1y -0.64 calm 1.04 place20  52% entry 3650.40 stop 3719.30 risk 68.9 | 1R won 2R open 3R open
+Fri 18 Dec 2026 21:15 SELL dot  60d -1.28 120d -0.76 1y -0.66 calm 1.04 place20  48% entry 3632.11 stop 3719.30 risk 87.2 | 1R open 2R open 3R open
+Mon 21 Dec 2026 13:45 SELL dot  60d -0.92 120d -0.72 1y -0.64 calm 1.04 place20  52% entry 3648.26 stop 3690.31 risk 42.0 | 1R won 2R open 3R open
+Mon 21 Dec 2026 19:15 SELL dot  60d -0.95 120d -0.74 1y -0.66 calm 1.04 place20  49% entry 3634.50 stop 3690.31 risk 55.8 | 1R won 2R open 3R open
+Mon 21 Dec 2026 23:45 SELL dot  60d -0.99 120d -0.77 1y -0.68 calm 1.04 place20  44% entry 3615.23 stop 3690.31 risk 75.1 | 1R open 2R open 3R open
+Tue 22 Dec 2026 06:30 SELL dot  60d -1.16 120d -0.72 1y -0.81 calm 1.03 place20  44% entry 3615.30 stop 3690.31 risk 75.0 | 1R open 2R open 3R open
+Tue 22 Dec 2026 10:30 SELL dot  60d -1.20 120d -0.74 1y -0.83 calm 1.03 place20  40% entry 3597.26 stop 3670.89 risk 73.6 | 1R open 2R open 3R open
+Tue 22 Dec 2026 15:00 SELL dot  60d -1.21 120d -0.75 1y -0.83 calm 1.03 place20  39% entry 3592.78 stop 3654.41 risk 61.6 | 1R open 2R open 3R open
+state at the day ends
+Thu 20 Aug 2026 02:15 close 4522 60d +0.12 120d -0.67 1y +1.07 calm 0.88 place20 116%
+Tue 25 Aug 2026 02:15 close 4651 60d +0.28 120d -0.58 1y +1.02 calm 0.97 place20 103%
+Fri 28 Aug 2026 02:15 close 4601 60d +0.22 120d -0.65 1y +0.89 calm 0.90 place20  86%
+Wed 02 Sep 2026 02:15 close 4329 60d +0.13 120d -0.80 1y +0.67 calm 0.91 place20  44%
+Sat 05 Sep 2026 02:15 close 4430 60d +0.40 120d -0.28 1y +0.73 calm 0.97 place20  43%
+Thu 10 Sep 2026 02:15 close 4402 60d +0.28 120d -0.10 1y +0.72 calm 0.91 place20  29%
+Tue 15 Sep 2026 02:15 close 4299 60d +0.21 120d -0.26 1y +0.57 calm 0.93 place20   4%
+Fri 18 Sep 2026 02:15 close 4341 60d +0.65 120d -0.56 1y +0.53 calm 0.96 place20  23%
+Wed 23 Sep 2026 02:15 close 4356 60d +0.73 120d -0.48 1y +0.52 calm 0.87 place20  26%
+Sat 26 Sep 2026 02:15 close 4285 60d +0.23 120d -0.65 1y +0.32 calm 0.79 place20  13%
+Thu 01 Oct 2026 02:15 close 4158 60d +0.17 120d -0.85 1y +0.14 calm 0.84 place20  12%
+Tue 06 Oct 2026 02:15 close 4141 60d +0.29 120d -0.92 1y -0.07 calm 0.78 place20   9%
+Fri 09 Oct 2026 02:15 close 4134 60d +0.34 120d -0.79 1y -0.23 calm 0.74 place20  18%
+Wed 14 Oct 2026 02:15 close 4161 60d +0.18 120d -0.63 1y +0.04 calm 0.74 place20  28%
+Sat 17 Oct 2026 02:15 close 4165 60d +0.25 120d -0.66 1y +0.24 calm 0.75 place20  30%
+Thu 22 Oct 2026 02:15 close 4141 60d +0.17 120d -0.82 1y +0.15 calm 0.65 place20  25%
+Tue 27 Oct 2026 02:15 close 4017 60d -0.09 120d -1.07 1y +0.04 calm 0.66 place20  14%
+Fri 30 Oct 2026 02:15 close 4021 60d -0.51 120d -0.99 1y -0.11 calm 0.63 place20  18%
+Wed 04 Nov 2026 03:15 close 3930 60d -0.97 120d -0.86 1y -0.27 calm 0.73 place20  17%
+Sat 07 Nov 2026 03:15 close 4071 60d -0.65 120d -0.65 1y +0.00 calm 0.80 place20  58%
+Thu 12 Nov 2026 03:15 close 3988 60d -1.11 120d -0.69 1y -0.08 calm 0.91 place20  36%
+Tue 17 Nov 2026 03:15 close 3857 60d -1.70 120d -0.97 1y -0.34 calm 0.96 place20   1%
+Fri 20 Nov 2026 03:15 close 3625 60d -2.11 120d -1.32 1y -0.67 calm 1.01 place20 -22%
+Wed 25 Nov 2026 03:15 close 3556 60d -1.64 120d -1.06 1y -0.69 calm 1.09 place20   8%
+Sat 28 Nov 2026 01:00 close 3652 60d -1.66 120d -0.88 1y -0.60 calm 1.14 place20  31%
+Thu 03 Dec 2026 03:15 close 3661 60d -1.56 120d -0.90 1y -0.67 calm 1.15 place20  32%
+Tue 08 Dec 2026 03:15 close 3781 60d -1.07 120d -0.61 1y -0.56 calm 1.25 place20  49%
+Fri 11 Dec 2026 03:15 close 3683 60d -1.35 120d -0.52 1y -0.75 calm 1.19 place20  45%
+Wed 16 Dec 2026 03:15 close 3704 60d -1.27 120d -0.44 1y -0.78 calm 1.13 place20  60%
+Sat 19 Dec 2026 03:15 close 3658 60d -1.22 120d -0.72 1y -0.63 calm 1.04 place20  54%

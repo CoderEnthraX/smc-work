@@ -1,0 +1,21 @@
+exam 2005-11 share of candles by year: star state / direction (dot possible) 2005 3/81% 2006 0/65% 2007 4/69% 2008 0/54% 2009 9/53% 2010 9/79% 2011 17/81% | all 5/66%
+ phases 19
+  24 Jun 2005 - 24 Jun 2005 BUY    2 stars | 1R 0 of 2, 2R 0 of 2, 3R 0 of 2 | price 442 -> 443
+  03 Aug 2005 - 12 Aug 2005 BUY    6 stars | 1R 4 of 6, 2R 4 of 6, 3R 0 of 6 | price 436 -> 447
+  13 Sep 2005 - 15 Sep 2005 BUY    4 stars | 1R 3 of 4, 2R 3 of 4, 3R 3 of 4 | price 449 -> 454
+  28 Nov 2006 - 01 Dec 2006 BUY    4 stars | 1R 0 of 4, 2R 0 of 4, 3R 0 of 4 | price 641 -> 649
+  24 Jan 2007 - 27 Feb 2007 BUY   17 stars | 1R 10 of 17, 2R 7 of 17, 3R 2 of 16 | price 647 -> 686
+  03 Apr 2007 - 03 Apr 2007 BUY    1 stars | 1R 1 of 1, 2R 1 of 1, 3R 0 of 1 | price 667 -> 667
+  04 Sep 2007 - 20 Sep 2007 BUY   18 stars | 1R 18 of 18, 2R 18 of 18, 3R 18 of 18 | price 678 -> 729
+  11 Jul 2008 - 22 Jul 2008 BUY    5 stars | 1R 1 of 5, 2R 1 of 5, 3R 0 of 5 | price 944 -> 973
+  03 Aug 2009 - 03 Aug 2009 BUY    2 stars | 1R 0 of 2, 2R 0 of 2, 3R 0 of 2 | price 958 -> 961
+  02 Sep 2009 - 22 Sep 2009 BUY   15 stars | 1R 11 of 15, 2R 8 of 15, 3R 6 of 14 | price 973 -> 1015
+  06 Oct 2009 - 23 Oct 2009 BUY   19 stars | 1R 11 of 19, 2R 6 of 19, 3R 5 of 19 | price 1017 -> 1066
+  04 Nov 2009 - 03 Dec 2009 BUY   40 stars | 1R 28 of 40, 2R 24 of 40, 3R 19 of 39 | price 1080 -> 1223
+  06 Apr 2010 - 12 Apr 2010 BUY    7 stars | 1R 4 of 7, 2R 1 of 7, 3R 1 of 7 | price 1138 -> 1169
+  28 Apr 2010 - 12 May 2010 BUY   14 stars | 1R 10 of 14, 2R 5 of 14, 3R 2 of 14 | price 1163 -> 1224
+  07 Jun 2010 - 28 Jun 2010 BUY   10 stars | 1R 2 of 10, 2R 0 of 10, 3R 0 of 10 | price 1230 -> 1258
+  16 Aug 2010 - 15 Oct 2010 BUY   60 stars | 1R 41 of 59, 2R 35 of 59, 3R 30 of 58 | price 1226 -> 1380
+  06 Dec 2010 - 07 Dec 2010 BUY    5 stars | 1R 0 of 5, 2R 0 of 5, 3R 0 of 5 | price 1413 -> 1427
+  18 Feb 2011 - 07 Mar 2011 BUY   16 stars | 1R 6 of 16, 2R 6 of 16, 3R 4 of 16 | price 1384 -> 1439
+  24 Mar 2011 - 29 Apr 2011 BUY   35 stars | 1R 29 of 35, 2R 23 of 30, 3R 19 of 27 | price 1440 -> 1543

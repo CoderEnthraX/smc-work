@@ -1,0 +1,29 @@
+star n 725 34 a year stop median 1.34% of the price
+   0.5R win 77.2% after all costs +0.14R (t +3.5) held median  22 h (2 nights on average) | one at a time  290 ( 13 a year) win 78.3% +0.15R longest losing run 4
+   1.0R win 66.9% after all costs +0.30R (t +4.6) held median  56 h (4 nights on average) | one at a time  177 (  8 a year) win 66.1% +0.29R longest losing run 4
+   1.5R win 60.6% after all costs +0.47R (t +4.9) held median  83 h (5 nights on average) | one at a time  136 (  6 a year) win 58.8% +0.42R longest losing run 4
+   2.0R win 55.4% after all costs +0.61R (t +5.0) held median 110 h (7 nights on average) | one at a time  122 (  6 a year) win 52.5% +0.51R longest losing run 6
+   3.0R win 45.8% after all costs +0.75R (t +4.4) held median 163 h (10 nights on average) | one at a time   96 (  4 a year) win 41.7% +0.58R longest losing run 6
+   5.0R win 36.2% after all costs +1.06R (t +4.2) held median 202 h (15 nights on average) | one at a time   72 (  3 a year) win 38.9% +1.19R longest losing run 6
+dot n 4720 219 a year stop median 1.18% of the price
+   0.5R win 70.9% after all costs +0.04R (t +3.0) held median  14 h (2 nights on average) | one at a time 1831 ( 85 a year) win 70.6% +0.04R longest losing run 4
+   1.0R win 56.6% after all costs +0.10R (t +4.1) held median  32 h (3 nights on average) | one at a time 1135 ( 53 a year) win 55.8% +0.09R longest losing run 7
+   1.5R win 47.2% after all costs +0.14R (t +4.3) held median  54 h (5 nights on average) | one at a time  864 ( 40 a year) win 47.1% +0.14R longest losing run 9
+   2.0R win 40.4% after all costs +0.17R (t +4.1) held median  73 h (6 nights on average) | one at a time  746 ( 35 a year) win 39.5% +0.14R longest losing run 9
+   3.0R win 31.5% after all costs +0.20R (t +3.7) held median  99 h (8 nights on average) | one at a time  588 ( 27 a year) win 32.5% +0.24R longest losing run 11
+   5.0R win 22.7% after all costs +0.27R (t +3.6) held median 126 h (11 nights on average) | one at a time  421 ( 20 a year) win 24.2% +0.36R longest losing run 15
+minor n 9271 431 a year stop median 0.33% of the price
+   0.5R win 67.0% after all costs -0.04R (t -6.0) held median   1 h (0 nights on average) | one at a time 9082 (422 a year) win 67.0% -0.04R longest losing run 7
+   1.0R win 50.3% after all costs -0.05R (t -4.7) held median   3 h (1 nights on average) | one at a time 8630 (401 a year) win 50.4% -0.04R longest losing run 13
+   1.5R win 40.8% after all costs -0.03R (t -2.9) held median   5 h (1 nights on average) | one at a time 7787 (362 a year) win 41.1% -0.03R longest losing run 15
+   2.0R win 34.2% after all costs -0.03R (t -2.4) held median   6 h (1 nights on average) | one at a time 6827 (317 a year) win 34.6% -0.02R longest losing run 17
+   3.0R win 26.0% after all costs -0.02R (t -1.3) held median   8 h (1 nights on average) | one at a time 5372 (250 a year) win 26.1% -0.02R longest losing run 17
+   5.0R win 17.5% after all costs -0.02R (t -1.0) held median  11 h (2 nights on average) | one at a time 3411 (159 a year) win 18.1% +0.01R longest losing run 35
+major n 3471 161 a year stop median 0.35% of the price
+   0.5R win 66.4% after all costs -0.05R (t -4.1) held median   1 h (0 nights on average) | one at a time 3457 (161 a year) win 66.4% -0.05R longest losing run 7
+   1.0R win 49.8% after all costs -0.05R (t -3.2) held median   3 h (1 nights on average) | one at a time 3447 (160 a year) win 49.8% -0.05R longest losing run 9
+   1.5R win 40.6% after all costs -0.04R (t -1.9) held median   5 h (1 nights on average) | one at a time 3423 (159 a year) win 40.6% -0.04R longest losing run 13
+   2.0R win 33.7% after all costs -0.04R (t -1.8) held median   7 h (1 nights on average) | one at a time 3371 (157 a year) win 33.9% -0.04R longest losing run 14
+   3.0R win 25.1% after all costs -0.05R (t -1.8) held median   9 h (1 nights on average) | one at a time 3298 (153 a year) win 25.4% -0.04R longest losing run 17
+   5.0R win 16.9% after all costs -0.05R (t -1.4) held median  12 h (2 nights on average) | one at a time 2822 (131 a year) win 17.3% -0.03R longest losing run 31
+phases 64 plus at 1R 34 | 1-5 stars: 30 plus 8 | 6 and more: 34 plus 26

@@ -1,0 +1,15 @@
+NEW 2022-26
+  all stars                                      n  216 | 76.9% +0.53R (+4.0) | 67.1% +1.01R (+3.9) | 58.3% +1.33R (+3.5)
+  stars before it in the last 10 days: 0 - 0     n   11 | 81.8% +0.63R (+2.1) | 81.8% +1.45R (+2.6) | 72.7% +1.90R (+2.4)
+  stars before it in the last 10 days: 1 - 2     n   23 | 87.0% +0.73R (+2.9) | 82.6% +1.47R (+2.9) | 78.3% +2.12R (+3.0)
+  stars before it in the last 10 days: 3 - 5     n   31 | 87.1% +0.73R (+2.8) | 87.1% +1.60R (+3.0) | 77.4% +2.09R (+2.9)
+  stars before it in the last 10 days: 6 - 10    n   70 | 80.0% +0.59R (+2.8) | 68.6% +1.05R (+2.9) | 60.0% +1.39R (+2.7)
+  stars before it in the last 10 days: 11 - 99   n   81 | 66.7% +0.33R (+1.9) | 51.9% +0.55R (+1.7) | 42.0% +0.67R (+1.3)
+  days since the first star (30 days): 0.0 - 0.5 n   14 | 78.6% +0.57R (+1.7) | 78.6% +1.35R (+2.2) | 71.4% +1.85R (+2.0)
+  days since the first star (30 days): 0.5 - 2.0 n   11 | 81.8% +0.63R (+1.5) | 72.7% +1.18R (+1.3) | 72.7% +1.90R (+1.5)
+  days since the first star (30 days): 2.0 - 5.0 n    8 | 87.5% +0.74R (+1.9) | 87.5% +1.61R (+2.0) | 50.0% +0.99R (+1.1)
+  days since the first star (30 days): 5.0 - 10.0 n   28 | 64.3% +0.28R (+1.4) | 64.3% +0.92R (+2.0) | 64.3% +1.56R (+2.2)
+  days since the first star (30 days): 10.0 - 31.0 n  155 | 78.1% +0.56R (+3.5) | 65.2% +0.95R (+3.1) | 55.5% +1.21R (+2.7)
+  price beyond the first star of the phase       n  198 | 76.3% +0.52R (+3.8) | 65.7% +0.96R (+3.6) | 56.6% +1.26R (+3.2)
+  price not beyond it                            n    7 | 85.7% +0.70R (+1.5) | 85.7% +1.56R (+1.5) | 85.7% +2.42R (+1.4)
+  phases 11, with a plus at 1R 9, at 2R 9; phases of 1-5 stars: 4, plus at 1R 2; longer ones: 7, plus at 1R 7

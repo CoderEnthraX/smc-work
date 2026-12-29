@@ -1,0 +1,2 @@
+exam 2005-11 STAR n  280 | 1R real +0.27R, random timing +0.07R (95% below +0.22), as good by luck 1.16% | 2R real +0.55R, random timing +0.21R (95% below +0.47), as good by luck 1.86% | 3R real +0.61R, random timing +0.31R (95% below +0.66), as good by luck 8.38%
+exam 2005-11 DOT  n 1411 | 1R real +0.12R, random timing +0.07R (95% below +0.13), as good by luck 7.18% | 2R real +0.28R, random timing +0.20R (95% below +0.30), as good by luck 8.84% | 3R real +0.36R, random timing +0.30R (95% below +0.44), as good by luck 21.58%

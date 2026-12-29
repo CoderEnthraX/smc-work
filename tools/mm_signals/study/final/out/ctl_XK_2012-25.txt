@@ -1,0 +1,4 @@
+XK 2012-25   STAR  minus any candle, same side, same month  | 1R win 67.5% vs 62.5%, +0.34R vs +0.21R = +0.12R (t +2.5) | 2R win 56.8% vs 51.0%, +0.69R vs +0.50R = +0.19R (t +2.6) | 3R win 47.1% vs 43.7%, +0.87R vs +0.71R = +0.16R (t +1.6)
+XK 2012-25   DOT   minus any candle, same side, same month  | 1R win 55.6% vs 54.9%, +0.10R vs +0.06R = +0.04R (t +2.3) | 2R win 37.8% vs 39.7%, +0.12R vs +0.15R = -0.03R (t -1.1) | 3R win 28.6% vs 31.3%, +0.13R vs +0.21R = -0.08R (t -2.4)
+XK 2012-25   STAR  minus any candle, same side, same year   | 1R win 67.5% vs 55.7%, +0.34R vs +0.07R = +0.27R (t +5.0) | 2R win 56.8% vs 41.1%, +0.69R vs +0.19R = +0.50R (t +5.8) | 3R win 47.1% vs 33.4%, +0.87R vs +0.29R = +0.58R (t +5.1)
+XK 2012-25   DOT   minus any candle, same side, same year   | 1R win 55.6% vs 54.0%, +0.10R vs +0.03R = +0.07R (t +3.5) | 2R win 37.8% vs 39.0%, +0.12R vs +0.12R = -0.00R (t -0.1) | 3R win 28.6% vs 31.2%, +0.13R vs +0.20R = -0.07R (t -1.9)

@@ -1,0 +1,4 @@
+exam 2005-11 STAR  minus any candle, same side, same month  | 1R win 64.2% vs 64.1%, +0.27R vs +0.25R = +0.02R (t +0.4) | 2R win 51.8% vs 51.4%, +0.55R vs +0.51R = +0.04R (t +0.4) | 3R win 40.4% vs 45.0%, +0.61R vs +0.77R = -0.16R (t -1.5)
+exam 2005-11 DOT   minus any candle, same side, same month  | 1R win 56.4% vs 56.2%, +0.12R vs +0.10R = +0.02R (t +0.9) | 2R win 42.9% vs 42.4%, +0.28R vs +0.24R = +0.03R (t +0.9) | 3R win 34.2% vs 34.4%, +0.36R vs +0.35R = +0.01R (t +0.2)
+exam 2005-11 STAR  minus any candle, same side, same year   | 1R win 64.2% vs 57.0%, +0.27R vs +0.11R = +0.16R (t +2.8) | 2R win 51.8% vs 43.3%, +0.55R vs +0.27R = +0.28R (t +3.0) | 3R win 40.4% vs 36.2%, +0.61R vs +0.42R = +0.19R (t +1.6)
+exam 2005-11 DOT   minus any candle, same side, same year   | 1R win 56.4% vs 55.5%, +0.12R vs +0.08R = +0.04R (t +1.5) | 2R win 42.9% vs 41.9%, +0.28R vs +0.23R = +0.05R (t +1.2) | 3R win 34.2% vs 34.2%, +0.36R vs +0.34R = +0.02R (t +0.4)

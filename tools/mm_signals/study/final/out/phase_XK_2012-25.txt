@@ -1,0 +1,15 @@
+XK 2012-25
+  all stars                                      n  336 | 67.5% +0.34R (+3.4) | 56.8% +0.69R (+3.8) | 47.1% +0.87R (+3.5)
+  stars before it in the last 10 days: 0 - 0     n   40 | 53.8% +0.07R (+0.4) | 43.6% +0.30R (+1.2) | 37.8% +0.50R (+1.5)
+  stars before it in the last 10 days: 1 - 2     n   67 | 67.2% +0.33R (+2.1) | 54.5% +0.63R (+2.5) | 47.6% +0.89R (+2.5)
+  stars before it in the last 10 days: 3 - 5     n   82 | 73.2% +0.45R (+3.1) | 63.0% +0.88R (+3.3) | 53.1% +1.11R (+3.1)
+  stars before it in the last 10 days: 6 - 10    n   89 | 66.3% +0.31R (+1.9) | 59.6% +0.77R (+2.4) | 53.4% +1.12R (+2.5)
+  stars before it in the last 10 days: 11 - 99   n   58 | 70.7% +0.40R (+1.9) | 55.2% +0.65R (+1.5) | 34.5% +0.37R (+0.8)
+  days since the first star (30 days): 0.0 - 0.5 n   46 | 55.6% +0.10R (+0.5) | 44.4% +0.32R (+1.1) | 40.9% +0.63R (+1.6)
+  days since the first star (30 days): 0.5 - 2.0 n   21 | 52.4% +0.04R (+0.1) | 47.6% +0.42R (+0.7) | 45.0% +0.79R (+1.0)
+  days since the first star (30 days): 2.0 - 5.0 n   31 | 64.5% +0.28R (+1.1) | 46.7% +0.39R (+0.8) | 37.9% +0.50R (+0.8)
+  days since the first star (30 days): 5.0 - 10.0 n   44 | 63.6% +0.26R (+1.5) | 61.4% +0.83R (+2.2) | 52.3% +1.08R (+2.0)
+  days since the first star (30 days): 10.0 - 31.0 n  194 | 73.2% +0.45R (+3.3) | 61.1% +0.82R (+3.3) | 48.9% +0.95R (+2.8)
+  price beyond the first star of the phase       n  287 | 69.0% +0.37R (+3.5) | 57.9% +0.73R (+3.7) | 47.3% +0.88R (+3.4)
+  price not beyond it                            n    9 | 77.8% +0.54R (+1.3) | 77.8% +1.32R (+1.4) | 77.8% +2.10R (+1.5)
+  phases 39, with a plus at 1R 20, at 2R 19; phases of 1-5 stars: 20, plus at 1R 6; longer ones: 19, plus at 1R 14

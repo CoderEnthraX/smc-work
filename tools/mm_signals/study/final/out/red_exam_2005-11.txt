@@ -1,0 +1,2 @@
+exam 2005-11 candles with star 6348, without the 20-day fact 6348; star signals 280 -> 280
+exam 2005-11 STAR without the 20-day fact               48/y n  280 | 64.2% +0.27R (+2.6) | 51.8% +0.55R (+2.9) | 40.4% +0.61R (+2.3)

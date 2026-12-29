@@ -1,0 +1,7 @@
+OANDA candles 21143 2026-02-01T23:00:00 2026-12-22T14:45:00
+signals from 2026-02-09T23:00:00 to 2026-10-02T00:00:00 : FxPro 70 OANDA 71 on the same candle 65
+FxPro signals with an OANDA signal within 1 hour: 70 of 70; the other way 70 of 71
+same results among the shared signals: 192 of 195 (3 targets each)
+15m candles in both 15292 median close difference 0.075 direction the same on 99.99%
+results FxPro n   70 | 48.6% -0.03R (-0.1) | 27.1% -0.19R (-0.7) | 16.4% -0.35R (-1.2)
+results OANDA n   71 | 49.3% -0.02R (-0.1) | 28.2% -0.16R (-0.6) | 17.6% -0.30R (-1.1)

@@ -1,0 +1,4 @@
+EJ 2018-20   STAR  minus any candle, same side, same month  | 1R win 74.7% vs 66.2%, +0.47R vs +0.25R = +0.22R (t +2.7) | 2R win 68.4% vs 57.1%, +1.03R vs +0.64R = +0.39R (t +3.0) | 3R win 60.8% vs 50.0%, +1.41R vs +0.93R = +0.48R (t +2.6)
+EJ 2018-20   DOT   minus any candle, same side, same month  | 1R win 59.8% vs 55.2%, +0.17R vs +0.01R = +0.16R (t +4.0) | 2R win 42.6% vs 39.4%, +0.25R vs +0.08R = +0.16R (t +2.7) | 3R win 30.9% vs 30.5%, +0.21R vs +0.12R = +0.09R (t +1.2)
+EJ 2018-20   STAR  minus any candle, same side, same year   | 1R win 74.7% vs 55.6%, +0.47R vs +0.03R = +0.44R (t +4.5) | 2R win 68.4% vs 41.0%, +1.03R vs +0.15R = +0.88R (t +5.3) | 3R win 60.8% vs 32.2%, +1.41R vs +0.20R = +1.21R (t +5.2)
+EJ 2018-20   DOT   minus any candle, same side, same year   | 1R win 59.8% vs 54.6%, +0.17R vs -0.02R = +0.19R (t +4.5) | 2R win 42.6% vs 39.5%, +0.25R vs +0.07R = +0.18R (t +2.8) | 3R win 30.9% vs 30.6%, +0.21R vs +0.11R = +0.10R (t +1.3)

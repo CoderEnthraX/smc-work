@@ -1,0 +1,8 @@
+2024-01-01 2025-01-01 direction 92% strong year 88% calm 42% near highs/lows 87% 14% | all 7.8% calm value 0.72 .. 1.77 year 0.28 .. 2.87
+2025-01-01 2026-01-01 direction 92% strong year 100% calm 54% near highs/lows 87% 23% | all 12.9% calm value 0.67 .. 2.03 year 1.26 .. 3.01
+2026-01-01 2026-02-01 direction 100% strong year 100% calm 0% near highs/lows 87% 49% | all 0.0% calm value 1.02 .. 1.56 year 2.30 .. 3.57
+2026-02-01 2026-05-01 direction 81% strong year 100% calm 8% near highs/lows 87% 1% | all 0.0% calm value 0.91 .. 2.83 year 0.75 .. 2.36
+2026-05-01 2026-08-01 direction 0% strong year 78% calm 46% near highs/lows 87% 0% | all 0.0% calm value 0.83 .. 1.28 year 0.67 .. 1.39
+2026-08-01 2026-10-01 direction 1% strong year 44% calm 98% near highs/lows 87% 1% | all 0.0% calm value 0.79 .. 1.01 year 0.04 .. 1.11
+2026-10-01 2026-12-23 direction 62% strong year 2% calm 61% near highs/lows 87% 13% | all 0.0% calm value 0.62 .. 1.27 year -0.85 .. 0.28
+2026 dots 198 | not a star because: strong year 68, calm 168, near highs 135 | only one of them missing: strong year 18, calm 38, near highs 1

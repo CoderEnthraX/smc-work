@@ -1,0 +1,8 @@
+XK:2004-06:2011-04 0.37 theirs 516 mine 516 same 516 only theirs 0 only mine 0 shift 0
+   different values in the same signals: {'entry': np.int64(0), 'stop': np.int64(0), 'r1': 0, 'r2': 0, 'r3': 0, 'cost': np.int64(0)} largest price gaps {'entry': 0.0, 'stop': 0.0, 'cost': 0.0}
+XK:2004-06:2011-04 0.42 theirs 329 mine 329 same 329 only theirs 0 only mine 0 shift 0
+   different values in the same signals: {'entry': np.int64(0), 'stop': np.int64(0), 'r1': 0, 'r2': 0, 'r3': 0, 'cost': np.int64(0)} largest price gaps {'entry': 0.0, 'stop': 0.0, 'cost': 0.0}
+NEW 0.37 theirs 431 mine 431 same 431 only theirs 0 only mine 0 shift 0
+   different values in the same signals: {'entry': np.int64(0), 'stop': np.int64(0), 'r1': 0, 'r2': 0, 'r3': 0, 'cost': np.int64(0)} largest price gaps {'entry': 0.0, 'stop': 0.0, 'cost': 0.0}
+NEW 0.42 theirs 323 mine 323 same 323 only theirs 0 only mine 0 shift 0
+   different values in the same signals: {'entry': np.int64(0), 'stop': np.int64(0), 'r1': 0, 'r2': 0, 'r3': 0, 'cost': np.int64(0)} largest price gaps {'entry': 0.0, 'stop': 0.0, 'cost': 0.0}

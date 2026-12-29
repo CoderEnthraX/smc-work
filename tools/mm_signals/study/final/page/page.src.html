@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Gold signal accuracy study</title>
+<meta name="claude:search" content="Report of an accuracy study for a gold trading indicator on the 15-minute chart, 2005 to 2026. Compares the old arrows with a new dot and star signal: win rates at 1:1, 1:2 and 1:3, a chart of every star phase, year by year results, price pictures, limits and a plan for the next version. White and cobalt data report with bar charts.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b1020,#eef1fb);--mut:light-dark(#4d566c,#a8b0c8);--zone:light-dark(#eef2ff,#131a30);--line:light-dark(#cfd7ea,#2b3556);--star:light-dark(#1240e0,#86a4ff);--dot:light-dark(#7d98ee,#5673c9);--old:light-dark(#8b93a5,#737c92);--bad:light-dark(#c8420a,#ff9561);--strip:#1240e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,52px);font-weight:600;max-width:17ch}h1 span{display:block;text-wrap:balance}
+h2{font-size:clamp(24px,3.2vw,34px);font-weight:600;margin-bottom:10px;max-width:26ch}
+h3{font-size:18px;font-weight:600;margin-bottom:4px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+.strip{background:var(--strip);color:#fff;padding:12px max(5vw,16px);font-size:14px}
+.strip .in{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}
+.zone{background:var(--zone)}
+.mut{color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:end}
+.seg{display:flex;gap:8px;margin-bottom:16px}
+.seg button{flex:1 1 0;max-width:130px;white-space:nowrap;min-height:44px;padding:0 8px;border:1.5px solid var(--star);background:transparent;color:var(--star);font:500 15px Inter,system-ui,sans-serif;border-radius:4px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--strip);border-color:var(--strip);color:#fff}
+button:focus-visible,a:focus-visible,circle:focus-visible{outline:3px solid var(--bad);outline-offset:2px}
+.row{margin-bottom:14px}
+.row .t{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:4px}
+.row .t b{font-weight:600;white-space:nowrap}
+.trk{position:relative;height:34px;background:var(--zone);border-radius:0 4px 4px 0}
+.trk i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;transition:width .25s}
+.trk em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.key{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.key div{border-top:2px solid var(--star);padding-top:10px;font-size:15px}
+.big{font-size:clamp(30px,4.4vw,46px);font-weight:600;display:block;margin-bottom:4px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+td.n,th.n{text-align:right}td.n{white-space:nowrap}
+.st{color:var(--star);font-weight:600}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--mut);font:13px Inter,system-ui,sans-serif}
+.tip{min-height:48px;font-size:15px;margin-top:8px}
+ul{margin:0;padding-left:20px}li{margin-bottom:8px;max-width:66ch}
+a{color:var(--star)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--mut);margin:6px 0 8px}
+.leg span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:50%;background:var(--c);vertical-align:-1px}
+@media(max-width:760px){.hero,.two,.three{grid-template-columns:minmax(0,1fr)}.key{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.row .t{font-size:14px;gap:8px}table{font-size:14px}th,td{padding-right:8px}th:last-child,td:last-child{padding-right:0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8.4em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.8em;margin-inline-start:-8.4em;color:var(--mut)}}
+@media(prefers-reduced-motion:reduce){.trk i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<div class="strip"><div class="in"><span>Major Minor Signals by EnthraX: accuracy study</span><span>29 December 2026</span></div></div>
+
+<section class="band"><div class="in hero">
+<div><h1><span>The old arrows win 1 of 2. </span><span>The new star wins 2 of 3.</span></h1>
+<p style="margin-top:18px">Gold, 15-minute chart, June 2005 to 22 December 2026. Every signal is counted and nothing is removed later.</p>
+<p class="mut">A win at 1:1 means: price moves as far in your favour as the stop is away, before it touches the stop.</p></div>
+<div><div class="seg" id="seg" role="group" aria-label="Target"></div><div id="bars"></div><p class="mut" id="barnote" style="font-size:14px"></p></div>
+</div></section>
+
+<section class="band zone"><div class="in key">
+<div><span class="big">+$15</span>per star on average with $50 risk and a 1:1 target, after spread, commission and overnight fees</div>
+<div><span class="big">+$5</span>per dot, counted the same way. The old arrows lose about $2.50 each</div>
+<div><span class="big">34</span>stars a year on average. They come in groups, about 3 groups a year</div>
+<div><span class="big">0</span>stars in 2026. January to April were too wild. After that the trend was not clear or not strong enough</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>A signal needs direction and timing. A star needs three more facts</h2>
+<p>All five facts are simple numbers from the chart. A sell is the mirror of a buy. The example is a real star: BUY on 27 August 2025, 00:45 IST, 15-minute close 3,388.</p>
+<table class="stack"><thead><tr><th>Fact</th><th>Rule for a buy</th><th>Example</th><th>Needed for</th></tr></thead><tbody>
+<tr><td><b>Direction</b></td><td>Price is higher than 60, 120 and 250 trading days ago. All three must agree.</td><td>3,353, 2,889 and 2,517 were all lower</td><td>dot and star</td></tr>
+<tr><td><b>Timing</b></td><td>The 15-minute candle closes in the top 10% of the last 50 candles.</td><td>95%</td><td>dot and star</td></tr>
+<tr><td><b>Strong year</b></td><td>The move of the last 250 days is at least 0.8 times a normal year's move.</td><td>2.30</td><td>star</td></tr>
+<tr><td><b>Calm market</b></td><td>The average daily range of the last 14 days is smaller than that of the last 250 days.</td><td>0.67 of normal</td><td>star</td></tr>
+<tr><td><b>Near the highs everywhere</b></td><td>Average place in 8 ranges (today, yesterday, this week, last 10, 20, 50, 100 and 200 days) is at least 87%.</td><td>90%</td><td>star</td></tr>
+</tbody></table>
+<p style="margin-top:16px"><b>The trade:</b> entry at the next candle's open, 3,388.36. Stop at the lowest price of the last 100 candles, 3,351.30, so the risk was $37.06 per ounce. Targets 3,425.42 (1:1), 3,462.48 (1:2) and 3,499.54 (1:3). All three were reached.</p>
+<p class="mut">The last candle of your file is 22 December 2026, 20:30 IST. Direction was sell and the year's move was strong enough (0.81). But calm was 1.03 (it must be below 1.00) and price was only 74% near its lows (87% needed). So there was no sell star yet.</p>
+</div></section>
+
+<section class="band zone"><div class="in">
+<h2>What it looks like on the chart</h2>
+<div class="leg"><span style="--c:var(--star)">reached 1:1</span><span style="--c:var(--bad)">hit the stop first</span><span style="--c:var(--old)">still open</span></div>
+<div class="three">
+<div><h3>A star phase that worked</h3><p>27 August to 6 October 2025. 51 of 55 buy stars reached 1:1.</p><svg id="p1" height="240" role="img" aria-label="Gold price August to October 2025 with buy stars"></svg></div>
+<div><h3>A weak time: dots only</h3><p>9 February to 29 April 2026. Only 35 of 69 buy dots reached 1:1. No star was shown.</p><svg id="p2" height="240" role="img" aria-label="Gold price February to April 2026 with buy dots"></svg></div>
+<div><h3>Your last weeks: sell dots</h3><p>From 14 October to 22 December 2026. 39 of 62 finished sell dots reached 1:1. Nine are still open.</p><svg id="p3" height="240" role="img" aria-label="Gold price October to December 2026 with sell dots"></svg></div>
+</div></div></section>
+
+<section class="band"><div class="in">
+<h2>Long star phases win, short ones mostly lose</h2>
+<p>Each circle is one phase, a group of stars with less than 10 days between them. A bigger circle means more stars. Of 64 phases, 34 ended with a plus. Among the 30 short phases (1 to 5 stars) it was only 8, among the 34 longer ones 26. Nobody can know at the first star how long a phase will last.</p>
+<div class="leg"><span style="--c:var(--star)">plus at 1:1</span><span style="--c:var(--bad)">minus at 1:1</span></div>
+<svg id="ph" height="330" role="img" aria-label="Average result of every star phase from 2005 to 2026"></svg>
+<div class="tip" id="tip" aria-live="polite">Tap a circle to see the phase.</div>
+</div></section>
+
+<section class="band zone"><div class="in">
+<h2>Year by year: part of signals that reached 1:1</h2>
+<p>Bad star years were 2006, 2008, 2012, 2014, 2016 and 2021. The number in brackets is how many signals there were.</p>
+<table><thead><tr><th>Year</th><th class="n">Old small arrow</th><th class="n">New dot</th><th class="n">New star</th></tr></thead><tbody id="yr"></tbody></table>
+</div></section>
+
+<section class="band"><div class="in two">
+<div><h2>Which target?</h2>
+<p>Results after all costs. R is your risk: +0.30R with $50 risk is +$15.</p>
+<table><thead><tr><th>Target</th><th class="n">Star wins</th><th class="n">Star result</th><th class="n">Dot wins</th><th class="n">Dot result</th></tr></thead><tbody>
+<tr><td>0.5R</td><td class="n">77%</td><td class="n">+0.14R</td><td class="n">71%</td><td class="n">+0.04R</td></tr>
+<tr><td>1R</td><td class="n st">67%</td><td class="n st">+0.30R</td><td class="n">57%</td><td class="n">+0.10R</td></tr>
+<tr><td>1.5R</td><td class="n">61%</td><td class="n">+0.47R</td><td class="n">47%</td><td class="n">+0.14R</td></tr>
+<tr><td>2R</td><td class="n st">55%</td><td class="n st">+0.61R</td><td class="n">40%</td><td class="n">+0.17R</td></tr>
+<tr><td>3R</td><td class="n">46%</td><td class="n">+0.75R</td><td class="n">32%</td><td class="n">+0.20R</td></tr>
+<tr><td>5R</td><td class="n">36%</td><td class="n">+1.06R</td><td class="n">23%</td><td class="n">+0.27R</td></tr>
+</tbody></table>
+<p class="mut" style="margin-top:12px">Half of the star trades with a 1R target are finished within 56 hours. With one trade at a time there were 177 star trades: 66% won at 1R, and the longest losing run was 4.</p></div>
+<div><h2>Which chart?</h2>
+<p>The star gets more accurate on bigger charts, but there are fewer signals and the stop is wider.</p>
+<table><thead><tr><th>Chart</th><th class="n">Stars a year</th><th class="n">Star wins 1:1</th><th class="n">Dot wins 1:1</th><th class="n">Star stop</th></tr></thead><tbody>
+<tr><td>15m</td><td class="n">34</td><td class="n st">67%</td><td class="n">57%</td><td class="n">1.3%</td></tr>
+<tr><td>30m</td><td class="n">22</td><td class="n st">70%</td><td class="n">57%</td><td class="n">1.8%</td></tr>
+<tr><td>1h</td><td class="n">13</td><td class="n st">72%</td><td class="n">56%</td><td class="n">2.7%</td></tr>
+<tr><td>4h</td><td class="n">5</td><td class="n st">81%</td><td class="n">57%</td><td class="n">5.8%</td></tr>
+</tbody></table>
+<p class="mut" style="margin-top:12px">The stop is in % of the price: 1.3% at 3,600 is about $48 per ounce, so 0.01 lot risks about $48. On the 1-minute chart with its own candles (2022 to 2026) the star falls from 77% to 57% and the dot from 61% to 52%. After costs almost nothing is left, so small charts should show the 15-minute signals.</p></div>
+</div></section>
+
+<section class="band zone"><div class="in two">
+<div><h2>Your 2026 chart: no better than the old arrows</h2>
+<p>Your OANDA 15-minute candles, 10 February to 22 December 2026. The year had no star, and without the star the new signals were about as good as the old ones.</p>
+<table><thead><tr><th>Signal</th><th class="n">Number</th><th class="n">1:1</th><th class="n">1:2</th><th class="n">1:3</th></tr></thead><tbody>
+<tr><td>Old small arrow</td><td class="n">407</td><td class="n">53%</td><td class="n">33%</td><td class="n">26%</td></tr>
+<tr><td>Old star arrow</td><td class="n">130</td><td class="n">54%</td><td class="n">39%</td><td class="n">29%</td></tr>
+<tr><td>New dot</td><td class="n">142</td><td class="n">56%</td><td class="n">37%</td><td class="n">19%</td></tr>
+</tbody></table></div>
+<div><h2>Why the original looks so good</h2>
+<p>The old indicator deletes an arrow when price breaks its swing, and that is exactly the stop loss. So 67% of the small arrows and 86% of the star arrows disappear later. The arrows left on the chart are mostly winners, but nobody could trade only those.</p>
+<p>The new dots and stars would never be deleted.</p></div>
+</div></section>
+
+<section class="band"><div class="in two">
+<div><h2>What I tried and dropped</h2><ul>
+<li><b>Other settings for the old arrows</b> (candles, ATR, average, hours, filters): nothing stayed better in other years.</li>
+<li><b>My first new rule</b> (trend of 10 to 60 days in a quiet market): 65% in the years I used, only 51.5% in hidden years. It failed, so I dropped it.</li>
+<li><b>Machine learning</b> on 176 measurements: a coin flip in years it had not seen.</li>
+<li><b>Buying dips</b> in a yearly trend: 50 to 56% at 1:1, almost no profit after costs.</li>
+<li><b>The star on shorter trends</b> (60 or 120 days instead of a year): no better than a dot.</li>
+<li><b>A model trained on 57 other markets</b>: not better than the five simple facts.</li>
+<li><b>Other markets on 15 minutes</b>: the star wins 52% on 11 currency pairs and 56% on silver, no profit after costs. It is for gold only.</li></ul></div>
+<div><h2>How sure is it?</h2><ul>
+<li><b>Hidden years.</b> The core of the star (place in the ranges and calm) was written down first and then tested once on 2005 to 2011: 523 signals, 55% / 43% / 33% at 1:1 / 1:2 / 1:3. Passed, with a small edge.</li>
+<li><b>The trend facts</b> were chosen on 57 other futures markets and then checked on gold. By then I had seen all gold years, so 67% is probably a bit too good. My own guess for the future is about 60%.</li>
+<li><b>Luck test.</b> I moved the star groups to random dates 5,000 times. In 2005 to 2025 none of the 5,000 was as good at 1:1.</li>
+<li><b>Second program.</b> A separate program, written only from the rule text, found exactly the same 5,446 signals from June 2005 to December 2026. It also cut the prices at 88 places to prove that no signal uses the future.</li>
+<li><b>Few real cases.</b> 726 stars sound like many, but they come in 64 phases. 645 are buys, because gold mostly rose. The 81 sell stars won 62%.</li>
+<li><b>Not a promise.</b> In other markets the effect was stronger in older years, and a year like 2021 (12% wins) can come again.</li></ul></div>
+</div></section>
+
+<section class="band zone"><div class="in">
+<h2>The plan for version 2.0</h2>
+<ul>
+<li>Same look as now: arrows, dots, stars, lines and the table.</li>
+<li>Star = all five facts. Dot = direction and timing. No arrow is ever deleted.</li>
+<li>Lines for the last signal: entry, stop, and targets at 1R, 2R and 3R.</li>
+<li>The table shows all five facts with yes or no, so you always see why there is no star.</li>
+<li>The table also shows the real win rate of all signals on your chart, losers included.</li>
+<li>Charts below 15 minutes show the 15-minute signals. The old arrows stay as an option, switched off.</li>
+<li>Light enough for the TradingView Basic plan.</li></ul>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Data and reading</h2>
+<p>Prices: <a href="https://github.com/BaseMax/XAUUSD-LSTM">gold 15-minute candles 2004 to 2025</a> (used to December 2020), FxPro 1-minute candles January 2021 to October 2026, your OANDA file to 22 December 2026. Cross checks: <a href="https://github.com/FX-Data/FX-Data-XAUUSD-DS">Dukascopy ticks 2011 to 2018</a>, <a href="https://github.com/ejtraderLabs/historical-data">a third price file 2018 to 2020</a>. Other markets: <a href="https://github.com/robcarver17/pysystemtrade">daily futures prices</a>.</p>
+<p>The idea is not new. The move of the last 12 months helps to predict the next months in 58 futures markets: <a href="https://www.aqr.com/library/journal-articles/time-series-momentum">Moskowitz, Ooi and Pedersen, Time Series Momentum, 2012</a>. In shares, being near the yearly high predicts better than the past move: <a href="https://alphaarchitect.com/2014/11/11/the-secret-to-momentum-is-the-52-week-high/">George and Hwang, 2004</a>.</p>
+<p class="mut">Costs in all results: spread, $0.07 commission per ounce, and an overnight fee guess of 4% a year for buys and 1% for sells. The files before 2021 have no spread, so I used 0.012% of the price there. If stop and target were touched in the same candle, the stop counts.</p>
+</div></section>
+<script>
+{
+/*DATA*/
+const $=i=>document.getElementById(i),C={minor:'--old',major:'--old',dot:'--dot',star:'--star'},T=['1:1','1:2','1:3'],BE=[50,33.3,25];
+const N={minor:432,major:162,dot:220,star:34};let cur=0;
+const drawBars=()=>{$('bars').innerHTML=D.bars[cur].map(b=>`<div class="row"><div class="t"><span>${b.n} <span class="mut">${N[b.k]} a year</span></span><b>${b.w.toFixed(0)}% win, ${b.r>0?'+':'\u2212'}${Math.abs(b.r).toFixed(2)}R</b></div><div class="trk"><i style="width:${b.w/.8}%;background:var(${C[b.k]})"></i><em style="left:${BE[cur]/.8}%"></em></div></div>`).join('');
+$('barnote').textContent=`The upright line is the coin flip: ${BE[cur].toFixed(0)}% wins are needed at ${T[cur]} before costs. R is your risk. The results are after all costs.`;
+[...$('seg').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cur))};
+$('seg').innerHTML=T.map((t,i)=>`<button id="t${i}" type="button">Target ${t}</button>`).join('');
+[...$('seg').children].forEach((b,i)=>b.addEventListener('click',()=>{cur=i;drawBars()}));drawBars();
+const pc=(n,v)=>n?`${v}% <span class="mut">(${n})</span>`:'none';
+$('yr').innerHTML=D.yr.map(y=>`<tr><td>${y[0]}</td><td class="n">${pc(y[1],y[2])}</td><td class="n">${pc(y[3],y[4])}</td><td class="n st">${pc(y[5],y[6])}</td></tr>`).join('');
+const mon=t=>new Date(t*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'}),full=t=>new Date(t*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
+const pic=(id,d,star)=>{const s=$(id),w=s.clientWidth,h=240,L=46,B=24,X=Math.max(...d.p.map(p=>p[0])),ys=d.p.map(p=>p[1]).concat(d.s.map(p=>p[1])),a=Math.min(...ys),b=Math.max(...ys),pd=(b-a)*.09,x=v=>L+v/X*(w-L-6),y=v=>10+(b+pd-v)/(b-a+2*pd)*(h-B-10);
+let o='';const st=[50,100,200,250,500].find(q=>(b-a)/q<=5);for(let v=Math.ceil(a/st)*st;v<=b;v+=st)o+=`<line x1="${L}" x2="${w}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+o+=`<path d="M${d.p.map(p=>x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>`;
+o+=d.s.map(p=>{const X0=x(p[0]),Y0=y(p[1])+(p[2]>0?11:-11),c=p[3]>0?'--star':p[3]<0?'--bad':'--old',k=p[2]>0?-1:1;return `<path d="M${X0} ${Y0+k*6}L${X0-4.5} ${Y0-k*3}L${X0+4.5} ${Y0-k*3}Z" fill="var(${c})" stroke="var(--zone)" stroke-width=".8"/>`}).join('');
+const t1=d.t0+X*900;o+=`<text x="${L}" y="${h-4}">${mon(d.t0)}</text><text x="${w}" y="${h-4}" text-anchor="end">${full(t1)}</text>`;s.innerHTML=o};
+const dots=()=>{const s=$('ph'),w=s.clientWidth,h=330,L=44,B=26,t0=Date.UTC(2005,0,1)/1e3,t1=Date.UTC(2027,0,1)/1e3,x=t=>L+(t-t0)/(t1-t0)*(w-L-8),y=v=>14+(1.1-v)/2.2*(h-B-24);let o='';
+for(const v of[1,.5,0,-.5,-1])o+=`<line x1="${L}" x2="${w}" y1="${y(v)}" y2="${y(v)}" stroke="var(${v?'--line':'--ink'})" stroke-width="${v?1:1.5}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v>0?'+':v<0?'\u2212':''}${Math.abs(v)}R</text>`;
+const step=w<560?5:3;for(let q=2005;q<=2026;q+=step)o+=`<text x="${x(Date.UTC(q,0,1)/1e3)}" y="${h-4}">${q}</text>`;
+const O=D.ph.map((p,i)=>i).filter(i=>D.ph[i][5]>0).sort((a,b)=>D.ph[b][3]-D.ph[a][3]);
+o+=O.map(i=>{const p=D.ph[i],r=Math.max(4,Math.sqrt(p[3])*(w<560?2.2:3));return `<circle tabindex="0" data-i="${i}" cx="${x((p[0]+p[1])/2).toFixed(1)}" cy="${y(p[6]).toFixed(1)}" r="${r.toFixed(1)}" fill="var(${p[6]>0?'--star':'--bad'})" fill-opacity=".72" stroke="var(--bg)" stroke-width="1.5" style="cursor:pointer"/>`}).join('');s.innerHTML=o};
+const show=e=>{const i=e.target.dataset?.i;if(i===undefined)return;const p=D.ph[i];$('tip').innerHTML=`<b>${full(p[0])} to ${full(p[1])}</b>: ${p[3]} ${p[2]>0?'buy':'sell'} star${p[3]>1?'s':''}, ${p[4]} of ${p[5]} reached 1:1, average ${p[6]>0?'+':'\u2212'}${Math.abs(p[6]).toFixed(2)}R. Gold went from ${p[7]} to ${p[8]} between the first and the last star.`};
+for(const ev of['pointerover','click','focusin'])$('ph').addEventListener(ev,show);
+const all=()=>{pic('p1',D.good);pic('p2',D.weak);pic('p3',D.sell);dots()};const roAll=new ResizeObserver(all);roAll.observe(document.body);all();
+}
+</script></body></html>

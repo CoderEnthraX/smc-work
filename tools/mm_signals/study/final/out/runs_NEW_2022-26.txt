@@ -1,0 +1,13 @@
+NEW 2022-26 share of candles by year: star state / direction (dot possible) 2022 1/63% 2023 1/48% 2024 8/92% 2025 13/92% 2026 0/37% | all 5/68%
+ phases 11
+  17 Feb 2022 - 22 Feb 2022 BUY    5 stars | 1R 5 of 5, 2R 5 of 5, 3R 4 of 5 | price 1893 -> 1912
+  21 Nov 2023 - 02 Dec 2023 BUY   12 stars | 1R 11 of 12, 2R 10 of 12, 3R 10 of 12 | price 1992 -> 2072
+  04 Mar 2024 - 12 Mar 2024 BUY    8 stars | 1R 6 of 8, 2R 6 of 8, 3R 5 of 8 | price 2085 -> 2185
+  08 Jul 2024 - 15 Jul 2024 BUY    3 stars | 1R 3 of 3, 2R 3 of 3, 3R 2 of 3 | price 2390 -> 2413
+  29 Aug 2024 - 31 Oct 2024 BUY   60 stars | 1R 40 of 60, 2R 31 of 60, 3R 24 of 60 | price 2523 -> 2788
+  22 Jan 2025 - 11 Feb 2025 BUY   21 stars | 1R 18 of 21, 2R 17 of 21, 3R 13 of 21 | price 2750 -> 2912
+  11 Mar 2025 - 03 Apr 2025 BUY   25 stars | 1R 16 of 25, 2R 12 of 25, 3R 8 of 25 | price 2920 -> 3145
+  21 Jul 2025 - 23 Jul 2025 BUY    5 stars | 1R 2 of 5, 2R 1 of 5, 3R 0 of 5 | price 3370 -> 3432
+  08 Aug 2025 - 08 Aug 2025 BUY    1 stars | 1R 0 of 1, 2R 0 of 1, 3R 0 of 1 | price 3400 -> 3400
+  27 Aug 2025 - 06 Oct 2025 BUY   55 stars | 1R 51 of 55, 2R 50 of 55, 3R 50 of 55 | price 3388 -> 3945
+  11 Dec 2025 - 26 Dec 2025 BUY   21 stars | 1R 14 of 21, 2R 10 of 21, 3R 10 of 21 | price 4244 -> 4527

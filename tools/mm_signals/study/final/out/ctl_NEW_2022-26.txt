@@ -1,0 +1,4 @@
+NEW 2022-26  STAR  minus any candle, same side, same month  | 1R win 76.9% vs 65.3%, +0.53R vs +0.28R = +0.25R (t +4.2) | 2R win 67.1% vs 56.2%, +1.01R vs +0.66R = +0.34R (t +3.6) | 3R win 58.3% vs 50.4%, +1.33R vs +0.99R = +0.34R (t +2.7)
+NEW 2022-26  DOT   minus any candle, same side, same month  | 1R win 60.7% vs 57.3%, +0.20R vs +0.11R = +0.10R (t +3.6) | 2R win 44.4% vs 43.0%, +0.32R vs +0.25R = +0.07R (t +1.8) | 3R win 36.4% vs 35.1%, +0.45R vs +0.37R = +0.08R (t +1.6)
+NEW 2022-26  STAR  minus any candle, same side, same year   | 1R win 76.9% vs 59.1%, +0.53R vs +0.15R = +0.38R (t +6.0) | 2R win 67.1% vs 46.5%, +1.01R vs +0.37R = +0.64R (t +6.0) | 3R win 58.3% vs 39.7%, +1.33R vs +0.56R = +0.77R (t +5.3)
+NEW 2022-26  DOT   minus any candle, same side, same year   | 1R win 60.7% vs 55.2%, +0.20R vs +0.06R = +0.15R (t +5.2) | 2R win 44.4% vs 41.0%, +0.32R vs +0.18R = +0.14R (t +3.3) | 3R win 36.4% vs 33.5%, +0.45R vs +0.29R = +0.15R (t +2.8)

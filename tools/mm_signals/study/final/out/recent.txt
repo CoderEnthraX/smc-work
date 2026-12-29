@@ -1,0 +1,181 @@
+candles until Tue 22 Dec 2026 20:15
+Wed 15 Jan 2025 19:30 BUY  dot  place  89% calm 0.76 year +1.82 entry 2693.97 stop 2659.84 risk 34.1 | 1R won 2R won 3R won
+Wed 15 Jan 2025 23:45 BUY  dot  place  88% calm 0.76 year +1.81 entry 2693.68 stop 2666.84 risk 26.8 | 1R won 2R won 3R won
+Thu 16 Jan 2025 06:45 BUY  dot  place  89% calm 0.79 year +1.76 entry 2699.28 stop 2669.49 risk 29.8 | 1R won 2R won 3R won
+Thu 16 Jan 2025 13:45 BUY  dot  place  88% calm 0.79 year +1.76 entry 2699.76 stop 2676.78 risk 23.0 | 1R won 2R won 3R won
+Thu 16 Jan 2025 18:45 BUY  dot  place  88% calm 0.79 year +1.77 entry 2706.48 stop 2676.78 risk 29.7 | 1R won 2R won 3R won
+Fri 17 Jan 2025 03:15 BUY  dot  place  87% calm 0.79 year +1.79 entry 2714.07 stop 2690.07 risk 24.0 | 1R lost 2R lost 3R lost
+Fri 17 Jan 2025 22:15 BUY  dot  place  87% calm 0.81 year +1.80 entry 2716.84 stop 2702.75 risk 14.1 | 1R lost 2R lost 3R lost
+Tue 21 Jan 2025 05:45 BUY  dot  place  87% calm 0.77 year +1.78 entry 2711.22 stop 2689.39 risk 21.8 | 1R won 2R won 3R won
+Tue 21 Jan 2025 15:00 BUY  dot  place  87% calm 0.77 year +1.80 entry 2722.16 stop 2702.09 risk 20.1 | 1R won 2R won 3R won
+Wed 22 Jan 2025 05:15 BUY  dot  place  87% calm 0.81 year +1.87 entry 2743.32 stop 2702.89 risk 40.4 | 1R won 2R won 3R won
+Wed 22 Jan 2025 12:15 BUY  dot  place  87% calm 0.81 year +1.88 entry 2748.18 stop 2716.62 risk 31.6 | 1R won 2R won 3R won
+Thu 23 Jan 2025 22:15 BUY  dot  place  87% calm 0.77 year +1.93 entry 2754.33 stop 2735.91 risk 18.4 | 1R won 2R lost 3R lost
+Fri 24 Jan 2025 05:15 BUY  dot  place  90% calm 0.76 year +1.94 entry 2755.26 stop 2735.91 risk 19.4 | 1R won 2R lost 3R lost
+Mon 27 Jan 2025 17:30 BUY  dot  place  89% calm 0.75 year +1.98 entry 2771.32 stop 2747.34 risk 24.0 | 1R lost 2R lost 3R lost
+Wed 29 Jan 2025 00:15 BUY  dot  place  87% calm 0.77 year +1.98 entry 2762.72 stop 2730.48 risk 32.2 | 1R won 2R won 3R won
+Wed 29 Jan 2025 06:15 BUY  dot  place  90% calm 0.78 year +1.99 entry 2764.55 stop 2734.85 risk 29.7 | 1R won 2R won 3R won
+Wed 29 Jan 2025 14:00 BUY  dot  place  88% calm 0.78 year +1.99 entry 2764.50 stop 2734.85 risk 29.7 | 1R won 2R won 3R won
+Thu 30 Jan 2025 12:30 BUY  dot  place  89% calm 0.77 year +2.01 entry 2765.62 stop 2744.83 risk 20.8 | 1R won 2R won 3R won
+Fri 31 Jan 2025 12:45 BUY  dot  place  92% calm 0.78 year +2.11 entry 2796.12 stop 2758.76 risk 37.4 | 1R won 2R won 3R won
+Sat 01 Feb 2025 02:15 BUY  dot  place  89% calm 0.78 year +2.12 entry 2798.76 stop 2790.70 risk 8.1 | 1R lost 2R lost 3R lost
+Mon 03 Feb 2025 18:00 BUY  dot  place  89% calm 0.76 year +2.28 entry 2803.50 stop 2772.16 risk 31.3 | 1R won 2R won 3R won
+Tue 04 Feb 2025 06:00 BUY  dot  place  88% calm 0.83 year +2.33 entry 2814.93 stop 2772.16 risk 42.8 | 1R won 2R won 3R won
+Tue 04 Feb 2025 15:15 BUY  dot  place  89% calm 0.83 year +2.34 entry 2819.52 stop 2787.02 risk 32.5 | 1R won 2R won 3R won
+Wed 05 Feb 2025 05:15 BUY  STAR place  93% calm 0.84 year +2.35 entry 2841.74 stop 2807.27 risk 34.5 | 1R won 2R won 3R won
+Thu 06 Feb 2025 05:00 BUY  dot  place  91% calm 0.85 year +2.49 entry 2868.70 stop 2839.78 risk 28.9 | 1R lost 2R lost 3R lost
+Thu 06 Feb 2025 10:00 BUY  dot  place  87% calm 0.85 year +2.49 entry 2869.86 stop 2847.82 risk 22.0 | 1R lost 2R lost 3R lost
+Thu 06 Feb 2025 17:45 BUY  dot  place  88% calm 0.85 year +2.49 entry 2867.72 stop 2848.99 risk 18.7 | 1R lost 2R lost 3R lost
+Fri 07 Feb 2025 07:00 BUY  dot  place  88% calm 0.89 year +2.48 entry 2862.95 stop 2834.12 risk 28.8 | 1R won 2R won 3R won
+Fri 07 Feb 2025 14:30 BUY  dot  place  88% calm 0.89 year +2.49 entry 2866.45 stop 2834.12 risk 32.3 | 1R won 2R won 3R lost
+Fri 07 Feb 2025 19:45 BUY  dot  place  87% calm 0.89 year +2.48 entry 2864.83 stop 2834.12 risk 30.7 | 1R won 2R won 3R lost
+Mon 10 Feb 2025 05:00 BUY  dot  place  89% calm 0.90 year +2.54 entry 2869.66 stop 2852.57 risk 17.1 | 1R won 2R won 3R won
+Tue 25 Feb 2025 05:00 BUY  dot  place  90% calm 1.00 year +2.43 entry 2951.45 stop 2921.39 risk 30.1 | 1R lost 2R lost 3R lost
+Fri 07 Mar 2025 14:30 BUY  dot  place  87% calm 0.98 year +2.28 entry 2922.52 stop 2891.22 risk 31.3 | 1R lost 2R lost 3R lost
+Fri 07 Mar 2025 20:30 BUY  dot  place  90% calm 0.98 year +2.29 entry 2926.89 stop 2896.16 risk 30.7 | 1R lost 2R lost 3R lost
+Tue 11 Mar 2025 19:15 BUY  dot  place  89% calm 0.98 year +2.27 entry 2919.75 stop 2880.28 risk 39.5 | 1R won 2R won 3R won
+Wed 12 Mar 2025 00:15 BUY  dot  place  87% calm 0.98 year +2.27 entry 2918.41 stop 2880.28 risk 38.1 | 1R won 2R won 3R won
+Tue 18 Mar 2025 04:30 BUY  dot  place  87% calm 0.95 year +2.32 entry 3000.41 stop 2981.76 risk 18.7 | 1R won 2R won 3R won
+Wed 19 Mar 2025 04:00 BUY  STAR place  93% calm 0.95 year +2.34 entry 3033.84 stop 2997.80 risk 36.0 | 1R won 2R won 3R won
+Wed 19 Mar 2025 08:15 BUY  STAR place  92% calm 0.95 year +2.34 entry 3032.82 stop 2999.55 risk 33.3 | 1R lost 2R lost 3R lost
+Wed 19 Mar 2025 16:00 BUY  dot  place  91% calm 0.95 year +2.34 entry 3035.67 stop 3018.18 risk 17.5 | 1R won 2R lost 3R lost
+Wed 19 Mar 2025 21:45 BUY  dot  place  90% calm 0.95 year +2.34 entry 3034.57 stop 3022.82 risk 11.8 | 1R won 2R lost 3R lost
+Thu 20 Mar 2025 08:45 BUY  dot  place  88% calm 0.91 year +2.28 entry 3048.64 stop 3022.82 risk 25.8 | 1R lost 2R lost 3R lost
+Thu 20 Mar 2025 23:45 BUY  dot  place  89% calm 0.91 year +2.27 entry 3045.17 stop 3025.74 risk 19.4 | 1R lost 2R lost 3R lost
+Fri 21 Mar 2025 05:30 BUY  dot  place  91% calm 0.87 year +2.21 entry 3046.49 stop 3025.74 risk 20.8 | 1R lost 2R lost 3R lost
+Mon 24 Mar 2025 14:30 BUY  dot  place  89% calm 0.88 year +2.19 entry 3028.98 stop 2999.46 risk 29.5 | 1R won 2R won 3R won
+Tue 25 Mar 2025 19:15 BUY  dot  place  88% calm 0.85 year +2.06 entry 3027.79 stop 3002.54 risk 25.2 | 1R won 2R won 3R won
+Wed 26 Mar 2025 13:15 BUY  dot  place  88% calm 0.84 year +2.05 entry 3028.96 stop 3010.61 risk 18.3 | 1R won 2R won 3R won
+Thu 27 Mar 2025 08:15 BUY  dot  place  90% calm 0.82 year +2.05 entry 3031.30 stop 3012.35 risk 19.0 | 1R won 2R won 3R won
+Thu 27 Mar 2025 12:45 BUY  dot  place  87% calm 0.82 year +2.05 entry 3031.57 stop 3012.35 risk 19.2 | 1R won 2R won 3R won
+Thu 27 Mar 2025 19:30 BUY  dot  place  88% calm 0.82 year +2.07 entry 3040.83 stop 3012.35 risk 28.5 | 1R won 2R won 3R won
+Fri 28 Mar 2025 04:00 BUY  STAR place  93% calm 0.83 year +2.18 entry 3056.45 stop 3016.00 risk 40.4 | 1R won 2R won 3R lost
+Mon 31 Mar 2025 07:00 BUY  STAR place  93% calm 0.82 year +2.13 entry 3091.72 stop 3054.28 risk 37.4 | 1R won 2R won 3R lost
+Tue 01 Apr 2025 05:45 BUY  dot  place  89% calm 0.83 year +2.24 entry 3123.03 stop 3076.80 risk 46.2 | 1R lost 2R lost 3R lost
+Tue 01 Apr 2025 13:45 BUY  dot  place  92% calm 0.83 year +2.27 entry 3135.22 stop 3099.76 risk 35.5 | 1R lost 2R lost 3R lost
+Tue 01 Apr 2025 20:30 BUY  dot  place  88% calm 0.83 year +2.25 entry 3128.74 stop 3099.76 risk 29.0 | 1R won 2R lost 3R lost
+Wed 02 Apr 2025 06:45 BUY  dot  place  89% calm 0.85 year +2.14 entry 3132.34 stop 3100.92 risk 31.4 | 1R won 2R lost 3R lost
+Wed 02 Apr 2025 14:15 BUY  dot  place  89% calm 0.85 year +2.14 entry 3133.09 stop 3100.92 risk 32.2 | 1R won 2R lost 3R lost
+Wed 02 Apr 2025 22:00 BUY  dot  place  88% calm 0.85 year +2.14 entry 3132.60 stop 3100.92 risk 31.7 | 1R won 2R lost 3R lost
+Thu 03 Apr 2025 02:00 BUY  dot  place  89% calm 0.85 year +2.15 entry 3133.77 stop 3105.12 risk 28.6 | 1R won 2R lost 3R lost
+Fri 11 Jul 2025 20:45 BUY  dot  place  87% calm 0.89 year +1.59 entry 3365.26 stop 3310.16 risk 55.1 | 1R lost 2R lost 3R lost
+Mon 14 Jul 2025 04:00 BUY  dot  place  88% calm 0.89 year +1.61 entry 3370.61 stop 3321.91 risk 48.7 | 1R lost 2R lost 3R lost
+Mon 14 Jul 2025 13:00 BUY  dot  place  88% calm 0.89 year +1.62 entry 3374.60 stop 3331.18 risk 43.4 | 1R lost 2R lost 3R lost
+Mon 21 Jul 2025 10:45 BUY  dot  place  88% calm 0.80 year +1.70 entry 3362.86 stop 3331.90 risk 31.0 | 1R won 2R won 3R lost
+Mon 21 Jul 2025 16:45 BUY  dot  place  88% calm 0.80 year +1.71 entry 3369.50 stop 3345.09 risk 24.4 | 1R won 2R won 3R lost
+Tue 22 Jul 2025 18:00 BUY  STAR place  92% calm 0.80 year +1.75 entry 3400.56 stop 3362.93 risk 37.6 | 1R won 2R lost 3R lost
+Wed 23 Jul 2025 04:45 BUY  STAR place  93% calm 0.82 year +1.80 entry 3431.97 stop 3383.31 risk 48.7 | 1R lost 2R lost 3R lost
+Wed 23 Jul 2025 12:45 BUY  dot  place  87% calm 0.82 year +1.79 entry 3428.43 stop 3383.31 risk 45.1 | 1R lost 2R lost 3R lost
+Wed 23 Jul 2025 17:15 BUY  dot  place  88% calm 0.82 year +1.79 entry 3428.87 stop 3385.66 risk 43.2 | 1R lost 2R lost 3R lost
+Thu 07 Aug 2025 12:30 BUY  dot  place  87% calm 0.91 year +1.89 entry 3387.99 stop 3358.24 risk 29.8 | 1R lost 2R lost 3R lost
+Fri 08 Aug 2025 01:15 BUY  dot  place  90% calm 0.91 year +1.92 entry 3399.58 stop 3365.30 risk 34.3 | 1R lost 2R lost 3R lost
+Tue 26 Aug 2025 06:15 BUY  dot  place  89% calm 0.67 year +2.28 entry 3382.11 stop 3351.30 risk 30.8 | 1R won 2R won 3R won
+Tue 26 Aug 2025 21:15 BUY  dot  place  89% calm 0.67 year +2.29 entry 3384.86 stop 3351.30 risk 33.6 | 1R won 2R won 3R won
+Wed 27 Aug 2025 22:00 BUY  dot  place  87% calm 0.69 year +2.36 entry 3391.14 stop 3373.75 risk 17.4 | 1R won 2R won 3R won
+Thu 28 Aug 2025 04:45 BUY  dot  place  88% calm 0.68 year +2.38 entry 3397.91 stop 3373.86 risk 24.1 | 1R won 2R won 3R won
+Thu 28 Aug 2025 12:45 BUY  dot  place  88% calm 0.68 year +2.38 entry 3396.79 stop 3373.86 risk 22.9 | 1R won 2R won 3R won
+Thu 28 Aug 2025 16:45 BUY  dot  place  88% calm 0.68 year +2.38 entry 3397.57 stop 3373.86 risk 23.7 | 1R won 2R won 3R won
+Fri 29 Aug 2025 18:30 BUY  dot  place  88% calm 0.69 year +2.39 entry 3416.55 stop 3394.45 risk 22.1 | 1R won 2R won 3R won
+Mon 01 Sep 2025 07:30 BUY  dot  place  96% calm 0.67 year +2.52 entry 3457.27 stop 3404.42 risk 52.8 | 1R won 2R won 3R won
+Tue 02 Sep 2025 05:15 BUY  dot  place  88% calm 0.70 year +2.40 entry 3479.20 stop 3437.09 risk 42.1 | 1R won 2R won 3R won
+Tue 02 Sep 2025 17:30 BUY  dot  place  90% calm 0.70 year +2.43 entry 3489.79 stop 3466.39 risk 23.4 | 1R won 2R won 3R won
+Wed 03 Sep 2025 05:30 BUY  dot  place  88% calm 0.75 year +2.36 entry 3530.14 stop 3470.35 risk 59.8 | 1R won 2R won 3R won
+Wed 03 Sep 2025 10:00 BUY  dot  place  89% calm 0.75 year +2.37 entry 3534.32 stop 3470.35 risk 64.0 | 1R won 2R won 3R won
+Thu 04 Sep 2025 04:00 BUY  STAR place  93% calm 0.75 year +2.44 entry 3563.55 stop 3526.41 risk 37.1 | 1R lost 2R lost 3R lost
+Fri 05 Sep 2025 05:15 BUY  dot  place  89% calm 0.80 year +2.49 entry 3551.03 stop 3511.18 risk 39.8 | 1R won 2R won 3R won
+Fri 05 Sep 2025 18:00 BUY  dot  place  87% calm 0.80 year +2.49 entry 3554.26 stop 3535.14 risk 19.1 | 1R won 2R won 3R won
+Mon 08 Sep 2025 04:00 BUY  STAR place  92% calm 0.83 year +2.62 entry 3593.74 stop 3540.12 risk 53.6 | 1R won 2R won 3R won
+Mon 08 Sep 2025 11:30 BUY  dot  place  88% calm 0.83 year +2.62 entry 3591.26 stop 3544.87 risk 46.4 | 1R won 2R won 3R won
+Tue 09 Sep 2025 05:30 BUY  dot  place  91% calm 0.87 year +2.63 entry 3634.99 stop 3579.66 risk 55.3 | 1R won 2R won 3R won
+Tue 09 Sep 2025 12:15 BUY  STAR place  95% calm 0.87 year +2.66 entry 3649.74 stop 3580.99 risk 68.7 | 1R won 2R won 3R won
+Tue 09 Sep 2025 21:30 BUY  dot  place  88% calm 0.87 year +2.65 entry 3645.66 stop 3626.96 risk 18.7 | 1R lost 2R lost 3R lost
+Wed 10 Sep 2025 15:15 BUY  dot  place  87% calm 0.88 year +2.55 entry 3651.09 stop 3620.49 risk 30.6 | 1R lost 2R lost 3R lost
+Wed 10 Sep 2025 19:45 BUY  dot  place  88% calm 0.88 year +2.55 entry 3653.85 stop 3620.49 risk 33.4 | 1R lost 2R lost 3R lost
+Thu 11 Sep 2025 05:45 BUY  dot  place  89% calm 0.89 year +2.53 entry 3646.57 stop 3620.49 risk 26.1 | 1R lost 2R lost 3R lost
+Fri 12 Sep 2025 06:45 BUY  dot  place  88% calm 0.86 year +2.43 entry 3642.84 stop 3612.82 risk 30.0 | 1R won 2R won 3R won
+Fri 12 Sep 2025 15:45 BUY  dot  place  88% calm 0.86 year +2.44 entry 3648.10 stop 3612.82 risk 35.3 | 1R won 2R won 3R won
+Fri 12 Sep 2025 22:15 BUY  dot  place  87% calm 0.86 year +2.44 entry 3647.31 stop 3626.98 risk 20.3 | 1R lost 2R lost 3R lost
+Mon 15 Sep 2025 08:15 BUY  dot  place  88% calm 0.87 year +2.43 entry 3644.84 stop 3626.64 risk 18.2 | 1R won 2R won 3R won
+Mon 15 Sep 2025 14:30 BUY  dot  place  88% calm 0.87 year +2.43 entry 3645.46 stop 3626.64 risk 18.8 | 1R won 2R won 3R won
+Tue 16 Sep 2025 05:45 BUY  dot  place  92% calm 0.88 year +2.40 entry 3679.57 stop 3626.64 risk 52.9 | 1R won 2R won 3R won
+Tue 16 Sep 2025 21:30 BUY  dot  place  90% calm 0.88 year +2.41 entry 3686.27 stop 3653.95 risk 32.3 | 1R lost 2R lost 3R lost
+Fri 19 Sep 2025 20:45 BUY  dot  place  88% calm 0.90 year +2.42 entry 3672.30 stop 3627.98 risk 44.3 | 1R won 2R won 3R won
+Mon 22 Sep 2025 05:00 BUY  dot  place  89% calm 0.90 year +2.51 entry 3689.66 stop 3632.38 risk 57.3 | 1R won 2R won 3R won
+Mon 22 Sep 2025 09:15 BUY  dot  place  94% calm 0.90 year +2.52 entry 3695.20 stop 3632.38 risk 62.8 | 1R won 2R won 3R won
+Tue 23 Sep 2025 04:45 BUY  dot  place  90% calm 0.89 year +2.57 entry 3742.53 stop 3680.97 risk 61.6 | 1R won 2R won 3R won
+Tue 23 Sep 2025 09:15 BUY  dot  place  87% calm 0.89 year +2.57 entry 3744.07 stop 3685.62 risk 58.4 | 1R won 2R won 3R won
+Wed 24 Sep 2025 04:45 BUY  dot  place  87% calm 0.88 year +2.67 entry 3769.07 stop 3736.84 risk 32.2 | 1R lost 2R lost 3R lost
+Wed 24 Sep 2025 10:45 BUY  dot  place  89% calm 0.88 year +2.67 entry 3770.74 stop 3739.24 risk 31.5 | 1R lost 2R lost 3R lost
+Fri 26 Sep 2025 18:45 BUY  STAR place  92% calm 0.86 year +2.78 entry 3764.48 stop 3722.20 risk 42.3 | 1R won 2R won 3R won
+Mon 29 Sep 2025 03:45 BUY  dot  place  91% calm 0.84 year +2.83 entry 3768.16 stop 3734.51 risk 33.7 | 1R won 2R won 3R won
+Tue 30 Sep 2025 04:15 BUY  dot  place  88% calm 0.87 year +2.75 entry 3828.11 stop 3758.07 risk 70.0 | 1R won 2R won 3R won
+Tue 30 Sep 2025 19:45 BUY  STAR place  92% calm 0.87 year +2.78 entry 3843.89 stop 3793.19 risk 50.7 | 1R won 2R won 3R won
+Wed 01 Oct 2025 04:15 BUY  dot  place  91% calm 0.91 year +2.76 entry 3859.18 stop 3793.19 risk 66.0 | 1R won 2R won 3R won
+Wed 01 Oct 2025 10:30 BUY  dot  place  90% calm 0.91 year +2.77 entry 3864.94 stop 3793.19 risk 71.8 | 1R won 2R won 3R won
+Wed 01 Oct 2025 19:00 BUY  dot  place  90% calm 0.91 year +2.78 entry 3870.01 stop 3808.25 risk 61.8 | 1R won 2R won 3R won
+Thu 02 Oct 2025 01:15 BUY  dot  place  89% calm 0.91 year +2.78 entry 3869.20 stop 3839.77 risk 29.4 | 1R lost 2R lost 3R lost
+Thu 02 Oct 2025 11:45 BUY  dot  place  88% calm 0.91 year +2.82 entry 3871.93 stop 3852.86 risk 19.1 | 1R won 2R lost 3R lost
+Fri 03 Oct 2025 13:15 BUY  dot  place  87% calm 0.97 year +2.77 entry 3864.50 stop 3819.41 risk 45.1 | 1R won 2R won 3R won
+Fri 03 Oct 2025 18:15 BUY  dot  place  90% calm 0.97 year +2.78 entry 3870.74 stop 3819.41 risk 51.3 | 1R won 2R won 3R won
+Mon 06 Oct 2025 06:45 BUY  dot  place  90% calm 0.96 year +2.83 entry 3906.22 stop 3838.09 risk 68.1 | 1R won 2R won 3R won
+Fri 05 Dec 2025 19:45 BUY  dot  place  88% calm 0.94 year +2.29 entry 4237.46 stop 4185.59 risk 51.9 | 1R lost 2R lost 3R lost
+Thu 11 Dec 2025 01:45 BUY  dot  place  89% calm 0.84 year +2.36 entry 4235.14 stop 4182.09 risk 53.0 | 1R won 2R won 3R won
+Thu 11 Dec 2025 20:15 BUY  dot  place  89% calm 0.82 year +2.40 entry 4243.95 stop 4182.09 risk 61.9 | 1R won 2R won 3R won
+Fri 12 Dec 2025 06:00 BUY  dot  place  87% calm 0.82 year +2.40 entry 4278.60 stop 4204.41 risk 74.2 | 1R won 2R won 3R won
+Fri 12 Dec 2025 11:15 BUY  dot  place  89% calm 0.82 year +2.40 entry 4277.99 stop 4204.41 risk 73.6 | 1R won 2R won 3R won
+Fri 12 Dec 2025 21:15 BUY  dot  place  90% calm 0.82 year +2.44 entry 4317.41 stop 4217.96 risk 99.4 | 1R won 2R won 3R won
+Mon 15 Dec 2025 07:00 BUY  dot  place  87% calm 0.81 year +2.44 entry 4315.19 stop 4257.29 risk 57.9 | 1R won 2R won 3R won
+Wed 17 Dec 2025 07:30 BUY  dot  place  89% calm 0.83 year +2.58 entry 4326.84 stop 4271.62 risk 55.2 | 1R won 2R won 3R won
+Wed 17 Dec 2025 19:15 BUY  STAR place  93% calm 0.83 year +2.60 entry 4338.40 stop 4276.19 risk 62.2 | 1R won 2R won 3R won
+Thu 18 Dec 2025 05:15 BUY  dot  place  88% calm 0.85 year +2.56 entry 4339.02 stop 4300.85 risk 38.2 | 1R won 2R won 3R won
+Thu 18 Dec 2025 10:45 BUY  dot  place  87% calm 0.85 year +2.55 entry 4337.36 stop 4306.66 risk 30.7 | 1R won 2R won 3R won
+Thu 18 Dec 2025 19:15 BUY  dot  place  88% calm 0.85 year +2.55 entry 4336.53 stop 4314.72 risk 21.8 | 1R lost 2R lost 3R lost
+Fri 19 Dec 2025 21:30 BUY  dot  place  87% calm 0.84 year +2.51 entry 4347.89 stop 4308.70 risk 39.2 | 1R won 2R won 3R won
+Mon 22 Dec 2025 04:45 BUY  dot  place  90% calm 0.83 year +2.55 entry 4345.09 stop 4309.26 risk 35.8 | 1R won 2R won 3R won
+Tue 23 Dec 2025 21:15 BUY  dot  place  88% calm 0.86 year +2.66 entry 4453.24 stop 4412.13 risk 41.1 | 1R won 2R won 3R lost
+Wed 24 Dec 2025 09:00 BUY  dot  place  88% calm 0.88 year +2.67 entry 4491.44 stop 4430.59 risk 60.8 | 1R lost 2R lost 3R lost
+Wed 24 Dec 2025 14:15 BUY  dot  place  87% calm 0.88 year +2.67 entry 4490.17 stop 4430.59 risk 59.6 | 1R won 2R lost 3R lost
+Fri 26 Dec 2025 11:45 BUY  STAR place  93% calm 0.91 year +2.67 entry 4512.71 stop 4448.41 risk 64.3 | 1R lost 2R lost 3R lost
+Fri 26 Dec 2025 17:45 BUY  dot  place  87% calm 0.91 year +2.67 entry 4510.85 stop 4448.41 risk 62.4 | 1R lost 2R lost 3R lost
+Fri 26 Dec 2025 23:30 BUY  dot  place  88% calm 0.91 year +2.68 entry 4519.10 stop 4448.41 risk 70.7 | 1R lost 2R lost 3R lost
+Fri 21 Aug 2026 10:00 BUY  dot  place  87% calm 0.93 year +0.97 entry 4546.99 stop 4450.76 risk 96.2 | 1R won 2R lost 3R lost
+Fri 21 Aug 2026 17:00 BUY  dot  place  88% calm 0.93 year +1.01 entry 4598.51 stop 4450.76 risk 147.8 | 1R lost 2R lost 3R lost
+Fri 21 Aug 2026 21:00 BUY  dot  place  88% calm 0.93 year +1.02 entry 4603.10 stop 4469.57 risk 133.5 | 1R lost 2R lost 3R lost
+Mon 24 Aug 2026 05:30 BUY  dot  place  87% calm 0.97 year +0.99 entry 4624.27 stop 4508.90 risk 115.4 | 1R lost 2R lost 3R lost
+Mon 24 Aug 2026 11:45 BUY  dot  place  88% calm 0.97 year +1.02 entry 4652.11 stop 4529.23 risk 122.9 | 1R lost 2R lost 3R lost
+Mon 24 Aug 2026 18:00 BUY  dot  place  87% calm 0.97 year +1.03 entry 4661.90 stop 4563.56 risk 98.3 | 1R lost 2R lost 3R lost
+Tue 25 Aug 2026 05:15 BUY  dot  place  88% calm 0.97 year +1.05 entry 4676.60 stop 4594.78 risk 81.8 | 1R lost 2R lost 3R lost
+state at the day ends (every 5th day of the last 12 months): place, calm, year
+Thu 18 Dec 2025 03:15 close 4338 place  92% calm 0.83 year +2.60
+Wed 31 Dec 2025 03:15 close 4339 place  45% calm 1.08 year +2.24
+Tue 13 Jan 2026 03:15 close 4597 place  93% calm 1.19 year +2.59
+Fri 23 Jan 2026 03:15 close 4936 place  99% calm 1.05 year +3.31
+Wed 04 Feb 2026 03:15 close 4946 place  71% calm 2.30 year +2.25
+Sat 14 Feb 2026 03:15 close 5043 place  70% calm 2.81 year +2.02
+Thu 26 Feb 2026 03:15 close 5164 place  63% calm 1.48 year +1.90
+Tue 10 Mar 2026 02:15 close 5138 place  65% calm 1.31 year +1.57
+Fri 20 Mar 2026 02:15 close 4649 place  24% calm 1.29 year +1.15
+Wed 01 Apr 2026 02:15 close 4668 place  66% calm 1.78 year +1.04
+Tue 14 Apr 2026 02:15 close 4741 place  62% calm 1.67 year +0.96
+Fri 24 Apr 2026 02:15 close 4694 place  36% calm 1.06 year +0.94
+Wed 06 May 2026 02:15 close 4557 place  37% calm 0.95 year +1.21
+Sat 16 May 2026 02:15 close 4540 place  22% calm 0.97 year +1.25
+Thu 28 May 2026 02:15 close 4456 place  23% calm 0.90 year +1.17
+Tue 09 Jun 2026 02:15 close 4330 place  28% calm 1.00 year +1.02
+Fri 19 Jun 2026 02:15 close 4209 place  18% calm 1.18 year +1.01
+Wed 01 Jul 2026 02:15 close 4007 place  19% calm 1.22 year +0.80
+Sat 11 Jul 2026 02:15 close 4120 place  46% calm 1.06 year +0.76
+Thu 23 Jul 2026 02:15 close 4130 place  57% calm 0.89 year +0.83
+Tue 04 Aug 2026 02:15 close 4055 place  34% calm 0.84 year +0.78
+Fri 14 Aug 2026 02:15 close 4351 place  42% calm 0.88 year +1.03
+Wed 26 Aug 2026 02:15 close 4657 place  74% calm 0.97 year +1.04
+Sat 05 Sep 2026 02:15 close 4430 place  47% calm 0.97 year +0.73
+Thu 17 Sep 2026 02:15 close 4264 place  19% calm 0.93 year +0.52
+Tue 29 Sep 2026 02:15 close 4115 place   7% calm 0.80 year +0.08
+Fri 09 Oct 2026 02:15 close 4134 place  36% calm 0.74 year -0.23
+Wed 21 Oct 2026 02:15 close 4125 place  19% calm 0.66 year +0.11
+Sat 31 Oct 2026 02:15 close 3876 place   1% calm 0.63 year -0.29
+Thu 12 Nov 2026 03:15 close 3988 place  16% calm 0.91 year -0.08
+Tue 24 Nov 2026 03:15 close 3635 place  36% calm 1.03 year -0.61
+Fri 04 Dec 2026 03:15 close 3733 place  57% calm 1.13 year -0.59
+Wed 16 Dec 2026 03:15 close 3704 place  44% calm 1.13 year -0.78

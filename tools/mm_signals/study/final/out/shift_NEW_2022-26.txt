@@ -1,0 +1,2 @@
+NEW 2022-26  STAR n  216 | 1R real +0.53R, random timing +0.02R (95% below +0.24), as good by luck 0.00% | 2R real +1.01R, random timing +0.11R (95% below +0.48), as good by luck 0.00% | 3R real +1.33R, random timing +0.20R (95% below +0.71), as good by luck 0.00%
+NEW 2022-26  DOT  n 1252 | 1R real +0.20R, random timing +0.01R (95% below +0.12), as good by luck 0.14% | 2R real +0.32R, random timing +0.09R (95% below +0.28), as good by luck 1.86% | 3R real +0.45R, random timing +0.17R (95% below +0.43), as good by luck 3.76%

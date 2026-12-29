@@ -1421,13 +1421,18 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
   (about 35% after costs).
 
 ## Open items / next steps
-0000000000000000. **ACCURACY STUDY for Major Minor Signals - IN PROGRESS (29 Dec 2026, user: 'do whatever analysis you want ... find me the way so that you can make the signals more accurate';
-   agents + any method allowed; new version needs the WRITTEN OK)**. Scripts + results: `tools/mm_signals/study/` (README: data, rules). Data: FxPro 2021 - Oct 2026 + Dukascopy ticks May 2011 - Jun 2018
-   (GitHub FX-Data / FX-Data-XAUUSD-DS). FINAL EXAM = 2015 - Jun 2018 + OANDA Oct - Dec 2026, open only once with ONE finished design (not opened yet).
-   So far: arrows as they are = coin flip (15m, all counted, costs in: 1R 48-52%, 2R 32-35%, 3R 25%; 63-72% deleted later). What works: trend of the last 10-60 days (vote of the closes 10, 15, 20,
-   30, 40, 60 days ago) + quiet rest (no new 50 / 100 / 150 / 200-candle high or low for >= 90% of that window) + last new 500-candle extreme on the trend side + close in the outer
-   quarter of the last 50 candles, stop = other side of the 100-candle range: 15m 668 signals in 9.4 years: 1R 65% +0.27R, 2R 45% +0.31R, 3R 34% +0.35R (one trade at a time 405: 60 / 43 / 32%);
-   works the same on 5m / 30m / 1h with the same HOURS; sells weak in 2024-26, 2021 the weak year. Buying the low of the range = nothing.
+0000000000000000. **ACCURACY STUDY for Major Minor Signals - FINISHED (29 Dec 2026); v2.0 WAITS FOR THE USER'S WRITTEN OK** (user: 'do whatever analysis you want ... find me the way so
+   that you can make the signals more accurate'). All notes, numbers, scripts: `tools/mm_signals/study/README.md` (exact rule: `study/final/separate_program/RULE2.md` + `RULE3.md`). Report page
+   (private): https://claude.ai/artifact/FpZ3GCrdxfC83BqXo6dVWg (source `study/final/page/`).
+   RULE (15m close): DOT = price above (below) the closes of 60, 120 AND 250 days ago + close in the top (bottom) 10% of the last 50 candles (>= 0.4 - 1e-9), pause 16 candles; STAR = dot + year move >= 0.8
+   normal years + calm (range % 14 days / 250 days < 1) + average place in 8 ranges >= 87%. Entry next open, stop = low / high of the last 100 candles, 1R / 2R / 3R, never deleted.
+   21 years (June 2005 - 22 Dec 2026), every signal, wins 1R / 2R / 3R: old Minor 50 / 34 / 26%, old Major 50 / 34 / 25% (67% / 86% deleted later), DOT 57 / 40 / 32% (+0.10 / +0.17 / +0.20R after spread,
+   commission, swap guess; 220 a year), STAR 67 / 55 / 46% (+0.30 / +0.61 / +0.75R; 34 a year in about 3 groups). Star by chart: 15m 67%, 30m 70%, 1h 72%, 4h 81%; below 15m show the 15m signals.
+   HONEST LIMITS told the user: no star in 2026 and the 2026 dots on the user's chart no better than the old arrows (56 / 37 / 19%); bad star years 2006, 08, 12, 14, 16, 21; only 64 phases; mostly buys;
+   first new rule FAILED its hidden exam, the core (place + calm) passed the second one with a small edge (55 / 43 / 33%); trend facts chosen on 57 other markets but all gold years are known now ->
+   expect about 60% (guess); gold only (currencies 52%, silver 56% = nothing after costs). Checks: separate program = all 5,446 signals identical, 0 look-ahead; luck test 0 of 5,000.
+   v2.0 PLAN: same look, star / dot as above, last signal's entry / SL / TP1-3 lines, table with the five facts + 'why no star' + real win rate, old arrows as an option (OFF), one static daily request (Basic
+   plan). Next real test = the future.
 000000000000000. **Major Minor Signals v1.0 - PAUSED (29 Dec 2026)**: user: 'It's a good start. Few of the signals match, and few of it doesn't on different chart time frames.
    We'll work on this after some time.' (which timeframes: not said yet). Only 15m was measured from pictures; the other timeframes are my guess. First suspects: my own rule 'Major at least 200
    candles' (changes the Major swing on 1h and above; 7 days = ~115 candles on 1h, ~30 on 4h), then the windows themselves (on 15m Minor 99..120 candles and Major 5.25..21.75 days all fit).

@@ -1,0 +1,23 @@
+gold_2004_2011 mine 1681 other 1681 same candle 1681 only mine 0 only other 0
+   differences {'side': np.int64(0), 'star': 0, 'stop': 0, 'entry': 0, 'moves': np.int64(0), 'score': np.int64(0), 'calm': np.int64(0), 'r1': 1, 'r2': 0, 'r3': 1} | stars 266 sell stars 0 won 1R 0
+gold_p1 mine 631 other 631 same candle 631 only mine 0 only other 0
+   differences {'side': np.int64(0), 'star': 0, 'stop': 0, 'entry': 0, 'moves': np.int64(0), 'score': np.int64(0), 'calm': np.int64(0), 'r1': 1, 'r2': 2, 'r3': 2} | stars 40 sell stars 23 won 1R 16
+gold_p2 mine 644 other 644 same candle 644 only mine 0 only other 0
+   differences {'side': np.int64(0), 'star': 0, 'stop': 0, 'entry': 0, 'moves': np.int64(0), 'score': np.int64(0), 'calm': np.int64(0), 'r1': 0, 'r2': 0, 'r3': 0} | stars 55 sell stars 42 won 1R 24
+gold_p3 mine 812 other 812 same candle 812 only mine 0 only other 0
+   differences {'side': np.int64(0), 'star': 0, 'stop': 0, 'entry': 0, 'moves': np.int64(0), 'score': np.int64(0), 'calm': np.int64(0), 'r1': 0, 'r2': 0, 'r3': 0} | stars 118 sell stars 11 won 1R 8
+gold_p4 mine 133 other 133 same candle 133 only mine 0 only other 0
+   differences {'side': np.int64(0), 'star': 0, 'stop': 0, 'entry': 0, 'moves': np.int64(0), 'score': np.int64(0), 'calm': np.int64(0), 'r1': 0, 'r2': 0, 'r3': 0} | stars 17 sell stars 5 won 1R 2
+gold_2021_2026 mine 1459 other 1459 same candle 1459 only mine 0 only other 0
+   differences {'side': np.int64(0), 'star': 0, 'stop': 0, 'entry': 0, 'moves': np.int64(0), 'score': np.int64(0), 'calm': np.int64(0), 'r1': 1, 'r2': 0, 'r3': 0} | stars 216 sell stars 0 won 1R 0
+gold_p5 mine 71 other 71 same candle 71 only mine 0 only other 0
+   differences {'side': np.int64(0), 'star': 0, 'stop': 0, 'entry': 0, 'moves': np.int64(0), 'score': np.int64(0), 'calm': np.int64(0), 'r1': 0, 'r2': 0, 'r3': 0} | stars 0 sell stars 0 won 1R 0
+together 5431 signals, sell stars 81
+  result differs gold_2004_2011 2005-10-06T12:15:00 1 3 3.0 -1.0 467.1 462.8
+  result differs gold_2004_2011 2007-04-11T08:30:00 1 1 1.0 -1.0 677.6 674.8
+  result differs gold_p1 2014-05-30T08:00:00 -1 2 nan 2.0 1254.13 1260.4
+  result differs gold_p1 2014-05-30T08:00:00 -1 3 nan -1.0 1254.13 1260.4
+  result differs gold_p1 2014-05-30T14:15:00 -1 1 nan -1.0 1246.34 1260.4
+  result differs gold_p1 2014-05-30T14:15:00 -1 2 nan -1.0 1246.34 1260.4
+  result differs gold_p1 2014-05-30T14:15:00 -1 3 nan -1.0 1246.34 1260.4
+  result differs gold_2021_2026 2024-02-13T06:00:00 1 1 1.0 -1.0 2021.4 2011.94
