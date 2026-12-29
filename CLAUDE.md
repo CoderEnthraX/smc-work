@@ -7,7 +7,13 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **NEWEST - DELIVERED (29 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.1.txt`** (v1.0 kept; look only, signals identical): arrows with the same screen size at every zoom (text U+1F805 / U+1F807,
+- **NEWEST - DELIVERED (29 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.2.txt`** (v1.1 kept; user: 'Now it's your job to give me the perfect working indicator'): fitted to the ORIGINAL on every
+  timeframe from 77 pictures. Minor 120 / Major 360 candles everywhere; signal also on the swing candle; main trade = Major signal -> candle closes through a round number (step = 2 x SMA ATR 10 rounded up to
+  1-2-5) -> order WAITS there -> trade starts when price comes back; TP 62.5% of the range (5m 1D, 15m 1W, 1h 2W, 4h 1M, 1D 90D); table like the original (Wait MAIN / Scanning / Breakout @, red SELL cell);
+  3m runtime error fixed (lines by time, never bar_index far back). 48 inputs. Checks: 56 of 57 checkable arrows + stars (57th = feed difference), main trades 15m / 1h / 4h exact, own Pine = separate rules
+  0 wrong on 20 runs; parser OK, NOT compiled by TradingView here. Rules + open points: tools/mm_signals/match/NOTES.md (end). OPEN: 1W / 1M range window (1W TP differs: ~3,530 vs 3745), windows of 3m /
+  30m / 2h / 3h guessed, 'cancel in the opposite zone' guessed, arrow size 56 not seen. NEXT: user's check, then STEP 2 (study findings as optional settings, OFF).
+- **DELIVERED (29 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.1.txt`** (v1.0 kept; look only, signals identical): arrows with the same screen size at every zoom (text U+1F805 / U+1F807,
   size 32; types Triangle / Chart arrow), signal candle completely blue (line as wide as the body, goes away with the arrow like the original; option 'Painted for ever'), line texts 8 -> 10, setting for the
   distance of the signs, COMPARE MODE (section 6, OFF): own signs / colours so both indicators can be on one chart. 47 inputs. Details + checks: tools/mm_signals/README.md. Not seen on TradingView yet.
   NEXT: the user sends compare pictures per timeframe -> fit the rules (1h: TP 3746.958 vs ours 3739.899; the original's trade lines start 2 candles after the signal).
@@ -1440,11 +1446,6 @@ Recommended floor: "On - only cap the risk", 2,000 / 50% / 2.5%.
    expect about 60% (guess); gold only (currencies 52%, silver 56% = nothing after costs). Checks: separate program = all 5,446 signals identical, 0 look-ahead; luck test 0 of 5,000.
    v2.0 PLAN: same look, star / dot as above, last signal's entry / SL / TP1-3 lines, table with the five facts + 'why no star' + real win rate, old arrows as an option (OFF), one static daily request (Basic
    plan). Next real test = the future.
-000000000000000. **Major Minor Signals v1.0 - PAUSED (29 Dec 2026)**: user: 'It's a good start. Few of the signals match, and few of it doesn't on different chart time frames.
-   We'll work on this after some time.' (which timeframes: not said yet). Only 15m was measured from pictures; the other timeframes are my guess. First suspects: my own rule 'Major at least 200
-   candles' (changes the Major swing on 1h and above; 7 days = ~115 candles on 1h, ~30 on 4h), then the windows themselves (on 15m Minor 99..120 candles and Major 5.25..21.75 days all fit).
-   Ask per timeframe: chart picture with the original's arrows, hover on its 'Range' row (shows the window + from - to dates), hover on 3-4 arrows (BO price, pivot, time), a CSV of the candles if
-   possible. Then fit the windows per timeframe with tools/mm_signals (tests/ too) and build v1.1 after the user's OK.
 00000000000000. **EAs (24 Dec 2026)**: all 3 delivered (Fractal v2.5, OB + FVG v1.0, OrderFlow v1.0). The user compiles them (MetaEditor F7) and sends errors / warnings;
    fix in tools/ea_gen (shared runtime = check all 3). Then demo account.
 0000000000000. **SMC Fractal Strategy v2.4 FIX 3 DELIVERED (24 Dec 2026)**: the user tests it on an EMPTY chart (Basic allows 2 indicators) and sends the last table

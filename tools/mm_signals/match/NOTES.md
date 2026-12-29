@@ -75,3 +75,22 @@ Pictures: /root/.claude/uploads/eb6486b2-7cf2-5248-a237-c428eec1f5b4/. Times IST
 - With two Major swings of the same side in a row (no Major swing of the other side between) only the more extreme one keeps the star; the other arrow stays with a dot.
   Explains 1h 7 Oct + 1 Nov lows, 4h 22 Apr 2025 + 23 Mar 2026, 1D 8 Mar 2022. All 28 checked swings of 1h / 4h / 1D fit.
 - Minor window: dots with 125 / 126 candles exist -> about 115 .. 125; 120 fits.
+
+## 3m, 15m, 1W, 1M (last 5 pictures, 41080..41084 = files 472d259c, 69ef6451 + eee8aac1, 2e06aa38, ec075361)
+- 3m: OURS v1.1 stopped with "RE10026 ... Bar index value of the x1 argument (1357) in line.set_x*() is too far" at bar 6988 (f_put, more than ~5,000 candles back). v1.2: all lines / box by time.
+- 15m: Range tooltip "1W, 2026-12-22 02:15 - 2026-12-29 02:25"; Major BUY 328 bars, Minor BUY 64 bars = ours.
+- 1W: "Wait MAIN SELL 5000.000", lines WAIT SELL 5000 / Plan SL 5602.228 / Plan TP 3745.000 from the signal candle (16 Mar 2026); Range 26.3%, ATR 6.08%, Major SELL 40 bars, no Minor row.
+- 1M: "Wait MAIN SELL 4000.000", Plan SL 5602.228 / Plan TP 3833.352 from the Oct 2026 candle; Range 25.0%, ATR 14.93%, Major SELL 5 bars.
+
+## ALL RULES AS FITTED ON CANDLES (29 Dec 2026) = built in v1.2; tests12/
+- Minor 120 candles, Major 360 candles (329..363 fit, 3 x 120 chosen) on every timeframe; the signal may be on the swing's own candle.
+- ATR in the table = SMA(true range, 10) of the live candle / price (1D 1.83, 1W 6.08, 1M 14.92 against 1.83 / 6.08 / 14.93; also 15m 0.11 -> 0.12). The BO price keeps WMA(TR, 14).
+- Round number step ("RN spacing") = 2 x that ATR rounded up to 1-2-5-10 (1m: 5 -> 2 when ATR falls below 1).
+- ENTRY: Major signal -> if the signal candle itself closes through a round number (low < number <= close for a BUY) or later a candle closes through the next round number beyond the SIGNAL's close
+  (step from the current ATR, close before still on the other side) -> order waits at that number, SL = swing -/+ 3 ticks, TP = 62.5% of the range at THAT candle. Filled when price comes back.
+  No order when the target is already passed (1D Feb 2026). No new order while a trade runs. New Major signal replaces a waiting order. Trade ends only at its own SL / TP.
+  Guesses: waiting order cancelled when a candle closes in the opposite 12.5% zone (would explain 5m 28 Dec); a candle that touches entry AND target does not fill (1M Nov 2026).
+  Exact: 15m 3580 / 3567.927 / 3667.158, 1h 3600 / 3567.927 / 3746.958 (fill 21:30 IST), 4h 3600 / 3426.802 / 3877.996 (fill 1 Dec), 1D 4400 / SL / TP within the feed difference.
+- Range windows: <= 5m 1D, 15m 1W, 1h 2W from midnight NY, 4h 1 month from midnight NY, 1D 90D. Guess: 30m 1W, 2h 2W, 3h 1M. OPEN: 1W and 1M. 1W 655 / 1M 620 days are chosen from Range % and
+  the 1M TP; 1W TP comes out as ~3,530 against 3745.000 (no window explains both numbers). A Range-row tooltip on 1W and 1M would solve it.
+- Range %, zones, rows = last closed candle. Row 3: "Breakout @" while a Major signal waits for its number, else "SELL Major" / "BUY Major" inside a zone, else the nearer zone.

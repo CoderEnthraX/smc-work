@@ -67,3 +67,9 @@ Not compiled by TradingView here (parser only).
 - COMPARE MODE (user's wish, OFF by default): both indicators on one chart. Orange triangle = our BUY, pink = our SELL, 9% of the visible range further away, 'M / m dd HH:mm' (IST)
   of the signal candle at the newest 30, thin bar in the signal candle, letter M / m left of the swing, thin dotted yellow lines with texts on the left side, table to the other side, no
   name, two invisible plots make room on the price scale. 'Signal signs: extra distance' (section 4) moves the signs in the normal look.
+
+## v1.2 (29 Dec 2026) - fitted to the original on every timeframe (rules: match/NOTES.md, last part)
+`Major_Minor_Signals_by_EnthraX_v1.2.txt` (48 inputs). tests12/ (needs the same side-by-side folders, fit/ = data, fiteng, trade, want, base15): pics12 = the 57 arrows + stars of the pictures: 56 right, the
+57th (1D 14 Mar 2022) one candle later because the average is flat to 0.001 (other feed); c12 0..19 = the file's own Pine against separate rules, every candle, 1m .. 1M incl. 3m / 30m / 2h / 3h,
+~120,000 candles: 0 wrong, 0 auto-deleted; last12 = open candle (table, lines, nothing placed far back by candle number): only +-1 pip rounding ties; plant12: 8 of 12 planted mistakes caught
+(the other 4 need cases these candles do not have); set12 = 6 other setting sets. Parser OK, not compiled by TradingView. Arrow size 56 / distance are calculated from the measured pictures, not seen.
