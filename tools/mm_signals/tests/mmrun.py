@@ -4,7 +4,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 for p in ('../m3', '../ob', '../of12', '../gk'): sys.path.insert(0, os.path.join(HERE, p))
 import bench as B, p2p as P, ofrun as O
-SRC = '/home/user/smc-work/Major_Minor_Signals_by_EnthraX_v1.0.txt'
+SRC = '/home/user/smc-work/Major_Minor_Signals_by_EnthraX_v1.1.txt'
 NAN = float('nan'); isna = B.isna; EXTRA = []
 B.NEWARGS['label'] = ('x', 'y', 'text', 'xloc', 'yloc', 'color', 'style', 'textcolor', 'size', 'textalign', 'tooltip', 'text_font_family', 'force_overlay', 'text_formatting')
 
@@ -28,7 +28,8 @@ class Env(O.OEnv):
         g = s.g; s.tick = tick; s.now = now; s.openlast = now is not None
         ch = B.NS(); ch.left_visible_bar_time, ch.right_visible_bar_time = vis; ch.bg_color = ('#000000', 0); ch.fg_color = ('#FFFFFF', 0)
         g['chart'] = ch; g['syminfo'].mintick = tick
-        g['ask'] = NAN; g['bid'] = NAN
+        g['plotcandle'] = lambda *a, **k: s.pc.append((s.i, a, k)) if not isna(a[0]) else None; s.pc = []
+        g['display'] = B.NS(); g['display'].pane = 1; g['ask'] = NAN; g['bid'] = NAN
         lb = g['label']; lb.style_arrowup, lb.style_arrowdown = 'arrowup', 'arrowdown'
         dec = max(0, int(round(-_m.log10(tick))))
         base = g['str'].tostring
@@ -36,6 +37,7 @@ class Env(O.OEnv):
             if f == 'MINTICK': return 'NaN' if isna(v) else '%.*f' % (dec, _m.floor(v / tick + 0.5) * tick)
             return base(v, f)
         g['str'].tostring = tos; g['str'].lower = lambda x: x.lower()
+        g['math'].atan = _m.atan; g['math'].pi = _m.pi
         g['math'].log10 = lambda x: NAN if isna(x) or x <= 0 else _m.log10(x)
         g['math'].round_to_mintick = lambda x: x if isna(x) else round(_m.floor(x / tick + 0.5) * tick, 9)
         g['math'].pow = lambda a, b: NAN if isna(a) or isna(b) else float(a) ** b

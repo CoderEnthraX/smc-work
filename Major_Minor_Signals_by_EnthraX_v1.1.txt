@@ -1,0 +1,504 @@
+//@version=6
+// Major Minor Signals by EnthraX v1.1 - Minor / Major swings with BO confirmation, main trade (entry, SL, TP), week range table
+indicator("Major Minor Signals by EnthraX v1.1", "MM EnthraX", overlay = true, behind_chart = false, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 5)
+
+// ====================================================================================================== SETTINGS
+string G1 = "1. Signals"
+int    iMin  = input.int(100, "Minor swing: high / low of the last N candles", minval = 10, maxval = 1000, group = G1, tooltip = "A swing HIGH is a new highest price of the last N candles, a swing LOW a new lowest price. When price goes further, the swing moves to the new candle and its old arrow is removed.\n\n100 candles on the 15-minute chart = about one trading day.")
+float  iMaj  = input.float(7.0, "Major swing: high / low of the last N days", minval = 0.5, maxval = 60, step = 0.5, group = G1, tooltip = "The same rule on a longer time. 7 days = one week. A Major swing gets a star, a Minor swing a dot. The last Major signal is the main trade (entry, SL, TP).")
+int    iMajB = input.int(200, "Major swing: but at least N candles", minval = 20, maxval = 2000, group = G1, tooltip = "Only for the higher timeframes: 7 days are only a few candles there (30 on the 4-hour chart). It changes nothing on the 1-minute to 15-minute charts.")
+int    iAvg  = input.int(14, "Average of the closes (candles)", minval = 2, maxval = 200, group = G1, tooltip = "A BUY needs a rising average, a SELL a falling one (weighted average of the closes).")
+int    iAtr  = input.int(14, "ATR (candles)", minval = 2, maxval = 200, group = G1)
+float  iBo   = input.float(1.0, "BO price: swing + ATR x", minval = 0, maxval = 10, step = 0.1, group = G1, tooltip = "BO price = how far price must come back from the swing.\n\nExample: swing low 3581.68, ATR 6.88 -> BO price 3588.56. The first candle that CLOSES above it gives the BUY.")
+bool   iBoOn = input.bool(true, "The signal candle must close beyond the BO price", group = G1)
+int    iKeep = input.int(25, "Signals on the chart (newest)", minval = 1, maxval = 150, group = G1)
+
+string G2 = "2. Main trade"
+string iEnt  = input.string("Round number", "Entry line", options = ["Round number", "Signal close", "BO price"], group = G2, tooltip = "Round number: the last round price between the BO price and the close of the signal candle.\nExample: BO 3574.37, close 3585.68 -> entry 3580. No round price between them: the close.")
+float  iStep = input.float(0, "Round number step (0 = automatic)", minval = 0, group = G2, tooltip = "Automatic: 10 for gold.")
+float  iTp   = input.float(62.5, "Target: % of the week range", minval = 5, maxval = 200, step = 0.5, group = G2, tooltip = "BUY: week low + this part of the week range at the signal. SELL: week high - this part.")
+int    iSl   = input.int(3, "Stop: price steps beyond the swing", minval = 0, group = G2)
+float  iPip  = input.float(0, "Size of 1 pip in the table (0 = smallest price step)", minval = 0, group = G2, tooltip = "0 = 0.001 for OANDA gold. Type 0.1 for normal gold pips.")
+
+string G3 = "3. What to show"
+bool   sArr  = input.bool(true, "Arrows", group = G3)
+bool   sBlu  = input.bool(true, "Blue signal candle", group = G3)
+bool   sDot  = input.bool(true, "Dot / star at the swing", group = G3)
+bool   sTrd  = input.bool(true, "Main trade: entry, SL and TP lines", group = G3)
+bool   sMaj  = input.bool(true, "Major High / Major Low lines", group = G3)
+bool   sPd   = input.bool(true, "PDH / PDL lines (previous day)", group = G3)
+bool   sTbl  = input.bool(true, "Table", group = G3)
+bool   sNam  = input.bool(true, "Name at the bottom", group = G3)
+bool   sBad  = input.bool(false, "Show the removed signals too (grey arrows)", group = G3, tooltip = "A signal is removed when price breaks its swing = its stop loss. ON shows these losing signals as grey arrows.")
+bool   sCnt  = input.bool(false, "Extra table row: all signals / removed signals", group = G3)
+
+string G4 = "4. Look"
+string iArS  = input.string("Normal", "Size of the chart arrow (only for that arrow type)", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = G4)
+int    iBlW  = input.int(0, "Blue signal candle: width in pixels (0 = automatic)", minval = 0, maxval = 200, group = G4)
+string iPos  = input.string("Top left", "Table position", options = ["Top left", "Top center", "Top right", "Middle left", "Middle right", "Bottom left", "Bottom right"], group = G4)
+int    iTbS  = input.int(8, "Table text size", minval = 6, maxval = 30, group = G4)
+int    iLbS  = input.int(10, "Line text size (Major High, PDH, TP, BUY, SL ...)", minval = 6, maxval = 30, group = G4)
+string iTz   = input.string("Exchange (New York)", "Times in the hover texts", options = ["Exchange (New York)", "India (IST)", "UTC"], group = G4)
+color  iCb   = input.color(#26E3B0, "BUY colour", group = G4)
+color  iCs   = input.color(#FF4D64, "SELL colour", group = G4)
+color  iCc   = input.color(#2586FA, "Signal candle colour", group = G4)
+color  iCe   = input.color(#D7D8DC, "Entry line colour", group = G4)
+string iArT  = input.string("Arrow", "Arrow type", options = ["Arrow", "Triangle", "Chart arrow"], group = G4, tooltip = "Arrow and Triangle keep the same size on the screen at every zoom.\nChart arrow gets smaller when you zoom out.\nDo you see an empty square instead of an arrow (some phones)? Choose Triangle.")
+int    iArN  = input.int(32, "Arrow size", minval = 8, maxval = 100, group = G4, tooltip = "For the types Arrow and Triangle.")
+string iBlT  = input.string("Goes away with the arrow", "Blue signal candle: how it is drawn", options = ["Goes away with the arrow", "Painted for ever"], group = G4, tooltip = "Goes away with the arrow: a blue bar as wide as the candle. It is removed when its arrow is removed.\nPainted for ever: always exactly the candle, but the candles of removed signals stay blue too.")
+int    iScr  = input.int(1455, "Width of the chart in pixels", minval = 100, maxval = 10000, group = G4, tooltip = "Only for the width of the blue candle. Blue wider than the candle: a smaller number. Blue too thin: a bigger number.")
+float  iDst  = input.float(0, "Signal signs: extra distance from the candle (% of the screen)", minval = -20, maxval = 40, step = 0.5, group = G4, tooltip = "0 = close to the candle. 5 = a bit further away: BUY signs lower, SELL signs higher. A minus number = nearer.")
+
+string G5 = "5. Alerts"
+bool   aMin  = input.bool(true, "Minor BUY / SELL", group = G5, tooltip = "Create one alert: Condition = this indicator, 'Any alert() function call'. It is sent when the signal candle closes.")
+bool   aMaj  = input.bool(true, "Major BUY / SELL + target reached", group = G5)
+bool   aBad  = input.bool(false, "A signal was removed (its swing was broken)", group = G5)
+
+string G6 = "6. Compare mode"
+bool   iCmp  = input.bool(false, "Compare mode (two indicators on one chart)", group = G6, tooltip = "ON: this indicator uses its own signs, so you can see it next to another arrow indicator:\n- orange triangle = our BUY, pink triangle = our SELL, further away from the candle\n- M = Major, m = Minor, with the date and time (IST) of the signal candle\n- a thin orange / pink bar inside the signal candle instead of the blue body\n- a letter M / m to the left of the swing candle instead of the star / dot\n- thin yellow lines, their texts on the left side\n- the table goes to the other side, no name at the bottom")
+float  iCmD  = input.float(9, "Compare mode: distance of the signs (% of the screen)", minval = 0, maxval = 40, step = 0.5, group = G6, tooltip = "Our sign covers the other arrow: a bigger number.")
+bool   iCmT  = input.bool(true, "Compare mode: date and time at the signs", group = G6)
+color  iCmB  = input.color(#FFA726, "Compare mode: BUY colour", group = G6)
+color  iCmS  = input.color(#E040FB, "Compare mode: SELL colour", group = G6)
+color  iCmL  = input.color(#FFEB3B, "Compare mode: lines and texts", group = G6)
+
+// ====================================================================================================== TYPES
+type Pt                     // one candle of the week window
+    int   t
+    int   b
+    float p
+
+type Zz                     // one zigzag (Minor or Major)
+    int   d  = 0            // 1 = the newest swing is a HIGH, -1 = a LOW
+    int   b                 // the swing candle: number, time, price
+    int   t
+    float p
+    float bo                // BO price of this swing
+    int   pb                // the swing before it (other side)
+    float pp
+    bool  ok = false        // its signal is on the chart
+
+type Sig                    // one signal
+    int   d                 // 1 = BUY, -1 = SELL
+    int   t                 // signal candle: time, number, open, close, low (BUY) / high (SELL)
+    int   b
+    float o
+    float c
+    float e
+    float n                 // low / high of the candles next to it
+    float a                 // ATR
+    float bo
+    int   sb                // swing candle: number, time, price
+    int   st
+    float sp
+
+type Trd                    // the main trade
+    int   d
+    int   b
+    float en
+    float sl
+    float tp
+    bool  hit = false       // target reached
+
+type Row                    // one horizontal line with its text
+    line   ln
+    label  lb
+    line   ld
+    float  p                // price of the line
+    float  y                // price where the text stands
+
+// ====================================================================================================== VALUES (every candle)
+float hiN  = ta.highest(high, iMin)
+float loN  = ta.lowest(low, iMin)
+float avg  = ta.wma(close, iAvg)
+float atr  = ta.wma(ta.tr(true), iAtr)
+float avS  = avg - avg[1]                                            // slope of the average (exactly flat = no signal)
+bool  avUp = avS > syminfo.mintick * 0.0001
+bool  avDn = avS < -syminfo.mintick * 0.0001
+float atrP = atr[1]
+float loP  = low[1]
+float hiP  = high[1]
+float clC  = barstate.isconfirmed ? close : close[1]                 // the last closed candle
+int   nC   = barstate.isconfirmed ? bar_index : bar_index - 1
+int   tP   = time[1]
+int   tW   = time[iMajB - 1]
+int   winMs = int(iMaj * 86400000)
+bool  nwDay = timeframe.change("1D")
+
+// previous day (17:00 New York for gold)
+var float dHi = na
+var float dLo = na
+var float pdH = na
+var float pdL = na
+var int   pdB = na
+if nwDay
+    pdH := dHi
+    pdL := dLo
+    dHi := high
+    dLo := low
+    pdB := bar_index
+else
+    dHi := na(dHi) ? high : math.max(dHi, high)
+    dLo := na(dLo) ? low : math.min(dLo, low)
+
+// the part of the chart that is on the screen
+var float vHi = na
+var float vLo = na
+var int   vN  = 0
+var int   vR  = na
+if time <= chart.right_visible_bar_time
+    vR := bar_index
+    if time >= chart.left_visible_bar_time
+        vHi := na(vHi) ? high : math.max(vHi, high)
+        vLo := na(vLo) ? low : math.min(vLo, low)
+        vN += 1
+float vr = na(vHi) or vHi <= vLo ? nz(atr, high - low) * 12 : vHi - vLo
+
+// ====================================================================================================== FUNCTIONS
+string tz  = iTz == "India (IST)" ? "Asia/Kolkata" : iTz == "UTC" ? "UTC" : syminfo.timezone
+int    tfN = timeframe.multiplier
+string tfT = timeframe.isseconds ? "S" + str.tostring(tfN) : timeframe.isminutes ? (tfN % 60 == 0 ? "H" + str.tostring(tfN / 60) : "M" + str.tostring(tfN)) : timeframe.isdaily ? "D" + str.tostring(tfN) : timeframe.isweekly ? "W" + str.tostring(tfN) : "MN" + str.tostring(tfN)
+
+f_px(float x) => str.tostring(x, format.mintick)
+f_tm(int x) => str.format_time(x, "yyyy-MM-dd HH:mm", tz)
+f_sd(int d) => d == 1 ? "BUY" : "SELL"
+
+// is this candle of the window too old?
+f_old(Pt x) => x.t < time - winMs and x.b <= bar_index - iMajB
+
+// week window: add the closed candle, give back the highest (d = 1) / lowest (d = -1) price
+f_push(array<Pt> q, float x, int d) =>
+    while q.size() > 0 and d * (x - q.last().p) >= 0
+        q.pop()
+    q.push(Pt.new(time, bar_index, x))
+    while f_old(q.first())
+        q.shift()
+    q.first().p
+
+// week window with the candle that is still open
+f_top(array<Pt> q, float x, int d) =>
+    int k = 0
+    while k < q.size() and f_old(q.get(k))
+        k += 1
+    k < q.size() ? d * math.max(d * q.get(k).p, d * x) : x
+
+// one step of a zigzag: 0 = nothing, 1 = a new swing on the other side, 2 = the swing moved on, 3 = it moved on and its arrow goes
+f_zz(Zz z, bool hi, bool lo) =>
+    int nd = hi and not lo ? 1 : lo and not hi ? -1 : z.d
+    int ev = nd != z.d ? 1 : (z.d == 1 and high > z.p) or (z.d == -1 and low < z.p) ? (z.ok ? 3 : 2) : 0
+    if ev == 1
+        z.pb := z.b
+        z.pp := z.p
+    if ev > 0
+        z.d  := nd
+        z.b  := bar_index
+        z.t  := time
+        z.p  := nd == 1 ? high : low
+        z.bo := z.p - nd * iBo * atrP
+        z.ok := false
+    ev
+
+// is this closed candle the signal candle of the swing?
+f_go(Zz z) => not z.ok and ((z.d == -1 and avUp and (not iBoOn or close > z.bo)) or (z.d == 1 and avDn and (not iBoOn or close < z.bo)))
+
+f_sig(Zz z) => Sig.new(-z.d, time, bar_index, open, close, z.d == -1 ? low : high, z.d == -1 ? loP : hiP, atr, z.bo, z.b, z.t, z.p)
+
+// the main trade of a Major signal
+f_trd(Zz z, float wH, float wL) =>
+    int   d  = -z.d
+    float s  = iStep > 0 ? iStep : math.pow(10, math.floor(math.log10(close * 0.005)))
+    float r  = d == 1 ? math.floor(close / s + 0.000001) * s : math.ceil(close / s - 0.000001) * s
+    float en = iEnt == "Signal close" ? close : iEnt == "BO price" ? nz(z.bo, close) : d * (r - z.bo) >= 0 ? r : close
+    float sl = z.p - d * iSl * syminfo.mintick
+    float tp = d == 1 ? wL + (wH - wL) * iTp / 100 : wH - (wH - wL) * iTp / 100
+    if d * (tp - en) <= 0
+        tp := en + d * math.abs(en - sl)
+    Trd.new(d, bar_index, math.round_to_mintick(en), math.round_to_mintick(sl), math.round_to_mintick(tp))
+
+f_left(int ms) =>
+    int s = int(math.max(ms, 0) / 1000)
+    s >= 86400 ? str.tostring(int(s / 86400)) + "d " + str.tostring(int(s % 86400 / 3600)) + "h" : s >= 3600 ? str.tostring(int(s / 3600)) + "h " + str.tostring(int(s % 3600 / 60)) + "m" : s >= 60 ? str.tostring(int(s / 60)) + "m " + str.tostring(s % 60) + "s" : str.tostring(s) + "s"
+
+// ====================================================================================================== SIGNALS (closed candles only)
+var array<Pt>  qH  = array.new<Pt>()
+var array<Pt>  qL  = array.new<Pt>()
+var Zz         zN  = Zz.new()                    // Minor
+var Zz         zJ  = Zz.new()                    // Major
+var array<Sig> sg  = array.new<Sig>()            // the signals on the chart
+var array<Sig> bad = array.new<Sig>()            // the removed ones
+var array<Sig> mg  = array.new<Sig>()            // Major signals
+var array<int> mj  = array.new<int>()            // finished Major swings (candle numbers)
+var Trd        mt  = na
+var int        nAll = 0
+var int        nBad = 0
+var int        tAll = time
+var bool       drw  = true
+bool           pnt  = false                      // paint this candle blue
+
+if barstate.isconfirmed
+    string who = syminfo.ticker + " " + tfT
+    // the arrow also keeps away from the candle after the signal
+    if sg.size() > 0
+        Sig s0 = sg.last()
+        if s0.b == bar_index - 1
+            s0.n := s0.d == 1 ? math.min(s0.n, low) : math.max(s0.n, high)
+            drw := true
+    float wH = f_push(qH, high, 1)
+    float wL = f_push(qL, low, -1)
+    int   eN = f_zz(zN, high >= hiN, low <= loN)
+    int   eJ = bar_index < iMajB ? 0 : f_zz(zJ, high >= wH, low <= wL)
+    // price broke the swing: its arrow is removed
+    if eN == 3
+        Sig s1 = sg.pop()
+        nBad += 1
+        bad.push(s1)
+        if bad.size() > iKeep
+            bad.shift()
+        if aBad
+            alert("REMOVED " + f_sd(s1.d) + " " + who + " | the swing " + f_px(s1.sp) + " was broken", alert.freq_once_per_bar_close)
+    if eJ == 3
+        mg.pop()
+        mt := na
+    if eJ == 1 and not na(zJ.pb)
+        mj.push(zJ.pb)
+        if mj.size() > 200
+            mj.shift()
+    if eN == 3 or eJ > 0
+        drw := true
+    // new signals
+    bool gN = eN == 0 and f_go(zN)
+    bool gJ = eJ == 0 and f_go(zJ)
+    if gN
+        sg.push(f_sig(zN))
+        zN.ok := true
+        pnt := sBlu and iBlT == "Painted for ever"
+        nAll += 1
+        if sg.size() > iKeep
+            sg.shift()
+        drw := true
+    if gJ
+        mg.push(f_sig(zJ))
+        zJ.ok := true
+        if mg.size() > 50
+            mg.shift()
+        mt := f_trd(zJ, wH, wL)
+        drw := true
+    else if not na(mt)
+        if not mt.hit and mt.d * ((mt.d == 1 ? high : low) - mt.tp) >= 0
+            mt.hit := true
+            if aMaj
+                alert("MAIN " + f_sd(mt.d) + " " + who + " | target " + f_px(mt.tp) + " reached", alert.freq_once_per_bar_close)
+    if gJ and aMaj
+        alert("Major " + f_sd(mt.d) + " " + who + " | entry " + f_px(mt.en) + " | SL " + f_px(mt.sl) + " | TP " + f_px(mt.tp), alert.freq_once_per_bar_close)
+    else if gN and aMin
+        alert("Minor " + f_sd(-zN.d) + " " + who + " | close " + f_px(close) + " | swing " + f_px(zN.p) + " | BO " + f_px(zN.bo), alert.freq_once_per_bar_close)
+
+// ====================================================================================================== ARROWS, DOTS, STARS, BLUE CANDLES
+var array<label> dLb = array.new<label>()
+var array<line>  dLn = array.new<line>()
+string szA = iArS == "Tiny" ? size.tiny : iArS == "Small" ? size.small : iArS == "Large" ? size.large : iArS == "Huge" ? size.huge : size.normal
+// width of a candle body in pixels: from the number of candles on the screen (newest candle visible = there is free space on the right)
+bool   lvV = na(vR) or chart.right_visible_bar_time >= nz(tP, time)
+float  spP = iScr / math.max(vN + (lvV ? math.max(10, vN * 0.12) : 0), 1.0)
+int    bdP = spP < 2.5 ? 1 : spP <= 4 ? 3 : int(spP * (1 - 0.4 * math.atan(spP - 4) / math.pi))
+int    wBl = iBlW > 0 ? iBlW : bdP % 2 == 0 ? bdP - 1 : bdP
+color  noC = color.new(#000000, 100)
+bool   cBar = iCmp or iBlT != "Painted for ever"                      // the signal candle is marked with a line
+plotcandle(pnt and not cBar ? open : na, high, low, close, "Blue signal candle", color = iCc, wickcolor = noC, bordercolor = iCc, editable = false, display = display.pane)
+
+// compare mode: free space above and below the candles for our signs (invisible, only for the automatic price scale)
+float pdC = iCmp and time >= chart.left_visible_bar_time and time <= chart.right_visible_bar_time ? vr * (iCmD + 13) / 100 : na
+plot(vHi + pdC, "Space above", color = noC, editable = false, display = display.pane)
+plot(vLo - pdC, "Space below", color = noC, editable = false, display = display.pane)
+
+f_draw(Sig s, bool ok, bool tm) =>
+    bool   m  = ok and (mj.includes(s.sb) or s.sb == zJ.b)
+    string nm = m ? "Major" : "Minor"
+    bool   up = s.d == 1
+    bool   ct = iArT == "Chart arrow" and not iCmp
+    float  y0 = up ? math.min(s.e, s.n) : math.max(s.e, s.n)
+    float  y1 = ct ? s.d * math.min(s.d * (s.e - s.d * 0.38 * s.a), s.d * (s.n - s.d * 0.015 * vr)) : y0
+    float  y  = y1 - s.d * vr * (iDst + (iCmp ? iCmD : 0)) / 100
+    color  cS = iCmp ? (up ? iCmB : iCmS) : up ? iCb : iCs
+    if sArr
+        string tx = nm + " BO " + f_sd(s.d) + "  " + f_px(s.bo) + "\nPivot " + f_px(s.sp) + "  " + f_tm(s.st) + "\n" + (not ok ? "REMOVED: price broke the swing" : iBoOn ? "BO confirmation only" : "Average only")
+        color  cA = not ok ? color.new(#8A8F9C, 40) : cS
+        if ct
+            dLb.push(label.new(s.t, y, xloc = xloc.bar_time, color = cA, style = up ? label.style_arrowup : label.style_arrowdown, size = szA, tooltip = tx))
+        else
+            string ch = iCmp or iArT == "Triangle" ? (up ? "▲" : "▼") : up ? "🠅" : "🠇"
+            dLb.push(label.new(s.t, y, ch, xloc = xloc.bar_time, color = noC, style = up ? label.style_label_up : label.style_label_down, textcolor = cA, size = iCmp ? 20 : iArN, tooltip = tx))
+            if iCmp and tm
+                string sT = (m ? "M" : "m") + (iCmT ? " " + str.format_time(s.t, "dd HH:mm", "Asia/Kolkata") : "")
+                dLb.push(label.new(s.t, y, up ? "\n\n\n" + sT : sT + "\n\n\n", xloc = xloc.bar_time, color = noC, style = up ? label.style_label_up : label.style_label_down, textcolor = cA, size = 10))
+    if ok and sBlu and cBar
+        dLn.push(line.new(s.t, s.o, s.t, s.c == s.o ? s.c + syminfo.mintick : s.c, xloc = xloc.bar_time, color = iCmp ? cS : iCc, width = iCmp ? math.max(1, int(wBl / 3)) : wBl))
+    if ok and sDot
+        dLb.push(label.new(s.st, s.sp, iCmp ? (m ? "M" : "m") : m ? "✡" : ".", xloc = xloc.bar_time, color = noC, style = iCmp ? label.style_label_right : label.style_none, textcolor = iCmp ? cS : #8B8E96, size = m or iCmp ? 12 : 10, tooltip = nm + " " + f_sd(s.d) + "\n" + f_px(s.sp)))
+    ok
+
+if barstate.isconfirmed and drw and bar_index >= last_bar_index - 1
+    drw := false
+    while dLb.size() > 0
+        label.delete(dLb.pop())
+    while dLn.size() > 0
+        line.delete(dLn.pop())
+    if sBad and bad.size() > 0
+        for s in bad
+            f_draw(s, false, false)
+    if sg.size() > 0
+        for [k, s] in sg
+            f_draw(s, true, sg.size() - k <= 30)
+
+// ====================================================================================================== LINES WITH TEXTS
+f_row(color cl, color ct, string st, int w) => Row.new(line.new(na, na, na, na, extend = extend.right, color = iCmp ? iCmL : cl, style = iCmp ? line.style_dotted : st, width = iCmp ? 1 : w), label.new(na, na, "", color = iCmp ? color.new(chart.bg_color, 40) : chart.bg_color, style = label.style_label_left, textcolor = iCmp ? iCmL : ct, size = iLbS, text_formatting = text.format_bold), line.new(na, na, na, na, color = iCmp ? iCmL : cl, width = 1), na, na)
+
+var Row rJh = f_row(#8CA0B3, #C9DAF8, line.style_dashed, 1)
+var Row rJl = f_row(#8CA0B3, #C9DAF8, line.style_dashed, 1)
+var Row rPh = f_row(#D9A441, #EBD4A3, line.style_dotted, 1)
+var Row rPl = f_row(#D9A441, #EBD4A3, line.style_dotted, 1)
+var Row rTp = f_row(iCb, iCb, line.style_dashed, 2)
+var Row rSl = f_row(#FF5D73, #FF5D73, line.style_dashed, 2)
+var Row rEn = f_row(iCe, iCb, line.style_solid, 2)
+var box bTp = box.new(na, na, na, na, border_color = color.new(iCmp ? iCmL : iCb, 70), border_width = 1, bgcolor = color.new(iCmp ? iCmL : iCb, 83))
+
+// set one line; the texts that are shown go into the list a, sorted by price
+f_put(array<Row> a, Row r, bool on, float p, int b, int xR, string tx, string tip) =>
+    bool v = on and not na(p) and not na(b) and b <= xR
+    int  x = v ? math.max(b, bar_index - 9000) : na
+    r.ln.set_xy1(x, v ? p : na)
+    r.ln.set_xy2(v ? math.max(bar_index, x + 1) : na, v ? p : na)
+    r.ld.set_xy1(na, na)
+    r.ld.set_xy2(na, na)
+    r.p := p
+    r.y := p
+    if v
+        r.lb.set_text(tx)
+        r.lb.set_tooltip(tip)
+        int k = 0
+        while k < a.size() and a.get(k).p <= p
+            k += 1
+        if k < a.size()
+            a.insert(k, r)
+        else
+            a.push(r)
+    else
+        r.lb.set_xy(na, na)
+    v
+
+// move texts that are too close to each other apart
+f_gap(array<Row> a, float g) =>
+    int n = a.size()
+    if n > 1
+        for j = 1 to 15
+            for i = 1 to n - 1
+                Row q = a.get(i - 1)
+                Row r = a.get(i)
+                float m = g - (r.y - q.y)
+                if m > 0
+                    q.y := q.y - m / 2
+                    r.y := r.y + m / 2
+    n
+
+// ====================================================================================================== TABLE
+var table tb = table.new(iPos == "Top left" ? (iCmp ? position.top_right : position.top_left) : iPos == "Top center" ? position.top_center : iPos == "Top right" ? position.top_right : iPos == "Middle left" ? position.middle_left : iPos == "Middle right" ? position.middle_right : iPos == "Bottom left" ? position.bottom_left : position.bottom_right, 3, 7)
+var table tn = table.new(position.bottom_center, 1, 2)
+
+f_cell(int c, int r, string tx, color ct, color cb, string al, string tip) => table.cell(tb, c, r, tx, text_color = ct, text_halign = al, text_size = iTbS, bgcolor = cb, tooltip = tip, text_formatting = text.format_bold)
+
+// table row of the last Minor / Major signal
+f_last(int r, string nm, array<Sig> q, string tip) =>
+    f_cell(0, r, nm, color.white, #0B0B0F, text.align_left, tip)
+    if q.size() > 0
+        Sig s = q.last()
+        f_cell(1, r, f_sd(s.d), s.d == 1 ? #050D1F : #1F050B, s.d == 1 ? #DDE8FF : #FFDDE4, text.align_center, "Swing " + f_px(s.sp) + "  " + f_tm(s.st))
+        f_cell(2, r, str.tostring(nC - s.b) + " bars", color.white, #0B0B0F, text.align_center, "BO confirmation " + f_tm(s.t))
+    else
+        f_cell(1, r, "--", color.white, #0B0B0F, text.align_center, "No signal yet")
+        f_cell(2, r, "--", color.white, #0B0B0F, text.align_center, "No signal yet")
+    r
+
+if barstate.isfirst
+    if sTbl
+        table.merge_cells(tb, 0, 0, 2, 0)
+        table.merge_cells(tb, 0, 1, 2, 1)
+        table.merge_cells(tb, 0, 2, 2, 2)
+        table.merge_cells(tb, 0, 3, 2, 3)
+        if sCnt
+            table.merge_cells(tb, 0, 6, 2, 6)
+    if sNam and not iCmp
+        table.cell(tn, 0, 0, "Major Minor Signals by EnthraX", text_color = #6F7380, text_size = 8, text_formatting = text.format_bold)
+        table.cell(tn, 0, 1, " ", height = 4, text_size = 8)
+
+// ====================================================================================================== LAST CANDLE: LINES + TABLE
+if barstate.islast
+    // main trade
+    bool   mV  = not na(mt)
+    Trd    m0  = mV ? mt : Trd.new(1, bar_index, close, close, close)
+    bool   op  = not barstate.isconfirmed
+    float  pip = iPip > 0 ? iPip : syminfo.mintick
+    bool   hit = mV and (m0.hit or (op and m0.d * ((m0.d == 1 ? high : low) - m0.tp) >= 0))
+    bool   out = mV and op and m0.d * ((m0.d == 1 ? low : high) - m0.sl) <= 0
+    string sd  = mV ? f_sd(m0.d) : ""
+    string sT  = hit ? "TP HIT" : out ? "SL HIT" : "ACTIVE"
+    float  gn  = mV ? m0.d * (close - m0.en) / pip : 0.0
+    float  gt  = mV ? m0.d * (m0.tp - m0.en) / pip : 1.0
+    string gnT = (gn >= 0 ? "+" : "") + str.tostring(math.round(gn)) + " pips"
+    string mTx = mV ? "MAIN " + sd + "  " + f_px(m0.en) + "\nSL " + f_px(m0.sl) + "   TP " + f_px(m0.tp) + "\n" + sT : "No main trade now: waiting for the next Major signal"
+    string tTx = mV ? "PROGRESS TARGET\n" + f_px(m0.tp) + "\n" + (hit ? "HIT" : "TRACKING") + " // " + str.tostring(gn / gt * 100, "0") + "% // TO TP " + str.tostring(gt - gn, "0.0") + " PIPS\nANCHOR " + f_px(m0.en) + " // RANGE " + str.tostring(gt, "0.0") + "P" : ""
+    // lines
+    bool  live = na(vR) or chart.right_visible_bar_time >= nz(tP, time)
+    int   xR   = live ? bar_index : vR
+    int   b0   = mV ? math.max(m0.b - 1, 0) : na
+    float jHi  = zJ.d == 1 ? zJ.p : zJ.pp
+    float jLo  = zJ.d == -1 ? zJ.p : zJ.pp
+    bool  pd   = sPd and timeframe.in_seconds() < 86400
+    float gap  = vr * 0.047
+    array<Row> al = array.new<Row>()
+    f_put(al, rJh, sMaj, jHi, zJ.d == 1 ? zJ.b : zJ.pb, xR, "Major High", "Last Major High\n" + f_px(jHi))
+    f_put(al, rJl, sMaj, jLo, zJ.d == -1 ? zJ.b : zJ.pb, xR, "Major Low", "Last Major Low\n" + f_px(jLo))
+    f_put(al, rPh, pd, pdH, pdB, xR, "PDH", "PDH\n" + f_px(pdH))
+    f_put(al, rPl, pd, pdL, pdB, xR, "PDL", "PDL\n" + f_px(pdL))
+    f_put(al, rTp, sTrd and mV, mV ? m0.tp : na, b0, xR, mV ? "TP " + f_px(m0.tp) : "", tTx)
+    f_put(al, rSl, sTrd and mV, mV ? m0.sl : na, b0, xR, mV ? "SL " + f_px(m0.sl) : "", mTx)
+    f_put(al, rEn, sTrd and mV, mV ? m0.en : na, b0, xR, mV ? sd + " " + f_px(m0.en) : "", mTx)
+    f_gap(al, gap)
+    for r in al
+        r.lb.set_y(r.y)
+        if iCmp                                                         // compare mode: our texts stand on the left side
+            r.lb.set_xloc(math.max(nz(vR, bar_index) - vN + 1 + int(20 / spP), 0), xloc.bar_index)
+            r.lb.set_style(label.style_label_left)
+        else if live
+            r.lb.set_xloc(bar_index + 2, xloc.bar_index)
+            r.lb.set_style(label.style_label_left)
+            if math.abs(r.y - r.p) > gap * 0.05
+                r.ld.set_xy1(bar_index, r.p)
+                r.ld.set_xy2(bar_index + 2, r.y)
+        else
+            r.lb.set_xloc(chart.right_visible_bar_time, xloc.bar_time)
+            r.lb.set_style(label.style_label_right)
+    bool bv = sTrd and mV and nz(b0) <= xR
+    bTp.set_lefttop(bv ? math.max(b0, bar_index - 9000) : na, bv ? m0.tp + vr * 0.006 : na)
+    bTp.set_rightbottom(bv ? (live ? bar_index + 2 : xR) : na, bv ? m0.tp - vr * 0.006 : na)
+    // table
+    if sTbl
+        float  wHi = f_top(qH, high, 1)
+        float  wLo = f_top(qL, low, -1)
+        float  rng = math.max(wHi - wLo, syminfo.mintick)
+        float  pL  = (close - wLo) / rng * 100
+        bool   lg  = pL < 50
+        float  aw  = lg ? pL - 12.5 : 87.5 - pL
+        bool   byT = na(tW) or time - winMs <= tW
+        string nmW = not byT ? str.tostring(iMajB) + " candles" : iMaj == 7 ? "1W" : str.tostring(iMaj) + " days"
+        string znT = lg ? "LONG" : "SHORT"
+        int    cl  = nz(time_close - timenow)
+        string sp  = na(ask - bid) ? "--" : f_px(ask - bid)
+        string cnt = "Since " + f_tm(tAll) + ": " + str.tostring(nAll) + " signals, " + str.tostring(nBad) + " of them were removed because price broke the swing (= stop loss)"
+        f_cell(0, 0, syminfo.ticker + "  ·  " + tfT + "   " + (cl <= 0 ? "closed" : f_left(cl)), #F2F5FE, #1B1D24, text.align_left, syminfo.ticker + "   " + tfT + "   Major Minor Signals by EnthraX v1.1")
+        f_cell(0, 1, mV ? "MAIN " + sd + "  " + (hit ? "TP hit" : gnT) : "MAIN  WAIT", #FF5D73, #16070C, text.align_left, mV ? "MAIN " + sd + " " + str.lower(sT) + " " + gnT + "\n" + mTx : mTx)
+        f_cell(0, 2, (aw > 0 ? "Next  " : "In  ") + znT + " zone", color.white, #080609, text.align_left, (aw > 0 ? "Next: " + znT + " reversal zone\nWaiting for the current directional reversal zone." : "Price is in the " + znT + " reversal zone") + "\n" + (lg ? "LONG zone = the lowest 12.5% of the range" : "SHORT zone = the highest 12.5% of the range"))
+        table.cell(tb, 0, 3, "Range " + str.tostring((clC - wLo) / rng * 100, "0.0") + "%  ATR " + str.tostring(atr / close * 100, "0.00") + "%", text_color = #C2C5CD, text_halign = text.align_left, text_size = iTbS, bgcolor = #111015, tooltip = nmW + "\n" + f_tm(byT ? time - winMs : tW) + " - " + f_tm(timenow) + "\nLow " + f_px(wLo) + "   High " + f_px(wHi) + "\n" + (lg ? "Long" : "Short") + " zone " + (aw > 0 ? str.tostring(aw, "0.0") + "% away" : "reached") + "\nSpread " + sp)
+        f_last(4, "Major", mg, "Swings of " + nmW)
+        f_last(5, "Minor", sg, cnt)
+        if sCnt
+            f_cell(0, 6, "All " + str.tostring(nAll) + "  removed " + str.tostring(nBad), #C2C5CD, #111015, text.align_left, cnt)

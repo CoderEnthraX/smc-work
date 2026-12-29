@@ -53,3 +53,17 @@ m15.csv unpacked + px.pkl, m3/ ob/ of12/ = tools/sfs_test, mm/ = tests).
 - plant.py: 16 planted mistakes, all caught (3 of them only by rare.py).
 - draw.py: draws the output as a picture (compared with the user's screenshot).
 Not compiled by TradingView here (parser only).
+
+## v1.1 (29 Dec 2026) - look only, signals = v1.0
+`Major_Minor_Signals_by_EnthraX_v1.1.txt` (47 inputs; 5 new at the end of section 4, 6 in section 6 Compare mode). User: arrows tiny when zoomed out, blue candle only a thin line, line texts +2.
+- Arrow = label TEXT U+1F805 / U+1F807 (label_up / label_down without background, size 32): same screen size at every zoom. Original measured: 18 x 36 px, head 16 px
+  high, stem 4 px, at every zoom. y = lowest low (highest high) of the signal candle and its neighbours; the label keeps its own pixel gap. Types Triangle / Chart arrow (= v1.0).
+- Blue candle = line as wide as the candle body; pixels from the visible candles: 'Width of the chart in pixels' 1455 / (visible + free space right max(10, 12%)) x TradingView's
+  body rule. Goes away with the arrow like the original (no blue candle without an arrow in its 40 pictures). 'Painted for ever' = plotcandle, exact, but stays blue after a removal.
+- Line texts size 10 (was 8).
+- Checks: tests/oldnew.py (v1.0 = v1.1: alerts, signals, trade, table, line places), t25, cmp 0..5, last 0..3 = 0 wrong; look2.py = picture of both looks on one chart, lim.py = drawing limits. Glyph / widths NOT seen on TradingView yet.
+- 1h photos (user, 29 Dec): both Major arrows + SL 3567.927 + BUY 3600 match; TP original 3746.958, ours 3739.899; the original's BUY / SL / TP lines start 2 candles after the signal
+  (21:30 IST), ours 1 candle before it.
+- COMPARE MODE (user's wish, OFF by default): both indicators on one chart. Orange triangle = our BUY, pink = our SELL, 9% of the visible range further away, 'M / m dd HH:mm' (IST)
+  of the signal candle at the newest 30, thin bar in the signal candle, letter M / m left of the swing, thin dotted yellow lines with texts on the left side, table to the other side, no
+  name, two invisible plots make room on the price scale. 'Signal signs: extra distance' (section 4) moves the signs in the normal look.

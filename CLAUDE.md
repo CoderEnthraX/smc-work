@@ -7,7 +7,11 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **NEWEST - DELIVERED (29 Dec 2026): new indicator `Major_Minor_Signals_by_EnthraX_v1.0.txt`** (user's written OK 'Give me the trading view indicator. Pine script in a
+- **NEWEST - DELIVERED (29 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.1.txt`** (v1.0 kept; look only, signals identical): arrows with the same screen size at every zoom (text U+1F805 / U+1F807,
+  size 32; types Triangle / Chart arrow), signal candle completely blue (line as wide as the body, goes away with the arrow like the original; option 'Painted for ever'), line texts 8 -> 10, setting for the
+  distance of the signs, COMPARE MODE (section 6, OFF): own signs / colours so both indicators can be on one chart. 47 inputs. Details + checks: tools/mm_signals/README.md. Not seen on TradingView yet.
+  NEXT: the user sends compare pictures per timeframe -> fit the rules (1h: TP 3746.958 vs ours 3739.899; the original's trade lines start 2 candles after the signal).
+- **DELIVERED (29 Dec 2026): new indicator `Major_Minor_Signals_by_EnthraX_v1.0.txt`** (user's written OK 'Give me the trading view indicator. Pine script in a
   text file. With the same looking layout.'): copies the arrows + look of an indicator the user showed in 46 pictures (OANDA XAUUSD 15m). 36 inputs, no requests, light (Basic plan).
   Rules: Minor = new high / low of 100 candles, Major = of 7 days (at least 200 candles); BO price = swing +- 1 x WMA(TR 14) of the candle before the swing; arrow = first CLOSED candle beyond it
   with WMA(close 14) running that way; a further extreme DELETES the arrow (= its stop loss). Main trade = last Major signal: entry = round number (guess), SL = swing - 3 steps, TP = 62.5% of the

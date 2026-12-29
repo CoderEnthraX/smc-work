@@ -30,7 +30,7 @@ def check(d,ov,live,tick=0.01,name=''):
             for q in ev['mx']: ev['mx'][q]=max(ev['mx'][q],e.reg.nlive[q])
             # drawn arrows = the list
             if i>0:
-                ar=sorted((o.d['x'],o.d['style']) for o in list(e.reg.live['label']) if not o.dead and o.d['style'] in ('arrowup','arrowdown') and o.d['color'][1]==0)
+                ar=sorted((o.d['x'],'arrowup' if o.d['style']=='up' else 'arrowdown') for o in list(e.reg.live['label']) if not o.dead and o.d['text'] in ('🠅','🠇') and (o.d['style'],o.d['text'],o.d['size'],o.d['color'][1]) in (('up','🠅',32,100),('down','🠇',32,100)) and (o.d['textcolor'][1] if isinstance(o.d['textcolor'],tuple) else 0)==0)
                 wt=sorted((d.TMl[s.b],'arrowup' if s.d==1 else 'arrowdown') for s in g['sg'])
                 if ov.get('sArr',True) and ar!=wt: ev['bad']+=1
     al=run(env,each=each)
