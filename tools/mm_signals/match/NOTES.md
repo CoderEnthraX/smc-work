@@ -175,3 +175,8 @@ Own bug found by the tests (since v1.0): a Major signal on a candle that already
 CONT BUY, second picture = its hover (bbc7acff, EURUSD 1m, 29 Dec about 18:25 IST if the file name 125511 is UTC): 'CONT BUY active +3 pips / CONT BUY 1.06621 / SL 1.06589 TP 1.07121 / ACTIVE'. Same trade as in 8416a6cf (15:45 IST).
 TP = entry + 0.00500 = exactly 50 pips (NOT the 62.5% range level). Pips shown = 0.0001 (2.6 -> +3). Still running with 'Major SELL 65 bars' in the table = a Major SELL does not end it, only SL / TP (same as MAIN).
 OPEN: entry rule (1.06621; idea: close / open of the 13:34 candle), when a CONT starts, 50 pips on gold / BTC (0.05 with the 0.001 step = makes no sense -> other size or no CONT there). Asked for O H L C of the candles 13:33 - 13:36 IST.
+
+CONT BUY, the candles (EURUSD 1m, 29 Dec 2026 IST, user's pictures; O H L C): 13:33 1.06627 1.06627 1.06619 1.06620 | 13:34 1.06621 1.06628 1.06619 1.06620 | 13:35 1.06620 1.06623 1.06616 1.06621 (star) | 13:36 1.06620 1.06641 1.06620 1.06641 (arrow, BO 1.06629).
+ENTRY 1.06621 = OPEN of 13:34 = next open after the 13:33 candle closed. (1.06621 is also the close of 13:35, but then the SL would be 1.06616 - 3 pips = 1.06586, and the lines start at 13:34.)
+So the 13:33 candle was the trigger. Seen: its low 1.06619 = the old Major Low (13:26, measured from pixels, not read) again, close above it. GUESS: retest of the Major level that holds -> next open. One example only.
+OPEN: exact trigger, 13:26 O H L C, a second CONT example, 50 pips on other markets.
