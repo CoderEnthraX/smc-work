@@ -247,3 +247,21 @@ inside open candles 0 wrong; own Pine on the user's BTC 2h and 3m charts = the o
 'Major from candle 120', cannot change a result); EURUSD 29 Dec afternoon: v1.6 and v1.7 the same (same67.py). FOUND + FIXED on the way: the first build read zJ above its declaration (pineorder.py).
 'range' differs only on the first candles of the 1D / 1M data (same since v1.5). Parser PARSED OK; NOT compiled by TradingView here.
 OPEN: row 3 'Breakout @' for a star older than 50 candles (left as it was, no picture).
+
+## 29 Dec 2026, 22:12 - 22:37 IST: v1.7 checked by the user on EURUSD (18 pictures) = facts for v1.8 (written OK given: 'This time I want a perfect working indicator')
+1. RANGE COUNTS THE RUNNING CANDLE: low / high = closed candles + the running candle's low / high; the % and the zone use the LAST CLOSED candle's close. Exact on 5 pictures: 15m 22:13 2.0% (1.06381 / 1.07176, close 1.06397),
+   1h 22:19 14.8% (1.06381 / 1.07790, close 1.06590, 'Long zone 2.3% away'), 5m 22:24 6.6% (close 1.06416, high 1.06911), 22:29 4.5% (close 1.06405), 22:30 1.6% (close 1.06372, low 1.06363). The hover's end = now.
+   Ours (closed candles only, since v1.0) differs only while the running candle makes a new low / high of the range = tonight's fall on every timeframe.
+2. STOP IS LIVE: CONT stop touched inside the running 5m candle (22:29:31) = lines gone at once, 'Scanning BUY zone' + 'Next BUY ...'; the star moves only at the candle close (22:30:02).
+3. CONT ON showed CONT on OANDA:XAUUSD in v1.7 (the fxP check fails there; type 'forex', base currency not 'XAU') -> check both halves of the ticker against a list of real currencies.
+4. FOUR CONT TRADES (EURUSD OANDA, 1.06xxx, IST; trigger candle = the one before the entry):
+| | 1m BUY | 5m BUY | 3m SELL | 5m BUY |
+|---|---|---|---|---|
+| trigger O H L C | 13:33 627 627 619 620 | 18:25 648 652 619 633 | 21:00 760 785 754 765 | 22:05 427 453 413 433 |
+| entry (next open) / SL / TP | 621 / 589 / +50 pips | 634 / 589 / +50 | 765 / 815 / -50 | 436 / 383 / +50 |
+| newest Major swing | Low 13:26 about 619 | Low 13:35 616 | High 17:12 911 | Low 22:00 381 |
+   Direction = side of the newest Major swing (4 of 4), not of the last Major arrow. SL = trigger low / high -/+ 3 pips. The 3m SELL still ran at 22:37 although a new Major Low star came at 22:30 (= the star does not end it).
+   Certain NON-triggers: 5m 21:55, 22:00, 22:25 (each a new Major Low), 5m 15:20 (low 2.4 pips above the Major Low), 3m 20:06 20:09 20:12 20:15 20:57 (a SELL from there would still run).
+   My old guess (star 7 candles old, 0.3 ATR from it) is WRONG (3rd and 4th trade).
+5. OPEN: 1h Minor SELL arrow 301 bars (original) against 299 (ours).
+Data: user's M1 file Oct - 29 Dec 19:23 IST; 3m candles 19:24 - 22:09 read from the photo e5273ab9 (error 0.1 - 0.2 pip on 18 known candles).
