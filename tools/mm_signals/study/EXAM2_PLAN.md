@@ -26,3 +26,12 @@ Verdict: both = CONFIRMED (small edge, the numbers of the exam are the ones to t
 Side questions (no verdict): star grade; calm against not calm; opposite trades; other borders (81, 84, 90%); 30m / 1h / 4h candles; other stops; the machine models trained on 2011 - 2026; the old v1.0 arrows; the first failed rule; other futures markets before May 2011 (is it a general law?).
 
 Program: exam2.py, parts main ctrl tf ml old day fut. Opened once; nothing is changed afterwards.
+
+---
+# RESULT (opened once, 29 Dec 2026; nothing changed afterwards)
+P1 PASSED: 15m June 2005 - April 2011: 523 signals 55.4 / 42.5 / 32.8% at 1:1 / 1:2 / 1:3 = +0.10 / +0.26 / +0.30R after costs; better than any calm candle of the same side and year by +0.029R (1:1), +0.051R (1:2), -0.045R (1:3).
+ Buys 496: 57.5 / 44.6 / 34.6%; sells only 27: 18.5% (gold went up 4 times in these years). Star 339: 60.8 / 45.8 / 36.1% = +0.21 / +0.36 / +0.43R. One trade at a time: 109: 55.0%, 76: 40.8%, 58: 32.8%.
+P2 PASSED: gold futures closes 1976 - April 2011: 1,519 days, next day +0.118 of a normal day (t +3.4), 7 of 7 sub-periods in plus; not calm +0.029 (t +0.8).
+VERDICT: CONFIRMED, small edge. The numbers of the exam are the ones to tell.
+Not confirmed on the 15m candles: 'calm is better than not calm' (not calm 498 signals 58.2 / 42.1 / 33.2%). Confirmed on the daily closes and on 50 other futures markets (calm +0.076 t +9.7, not calm +0.042 t +5.6).
+Old v1.0 arrows in the same years: Minor 2,423: 50.1 / 34.4 / 27.1%, Major 941: 52.0 / 35.2 / 26.8%. First failed rule: 52.4 / 38.3 / 29.5%.
