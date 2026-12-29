@@ -102,3 +102,20 @@ Pictures: /root/.claude/uploads/eb6486b2-7cf2-5248-a237-c428eec1f5b4/. Times IST
 - RULE that fits every picture so far, for v1.3: price in the SELL (BUY) zone and the last Major signal is a SELL (BUY) -> "Breakout @ next round number", also while a trade runs or waits; in the zone but the
   last Major is the other way -> "Next SELL / BUY Major"; outside the zones -> the nearer zone. OPEN: number counted from the signal close or from the current price; row 3 outside the zone while waiting.
 - Asked for: hover of the Range row and of the MAIN row on 3m, 30m, 2h, 3h, 1W, 1M, 3M. Then v1.3 = row 3 + the real range windows in one file (not built yet).
+
+## v1.3 (29 Dec 2026): 15 more pictures (3m 30m 2h 3h 1W 1M 3M) = MAIN TRADE RULE FOUND. Replaces every older guess above about the trade.
+| tf | original |
+|---|---|
+| 3m | Range 1D; MAIN SELL 3620 / 3624.193 / 3597.618 active; Major SELL 0 bars while the trade already runs; no Minor row |
+| 30m | Range 1W, low 3567.930 high 3662.565; MAIN BUY 3600 / 3567.927 / 3667.158 active; Major BUY 166, Minor SELL 82 bars |
+| 2h | Range 1M (2026-11-29 02:00 -), low 3567.930 high 3854.375; Scanning, last BUY 3600 / 3502.987 / 3906.565 SL |
+| 3h | MAIN BUY 3600 / 3426.802 / 3877.996 active (from 1 Dec); Major BUY 178, Minor BUY 22 bars |
+| 1W | Range 90D 2026-09-29 18:00 - 2026-12-28 17:00, low 3426.805 high 4227.530; WAIT SELL 5000, SL 5602.228, Plan TP 3745.000, lines from 16 Mar 2026; last SELL 4500 / 4550.153 / 4133.878 SL |
+| 1M | WAIT SELL 4000, Plan TP 3833.352, lines from Oct 2026; last SELL 2000 / 2075.285 / 1836.101 TP |
+| 3M | same 90D; Range 91.2%; Major -- (grey cell), no Minor row, star + Major High but NO arrow; table Wait SELL 4000 from the OPEN candle, no trade lines; row 3 Breakout @ 4000; last SELL 2000 / 2075.285 / 1795.171 TP, "OHLC sequence unknown" |
+Rules: (1) no arrow needed: after a Major swing (360, swing candle excluded) the first close through a round number (close to close, step 2 x SMA ATR 10 -> 1-2-5) = order there, one per swing, none while a trade
+runs. (2) TP 62.5% of the range moves at every close while waiting, fixed at the fill. (3) a new Major extreme removes the waiting order; price at the target before the fill cancels it (not when the close was already
+beyond the target at the start). (4) fill = touch; entry + target in one candle = TP, order unknown; SL first. (5) Range 1m-5m 1D, 15m-30m 1W, 1h 2W, 2h-4h 1 month, 1D and higher 90 x 24 h of DAILY candles.
+(6) Row 3: in the SELL (BUY) zone with last Major SELL (BUY) or none = "Breakout @ next number", other side = "Next ... Major". (7) PDH / PDL on 1W+ = lines without texts.
+OPEN: the old SELL 2000 of 1M / 3M (2020) is not made by the rule (hover text only). 1D arrow 14 Mar 2022 one candle late (feed). 1m / 3m / 5m of 28 - 29 Dec by reasoning (no candles).
+Look measured: arrow tip about 7 px beyond the extreme of the signal candle + the 2 before; arrow 18 x 32 px; star about 2 x the size 12; the purple SELL body = blue over the user's red candle borders (not another colour).

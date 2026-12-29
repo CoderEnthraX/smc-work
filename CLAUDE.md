@@ -7,7 +7,12 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **NEWEST - DELIVERED (29 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.2.txt`** (v1.1 kept; user: 'Now it's your job to give me the perfect working indicator'): fitted to the ORIGINAL on every
+- **NEWEST - DELIVERED (29 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.3.txt`** (v1.2 kept; user: 'give me the perfect file'): the original's MAIN TRADE RULE found from 92 pictures: no arrow needed; after a
+  Major swing the first close through a round number = waiting order (one per swing), its TP (62.5% of the range) MOVES until the fill, a new extreme or the target reached first removes it; range 2h-4h 1 month,
+  1D and higher 90 days of daily candles (one static daily request). Table row 3 'Breakout @' fixed, 1W Plan TP 3745.000 + 1M 3833.352 exact, star before its arrow, star 2x bigger. 48 inputs. Checks: every trade of the
+  pictures 15m .. 3M exact, own Pine = separate rules, 56 of 57 arrows, parser OK; NOT compiled by TradingView. Rules: tools/mm_signals/match/NOTES.md (end). OPEN: the 2020 SELL 2000 in the 1M / 3M hover.
+  NEXT: user checks v1.3 -> STEP 2 (study findings as optional settings, OFF) -> then TEACH the user the whole indicator (labels, lines, colours, table, signals; the user asked for it).
+- **DELIVERED (29 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.2.txt`** (v1.1 kept; user: 'Now it's your job to give me the perfect working indicator'): fitted to the ORIGINAL on every
   timeframe from 77 pictures. Minor 120 / Major 360 candles everywhere; signal also on the swing candle; main trade = Major signal -> candle closes through a round number (step = 2 x SMA ATR 10 rounded up to
   1-2-5) -> order WAITS there -> trade starts when price comes back; TP 62.5% of the range (5m 1D, 15m 1W, 1h 2W, 4h 1M, 1D 90D); table like the original (Wait MAIN / Scanning / Breakout @, red SELL cell);
   3m runtime error fixed (lines by time, never bar_index far back). 48 inputs. Checks: 56 of 57 checkable arrows + stars (57th = feed difference), main trades 15m / 1h / 4h exact, own Pine = separate rules

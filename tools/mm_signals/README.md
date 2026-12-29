@@ -73,3 +73,9 @@ Not compiled by TradingView here (parser only).
 57th (1D 14 Mar 2022) one candle later because the average is flat to 0.001 (other feed); c12 0..19 = the file's own Pine against separate rules, every candle, 1m .. 1M incl. 3m / 30m / 2h / 3h,
 ~120,000 candles: 0 wrong, 0 auto-deleted; last12 = open candle (table, lines, nothing placed far back by candle number): only +-1 pip rounding ties; plant12: 8 of 12 planted mistakes caught
 (the other 4 need cases these candles do not have); set12 = 6 other setting sets. Parser OK, not compiled by TradingView. Arrow size 56 / distance are calculated from the measured pictures, not seen.
+
+## v1.3 (29 Dec 2026)
+`Major_Minor_Signals_by_EnthraX_v1.3.txt` (48 inputs; iZn -> iCan "cancel when the target is reached first"). New main trade engine, range windows, one daily request for 1W+ (f_day), row 3, star before its arrow, looks.
+tests13/ (put next to gk/ m3/ ob/ of12/ fit/): t13 = state per timeframe as in the pictures; c13 0..19 = own Pine vs ref13 (separate rules) every candle 1m .. 1M: 0 wrong (one 0.001 tie on 5m; 1W / 1M only the
+unfinished last candle of the test data); pics13 56 of 57 arrows; last13 0..7 open candle ~380 moments: only half-pip ties; fday = the file's daily window 5,593 days 0 wrong; plant13 / pl2: 13 of 15 planted
+mistakes caught, "number beyond the swing" can never matter, stop + target in one candle of a running trade never came up (by reading). of12/ofrun.py line 281 must use d.TCl when present. Parser OK, not compiled by TradingView.
