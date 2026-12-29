@@ -7,6 +7,7 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
+- **v1.3 RULE WRONG, found on BTCUSD 1h (29 Dec 2026)**: an opposite Major swing replaces the RUNNING main trade in the original; v1.3 keeps the old one until SL / TP. Gold pictures never showed the case (checked, 9 timeframes the same). Fix = v1.4, asked the user for the OK; when exactly the old trade ends is open (NOTES.md, end).
 - **NEWEST - DELIVERED (29 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.3.txt`** (v1.2 kept; user: 'give me the perfect file'): the original's MAIN TRADE RULE found from 92 pictures: no arrow needed; after a
   Major swing the first close through a round number = waiting order (one per swing), its TP (62.5% of the range) MOVES until the fill, a new extreme or the target reached first removes it; range 2h-4h 1 month,
   1D and higher 90 days of daily candles (one static daily request). Table row 3 'Breakout @' fixed, 1W Plan TP 3745.000 + 1M 3833.352 exact, star before its arrow, star 2x bigger. 48 inputs. Checks: every trade of the

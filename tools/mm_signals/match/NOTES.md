@@ -119,3 +119,9 @@ beyond the target at the start). (4) fill = touch; entry + target in one candle 
 (6) Row 3: in the SELL (BUY) zone with last Major SELL (BUY) or none = "Breakout @ next number", other side = "Next ... Major". (7) PDH / PDL on 1W+ = lines without texts.
 OPEN: the old SELL 2000 of 1M / 3M (2020) is not made by the rule (hover text only). 1D arrow 14 Mar 2022 one candle late (feed). 1m / 3m / 5m of 28 - 29 Dec by reasoning (no candles).
 Look measured: arrow tip about 7 px beyond the extreme of the signal candle + the 2 before; arrow 18 x 32 px; star about 2 x the size 12; the purple SELL body = blue over the user's red candle borders (not another colour).
+
+## 29 Dec 2026, 15:09 IST: BTCUSD Coinbase 1h, original vs v1.3 (3 pictures) = v1.3 RULE WRONG
+- Same: arrows, stars, Major High / Low, Range 75.1%, ATR 0.70%, Major SELL 91 bars, row 3. Different: original MAIN SELL 50000 / SL 50681.36 / TP 45536.75 (line from 26 Dec); ours still MAIN BUY 44000 / 40810.63 / 55637.72 (from 6 Dec).
+- Cause: 'no new order while a trade runs'. In the original an OPPOSITE Major swing (High of 26 Dec) makes its own trade and the running one goes away. No gold picture had this case: the three versions of
+  tests13/refv.py (V 0 = v1.3, V 1 = the old trade ends at the opposite Major swing, V 2 = at the new order) give the same current + last trade on 15m 30m 1h 2h 3h 4h 1D 1W 1M (var.py; 3M not run).
+- OPEN: when exactly the old trade ends (new swing / close through the number / retest). Asked the user for a picture (or replay) between the new star and the new order. v1.4 waits for the OK.
