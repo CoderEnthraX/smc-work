@@ -180,3 +180,12 @@ CONT BUY, the candles (EURUSD 1m, 29 Dec 2026 IST, user's pictures; O H L C): 13
 ENTRY 1.06621 = OPEN of 13:34 = next open after the 13:33 candle closed. (1.06621 is also the close of 13:35, but then the SL would be 1.06616 - 3 pips = 1.06586, and the lines start at 13:34.)
 So the 13:33 candle was the trigger. Seen: its low 1.06619 = the old Major Low (13:26, measured from pixels, not read) again, close above it. GUESS: retest of the Major level that holds -> next open. One example only.
 OPEN: exact trigger, 13:26 O H L C, a second CONT example, 50 pips on other markets.
+
+SECOND CONT BUY (EURUSD 5m, 29 Dec 18:38 IST; pictures 05eb9ef0, 2a05ed4d = original alone, 0e58aef5 = ours alone): hover BUY 1.06634, SL 1.06589, TP 1.07134, ACTIVE; Range 7.8%, Major BUY 59 bars, Minor SELL 14 bars, 'Next BUY Conqueror'.
+- TP = entry + 0.00500 again (50 pips, 2 of 2). Lines start at the 18:30 candle; the candle before (18:25, red) = trigger, low about 1.06619 (measured from pixels), 0.3 pips ABOVE the Major Low 1.06616.
+- CORRECTION: SL = low of the TRIGGER candle - 3 pips (Major Low - 3 would be 1.06586). Fits both trades (1m 13:33 low 1.06619).
+- Entry = open of the next candle (1m read; 5m not read, about the trigger's close). A Major SELL (1m) / BUY (5m) as newest Major signal: both possible.
+- NOT a trigger on 5m: the dip of about 15:35 (low about 2.4 pips above the Major Low). Tolerance unknown (0.3 yes, about 2.4 no; ATR about 3 pips).
+- Why never seen on gold (inference): 1 pip there = 0.001, 50 pips = 0.05 -> a CONT would end within a candle.
+- Arrows 5m: the 4 of the original = ours; our extra grey ones = the user's 'Show the removed signals too' ON.
+OPEN: exact trigger. Asked for EURUSD 1m + 5m chart data (CSV).
