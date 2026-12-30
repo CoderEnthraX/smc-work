@@ -7,6 +7,8 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
+- **v1.10 CHECKED by the user on EURUSD 1m .. 1M (30 Dec 2026, 28 pictures; analysis only)**: row 1 the same on 11 of 12 timeframes (3m differs), range the same on 12, last trade in the hover the same on 5 of 11. CONT also exists on 1W,
+  1,600 more CONT rules tried = no real gain; the original can show an arrow on the OPEN candle (1h). Advice given: no v1.11 for CONT; next = STEP 2 after the user's OK. Details: match/NOTES.md (end).
 - **NEWEST - DELIVERED (30 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.10.txt`** (v1.9 kept; user: 'give me a perfect working indicator this time'; built by tools/mm_signals/tests20/build20.py). 55 inputs. (1) a running MAIN trade is NEVER
   replaced (iKeT), (2) CONT ON for forex pairs below 1D (never gold / BTC), no hours: no trade / waiting order / armed setup, 7 candles after the last trade ended, own half of the range, entry next open, SL trigger candle -+ 3 pips, TP 50 pips.
   Gold + BTC the same as v1.9 on every candle (14 charts); arrows / stars / range untouched. EURUSD: 10.8 of 14 known states (v1.9: 5.4), 5m 30 Dec exact, 1m + 15m CONT one candle late. The EXACT CONT trigger is NOT found (6 trades, ~110

@@ -323,3 +323,13 @@ Data: MT5 M1 + the user's HeatCharting M1 (19 Nov - 30 Dec, + 0.3 pip = about OA
 Checks: own Pine = separate rules 0 wrong (all runs, 'range' only first 1D / 1M candles as before); 447 open-candle moments 0 wrong; v1.9 vs v1.10: gold + BTC 14 charts ALL the same on every candle (trades, arrows, table, drawings), EURUSD arrows / range the same;
 17 of 18 old states (EURUSD 15m differs: MT5 candles, path), BTC 30 Dec the same; 14 of 14 planted mistakes caught (one only with a shorter 'waiting order' setting); parser OK, order OK. NOT compiled by TradingView here.
 TRAP: c20/eng.py puts mm19 on sys.path -> an older mmrun.py (v1.9) can be loaded; print MM.SRC.
+
+## 30 Dec 2026, 14:07 - 14:15 IST: v1.10 checked by the user on EURUSD, 28 pictures, 1m .. 1M (analysis only, nothing built)
+Visible table: row 1 the same on 11 of 12 timeframes (3m differs), range / ATR the same on all 12, arrows the same except 1h (below). Hover = last trade (original | ours):
+1m CONT 1.06075 / 1.06040 / 1.06575 | the same. 3m MAIN 1.06250 / 1.06185 SL | CONT 1.06080 / 1.06040 running (wrong). 5m MAIN 1.06250 | same. 15m CONT 1.06219 / 1.06185 | MAIN 1.06250. 30m MAIN 1.06300 / 1.06185 / 1.06816 | CONT 1.06246.
+1h CONT 1.06258 / 1.06176 (entry 07:30, trigger 06:30 = new star candle) | CONT 1.06266 / 1.06224. 2h MAIN 1.07000 / 1.06598 | CONT 1.06274 / 1.06174 (wrong). 3h MAIN 1.07000 | hover not seen. 4h MAIN 1.07000, 1D MAIN 1.08000 | same.
+1W CONT BUY 1.15029 / 1.14816 / 1.15529 'SL (both touched, order unknown)' | MAIN 1.00000. 1M none | none.
+FACTS: CONT exists on 1W too (v1.10 'below 1D' is wrong), but NO further CONT there from Oct to 30 Dec (13+ weeks in the BUY half) = a pause rule alone CANNOT be the real rule, a condition is missing.
+On 3m / 2h the original had no CONT 6 - 8 candles after a MAIN stop. SL and TP in one candle = the original counts SL.
+Tried (cont_search/n3 - n5.py, 29 states, 13:24 - 14:08 drop read from the picture): separate pauses after MAIN / CONT, star age, trigger near the star, trigger = new low of 2 - 12 candles: about 1,600 rules, best 20.2 of 29, v1.10 18.6 = no real gain.
+1h 14:11: original 'Major BUY 0 bars' on the OPEN candle, ours SELL 928 bars: the original can show an arrow before the candle closes (BO about 1.0614 = price; the close average was still falling = open question). Ours only on closed candles.
