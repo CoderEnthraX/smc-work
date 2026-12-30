@@ -7,6 +7,9 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
+- **v1.8 CHECKED BY THE USER (30 Dec 2026, 18 pictures): range / stars / arrows the same; 3 findings, v1.9 NOT built (waiting for the OK)**: (1) a running MAIN trade must not be replaced by a new same-side setup with the same entry
+  number (gold 1h 3550, EURUSD 5m 1.06250); (2) a MAIN setup only when its star is in the range zone (outer 12.5%; BTC 48826 = 86.9% -> original Scanning; 19 of 19 states, other explanations not excluded); (3) CONT hours + day end are WRONG
+  (a CONT ran 01:15 - 12:27 IST), no rule without hours fits -> CONT OFF by default. Details: match/NOTES.md (end), scripts tools/mm_signals/check18/.
 - **NEWEST - DELIVERED (30 Dec 2026, night): `Major_Minor_Signals_by_EnthraX_v1.8.txt`** (v1.7 kept; user's OK 'This time I want a perfect working indicator'; built by tools/mm_signals/tests18/build18.py from v1.7). 56 inputs.
   (1) range counts the open candle (EURUSD range row was different), (2) a trade goes away at once at its SL / TP, (3) an armed MAIN setup stays until the next one or 50 candles after its star, (4) real CONT rule from 4 photos, ON by
   default: only forex pairs, 1m - 4h, never gold / silver / BTC (that check was broken in v1.7); side = newest Major swing, own half of the range, 8 candles after the last CONT, entry = next open, SL = candle before -+ 3 pips, TP 50 pips,

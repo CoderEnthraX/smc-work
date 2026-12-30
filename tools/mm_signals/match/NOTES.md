@@ -285,3 +285,14 @@ File made by tests18/build18.py from v1.7. Scripts of the CONT search: cont18/ (
 - CONT on the user's EURUSD candles (Oct - 29 Dec): 5m 77 trades, 2 TP, 63 SL; 15m 74 / 1 / 62; 1h 40 / 3 / 27 (the rest ended with the day) = loses.
 - Photo times: e125fdb6 = 1m 18:34:43, df4c7629 = 15m 15:45:36 (I had noted both one candle too early). Our 15m low in the 22:13 photo = 1.06393.
 - Original's sign: '+0 pips' when the result is a little above 0, '0 pips' when it is 0 or a little below.
+
+## 30 Dec 2026, 12:17 - 12:27 IST: v1.8 checked by the user (18 pictures) = findings for v1.9 (NOT built, waiting for the OK; scripts ../check18/)
+Range, star, arrows, ATR the same on every picture. Different: the MAIN row (2 causes) and CONT.
+1. A RUNNING MAIN TRADE IS NOT REPLACED: gold 1h original BUY 3550 / 3537.442 / 3653.199 runs from about 07:30, ours dropped it when the new star 3530.705 armed and shows a new Wait BUY 3550 / 3530.702. EURUSD 5m the same:
+   original BUY 1.06250 / 1.06185 (from about 02:00), ours 1.06250 / 1.06174. (Read from the pictures, no candles of 30 Dec here for gold / EURUSD.) The rule 'same-side ARM beyond the trade's star ends it' rested only on EURUSD 15m 29 Dec.
+   Two versions fit everything: (a) replaced only when the entry number is another one, (b) never replaced and on that 15m chart a CONT had blocked the old BUY 1.0665 (needs a CONT without hours / day end).
+2. BTC 1m + 3m: original Scanning, ours Wait SELL 48800 / 48826.03. Real Coinbase candles: last trade BUY 47800 / 47640.38 / 48640.15 TP exact. Star 48826.00 stood at 86.9% of the range (48826 - 47640.41) / (49004.69 - 47640.41),
+   SELL zone starts at 87.5%. In ALL older states the star was the range extreme (0%). Rule A 'star must be in the zone (limit fits 0 .. 13.0%)' = 19 of 19 states (3M left out). Not excluded: order dropped after a close 4 - 10 R away,
+   number closer to the star than 2 - 6% of the range, reward / risk above 15 - 30. Falsified: pause after a trade, stop < ATR, last trade won. Ours went to Scanning at 12:26 only because of the 50 candle age.
+3. CONT: EURUSD 1m + 15m original CONT BUY 1.06219 / SL 1.06185, on 15m from about 01:15 IST (14:45 New York), still running at 12:27 = my hours AND the day end are WRONG (user: no sessions). Without hours / day end 24,000 rules
+   tried: none fits all charts (best: 5m charts 0 of 12 noisy versions) -> something unknown is missing. Plan: CONT OFF until more pictures + EURUSD M1 candles from 29 Dec 19:23 IST on.
