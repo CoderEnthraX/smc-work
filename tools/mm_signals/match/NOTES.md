@@ -343,3 +343,12 @@ User: v2.0 only to see how the study findings work; every later change of the ma
 - Checks (work folder scratchpad/mmv2; run2.py runs the file's own Pine): trend.py 12 charts 1m .. 4h: 847 signals, 0 wrong, and nothing missing against the study's own list on 4 periods of 15m; off.py all OFF = v1.10 on 9 charts (history, live, open candle) 0
   differences; score.py 10 runs (scoreboards, lines, open arrow = the arrow after the close, texts) 0 wrong; live.py every candle live 0 auto-deleted; plant.py + flip.py 19 of 19 planted mistakes caught.
 - Not modelled: TradingView's own candles / compiler; the first signals of a chart can differ from a longer chart (pause of 16 candles).
+
+## 30 Dec 2026, 19:20 - 19:25 IST: 8 pictures EURUSD 3h / 1m / 30m, original vs v1.10 (analysis only, nothing built; scripts ../check21/)
+1. ARROW RULE CORRECTED (not built): 3h Minor BUY original 2 Nov 06:30, ours 29 Oct 17:30 (= the swing candle itself, low 1.11046). WMA(close 14) was already rising since 28 Oct 23:30, fell from 30 Oct 17:30, turned up again exactly 2 Nov 06:30.
+   Real rule = the arrow needs the candle where the average TURNS its way (candle before: not that way) AND the close is beyond the BO price; else wait for the next turn. ar.py: gold still 56 of 57, ar2.py: all EURUSD bar counts as before, 3h now right.
+   cnt.py: 2,606 minor arrows on 13 charts: 1.3% change (20 later, 13 never, 0 new). A softer version (average against at least once since the candle before the swing) fits the pictures too; they differ in about 20 arrows.
+2. TWO NEW CONT TRADES, entry / SL / TP rule right again (9 of 9 intraday): 1m BUY 1.05969 (open 18:40) / 1.05934 (18:39 low 1.05964 - 3 pips) / 1.06469; 30m BUY 1.06029 (open 19:00) / 1.05929 (18:30 low 1.05959 - 3) / 1.06529. 1m trigger = candle after the star (18:38),
+   30m trigger = the star candle. Ours: 1m MAIN BUY 1.06000 / 1.05929 / 1.06512 from 18:43, 30m Scanning, last CONT BUY 1.06064 / 1.06027 SL (an extra trade of ours). 1m fall at 18:34 passed the stop 1.06040 of the older CONT = trigger only 5 candles later if that one still ran.
+3. TRIGGER STILL NOT FOUND. New facts: in all 7 measured trades WMA(14) runs AGAINST the trade; 8 of 9 trigger candles close against the trade (not 5m 22:05). n6.py + n7.py, about 6,500 more rules on 29 states: best 21.0 (average against + candle against, pause 6), v1.10 18.2 = too small, not proven.
+   Wanted: EURUSD M1 from 30 Dec 13:23 IST on.
