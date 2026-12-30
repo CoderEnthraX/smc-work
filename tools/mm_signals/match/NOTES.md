@@ -362,3 +362,19 @@ User: v2.0 only to see how the study findings work; every later change of the ma
 3. DOES NOT FIT: 3m SELL 29 Dec 21:00 (12.5 pips from the Major High), 5m 22:05 (3.4 pips from the Major Low, 8 candles after the last end; candle after the star), 4h (5 candles after a MAIN, should be 10), 2h (10 or 11 candles; ours starts one at 17:30 and is stopped in that candle).
    1m before 14:03: with this rule there must have been one more CONT between 13:49 and 13:59 (1.0612 - 1.0614): not seen by anybody yet.
 4. The user can use BAR REPLAY for hover pictures: asked for the last trade right before each known CONT (list in the answer of 30 Dec evening). Then decide v1.11.
+
+## 30 Dec 2026, 20:44 - 21:04 IST: 16 weekly bar replay pictures (EURUSD 1W) = THE REAL CONT RULE, v1.11 BUILT (scripts ../check23/, build + tests ../tests21/)
+CONT = RETEST OF A ROUND NUMBER (replaces every older CONT idea: touch of the Major Low, pause 7 - 10, half of the range). BUY after a Major Low, SELL (mirrored) after a Major High:
+1. step = the main trade's step (2 x SMA(TR,10) of the trigger candle, rounded up to 1-2-5); number = the last round number behind the close; 2. the candle before closed beyond the number; 3. the trigger's wick comes within
+~2.5 pips of it (2.4 / 2.6 yes, 2.7 / 2.9 no = the feed difference) or through it and it closes on the good side; 4. stop (wick to close + 3 pips) small: seen 13.7 - 21.3 pips, ~50 not taken -> 25 = GUESS; 5. no trade, no waiting /
+armed main setup; trigger at least 5 candles after the last trade ended (1h 13:30 -> 18:30, 1m 18:34 -> 18:39 exactly 5). Entry next open, SL wick -+ 3 pips, TP 50 pips. Also on 1D / 1W. The range half is NO condition (1W 16 Jun 2025 at 91%).
+Weekly: 9 Oct 2023 (1.05090 / 1.04924 / 1.05590 TP), 16 Jun 2025 (1.14570 / 1.14433 / 1.15070 TP), 23 Mar 2026 (1.15029 / 1.14816) fit, the 87 empty weeks between the first two too (Coinbase USDC-EUR + USDT-EUR candles, within a few pips).
+Intraday: 13 known triggers exact when 1m (5.2 vs 5) and 15m (9.9 vs 10) border steps are read the other way. Known EURUSD moments: search engine 26.5 of 32, the file's own Pine on the user's candles 22.5 of 32 (v1.10: 12.75).
+Misses = borders: 15m 17 Dec 00:15 low 2.6 above the number (starts another chain), 5m 29 Dec 21:55 close 1.06399 against 1.0640, 1m chain after 23:00. SMA(TR,14)[1] x 1.5 gave 27.5 but fails 30m 30 Dec 01:00 clearly -> not used.
+MAIN order age: still waiting after candle 50 from the star, gone at candle 51, checked BEFORE the fill (1W Sep 2023; BTC 2h 50000 touched at age 51 = no trade). In replay the newest candle counts as open.
+ARM lines are drawn also with 'Major --' (1W 24 Oct 2022: ARM BUY 1.00000, Plan TP 1.00565, Plan SL 0.95330). Gold 3M showed none: kept as an exception.
+Row 3: 'Retest @ N' while an order WAITS in its zone; 'Breakout @' until the star is 55 .. 62 candles old (1W yes at 55, 5m no at 62) -> 60. Range on 1W in replay differs on some weeks (18, 25 Sep 2023) = the original without the running week; not changed.
+ARROW: the average must TURN on the signal candle (check21). v1.11 = 57 inputs (new: CONT near 2.5, biggest stop 25; defaults pause 6, part of the range 100).
+CHECKS: own Pine = separate rules (ref21.py) 0 wrong on gold 8 + 12, BTC 6, EURUSD 8 charts, 10 setting sets ('range' only the first 1D / 1M candles as always); open candle: 520 moments 0 wrong; 22 of 22 planted mistakes caught;
+17 of 18 old states (EURUSD 15m = MT5 path, as before); v1.10 -> v1.11 on gold / BTC: 1 - 9 of 5,000 candles with another trade state (order one candle longer), arrows only by the turn rule; parser OK, order OK. NOT compiled by TradingView here.
+PREDICTION for the user: 3h chart CONT BUY at the open of the 21:30 IST candle of 30 Dec, SL about 1.05929.
