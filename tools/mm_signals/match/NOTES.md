@@ -352,3 +352,13 @@ User: v2.0 only to see how the study findings work; every later change of the ma
    30m trigger = the star candle. Ours: 1m MAIN BUY 1.06000 / 1.05929 / 1.06512 from 18:43, 30m Scanning, last CONT BUY 1.06064 / 1.06027 SL (an extra trade of ours). 1m fall at 18:34 passed the stop 1.06040 of the older CONT = trigger only 5 candles later if that one still ran.
 3. TRIGGER STILL NOT FOUND. New facts: in all 7 measured trades WMA(14) runs AGAINST the trade; 8 of 9 trigger candles close against the trade (not 5m 22:05). n6.py + n7.py, about 6,500 more rules on 29 states: best 21.0 (average against + candle against, pause 6), v1.10 18.2 = too small, not proven.
    Wanted: EURUSD M1 from 30 Dec 13:23 IST on.
+
+## 30 Dec 2026, 19:46 - 19:50 IST: 8 pictures (EURUSD 1h / 2h / 4h) + new HeatCharting file (to 19:43 IST, clean) (analysis only, nothing built; scripts ../check22/)
+1. NEW CONT TRADES on 1h, 2h AND 4h at once: BUY 1.06095 / 1.05929 / 1.06595 from the 19:30 candle = open 19:30, low of the candle before (1h 18:30, 2h 17:30, 4h 15:30 = the Major Low candle, 1.05959) - 3 pips, + 50 pips. Entry / SL / TP rule right again.
+   Ours: Scanning on all three. CONT candle colour does not matter (1h + 4h trigger candles are green).
+2. BEST LEAD SO FAR for the trigger: pause 10 candles after a MAIN trade, 5 after a CONT, AND the trigger candle makes / touches the newest Major Low (High) or comes right after that candle.
+   Counted from the candle where the trade before ended: 1h 20:30 -> 06:30 = 10, 1h 13:30 -> 18:30 = 5, 30m 13:30 -> 18:30 = 10 (after MAIN), 1m 18:34 -> 18:39 = 5. 1h: both trades exact with it (1.06258 / 1.06176 and 1.06097 / 1.05929).
+   32 known states (s1.py ST): CONT off 10, v1.10 12 - 13, new 21.2 (10 / 6, within 0.6 pip, 6 noisy versions), best of 1,274 variants 24.0 (s2.py, 2 noisy versions; chosen on the same facts). Same rule with the touch moved to random places: average 10.9, best of 300 = 15.0 (null1.py).
+3. DOES NOT FIT: 3m SELL 29 Dec 21:00 (12.5 pips from the Major High), 5m 22:05 (3.4 pips from the Major Low, 8 candles after the last end; candle after the star), 4h (5 candles after a MAIN, should be 10), 2h (10 or 11 candles; ours starts one at 17:30 and is stopped in that candle).
+   1m before 14:03: with this rule there must have been one more CONT between 13:49 and 13:59 (1.0612 - 1.0614): not seen by anybody yet.
+4. The user can use BAR REPLAY for hover pictures: asked for the last trade right before each known CONT (list in the answer of 30 Dec evening). Then decide v1.11.
