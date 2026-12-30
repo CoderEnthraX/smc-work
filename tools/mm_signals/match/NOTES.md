@@ -304,3 +304,9 @@ Checks: side.py = v1.8 and v1.9 candle by candle on 20 charts (gold, BTC, EURUSD
 no change at all, on 8 charts trades differ, every start of a difference = same entry (16) or zone rule (23), 0 unexplained; labels only move to make room. Own Pine = separate rules (ref19.py) 0 wrong on all charts, 8 setting sets, yen,
 gold / silver as forex 0 CONT; 439 open-candle moments 0 wrong; 18 of 18 old states; BTC 1m 12:20, 12:21, 3m 12:21 = the original's rows exact; 11 of 11 planted mistakes caught; parser OK, order OK. NOT compiled by TradingView here.
 EURUSD photos: 7 of 16 now (8 of the others show a CONT in the original = expected with CONT OFF; the 9th = the known 0.1 pip). Gold 1h / EURUSD 5m of 30 Dec could not be replayed (no candles).
+
+## 30 Dec 2026, afternoon: HeatCharting EURUSD 1m file (40,000 candles, 19 Nov 17:04 - 30 Dec 13:23 IST, times UTC; kept only in the session: uploads/eb162bad...csv)
+Clean (0 errors, 0 doubles, only weekends + Christmas missing, ~25 small holes). 0.2 pip above the MT5 file, 0.1 - 0.4 pip below OANDA (add 0.3). Covers all 5 known CONT trades. 5th: 1m + 15m BUY 1.06219 / 1.06185 = trigger closes
+01:15 IST on both (1m candle 01:14, 15m candle 01:00), entry = next open, SL = trigger low - 3 pips: same entry / stop rule as the other 4.
+v1.9 IS STILL WRONG ON EURUSD 5m (tests19/hc3.py 3 5): trade BUY 1.0625 / 1.06184 starts 02:10 = the original's 1.06250 / 1.06185; at 07:15 a new star 1.06206 arms with number 1.0630 -> ours ends the trade, the original keeps it.
+So version (b) is right: a running MAIN trade is NEVER replaced (even another entry number); the old 15m picture (BUY 1.0665 gone) = blocked by a CONT. Next version: never replace (together with the CONT rule).
