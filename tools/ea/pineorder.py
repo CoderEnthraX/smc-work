@@ -74,3 +74,15 @@ if __name__ == '__main__':
         b = check(p)
         print('%s: %s' % (p.split('/')[-1], 'every name declared before use' if not b else '%d USED BEFORE DECLARED' % len(b)))
         for i, n, d in b[:30]: print('   line %d uses %s (declared on line %d)' % (i, n, d))
+
+# Pine v6: nz() / na() / fixnan() do not take true / false values (user's 4 errors in Major Minor Signals v1.12, 30 Dec 2026)
+def boolcheck(path):
+    import re
+    c = re.sub(r'//.*', '', re.sub(r'"[^"\n]*"', '""', open(path, encoding='utf-8').read())); kinds = {}
+    for t, n in re.findall(r'\b(\w+)\s+(\w+)\s*(?=[=,)])', c): kinds.setdefault(n, set()).add(t)
+    b = {n for n, k in kinds.items() if 'bool' in k and k <= {'bool', 'var', 'varip'}} | {'true', 'false'}
+    return [(i, l.strip()[:110]) for i, l in enumerate(c.split('\n'), 1) for a in re.findall(r'\b(?:nz|na|fixnan)\(([^()]*)', l)
+            if any(re.sub(r'\[\d+\]', '', p.strip()) in b for p in a.split(','))]
+if __name__ == '__main__':
+    import sys
+    for p in sys.argv[1:]: print(p + ': nz / na with true / false values:', boolcheck(p) or 'none')

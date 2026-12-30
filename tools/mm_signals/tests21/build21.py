@@ -13,8 +13,8 @@ cut('int    iAvg  = input.int(','int    iAtr  =','''int    iAvg  = input.int(14,
 ''')
 r('''bool  avDn = avS < -syminfo.mintick * 0.0001
 ''','''bool  avDn = avS < -syminfo.mintick * 0.0001
-bool  avTu = avUp and not nz(avUp[1], true)      // the average turns up on this candle
-bool  avTd = avDn and not nz(avDn[1], true)      // ... down
+bool  avTu = avUp and not avUp[1]      // the average turns up on this candle
+bool  avTd = avDn and not avDn[1]      // ... down
 ''')
 r('((z.d == -1 and avUp and (not iBoOn or close > z.bo)) or (z.d == 1 and avDn and','((z.d == -1 and avTu and (not iBoOn or close > z.bo)) or (z.d == 1 and avTd and')
 # 2. age of a waiting order

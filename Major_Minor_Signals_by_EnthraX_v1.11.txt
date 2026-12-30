@@ -135,8 +135,8 @@ float loJ  = ta.lowest(low, iMaj)
 float avS  = avg - avg[1]                                            // slope of the average (exactly flat = no signal)
 bool  avUp = avS > syminfo.mintick * 0.0001
 bool  avDn = avS < -syminfo.mintick * 0.0001
-bool  avTu = avUp and not nz(avUp[1], true)      // the average turns up on this candle
-bool  avTd = avDn and not nz(avDn[1], true)      // ... down
+bool  avTu = avUp and not avUp[1]      // the average turns up on this candle
+bool  avTd = avDn and not avDn[1]      // ... down
 float atrP = atr[1]
 float loP  = math.min(low[1], low[2])
 float hiP  = math.max(high[1], high[2])
