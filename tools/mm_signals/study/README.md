@@ -83,3 +83,4 @@ final design (every script says in line 1 what it does; `final/out/` = printed r
 
 ## 9. Later tests (30 Dec 2026)
 `early_swing.py` (signal on the swing candle itself) and `early_trend.py` (rejection candles and arrows with / against the big trend; results `out/f_*.txt`; needs all15.npz = the 15m series of `final/whole.py` without the OANDA part). Arrows with the 60 / 120 / 250 day trend: 52 / 36 / 28%, against 48 / 32 / 24%.
+`loose.py` (looser strong rule, results `out/loose_*.txt`; run it beside early_swing.py saved as e.py and all15.npz). See the CLAUDE.md entry "LOOSER STRONG RULE".

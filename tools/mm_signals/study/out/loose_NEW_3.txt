@@ -1,0 +1,39 @@
+== NEW 3 min 2021-12 2026-10
+STRONG now                 n   797   13.5/mo | 63 / 50 / 43 | net +0.24 +0.47 +0.68 | 2R halves 50 50 | empty months 42 of 59 | 2026 0
+calm < 1.1                 n  1061   18.0/mo | 62 / 48 / 42 | net +0.22 +0.44 +0.67 | 2R halves 53 48 | empty months 40 of 59 | 2026 65
+   only the ADDED ones     n   264    4.5/mo | 58 / 45 / 41 | net +0.15 +0.33 +0.62 | 2R halves 67 43
+calm < 1.2                 n  1217   20.6/mo | 61 / 48 / 42 | net +0.21 +0.43 +0.68 | 2R halves 47 48 | empty months 32 of 59 | 2026 121
+   only the ADDED ones     n   420    7.1/mo | 59 / 45 / 42 | net +0.16 +0.35 +0.66 | 2R halves 38 46
+calm < 1.3                 n  1316   22.3/mo | 60 / 46 / 40 | net +0.18 +0.37 +0.60 | 2R halves 47 46 | empty months 29 of 59 | 2026 141
+   only the ADDED ones     n   519    8.8/mo | 55 / 41 / 37 | net +0.10 +0.22 +0.47 | 2R halves 38 41
+calm < 1.5                 n  1474   25.0/mo | 59 / 46 / 39 | net +0.17 +0.35 +0.56 | 2R halves 49 45 | empty months 28 of 59 | 2026 141
+   only the ADDED ones     n   677   11.5/mo | 55 / 41 / 36 | net +0.09 +0.21 +0.42 | 2R halves 48 40
+calm < 99                  n  1543   26.2/mo | 59 / 46 / 39 | net +0.17 +0.35 +0.56 | 2R halves 48 45 | empty months 27 of 59 | 2026 145
+   only the ADDED ones     n   746   12.6/mo | 55 / 41 / 36 | net +0.09 +0.22 +0.42 | 2R halves 47 41
+place >= 0.3               n  1088   18.4/mo | 60 / 48 / 41 | net +0.19 +0.43 +0.61 | 2R halves 54 48 | empty months 40 of 59 | 2026 0
+   only the ADDED ones     n   291    4.9/mo | 54 / 44 / 36 | net +0.05 +0.31 +0.42 | 2R halves 62 42
+place >= 0.2               n  1469   24.9/mo | 59 / 48 / 41 | net +0.17 +0.40 +0.60 | 2R halves 55 47 | empty months 37 of 59 | 2026 0
+   only the ADDED ones     n   672   11.4/mo | 55 / 45 / 38 | net +0.08 +0.32 +0.50 | 2R halves 61 43
+place >= -9                n  1911   32.4/mo | 57 / 44 / 38 | net +0.12 +0.30 +0.48 | 2R halves 53 43 | empty months 33 of 59 | 2026 5
+   only the ADDED ones     n  1114   18.9/mo | 53 / 40 / 34 | net +0.03 +0.18 +0.34 | 2R halves 54 39
+year >= 0.4                n   860   14.6/mo | 62 / 48 / 41 | net +0.22 +0.43 +0.63 | 2R halves 36 50 | empty months 37 of 59 | 2026 0
+   only the ADDED ones     n    63    1.1/mo | 52 / 32 / 24 | net +0.00 -0.09 -0.09 | 2R halves 19 100
+year >= 0                  n  1034   17.5/mo | 62 / 47 / 39 | net +0.21 +0.40 +0.55 | 2R halves 40 50 | empty months 33 of 59 | 2026 0
+   only the ADDED ones     n   237    4.0/mo | 57 / 40 / 29 | net +0.11 +0.15 +0.11 | 2R halves 37 100
+calm 1.2 + place .3        n  1687   28.6/mo | 59 / 47 / 40 | net +0.17 +0.38 +0.58 | 2R halves 49 46 | empty months 31 of 59 | 2026 152
+   only the ADDED ones     n   890   15.1/mo | 56 / 44 / 38 | net +0.11 +0.30 +0.49 | 2R halves 47 43
+calm 1.2 + place .2        n  2244   38.0/mo | 59 / 46 / 40 | net +0.16 +0.37 +0.58 | 2R halves 48 46 | empty months 28 of 59 | 2026 178
+   only the ADDED ones     n  1447   24.5/mo | 57 / 45 / 39 | net +0.12 +0.32 +0.53 | 2R halves 48 44
+any 2 of 3                 n  2894   49.1/mo | 57 / 43 / 36 | net +0.11 +0.27 +0.43 | 2R halves 44 43 | empty months 13 of 59 | 2026 150
+   only the ADDED ones     n  2097   35.5/mo | 54 / 41 / 34 | net +0.06 +0.19 +0.34 | 2R halves 43 40
+calm bands (year ok, place ok)
+   0.0-0.8 n   118    2.0/mo | 72 / 61 / 51 | net +0.42 +0.81 +1.01 | 2R halves nan 61
+   0.8-0.9 n   461    7.8/mo | 61 / 49 / 44 | net +0.20 +0.45 +0.73 | 2R halves 55 48
+   0.9-1.0 n   218    3.7/mo | 62 / 45 / 35 | net +0.22 +0.33 +0.39 | 2R halves 41 45
+   1.0-1.1 n   264    4.5/mo | 58 / 45 / 41 | net +0.15 +0.33 +0.62 | 2R halves 67 43
+   1.1-1.2 n   156    2.6/mo | 59 / 47 / 44 | net +0.17 +0.39 +0.73 | 2R halves 0 50
+   1.2-1.3 n    99    1.7/mo | 42 / 23 / 17 | net -0.16 -0.32 -0.33 | 2R halves nan 23
+   1.3-1.5 n   158    2.7/mo | 54 / 40 / 32 | net +0.06 +0.18 +0.25 | 2R halves 56 36
+   1.5-9.0 n    69    1.2/mo | 58 / 43 / 35 | net +0.15 +0.30 +0.38 | 2R halves 0 45
+ALL trend signals n  7055  119.6/mo | 55 / 40 / 33 | net +0.07 +0.18 +0.30 | 2R halves 37 42
+not strong        n  6258  106.1/mo | 54 / 39 / 32 | net +0.05 +0.15 +0.25 | 2R halves 37 40
