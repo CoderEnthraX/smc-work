@@ -7,6 +7,10 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
+- **DELIVERED (30 Dec 2026): `Major_Minor_Signals_by_EnthraX_v2.0.txt` = a SEPARATE TEST FILE** (user's written OK: all 10 settings, all OFF). **USER'S RULE: any later work on the matching indicator (CONT, anything) starts from
+  v1.10, NOT from v2.0.** 65 inputs, short title 'MM v2.0', new section 7: 1 trend signals, 2 only strong ones, 3 their entry / SL / 1R-3R lines, 4 five-check table rows, 5 alert, 6 main trade 1R-3R lines, 7 main trade
+  scoreboard, 8 arrow on the open candle, 9 'both touched' text, 10 arrow scoreboard. Rule = study RULE2 / RULE3; charts below 15m show the 15m signals, above 4h none. Built by tools/mm_signals/tests_v2/build_v2.py (details + checks:
+  match/NOTES.md end). NOT compiled by TradingView here. NEXT: user tries the settings one by one on gold 15m and reports errors.
 - **v1.10 CHECKED by the user on EURUSD 1m .. 1M (30 Dec 2026, 28 pictures; analysis only)**: row 1 the same on 11 of 12 timeframes (3m differs), range the same on 12, last trade in the hover the same on 5 of 11. CONT also exists on 1W,
   1,600 more CONT rules tried = no real gain; the original can show an arrow on the OPEN candle (1h). Advice given: no v1.11 for CONT; next = STEP 2 after the user's OK. Details: match/NOTES.md (end).
 - **NEWEST - DELIVERED (30 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.10.txt`** (v1.9 kept; user: 'give me a perfect working indicator this time'; built by tools/mm_signals/tests20/build20.py). 55 inputs. (1) a running MAIN trade is NEVER

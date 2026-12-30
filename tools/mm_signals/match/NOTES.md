@@ -333,3 +333,13 @@ FACTS: CONT exists on 1W too (v1.10 'below 1D' is wrong), but NO further CONT th
 On 3m / 2h the original had no CONT 6 - 8 candles after a MAIN stop. SL and TP in one candle = the original counts SL.
 Tried (cont_search/n3 - n5.py, 29 states, 13:24 - 14:08 drop read from the picture): separate pauses after MAIN / CONT, star age, trigger near the star, trigger = new low of 2 - 12 candles: about 1,600 rules, best 20.2 of 29, v1.10 18.6 = no real gain.
 1h 14:11: original 'Major BUY 0 bars' on the OPEN candle, ours SELL 928 bars: the original can show an arrow before the candle closes (BO about 1.0614 = price; the close average was still falling = open question). Ours only on closed candles.
+
+## v2.0 = separate test file (30 Dec 2026)
+User: v2.0 only to see how the study findings work; every later change of the matching indicator starts from v1.10. Built from v1.10 by `tests_v2/build_v2.py`; 10 settings (section 7), all OFF.
+- Trend signals: f_tc (signal candles: 15m below a 15m chart, else the chart) + f_dd (daily), two static request.security with lookahead_on and [1] = closed values only. A signal is decided at the open of the next candle (= the entry), the
+  daily values are taken with [1] (= the day of the signal candle). The first day / week on the chart gives no signal (its range is not complete), needs 250 days. Marks: diamond (trend), 'Strong' label.
+- Scoreboards: stop first in a candle; main trades: in the entry candle only the stop counts; open trades are left out of a target's % until it or the stop is reached; CONT not counted; arrows: entry next open, stop = swing price.
+- Found by the tests and fixed before delivery: the 1R - 3R lines of a main SELL were on the wrong side.
+- Checks (work folder scratchpad/mmv2; run2.py runs the file's own Pine): trend.py 12 charts 1m .. 4h: 847 signals, 0 wrong, and nothing missing against the study's own list on 4 periods of 15m; off.py all OFF = v1.10 on 9 charts (history, live, open candle) 0
+  differences; score.py 10 runs (scoreboards, lines, open arrow = the arrow after the close, texts) 0 wrong; live.py every candle live 0 auto-deleted; plant.py + flip.py 19 of 19 planted mistakes caught.
+- Not modelled: TradingView's own candles / compiler; the first signals of a chart can differ from a longer chart (pause of 16 candles).
