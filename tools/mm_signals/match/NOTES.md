@@ -384,3 +384,8 @@ Why: EURUSD 1W 16 - 23 Jun 2025: close about 1.152, weekend jump, entry 1.14570,
 Coinbase weeks (wk22d.py) v1.12 = 1.14570 / 1.14433 / 1.15070 TP exact, v1.11 nothing. 32 EURUSD moments unchanged (22.5). Checks: own Pine = separate rules 0 wrong (69 runs), 141 open-candle moments 0 wrong, 4 runs with made-up price
 jumps 0 wrong; all planted mistakes caught ('stop from the close' only on the jump candles: gapplant.py); gold + BTC the same as v1.11 on 16 charts (side22.py, CONT is never on there); parser + order OK. NOT compiled by TradingView.
 TO CHECK by the user: 1W hover after the week of 24 Nov 2025: our weeks (Coinbase) give CONT BUY ~1.1495 / 1.1485 TP; its stop on OANDA may be near the 25 limit = would show the true limit.
+
+## v2.1 = the separate test line, second file (30 Dec 2026, night)
+Built from v2.0 by `tests_v21/build_v21.py`. Trend values from the chart's own candles (f_tc without a request; the week so far = closed days of the week from the daily request + today, so 1m charts that start in the middle of the week work too: v2.0 waited for the first new week).
+Weekly / monthly charts: f_fz keeps the daily values of the first day of the candle. Trend tick = only the normal signals, strong tick = only the strong ones, both = both; lines / rows without a tick use both kinds. The pause of 16 candles counts all signals (as in the study).
+Tests (work folder scratchpad/mm23): trend.py (1m .. 1D), week1.py (1W), new.py (switches, early warning, arrow filter), tnw.py (trend of every candle), score.py, off.py (all OFF = v2.0), both.py, live.py, plant21.py.

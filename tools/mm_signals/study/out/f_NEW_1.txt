@@ -1,0 +1,25 @@
+== NEW 1 min, halves split 2024-01-01
+MINOR
+  rejection, all                     n  7374 1541.8/y | 1R 48.2% (48/49) -0.34R | 2R 33.1% (32/34) -0.31R | 3R 24.9% (24/26) -0.31R
+  rejection WITH trend               n  2309 482.8/y | 1R 49.7% (49/50) -0.25R | 2R 35.7% (35/36) -0.17R | 3R 27.4% (26/28) -0.14R
+    buys                             n  2098 438.7/y | 1R 50.2% (50/50) -0.21R | 2R 36.1% (36/36) -0.13R | 3R 27.8% (27/28) -0.10R
+/tmp/claude-0/s/626716654269/scratchpad/early/f.py:23: RuntimeWarning: Mean of empty slice
+  out.append('%dR %.1f%% (%.0f/%.0f) %+.2fR'%(k,W.mean()*100,W[a].mean()*100,W[~a].mean()*100,(q[v,0]-q[v,1]).mean()))
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+    sells                            n   211  44.1/y | 1R 45.5% (45/nan) -0.58R | 2R 32.7% (33/nan) -0.51R | 3R 23.2% (23/nan) -0.56R
+  rejection, trend mixed             n  2483 519.2/y | 1R 48.3% (48/49) -0.44R | 2R 32.2% (31/34) -0.44R | 3R 24.1% (23/25) -0.44R
+  rejection AGAINST trend            n  2582 539.9/y | 1R 46.7% (46/47) -0.32R | 2R 31.5% (30/32) -0.31R | 3R 23.4% (23/24) -0.32R
+  ARROW all                          n 32454 6785.6/y | 1R 49.3% (49/49) -0.23R | 2R 33.5% (33/34) -0.21R | 3R 25.1% (25/25) -0.21R
+  ARROW WITH trend                   n  9676 2023.1/y | 1R 50.3% (51/50) -0.17R | 2R 34.7% (34/35) -0.13R | 3R 26.2% (25/27) -0.13R
+  ARROW AGAINST trend                n 11820 2471.4/y | 1R 48.7% (48/49) -0.21R | 2R 32.7% (33/33) -0.20R | 3R 24.6% (25/24) -0.20R
+MAJOR
+  rejection, all                     n  4065 849.9/y | 1R 48.1% (46/50) -0.30R | 2R 33.0% (32/34) -0.27R | 3R 24.6% (23/25) -0.28R
+  rejection WITH trend               n  1181 246.9/y | 1R 50.1% (48/51) -0.21R | 2R 35.7% (33/37) -0.14R | 3R 27.2% (23/29) -0.12R
+    buys                             n  1053 220.2/y | 1R 51.0% (50/51) -0.16R | 2R 36.0% (34/37) -0.10R | 3R 27.7% (23/29) -0.08R
+    sells                            n   128  26.8/y | 1R 43.0% (43/nan) -0.55R | 2R 32.8% (33/nan) -0.42R | 3R 23.4% (23/nan) -0.47R
+  rejection, trend mixed             n  1371 286.7/y | 1R 47.8% (46/51) -0.40R | 2R 32.5% (31/35) -0.38R | 3R 24.3% (23/26) -0.38R
+  rejection AGAINST trend            n  1513 316.3/y | 1R 46.8% (45/47) -0.29R | 2R 31.3% (31/31) -0.28R | 3R 22.9% (24/22) -0.31R
+  ARROW all                          n 17318 3620.9/y | 1R 48.9% (49/49) -0.21R | 2R 33.2% (33/33) -0.19R | 3R 24.9% (25/25) -0.19R
+  ARROW WITH trend                   n  4645 971.2/y | 1R 49.6% (50/49) -0.15R | 2R 34.4% (34/34) -0.11R | 3R 26.1% (25/27) -0.10R
+  ARROW AGAINST trend                n  6698 1400.4/y | 1R 48.7% (50/48) -0.18R | 2R 32.3% (34/32) -0.19R | 3R 24.6% (26/24) -0.17R

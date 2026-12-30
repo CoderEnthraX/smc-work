@@ -80,3 +80,6 @@ A14 / A250, highs / lows of 1, 10, 20, 50, 100, 200 days, week so far, number of
 ## Files
 `lib.py` data, candles, arrows, outcomes | `feats.py` 176 measurements | root scripts = search + first exam (`out/`) | `exam2/` = second exam + other markets | `final/` = the
 final design (every script says in line 1 what it does; `final/out/` = printed results) | `ml1.py` is not saved (look-ahead).
+
+## 9. Later tests (30 Dec 2026)
+`early_swing.py` (signal on the swing candle itself) and `early_trend.py` (rejection candles and arrows with / against the big trend; results `out/f_*.txt`; needs all15.npz = the 15m series of `final/whole.py` without the OANDA part). Arrows with the 60 / 120 / 250 day trend: 52 / 36 / 28%, against 48 / 32 / 24%.
