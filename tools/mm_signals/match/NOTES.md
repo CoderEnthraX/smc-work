@@ -378,3 +378,9 @@ ARROW: the average must TURN on the signal candle (check21). v1.11 = 57 inputs (
 CHECKS: own Pine = separate rules (ref21.py) 0 wrong on gold 8 + 12, BTC 6, EURUSD 8 charts, 10 setting sets ('range' only the first 1D / 1M candles as always); open candle: 520 moments 0 wrong; 22 of 22 planted mistakes caught;
 17 of 18 old states (EURUSD 15m = MT5 path, as before); v1.10 -> v1.11 on gold / BTC: 1 - 9 of 5,000 candles with another trade state (order one candle longer), arrows only by the turn rule; parser OK, order OK. NOT compiled by TradingView here.
 PREDICTION for the user: 3h chart CONT BUY at the open of the 21:30 IST candle of 30 Dec, SL about 1.05929.
+
+## v1.12 (30 Dec 2026, user's written OK; from v1.11, builder ../tests22/build22.py): the CONT stop limit (25 pips) is measured from the ENTRY (open of the next candle), not from the close before it
+Why: EURUSD 1W 16 - 23 Jun 2025: close about 1.152, weekend jump, entry 1.14570, SL 1.14433 = 13.7 pips; v1.11 measured ~75 from the close and skipped it (told the user openly). With the user's own low + open put into the
+Coinbase weeks (wk22d.py) v1.12 = 1.14570 / 1.14433 / 1.15070 TP exact, v1.11 nothing. 32 EURUSD moments unchanged (22.5). Checks: own Pine = separate rules 0 wrong (69 runs), 141 open-candle moments 0 wrong, 4 runs with made-up price
+jumps 0 wrong; all planted mistakes caught ('stop from the close' only on the jump candles: gapplant.py); gold + BTC the same as v1.11 on 16 charts (side22.py, CONT is never on there); parser + order OK. NOT compiled by TradingView.
+TO CHECK by the user: 1W hover after the week of 24 Nov 2025: our weeks (Coinbase) give CONT BUY ~1.1495 / 1.1485 TP; its stop on OANDA may be near the 25 limit = would show the true limit.
