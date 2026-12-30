@@ -389,3 +389,7 @@ TO CHECK by the user: 1W hover after the week of 24 Nov 2025: our weeks (Coinbas
 Built from v2.0 by `tests_v21/build_v21.py`. Trend values from the chart's own candles (f_tc without a request; the week so far = closed days of the week from the daily request + today, so 1m charts that start in the middle of the week work too: v2.0 waited for the first new week).
 Weekly / monthly charts: f_fz keeps the daily values of the first day of the candle. Trend tick = only the normal signals, strong tick = only the strong ones, both = both; lines / rows without a tick use both kinds. The pause of 16 candles counts all signals (as in the study).
 Tests (work folder scratchpad/mm23): trend.py (1m .. 1D), week1.py (1W), new.py (switches, early warning, arrow filter), tnw.py (trend of every candle), score.py, off.py (all OFF = v2.0), both.py, live.py, plant21.py.
+
+## 30 Dec 2026, 23:32 - 23:36 IST: 8 pictures of v1.12 on EURUSD; v2.2 built
+1m, 30m, 1h, 2h, 4h: all rows and the CONT trade the same as the original. 3h: original CONT BUY 1.06189 / 1.05929 / 1.06689 from the 21:30 candle, ours 'Scanning BUY zone': stop 26.0 pips > limit 25. With 26 or more the file gives this trade exactly (h3.py).
+Limits 26 / 27 / 30 / 35 / 50 give the same weekly trades as 25, no limit gives many wrong ones with stops of about 65 pips and more; the 15m - 4h moments do not depend on it. v2.2 = 30 (a guess inside 26 - 65).
