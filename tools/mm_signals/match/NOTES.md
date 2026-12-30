@@ -296,3 +296,11 @@ Range, star, arrows, ATR the same on every picture. Different: the MAIN row (2 c
    number closer to the star than 2 - 6% of the range, reward / risk above 15 - 30. Falsified: pause after a trade, stop < ATR, last trade won. Ours went to Scanning at 12:26 only because of the 50 candle age.
 3. CONT: EURUSD 1m + 15m original CONT BUY 1.06219 / SL 1.06185, on 15m from about 01:15 IST (14:45 New York), still running at 12:27 = my hours AND the day end are WRONG (user: no sessions). Without hours / day end 24,000 rules
    tried: none fits all charts (best: 5m charts 0 of 12 noisy versions) -> something unknown is missing. Plan: CONT OFF until more pictures + EURUSD M1 candles from 29 Dec 19:23 IST on.
+
+## v1.9 BUILT (30 Dec 2026, user's written OK 'Yes, you have my permission to build v1.9'): made by tests19/build19.py from v1.8 (kept)
+Changes: (1) iKeT (ON): a running MAIN trade stays when the new same-side setup has the same entry number (another number + star further out still replaces it); (2) iZon (ON): a star outside the outer 12.5% of the range (checked on the
+star's candle) arms no setup; (3) iCon OFF by default, CONT hours (iCo1, iCo2) and day end (iCoD) removed. 55 inputs (the 2 new ones at the end of section 2).
+Checks: side.py = v1.8 and v1.9 candle by candle on 20 charts (gold, BTC, EURUSD, 1m .. 4h): both switches OFF = everything the same (all drawings, table, alerts); defaults = swings, arrows, BO, range the same on every candle, 12 charts
+no change at all, on 8 charts trades differ, every start of a difference = same entry (16) or zone rule (23), 0 unexplained; labels only move to make room. Own Pine = separate rules (ref19.py) 0 wrong on all charts, 8 setting sets, yen,
+gold / silver as forex 0 CONT; 439 open-candle moments 0 wrong; 18 of 18 old states; BTC 1m 12:20, 12:21, 3m 12:21 = the original's rows exact; 11 of 11 planted mistakes caught; parser OK, order OK. NOT compiled by TradingView here.
+EURUSD photos: 7 of 16 now (8 of the others show a CONT in the original = expected with CONT OFF; the 9th = the known 0.1 pip). Gold 1h / EURUSD 5m of 30 Dec could not be replayed (no candles).

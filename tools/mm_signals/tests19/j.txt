@@ -1,0 +1,59 @@
+c19.py 0
+c19.py 1
+c19.py 2
+c19.py 3
+c19.py 4
+c19.py 5
+c19.py 6
+c19.py 7
+c19.py 8
+c19.py 9
+c19.py 10
+c19.py 11
+c19.py 12
+c19.py 13
+c19.py 14
+c19.py 15
+c19.py 16
+c19.py 17
+c19.py 18
+c19.py 19
+c19.py 20
+c19.py 21
+c19.py 22
+c19.py 23
+c19.py 24
+c19.py 25
+own19.py 1m
+own19.py 3m
+own19.py 5m
+own19.py 15m
+own19.py 30m
+own19.py 1h
+own19.py 2h
+own19.py 4h
+set19.py 0
+set19.py 1
+set19.py 2
+set19.py 3
+set19.py 4
+set19.py 5
+set19.py 6
+set19.py 7
+set19.py 8
+set19.py 9
+last19.py 0 20 7
+last19.py 1 20 7
+last19.py 2 20 7
+last19.py 3 20 7
+last19.py 4 20 7
+last19.py 5 20 7
+last19.py 6 20 7
+last19.py 7 20 7
+plant19.py 0 4
+plant19.py 1 4
+plant19.py 2 4
+plant19.py 3 4
+states19.py
+new19.py
+pics19.py
