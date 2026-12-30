@@ -310,3 +310,16 @@ Clean (0 errors, 0 doubles, only weekends + Christmas missing, ~25 small holes).
 01:15 IST on both (1m candle 01:14, 15m candle 01:00), entry = next open, SL = trigger low - 3 pips: same entry / stop rule as the other 4.
 v1.9 IS STILL WRONG ON EURUSD 5m (tests19/hc3.py 3 5): trade BUY 1.0625 / 1.06184 starts 02:10 = the original's 1.06250 / 1.06185; at 07:15 a new star 1.06206 arms with number 1.0630 -> ours ends the trade, the original keeps it.
 So version (b) is right: a running MAIN trade is NEVER replaced (even another entry number); the old 15m picture (BUY 1.0665 gone) = blocked by a CONT. Next version: never replace (together with the CONT rule).
+
+## v1.10 (30 Dec 2026): CONT rule + a running trade is never replaced
+Data: MT5 M1 + the user's HeatCharting M1 (19 Nov - 30 Dec, + 0.3 pip = about OANDA), 6 known CONT trades, 14 known EURUSD states (tests20/cont_search, a6.py `ST`).
+1. A running MAIN trade is NEVER replaced (EURUSD 5m 30 Dec: BUY 1.06250 / 1.06185 from 02:15 stays although a new setup 1.06300 is armed at 07:15). The old EURUSD 15m example for 'replaced' was a chart where the original had a CONT.
+2. CONT (fitted, no hours): forex only, below 1D; no trade, no waiting order, no ARMED setup; trigger = first closed candle at least 7 candles after the last trade (MAIN or CONT) ended, in its own half of the range (side = newest star);
+   entry next open, SL trigger candle -+ 3 pips, TP 50 pips. A setup armed while a trade runs is used up (CONT charts only).
+3. Score, own rules on the user's candles with small feed noise and 3 history lengths, 14 states (CONT entry within 3 pips): v1.9 5.4, v1.10 10.8 (pause 7 candles: 8.2, 9: 10.6; exact CONT entry only in part of them).
+   Always wrong: 5m 29 Dec 18:30 trade. 15m 29 Dec Wait 1.068 only 40% (depends on a 0.1 pip feed difference).
+4. No single candle feature (about 110 tried) separates the 6 triggers from their neighbour candles: the EXACT trigger is NOT found. Do not claim it is.
+5. The file's own Pine at the 30 Dec photos: 5m exact (1.06250 / 1.06184 / 1.06649 from 02:15), 1m CONT 1.06230 / 1.06184 from 01:16 (original 1.06219 / 1.06185 from 01:15), 15m CONT 1.06244 / 1.06184 from 01:30 (original 1.06219 from 01:15).
+Checks: own Pine = separate rules 0 wrong (all runs, 'range' only first 1D / 1M candles as before); 447 open-candle moments 0 wrong; v1.9 vs v1.10: gold + BTC 14 charts ALL the same on every candle (trades, arrows, table, drawings), EURUSD arrows / range the same;
+17 of 18 old states (EURUSD 15m differs: MT5 candles, path), BTC 30 Dec the same; 14 of 14 planted mistakes caught (one only with a shorter 'waiting order' setting); parser OK, order OK. NOT compiled by TradingView here.
+TRAP: c20/eng.py puts mm19 on sys.path -> an older mmrun.py (v1.9) can be loaded; print MM.SRC.

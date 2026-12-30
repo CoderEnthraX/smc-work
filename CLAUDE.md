@@ -7,7 +7,12 @@
   receiver only uses the free "MetaApi API") and the MQL5 VPS guide (`SMC_Strategy_v8.3_MQL5_VPS_GUIDE.pdf`).
 - Owner: **Punit** (punit7870@gmail.com). Works from a phone. Wants **simple English, short examples with
   numbers, tables**. Times are **IST** (Asia/Kolkata).
-- **NEWEST - DELIVERED (30 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.9.txt`** (v1.8 kept; user's written OK; built by tools/mm_signals/tests19/build19.py). 55 inputs. From the user's 18 pictures of v1.8 (range / stars / arrows
+- **NEWEST - DELIVERED (30 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.10.txt`** (v1.9 kept; user: 'give me a perfect working indicator this time'; built by tools/mm_signals/tests20/build20.py). 55 inputs. (1) a running MAIN trade is NEVER
+  replaced (iKeT), (2) CONT ON for forex pairs below 1D (never gold / BTC), no hours: no trade / waiting order / armed setup, 7 candles after the last trade ended, own half of the range, entry next open, SL trigger candle -+ 3 pips, TP 50 pips.
+  Gold + BTC the same as v1.9 on every candle (14 charts); arrows / stars / range untouched. EURUSD: 10.8 of 14 known states (v1.9: 5.4), 5m 30 Dec exact, 1m + 15m CONT one candle late. The EXACT CONT trigger is NOT found (6 trades, ~110
+  features tried): close, not exact - told the user. NOT compiled by TradingView here. Details: match/NOTES.md (end).
+  NEXT: user checks EURUSD with v1.10 (new indicator). Good enough -> STEP 2 (study findings, OFF) after the OK -> teach. More CONT pictures (start of a trade) would help. 98 MB file question still open.
+- **DELIVERED (30 Dec 2026): `Major_Minor_Signals_by_EnthraX_v1.9.txt`** (v1.8 kept; user's written OK; built by tools/mm_signals/tests19/build19.py). 55 inputs. From the user's 18 pictures of v1.8 (range / stars / arrows
   were right): (1) setting iKeT ON: a running MAIN trade stays when the new setup has the same entry price (gold 1h 3550, EURUSD 5m 1.06250); (2) setting iZon ON: MAIN setup only when the star is in the outer 12.5% of the range (BTC 48826 =
   86.9% -> Scanning; ONE star = likely, not proven); (3) CONT OFF by default, its hours + day end removed (they were WRONG: a CONT ran 01:15 - 12:27 IST; 24,000 rules without hours tried, none fits). Checks: v1.8 vs v1.9 on 20 charts:
   arrows / stars / range the same on every candle, every trade change explained; 18 of 18 states, today's 3 BTC pictures exact, 11 of 11 planted mistakes caught, parser OK; NOT compiled by TradingView here. Details: match/NOTES.md (end).

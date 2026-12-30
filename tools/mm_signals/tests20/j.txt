@@ -1,0 +1,59 @@
+c20.py 0
+c20.py 1
+c20.py 2
+c20.py 3
+c20.py 4
+c20.py 5
+c20.py 6
+c20.py 7
+c20.py 8
+c20.py 9
+c20.py 10
+c20.py 11
+c20.py 12
+c20.py 13
+c20.py 14
+c20.py 15
+c20.py 16
+c20.py 17
+c20.py 18
+c20.py 19
+c20.py 20
+c20.py 21
+c20.py 22
+c20.py 23
+c20.py 24
+c20.py 25
+own20.py 1m
+own20.py 3m
+own20.py 5m
+own20.py 15m
+own20.py 30m
+own20.py 1h
+own20.py 2h
+own20.py 4h
+set20.py 0
+set20.py 1
+set20.py 2
+set20.py 3
+set20.py 4
+set20.py 5
+set20.py 6
+set20.py 7
+set20.py 8
+set20.py 9
+last20.py 0 20 7
+last20.py 1 20 7
+last20.py 2 20 7
+last20.py 3 20 7
+last20.py 4 20 7
+last20.py 5 20 7
+last20.py 6 20 7
+last20.py 7 20 7
+plant20.py 0 4
+plant20.py 1 4
+plant20.py 2 4
+plant20.py 3 4
+states20.py
+new20.py
+pics20.py
