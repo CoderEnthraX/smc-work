@@ -1,0 +1,585 @@
+===== 1 min
+N120 dip1 P all     n 73454 437.2/mo 48.6/32.6/24.5 R -0.659 -0.653 -0.650 halves -0.93 -0.41 stop 1.8ATR
+N120 dip1 P with    n 22096 131.5/mo 48.8/32.8/24.9 R -0.580 -0.573 -0.562 halves -0.89 -0.33 stop 1.8ATR
+N120 dip1 W all     n 73475 437.4/mo 48.5/32.7/24.7 R -0.214 -0.204 -0.196 halves -0.29 -0.13 stop 7.7ATR
+N120 dip1 W with    n 22101 131.6/mo 49.5/34.4/26.3 R -0.171 -0.130 -0.111 halves -0.25 -0.05 stop 7.7ATR
+N120 dip2 P all     n 70209 417.9/mo 48.7/32.6/24.5 R -0.619 -0.615 -0.613 halves -0.88 -0.38 stop 1.8ATR
+N120 dip2 P with    n 21012 125.1/mo 48.9/32.8/24.8 R -0.542 -0.536 -0.527 halves -0.83 -0.31 stop 1.9ATR
+N120 dip2 P against n 18213 108.4/mo 48.5/32.8/24.3 R -0.583 -0.571 -0.581 halves -0.89 -0.32 stop 1.8ATR
+N120 dip2 P w buy   n 14414  85.8/mo 49.2/33.1/25.2 R -0.434 -0.423 -0.410 halves -0.80 -0.27 stop 1.9ATR
+N120 dip2 P w sell  n  6598  39.3/mo 48.3/32.0/24.0 R -0.776 -0.781 -0.782 halves -0.86 -0.53 stop 1.9ATR
+N120 dip2 W all     n 70227 418.0/mo 48.7/32.7/24.8 R -0.218 -0.209 -0.199 halves -0.29 -0.13 stop 7.5ATR
+N120 dip2 W with    n 21017 125.1/mo 49.7/34.4/26.4 R -0.174 -0.134 -0.112 halves -0.25 -0.05 stop 7.5ATR
+N120 dip2 W against n 18217 108.4/mo 48.1/31.8/24.1 R -0.214 -0.222 -0.213 halves -0.32 -0.14 stop 7.7ATR
+N120 dip2 W w buy   n 14417  85.8/mo 50.2/34.9/26.9 R -0.129 -0.086 -0.059 halves -0.26 -0.02 stop 7.3ATR
+N120 dip2 W w sell  n  6600  39.3/mo 48.4/33.4/25.4 R -0.273 -0.239 -0.227 halves -0.25 -0.24 stop 8.0ATR
+N120 dip3 P all     n 57639 343.1/mo 48.8/32.5/24.3 R -0.535 -0.537 -0.538 halves -0.75 -0.34 stop 2.1ATR
+N120 dip3 P with    n 17056 101.5/mo 49.1/32.9/25.0 R -0.470 -0.465 -0.454 halves -0.72 -0.25 stop 2.1ATR
+N120 dip3 P against n 15165  90.3/mo 48.5/32.2/24.0 R -0.510 -0.513 -0.521 halves -0.76 -0.31 stop 2.1ATR
+N120 dip3 P w buy   n 11582  68.9/mo 49.5/33.4/25.5 R -0.369 -0.358 -0.340 halves -0.66 -0.22 stop 2.1ATR
+N120 dip3 P w sell  n  5474  32.6/mo 48.3/31.9/23.9 R -0.683 -0.691 -0.694 halves -0.76 -0.45 stop 2.1ATR
+N120 dip3 W all     n 57650 343.2/mo 48.8/32.8/24.9 R -0.250 -0.242 -0.230 halves -0.33 -0.16 stop 6.6ATR
+N120 dip3 W with    n 17059 101.5/mo 49.5/34.3/26.5 R -0.208 -0.171 -0.140 halves -0.29 -0.08 stop 6.7ATR
+N120 dip3 W against n 15167  90.3/mo 48.4/32.0/24.2 R -0.241 -0.247 -0.240 halves -0.36 -0.15 stop 6.8ATR
+N120 dip3 W w buy   n 11584  69.0/mo 50.1/34.6/26.7 R -0.157 -0.122 -0.089 halves -0.28 -0.05 stop 6.5ATR
+N120 dip3 W w sell  n  5475  32.6/mo 48.3/33.6/25.9 R -0.318 -0.275 -0.248 halves -0.29 -0.25 stop 7.0ATR
+N120 dip4 P all     n 44229 263.3/mo 48.8/32.1/24.3 R -0.497 -0.510 -0.502 halves -0.69 -0.32 stop 2.3ATR
+N120 dip4 P with    n 12955  77.1/mo 49.2/32.7/25.1 R -0.432 -0.435 -0.412 halves -0.65 -0.23 stop 2.3ATR
+N120 dip4 W all     n 44234 263.3/mo 48.7/32.7/24.9 R -0.307 -0.300 -0.287 halves -0.41 -0.19 stop 5.4ATR
+N120 dip4 W with    n 12956  77.1/mo 49.4/34.0/26.4 R -0.259 -0.226 -0.191 halves -0.34 -0.12 stop 5.4ATR
+N120 dip6 P all     n 24344 144.9/mo 50.0/33.1/25.2 R -0.447 -0.453 -0.441 halves -0.60 -0.29 stop 2.5ATR
+N120 dip6 P with    n  7204  42.9/mo 50.2/34.0/26.1 R -0.390 -0.373 -0.351 halves -0.56 -0.20 stop 2.6ATR
+N120 dip6 W all     n 24346 144.9/mo 49.6/33.2/25.4 R -0.377 -0.373 -0.355 halves -0.49 -0.24 stop 3.9ATR
+N120 dip6 W with    n  7204  42.9/mo 49.7/34.2/26.4 R -0.329 -0.296 -0.267 halves -0.44 -0.16 stop 3.9ATR
+N360 dip1 P all     n 39258 233.7/mo 48.6/32.5/24.5 R -0.544 -0.541 -0.538 halves -0.77 -0.36 stop 1.8ATR
+N360 dip1 P with    n 12494  74.4/mo 48.9/32.9/25.1 R -0.472 -0.463 -0.448 halves -0.72 -0.28 stop 1.8ATR
+N360 dip1 W all     n 39263 233.7/mo 48.7/32.8/24.6 R -0.181 -0.171 -0.170 halves -0.24 -0.12 stop 8.3ATR
+N360 dip1 W with    n 12496  74.4/mo 50.3/34.7/26.3 R -0.129 -0.093 -0.082 halves -0.19 -0.04 stop 8.2ATR
+N360 dip2 P all     n 37698 224.4/mo 48.7/32.5/24.5 R -0.516 -0.515 -0.510 halves -0.73 -0.33 stop 1.8ATR
+N360 dip2 P with    n 11952  71.1/mo 48.8/32.8/25.1 R -0.450 -0.441 -0.423 halves -0.68 -0.27 stop 1.8ATR
+N360 dip2 P against n  9048  53.9/mo 48.6/32.6/24.3 R -0.466 -0.460 -0.468 halves -0.71 -0.28 stop 1.8ATR
+N360 dip2 P w buy   n  8376  49.9/mo 49.2/33.3/25.7 R -0.371 -0.356 -0.327 halves -0.67 -0.23 stop 1.8ATR
+N360 dip2 P w sell  n  3576  21.3/mo 48.0/31.8/23.6 R -0.635 -0.641 -0.649 halves -0.69 -0.49 stop 1.8ATR
+N360 dip2 W all     n 37702 224.4/mo 48.9/32.9/24.8 R -0.182 -0.173 -0.169 halves -0.24 -0.12 stop 8.0ATR
+N360 dip2 W with    n 11954  71.2/mo 50.5/34.9/26.6 R -0.130 -0.094 -0.077 halves -0.19 -0.04 stop 8.0ATR
+N360 dip2 W against n  9048  53.9/mo 48.0/31.7/23.8 R -0.187 -0.195 -0.197 halves -0.27 -0.13 stop 8.3ATR
+N360 dip2 W w buy   n  8378  49.9/mo 51.1/35.3/27.1 R -0.093 -0.056 -0.033 halves -0.21 -0.00 stop 7.7ATR
+N360 dip2 W w sell  n  3576  21.3/mo 48.9/33.8/25.4 R -0.218 -0.183 -0.181 halves -0.18 -0.24 stop 8.6ATR
+N360 dip3 P all     n 31491 187.4/mo 48.7/32.5/24.4 R -0.452 -0.451 -0.452 halves -0.63 -0.29 stop 2.1ATR
+N360 dip3 P with    n  9862  58.7/mo 49.2/33.1/25.3 R -0.393 -0.383 -0.366 halves -0.59 -0.22 stop 2.1ATR
+N360 dip3 P against n  7684  45.7/mo 48.4/32.1/23.8 R -0.423 -0.429 -0.439 halves -0.64 -0.27 stop 2.0ATR
+N360 dip3 P w buy   n  6841  40.7/mo 49.5/33.7/26.0 R -0.318 -0.299 -0.268 halves -0.55 -0.19 stop 2.1ATR
+N360 dip3 P w sell  n  3021  18.0/mo 48.4/31.9/23.6 R -0.563 -0.574 -0.586 halves -0.63 -0.41 stop 2.1ATR
+N360 dip3 W all     n 31493 187.5/mo 49.1/33.0/24.9 R -0.208 -0.200 -0.193 halves -0.27 -0.14 stop 7.0ATR
+N360 dip3 W with    n  9864  58.7/mo 50.6/34.8/26.7 R -0.156 -0.125 -0.099 halves -0.21 -0.06 stop 6.9ATR
+N360 dip3 W against n  7684  45.7/mo 48.5/31.9/24.0 R -0.204 -0.218 -0.214 halves -0.30 -0.14 stop 7.2ATR
+N360 dip3 W w buy   n  6843  40.7/mo 51.2/35.0/26.9 R -0.114 -0.089 -0.062 halves -0.21 -0.04 stop 6.7ATR
+N360 dip3 W w sell  n  3021  18.0/mo 49.3/34.3/26.3 R -0.250 -0.207 -0.184 halves -0.21 -0.24 stop 7.4ATR
+N360 dip4 P all     n 25083 149.3/mo 49.0/32.1/24.3 R -0.421 -0.436 -0.428 halves -0.59 -0.28 stop 2.3ATR
+N360 dip4 P with    n  7758  46.2/mo 49.6/33.1/25.4 R -0.360 -0.359 -0.337 halves -0.55 -0.20 stop 2.3ATR
+N360 dip4 W all     n 25085 149.3/mo 49.1/32.9/24.8 R -0.263 -0.258 -0.252 halves -0.35 -0.17 stop 5.5ATR
+N360 dip4 W with    n  7759  46.2/mo 50.3/34.4/26.5 R -0.207 -0.182 -0.156 halves -0.28 -0.11 stop 5.4ATR
+N360 dip6 P all     n 16801 100.0/mo 50.2/33.3/25.2 R -0.374 -0.380 -0.372 halves -0.51 -0.25 stop 2.5ATR
+N360 dip6 P with    n  5165  30.7/mo 51.3/34.8/26.4 R -0.304 -0.287 -0.275 halves -0.44 -0.16 stop 2.5ATR
+N360 dip6 W all     n 16801 100.0/mo 49.9/33.4/25.4 R -0.327 -0.322 -0.310 halves -0.44 -0.21 stop 3.7ATR
+N360 dip6 W with    n  5165  30.7/mo 51.1/34.9/26.5 R -0.260 -0.235 -0.221 halves -0.36 -0.14 stop 3.7ATR
+===== 3 min
+N120 dip1 P all     n 24231 144.2/mo 49.2/33.2/24.9 R -0.334 -0.323 -0.322 halves -0.45 -0.21 stop 1.7ATR
+N120 dip1 P with    n  7574  45.1/mo 49.5/33.7/25.7 R -0.288 -0.266 -0.250 halves -0.41 -0.16 stop 1.7ATR
+N120 dip1 W all     n 24239 144.3/mo 50.0/34.6/26.4 R -0.093 -0.056 -0.038 halves -0.10 -0.03 stop 7.5ATR
+N120 dip1 W with    n  7575  45.1/mo 51.4/36.4/28.2 R -0.054 +0.011 +0.046 halves -0.05 +0.04 stop 7.6ATR
+N120 dip2 P all     n 22988 136.8/mo 49.1/33.1/24.8 R -0.319 -0.309 -0.308 halves -0.43 -0.20 stop 1.7ATR
+N120 dip2 P with    n  7142  42.5/mo 49.4/33.8/25.5 R -0.275 -0.249 -0.243 halves -0.38 -0.16 stop 1.8ATR
+N120 dip2 P against n  5658  33.7/mo 47.5/32.0/24.2 R -0.330 -0.321 -0.311 halves -0.47 -0.20 stop 1.7ATR
+N120 dip2 P w buy   n  4913  29.2/mo 49.1/33.8/25.5 R -0.233 -0.198 -0.194 halves -0.38 -0.14 stop 1.8ATR
+N120 dip2 P w sell  n  2229  13.3/mo 50.2/33.7/25.5 R -0.368 -0.362 -0.352 halves -0.38 -0.30 stop 1.7ATR
+N120 dip2 W all     n 22996 136.9/mo 50.0/34.5/26.4 R -0.097 -0.061 -0.040 halves -0.10 -0.03 stop 7.3ATR
+N120 dip2 W with    n  7143  42.5/mo 51.5/36.5/28.4 R -0.054 +0.010 +0.051 halves -0.05 +0.04 stop 7.3ATR
+N120 dip2 W against n  5660  33.7/mo 48.6/33.8/25.4 R -0.118 -0.075 -0.072 halves -0.13 -0.05 stop 7.4ATR
+N120 dip2 W w buy   n  4913  29.2/mo 51.5/36.7/28.8 R -0.038 +0.033 +0.082 halves -0.08 +0.07 stop 7.1ATR
+N120 dip2 W w sell  n  2230  13.3/mo 51.5/35.9/27.5 R -0.088 -0.041 -0.019 halves -0.01 -0.16 stop 7.8ATR
+N120 dip3 P all     n 18275 108.8/mo 49.3/33.3/25.1 R -0.271 -0.259 -0.256 halves -0.35 -0.18 stop 2.0ATR
+N120 dip3 P with    n  5626  33.5/mo 50.3/34.4/25.9 R -0.219 -0.194 -0.190 halves -0.30 -0.12 stop 2.1ATR
+N120 dip3 P against n  4557  27.1/mo 47.5/32.4/24.8 R -0.289 -0.266 -0.245 halves -0.38 -0.17 stop 2.0ATR
+N120 dip3 P w buy   n  3839  22.9/mo 49.4/34.3/25.9 R -0.193 -0.154 -0.145 halves -0.31 -0.10 stop 2.1ATR
+N120 dip3 P w sell  n  1787  10.6/mo 52.2/34.6/25.8 R -0.273 -0.280 -0.286 halves -0.29 -0.24 stop 2.0ATR
+N120 dip3 W all     n 18280 108.8/mo 50.0/34.5/26.3 R -0.118 -0.083 -0.065 halves -0.13 -0.05 stop 6.2ATR
+N120 dip3 W with    n  5627  33.5/mo 51.3/35.8/27.9 R -0.078 -0.029 +0.010 halves -0.08 +0.00 stop 6.3ATR
+N120 dip3 W against n  4558  27.1/mo 48.9/34.0/25.5 R -0.131 -0.089 -0.088 halves -0.17 -0.05 stop 6.2ATR
+N120 dip3 W w buy   n  3839  22.9/mo 51.3/35.9/28.0 R -0.058 -0.008 +0.034 halves -0.11 +0.03 stop 6.1ATR
+N120 dip3 W w sell  n  1788  10.6/mo 51.2/35.7/27.6 R -0.122 -0.075 -0.040 halves -0.05 -0.17 stop 6.6ATR
+N120 dip4 P all     n 13548  80.6/mo 50.1/34.2/26.0 R -0.234 -0.210 -0.197 halves -0.30 -0.12 stop 2.2ATR
+N120 dip4 P with    n  4155  24.7/mo 51.7/35.8/27.4 R -0.174 -0.135 -0.113 halves -0.24 -0.06 stop 2.3ATR
+N120 dip4 W all     n 13551  80.7/mo 50.2/34.6/26.5 R -0.145 -0.110 -0.091 halves -0.17 -0.06 stop 5.0ATR
+N120 dip4 W with    n  4155  24.7/mo 51.9/36.2/28.4 R -0.093 -0.044 +0.005 halves -0.10 +0.01 stop 5.0ATR
+N120 dip6 P all     n  6761  40.2/mo 51.4/35.3/26.9 R -0.190 -0.157 -0.142 halves -0.23 -0.09 stop 2.4ATR
+N120 dip6 P with    n  2086  12.4/mo 52.9/37.0/28.7 R -0.126 -0.074 -0.035 halves -0.17 -0.00 stop 2.5ATR
+N120 dip6 W all     n  6761  40.2/mo 51.1/35.4/27.3 R -0.166 -0.125 -0.097 halves -0.18 -0.08 stop 3.6ATR
+N120 dip6 W with    n  2086  12.4/mo 52.3/37.3/29.6 R -0.108 -0.035 +0.030 halves -0.09 +0.00 stop 3.7ATR
+N360 dip1 P all     n 12772  76.0/mo 49.1/33.4/25.4 R -0.280 -0.260 -0.248 halves -0.39 -0.15 stop 1.7ATR
+N360 dip1 P with    n  4320  25.7/mo 49.8/34.2/26.1 R -0.235 -0.206 -0.189 halves -0.36 -0.11 stop 1.7ATR
+N360 dip1 W all     n 12776  76.0/mo 50.1/34.9/26.9 R -0.077 -0.031 -0.002 halves -0.08 +0.00 stop 8.1ATR
+N360 dip1 W with    n  4321  25.7/mo 52.1/36.9/28.7 R -0.027 +0.039 +0.078 halves -0.07 +0.10 stop 8.1ATR
+N360 dip2 P all     n 12155  72.4/mo 49.1/33.5/25.4 R -0.265 -0.243 -0.231 halves -0.37 -0.13 stop 1.8ATR
+N360 dip2 P with    n  4076  24.3/mo 49.8/34.5/26.2 R -0.221 -0.183 -0.169 halves -0.34 -0.09 stop 1.8ATR
+N360 dip2 P against n  2694  16.0/mo 48.3/33.0/25.9 R -0.261 -0.238 -0.192 halves -0.38 -0.10 stop 1.7ATR
+N360 dip2 P w buy   n  2930  17.4/mo 50.1/34.9/26.6 R -0.181 -0.137 -0.120 halves -0.35 -0.06 stop 1.8ATR
+N360 dip2 P w sell  n  1146   6.8/mo 49.0/33.4/25.2 R -0.324 -0.301 -0.295 halves -0.33 -0.25 stop 1.7ATR
+N360 dip2 W all     n 12159  72.4/mo 50.2/35.0/27.1 R -0.078 -0.031 +0.003 halves -0.08 +0.00 stop 7.8ATR
+N360 dip2 W with    n  4077  24.3/mo 52.5/37.0/28.9 R -0.021 +0.039 +0.086 halves -0.07 +0.11 stop 7.8ATR
+N360 dip2 W against n  2695  16.0/mo 49.0/34.7/26.4 R -0.093 -0.032 -0.018 halves -0.07 -0.02 stop 8.2ATR
+N360 dip2 W w buy   n  2930  17.4/mo 53.5/38.0/30.0 R +0.009 +0.080 +0.139 halves -0.09 +0.14 stop 7.5ATR
+N360 dip2 W w sell  n  1147   6.8/mo 49.9/34.4/26.2 R -0.100 -0.067 -0.050 halves -0.06 -0.11 stop 8.7ATR
+N360 dip3 P all     n  9954  59.2/mo 48.9/33.5/25.7 R -0.240 -0.214 -0.191 halves -0.32 -0.12 stop 2.0ATR
+N360 dip3 P with    n  3295  19.6/mo 50.2/34.6/26.6 R -0.188 -0.155 -0.129 halves -0.30 -0.05 stop 2.1ATR
+N360 dip3 P against n  2246  13.4/mo 47.4/33.0/26.3 R -0.250 -0.208 -0.147 halves -0.32 -0.09 stop 2.0ATR
+N360 dip3 P w buy   n  2354  14.0/mo 50.5/35.2/27.2 R -0.152 -0.105 -0.074 halves -0.30 -0.03 stop 2.1ATR
+N360 dip3 P w sell  n   941   5.6/mo 49.4/32.9/25.0 R -0.278 -0.278 -0.268 halves -0.30 -0.22 stop 2.0ATR
+N360 dip3 W all     n  9957  59.3/mo 49.7/34.7/26.8 R -0.109 -0.062 -0.029 halves -0.11 -0.02 stop 6.5ATR
+N360 dip3 W with    n  3296  19.6/mo 51.4/35.9/28.2 R -0.061 -0.011 +0.037 halves -0.11 +0.06 stop 6.5ATR
+N360 dip3 W against n  2246  13.4/mo 49.1/35.0/26.9 R -0.110 -0.040 -0.015 halves -0.11 -0.00 stop 6.7ATR
+N360 dip3 W w buy   n  2354  14.0/mo 52.5/36.8/29.1 R -0.026 +0.028 +0.087 halves -0.13 +0.10 stop 6.3ATR
+N360 dip3 W w sell  n   942   5.6/mo 48.7/33.8/25.9 R -0.149 -0.111 -0.087 halves -0.10 -0.17 stop 7.2ATR
+N360 dip4 P all     n  7873  46.9/mo 49.4/34.2/26.4 R -0.215 -0.178 -0.149 halves -0.28 -0.09 stop 2.2ATR
+N360 dip4 P with    n  2570  15.3/mo 51.7/35.8/28.0 R -0.146 -0.105 -0.059 halves -0.26 +0.02 stop 2.3ATR
+N360 dip4 W all     n  7874  46.9/mo 49.8/34.8/26.9 R -0.138 -0.091 -0.060 halves -0.15 -0.04 stop 5.0ATR
+N360 dip4 W with    n  2570  15.3/mo 52.4/36.6/29.0 R -0.069 -0.020 +0.045 halves -0.14 +0.08 stop 5.1ATR
+N360 dip6 P all     n  5071  30.2/mo 50.6/34.7/27.2 R -0.178 -0.149 -0.105 halves -0.22 -0.07 stop 2.4ATR
+N360 dip6 P with    n  1606   9.6/mo 51.6/35.6/29.0 R -0.127 -0.090 +0.002 halves -0.22 +0.05 stop 2.5ATR
+N360 dip6 W all     n  5071  30.2/mo 50.4/34.8/27.1 R -0.162 -0.126 -0.085 halves -0.19 -0.06 stop 3.5ATR
+N360 dip6 W with    n  1606   9.6/mo 51.6/36.4/29.8 R -0.108 -0.048 +0.050 halves -0.16 +0.06 stop 3.6ATR
+===== 5 min
+N120 dip1 P all     n 14564  86.7/mo 48.8/33.2/25.2 R -0.260 -0.238 -0.226 halves -0.34 -0.15 stop 1.6ATR
+N120 dip1 P with    n  4580  27.3/mo 49.6/33.9/26.0 R -0.214 -0.188 -0.166 halves -0.32 -0.09 stop 1.6ATR
+N120 dip1 W all     n 14570  86.7/mo 50.5/34.7/26.5 R -0.059 -0.028 -0.010 halves -0.07 +0.00 stop 7.5ATR
+N120 dip1 W with    n  4582  27.3/mo 52.7/37.7/29.4 R -0.004 +0.071 +0.115 halves -0.01 +0.12 stop 7.5ATR
+N120 dip2 P all     n 13738  81.8/mo 48.7/33.2/25.2 R -0.247 -0.225 -0.214 halves -0.32 -0.14 stop 1.7ATR
+N120 dip2 P with    n  4308  25.6/mo 49.7/34.1/26.0 R -0.202 -0.173 -0.153 halves -0.30 -0.08 stop 1.7ATR
+N120 dip2 P against n  3296  19.6/mo 47.6/31.9/24.2 R -0.255 -0.249 -0.237 halves -0.36 -0.14 stop 1.7ATR
+N120 dip2 P w buy   n  2984  17.8/mo 50.6/34.5/26.4 R -0.152 -0.130 -0.107 halves -0.31 -0.05 stop 1.8ATR
+N120 dip2 P w sell  n  1324   7.9/mo 47.5/33.1/25.2 R -0.313 -0.270 -0.257 halves -0.29 -0.26 stop 1.7ATR
+N120 dip2 W all     n 13745  81.8/mo 50.3/34.6/26.4 R -0.065 -0.035 -0.015 halves -0.08 +0.00 stop 7.2ATR
+N120 dip2 W with    n  4310  25.7/mo 52.3/37.1/29.0 R -0.016 +0.051 +0.099 halves -0.03 +0.11 stop 7.2ATR
+N120 dip2 W against n  3297  19.6/mo 49.4/33.5/24.8 R -0.080 -0.062 -0.075 halves -0.11 -0.04 stop 7.3ATR
+N120 dip2 W w buy   n  2985  17.8/mo 52.5/38.0/30.0 R -0.001 +0.089 +0.148 halves -0.07 +0.14 stop 7.1ATR
+N120 dip2 W w sell  n  1325   7.9/mo 51.8/35.0/26.8 R -0.049 -0.034 -0.012 halves +0.00 -0.13 stop 7.5ATR
+N120 dip3 P all     n 10767  64.1/mo 50.0/34.1/25.8 R -0.189 -0.165 -0.157 halves -0.25 -0.09 stop 2.0ATR
+N120 dip3 P with    n  3357  20.0/mo 51.3/35.3/27.2 R -0.138 -0.103 -0.076 halves -0.21 -0.02 stop 2.0ATR
+N120 dip3 P against n  2618  15.6/mo 49.6/33.3/24.6 R -0.184 -0.179 -0.193 halves -0.28 -0.10 stop 2.0ATR
+N120 dip3 P w buy   n  2318  13.8/mo 51.6/35.5/27.3 R -0.103 -0.069 -0.042 halves -0.26 +0.01 stop 2.1ATR
+N120 dip3 P w sell  n  1039   6.2/mo 50.6/34.9/26.9 R -0.215 -0.180 -0.154 halves -0.17 -0.22 stop 2.0ATR
+N120 dip3 W all     n 10770  64.1/mo 50.2/34.7/26.5 R -0.085 -0.047 -0.027 halves -0.10 -0.01 stop 6.0ATR
+N120 dip3 W with    n  3358  20.0/mo 52.0/37.3/29.2 R -0.037 +0.042 +0.093 halves -0.05 +0.10 stop 6.1ATR
+N120 dip3 W against n  2619  15.6/mo 48.9/33.4/24.5 R -0.104 -0.080 -0.103 halves -0.13 -0.07 stop 6.0ATR
+N120 dip3 W w buy   n  2319  13.8/mo 52.5/38.3/29.9 R -0.014 +0.084 +0.132 halves -0.07 +0.13 stop 5.9ATR
+N120 dip3 W w sell  n  1039   6.2/mo 50.8/35.0/27.7 R -0.087 -0.053 +0.005 halves -0.02 -0.11 stop 6.4ATR
+N120 dip4 P all     n  7797  46.4/mo 50.6/34.4/26.0 R -0.158 -0.139 -0.129 halves -0.22 -0.06 stop 2.2ATR
+N120 dip4 P with    n  2438  14.5/mo 52.1/35.4/27.6 R -0.105 -0.085 -0.042 halves -0.16 -0.01 stop 2.3ATR
+N120 dip4 W all     n  7800  46.4/mo 50.2/34.4/26.5 R -0.108 -0.078 -0.053 halves -0.13 -0.03 stop 4.7ATR
+N120 dip4 W with    n  2439  14.5/mo 51.4/36.4/28.5 R -0.068 -0.002 +0.044 halves -0.05 +0.03 stop 4.8ATR
+N120 dip6 P all     n  3742  22.3/mo 49.5/34.0/25.5 R -0.165 -0.133 -0.134 halves -0.23 -0.06 stop 2.4ATR
+N120 dip6 P with    n  1176   7.0/mo 49.8/34.8/27.4 R -0.137 -0.090 -0.039 halves -0.15 -0.03 stop 2.4ATR
+N120 dip6 W all     n  3743  22.3/mo 49.5/33.9/25.5 R -0.142 -0.115 -0.114 halves -0.20 -0.04 stop 3.4ATR
+N120 dip6 W with    n  1176   7.0/mo 50.5/35.4/27.6 R -0.105 -0.054 -0.010 halves -0.10 -0.02 stop 3.5ATR
+N360 dip1 P all     n  7534  44.8/mo 48.2/33.5/25.6 R -0.242 -0.203 -0.184 halves -0.33 -0.10 stop 1.6ATR
+N360 dip1 P with    n  2613  15.6/mo 49.3/34.6/27.2 R -0.191 -0.140 -0.088 halves -0.31 -0.02 stop 1.7ATR
+N360 dip1 W all     n  7538  44.9/mo 50.2/34.4/26.5 R -0.056 -0.028 -0.002 halves -0.08 +0.02 stop 8.3ATR
+N360 dip1 W with    n  2615  15.6/mo 52.7/37.9/29.7 R +0.002 +0.086 +0.135 halves -0.09 +0.19 stop 8.2ATR
+N360 dip2 P all     n  7129  42.4/mo 48.2/33.4/25.5 R -0.231 -0.193 -0.176 halves -0.31 -0.10 stop 1.7ATR
+N360 dip2 P with    n  2465  14.7/mo 49.4/34.4/27.2 R -0.182 -0.136 -0.082 halves -0.29 -0.02 stop 1.8ATR
+N360 dip2 P against n  1551   9.2/mo 47.8/32.9/25.1 R -0.226 -0.196 -0.177 halves -0.33 -0.09 stop 1.7ATR
+N360 dip2 P w buy   n  1807  10.8/mo 50.6/35.4/28.1 R -0.135 -0.087 -0.026 halves -0.29 +0.00 stop 1.8ATR
+N360 dip2 P w sell  n   658   3.9/mo 45.9/31.9/24.8 R -0.310 -0.271 -0.237 halves -0.30 -0.20 stop 1.7ATR
+N360 dip2 W all     n  7134  42.5/mo 49.9/34.3/26.2 R -0.065 -0.034 -0.015 halves -0.10 +0.02 stop 7.9ATR
+N360 dip2 W with    n  2467  14.7/mo 51.9/37.2/29.0 R -0.017 +0.063 +0.106 halves -0.12 +0.17 stop 7.9ATR
+N360 dip2 W against n  1551   9.2/mo 49.5/33.0/24.3 R -0.069 -0.069 -0.087 halves -0.11 -0.05 stop 8.1ATR
+N360 dip2 W w buy   n  1808  10.8/mo 53.0/39.2/30.7 R +0.013 +0.128 +0.182 halves -0.13 +0.21 stop 7.6ATR
+N360 dip2 W w sell  n   659   3.9/mo 48.7/31.9/24.3 R -0.099 -0.118 -0.101 halves -0.11 -0.10 stop 8.6ATR
+N360 dip3 P all     n  5814  34.6/mo 49.0/33.9/25.9 R -0.189 -0.151 -0.132 halves -0.27 -0.05 stop 2.0ATR
+N360 dip3 P with    n  1976  11.8/mo 50.9/35.6/28.4 R -0.128 -0.078 -0.009 halves -0.25 +0.05 stop 2.0ATR
+N360 dip3 P against n  1290   7.7/mo 49.1/34.2/25.4 R -0.182 -0.138 -0.146 halves -0.27 -0.04 stop 1.9ATR
+N360 dip3 P w buy   n  1440   8.6/mo 51.6/36.7/29.5 R -0.091 -0.021 +0.057 halves -0.28 +0.09 stop 2.1ATR
+N360 dip3 P w sell  n   536   3.2/mo 48.9/32.5/25.4 R -0.226 -0.229 -0.188 halves -0.21 -0.23 stop 2.0ATR
+N360 dip3 W all     n  5816  34.6/mo 49.7/34.2/26.1 R -0.087 -0.056 -0.035 halves -0.13 +0.00 stop 6.4ATR
+N360 dip3 W with    n  1977  11.8/mo 51.5/36.9/29.3 R -0.037 +0.040 +0.104 halves -0.13 +0.15 stop 6.5ATR
+N360 dip3 W against n  1290   7.7/mo 49.0/33.3/24.4 R -0.097 -0.077 -0.100 halves -0.12 -0.06 stop 6.4ATR
+N360 dip3 W w buy   n  1441   8.6/mo 52.8/38.7/30.6 R -0.004 +0.101 +0.163 halves -0.13 +0.18 stop 6.2ATR
+N360 dip3 W w sell  n   536   3.2/mo 48.1/32.3/25.9 R -0.128 -0.123 -0.054 halves -0.12 -0.06 stop 7.1ATR
+N360 dip4 P all     n  4596  27.4/mo 49.1/33.8/25.8 R -0.172 -0.140 -0.121 halves -0.25 -0.05 stop 2.2ATR
+N360 dip4 P with    n  1518   9.0/mo 51.1/35.6/28.6 R -0.111 -0.064 +0.010 halves -0.20 +0.06 stop 2.3ATR
+N360 dip4 W all     n  4598  27.4/mo 49.1/33.7/25.9 R -0.123 -0.095 -0.068 halves -0.17 -0.03 stop 4.9ATR
+N360 dip4 W with    n  1519   9.0/mo 50.0/35.8/28.3 R -0.089 -0.016 +0.041 halves -0.16 +0.08 stop 5.0ATR
+N360 dip6 P all     n  3061  18.2/mo 48.5/32.7/24.6 R -0.172 -0.162 -0.157 halves -0.28 -0.05 stop 2.4ATR
+N360 dip6 P with    n   996   5.9/mo 49.6/34.4/27.2 R -0.129 -0.088 -0.033 halves -0.26 +0.06 stop 2.4ATR
+N360 dip6 W all     n  3062  18.2/mo 48.7/32.7/24.5 R -0.154 -0.145 -0.149 halves -0.26 -0.04 stop 3.3ATR
+N360 dip6 W with    n   996   5.9/mo 49.6/34.2/26.6 R -0.115 -0.080 -0.043 halves -0.25 +0.06 stop 3.4ATR
+===== 15 min
+N120 dip1 P all     n  7743  29.3/mo 48.9/33.8/25.5 R -0.097 -0.062 -0.054 halves -0.08 -0.06 stop 1.7ATR
+N120 dip1 P with    n  2790  10.6/mo 48.4/34.4/27.0 R -0.100 -0.037 +0.011 halves -0.11 +0.02 stop 1.7ATR
+N120 dip1 W all     n  7761  29.4/mo 49.9/34.1/26.5 R -0.024 +0.000 +0.039 halves +0.00 +0.01 stop 7.8ATR
+N120 dip1 W with    n  2794  10.6/mo 52.1/37.4/30.5 R +0.023 +0.104 +0.203 halves +0.04 +0.18 stop 8.1ATR
+N120 dip2 P all     n  7151  27.1/mo 49.4/33.9/25.6 R -0.079 -0.050 -0.045 halves -0.07 -0.05 stop 1.8ATR
+N120 dip2 P with    n  2538   9.6/mo 50.0/35.1/27.3 R -0.060 -0.008 +0.030 halves -0.09 +0.06 stop 1.9ATR
+N120 dip2 P against n  1707   6.5/mo 50.3/34.0/24.3 R -0.054 -0.040 -0.091 halves -0.07 -0.06 stop 1.7ATR
+N120 dip2 P w buy   n  2063   7.8/mo 50.7/35.8/28.2 R -0.044 +0.016 +0.068 halves -0.08 +0.10 stop 1.9ATR
+N120 dip2 P w sell  n   475   1.8/mo 46.9/31.8/23.4 R -0.129 -0.115 -0.134 halves -0.10 -0.19 stop 1.8ATR
+N120 dip2 W all     n  7164  27.1/mo 49.4/33.8/26.2 R -0.035 -0.010 +0.023 halves -0.01 -0.00 stop 7.3ATR
+N120 dip2 W with    n  2540   9.6/mo 51.4/36.9/29.7 R +0.008 +0.088 +0.167 halves +0.02 +0.16 stop 7.4ATR
+N120 dip2 W against n  1716   6.5/mo 48.3/29.8/21.1 R -0.056 -0.126 -0.177 halves -0.08 -0.16 stop 7.3ATR
+N120 dip2 W w buy   n  2065   7.8/mo 52.0/38.0/31.0 R +0.020 +0.121 +0.221 halves +0.01 +0.21 stop 7.4ATR
+N120 dip2 W w sell  n   475   1.8/mo 48.8/32.2/24.0 R -0.047 -0.057 -0.064 halves +0.03 -0.25 stop 7.4ATR
+N120 dip3 P all     n  5688  21.5/mo 49.2/33.1/25.2 R -0.073 -0.063 -0.048 halves -0.08 -0.04 stop 2.0ATR
+N120 dip3 P with    n  1990   7.5/mo 49.4/34.1/26.4 R -0.061 -0.026 +0.006 halves -0.09 +0.05 stop 2.1ATR
+N120 dip3 P against n  1390   5.3/mo 51.0/33.7/25.0 R -0.032 -0.040 -0.054 halves -0.06 -0.02 stop 2.0ATR
+N120 dip3 P w buy   n  1601   6.1/mo 49.7/34.4/26.9 R -0.055 -0.017 +0.026 halves -0.11 +0.07 stop 2.1ATR
+N120 dip3 P w sell  n   389   1.5/mo 48.6/33.2/24.4 R -0.084 -0.061 -0.079 halves -0.05 -0.13 stop 2.0ATR
+N120 dip3 W all     n  5695  21.6/mo 48.5/32.4/25.1 R -0.058 -0.057 -0.025 halves -0.05 -0.04 stop 6.0ATR
+N120 dip3 W with    n  1992   7.5/mo 50.2/35.8/29.0 R -0.020 +0.050 +0.135 halves -0.01 +0.12 stop 6.2ATR
+N120 dip3 W against n  1395   5.3/mo 48.5/29.7/21.4 R -0.057 -0.134 -0.169 halves -0.11 -0.13 stop 6.0ATR
+N120 dip3 W w buy   n  1603   6.1/mo 50.2/36.3/29.7 R -0.019 +0.066 +0.165 halves -0.03 +0.16 stop 6.3ATR
+N120 dip3 W w sell  n   389   1.5/mo 50.1/33.7/26.0 R -0.026 -0.018 +0.010 halves +0.05 -0.17 stop 6.1ATR
+N120 dip4 P all     n  4300  16.3/mo 49.1/33.2/25.5 R -0.070 -0.055 -0.032 halves -0.07 -0.04 stop 2.2ATR
+N120 dip4 P with    n  1494   5.7/mo 49.5/35.7/27.7 R -0.053 +0.027 +0.065 halves -0.08 +0.11 stop 2.3ATR
+N120 dip4 W all     n  4304  16.3/mo 48.4/32.2/24.7 R -0.065 -0.069 -0.045 halves -0.08 -0.04 stop 4.9ATR
+N120 dip4 W with    n  1494   5.7/mo 49.6/35.9/28.8 R -0.036 +0.050 +0.123 halves -0.02 +0.12 stop 5.2ATR
+N120 dip6 P all     n  2285   8.7/mo 49.9/33.0/25.3 R -0.047 -0.054 -0.031 halves -0.06 -0.03 stop 2.3ATR
+N120 dip6 P with    n   801   3.0/mo 48.3/33.6/25.5 R -0.071 -0.030 -0.019 halves -0.08 -0.00 stop 2.5ATR
+N120 dip6 W all     n  2285   8.7/mo 50.4/33.7/26.0 R -0.031 -0.029 -0.001 halves -0.02 -0.02 stop 3.4ATR
+N120 dip6 W with    n   801   3.0/mo 49.4/33.8/26.0 R -0.043 -0.017 +0.007 halves -0.03 -0.01 stop 3.6ATR
+N360 dip1 P all     n  4471  16.9/mo 49.2/34.1/25.7 R -0.086 -0.048 -0.044 halves -0.13 +0.00 stop 1.7ATR
+N360 dip1 P with    n  1855   7.0/mo 48.9/35.1/27.4 R -0.085 -0.010 +0.033 halves -0.12 +0.07 stop 1.7ATR
+N360 dip1 W all     n  4481  17.0/mo 49.9/34.4/27.0 R -0.022 +0.010 +0.061 halves -0.02 +0.05 stop 8.5ATR
+N360 dip1 W with    n  1859   7.0/mo 53.0/38.4/31.8 R +0.042 +0.135 +0.256 halves +0.06 +0.23 stop 8.6ATR
+N360 dip2 P all     n  4136  15.7/mo 50.0/34.3/25.9 R -0.063 -0.036 -0.027 halves -0.10 +0.01 stop 1.8ATR
+N360 dip2 P with    n  1699   6.4/mo 51.1/36.3/28.3 R -0.036 +0.030 +0.075 halves -0.08 +0.13 stop 1.9ATR
+N360 dip2 P against n   772   2.9/mo 50.0/33.0/22.8 R -0.056 -0.065 -0.144 halves -0.13 -0.05 stop 1.7ATR
+N360 dip2 P w buy   n  1387   5.3/mo 51.5/36.5/28.7 R -0.026 +0.039 +0.092 halves -0.10 +0.15 stop 1.9ATR
+N360 dip2 P w sell  n   312   1.2/mo 49.4/35.3/26.6 R -0.079 -0.009 -0.002 halves -0.02 -0.04 stop 1.8ATR
+N360 dip2 W all     n  4143  15.7/mo 49.7/34.3/26.9 R -0.028 +0.007 +0.054 halves -0.03 +0.05 stop 7.8ATR
+N360 dip2 W with    n  1701   6.4/mo 52.8/38.5/31.5 R +0.037 +0.136 +0.241 halves +0.05 +0.23 stop 7.8ATR
+N360 dip2 W against n   776   2.9/mo 47.3/28.2/19.6 R -0.074 -0.174 -0.237 halves -0.08 -0.25 stop 8.0ATR
+N360 dip2 W w buy   n  1389   5.3/mo 52.9/39.0/32.3 R +0.040 +0.152 +0.272 halves +0.03 +0.27 stop 7.8ATR
+N360 dip2 W w sell  n   312   1.2/mo 52.2/36.2/28.2 R +0.021 +0.063 +0.104 halves +0.11 -0.04 stop 7.9ATR
+N360 dip3 P all     n  3311  12.5/mo 48.8/32.6/24.6 R -0.079 -0.075 -0.071 halves -0.12 -0.04 stop 2.0ATR
+N360 dip3 P with    n  1357   5.1/mo 49.6/35.3/27.1 R -0.055 +0.012 +0.038 halves -0.08 +0.09 stop 2.1ATR
+N360 dip3 P against n   629   2.4/mo 49.8/31.2/21.8 R -0.054 -0.114 -0.178 halves -0.10 -0.13 stop 2.0ATR
+N360 dip3 P w buy   n  1093   4.1/mo 49.5/35.0/27.0 R -0.056 +0.006 +0.034 halves -0.12 +0.10 stop 2.1ATR
+N360 dip3 P w sell  n   264   1.0/mo 50.0/36.4/27.7 R -0.054 +0.037 +0.052 halves +0.01 +0.01 stop 2.1ATR
+N360 dip3 W all     n  3316  12.6/mo 48.3/32.2/24.9 R -0.062 -0.063 -0.032 halves -0.09 -0.02 stop 6.3ATR
+N360 dip3 W with    n  1359   5.1/mo 50.5/36.6/29.9 R -0.013 +0.074 +0.172 halves -0.00 +0.16 stop 6.5ATR
+N360 dip3 W against n   632   2.4/mo 48.9/27.8/19.1 R -0.048 -0.191 -0.260 halves -0.11 -0.22 stop 6.3ATR
+N360 dip3 W w buy   n  1095   4.1/mo 50.0/36.6/30.1 R -0.021 +0.077 +0.184 halves -0.03 +0.19 stop 6.5ATR
+N360 dip3 W w sell  n   264   1.0/mo 52.3/36.4/28.8 R +0.018 +0.063 +0.124 halves +0.10 +0.01 stop 6.5ATR
+N360 dip4 P all     n  2670  10.1/mo 49.0/32.8/24.9 R -0.069 -0.063 -0.051 halves -0.09 -0.03 stop 2.2ATR
+N360 dip4 P with    n  1065   4.0/mo 50.0/36.0/28.0 R -0.041 +0.037 +0.078 halves -0.08 +0.14 stop 2.3ATR
+N360 dip4 W all     n  2673  10.1/mo 49.0/32.6/24.7 R -0.053 -0.057 -0.047 halves -0.10 -0.01 stop 4.9ATR
+N360 dip4 W with    n  1065   4.0/mo 50.8/36.7/29.1 R -0.011 +0.074 +0.137 halves -0.02 +0.16 stop 5.3ATR
+N360 dip6 P all     n  1799   6.8/mo 49.4/33.0/25.5 R -0.055 -0.052 -0.022 halves -0.08 -0.01 stop 2.4ATR
+N360 dip6 P with    n   698   2.6/mo 49.1/34.7/26.8 R -0.052 +0.005 +0.037 halves -0.07 +0.07 stop 2.5ATR
+N360 dip6 W all     n  1799   6.8/mo 50.6/34.2/26.7 R -0.027 -0.013 +0.031 halves -0.02 +0.02 stop 3.2ATR
+N360 dip6 W with    n   698   2.6/mo 50.6/34.8/27.4 R -0.019 +0.014 +0.064 halves -0.01 +0.05 stop 3.4ATR
+===== 30 min
+N120 dip1 P all     n  4138  15.7/mo 50.7/34.0/25.3 R -0.039 -0.034 -0.040 halves -0.04 -0.04 stop 1.7ATR
+N120 dip1 P with    n  1572   6.0/mo 52.1/35.3/27.7 R -0.003 +0.014 +0.061 halves +0.00 +0.05 stop 1.7ATR
+N120 dip1 W all     n  4142  15.7/mo 50.5/34.8/26.8 R -0.005 +0.028 +0.057 halves +0.01 +0.05 stop 8.0ATR
+N120 dip1 W with    n  1573   6.0/mo 54.5/40.4/32.2 R +0.078 +0.198 +0.277 halves +0.14 +0.24 stop 8.3ATR
+N120 dip2 P all     n  3750  14.2/mo 50.5/33.5/24.9 R -0.038 -0.041 -0.049 halves -0.06 -0.03 stop 1.8ATR
+N120 dip2 P with    n  1406   5.3/mo 51.2/34.6/26.9 R -0.017 -0.002 +0.034 halves -0.04 +0.06 stop 1.8ATR
+N120 dip2 P against n   828   3.1/mo 51.2/33.3/22.2 R -0.017 -0.041 -0.152 halves -0.05 -0.09 stop 1.8ATR
+N120 dip2 P w buy   n  1137   4.3/mo 51.6/34.7/27.7 R -0.007 +0.003 +0.069 halves -0.06 +0.10 stop 1.8ATR
+N120 dip2 P w sell  n   269   1.0/mo 49.4/34.2/23.4 R -0.058 -0.021 -0.110 halves +0.01 -0.21 stop 1.8ATR
+N120 dip2 W all     n  3752  14.2/mo 50.3/34.5/26.6 R -0.011 +0.019 +0.049 halves -0.00 +0.04 stop 7.3ATR
+N120 dip2 W with    n  1406   5.3/mo 53.6/39.5/31.1 R +0.058 +0.173 +0.230 halves +0.09 +0.22 stop 7.6ATR
+N120 dip2 W against n   829   3.1/mo 46.1/28.0/19.8 R -0.093 -0.175 -0.223 halves -0.09 -0.23 stop 7.4ATR
+N120 dip2 W w buy   n  1137   4.3/mo 54.7/40.7/32.7 R +0.082 +0.209 +0.296 halves +0.11 +0.28 stop 7.5ATR
+N120 dip2 W w sell  n   269   1.0/mo 48.7/34.6/24.2 R -0.043 +0.020 -0.051 halves +0.04 -0.16 stop 7.9ATR
+N120 dip3 P all     n  2973  11.3/mo 49.1/32.5/24.5 R -0.058 -0.066 -0.061 halves -0.07 -0.05 stop 2.0ATR
+N120 dip3 P with    n  1108   4.2/mo 48.6/33.5/26.2 R -0.061 -0.029 +0.013 halves -0.08 +0.03 stop 2.1ATR
+N120 dip3 P against n   664   2.5/mo 50.0/32.7/22.3 R -0.037 -0.057 -0.146 halves -0.06 -0.10 stop 1.9ATR
+N120 dip3 P w buy   n   897   3.4/mo 48.9/33.7/27.0 R -0.053 -0.022 +0.047 halves -0.10 +0.07 stop 2.1ATR
+N120 dip3 P w sell  n   211   0.8/mo 47.4/32.7/22.7 R -0.092 -0.059 -0.130 halves -0.03 -0.22 stop 2.0ATR
+N120 dip3 W all     n  2974  11.3/mo 50.1/34.1/26.3 R -0.018 +0.003 +0.033 halves +0.01 +0.00 stop 5.9ATR
+N120 dip3 W with    n  1108   4.2/mo 53.1/38.7/30.2 R +0.046 +0.146 +0.194 halves +0.08 +0.18 stop 6.3ATR
+N120 dip3 W against n   665   2.5/mo 46.2/27.4/20.2 R -0.095 -0.198 -0.213 halves -0.09 -0.24 stop 5.8ATR
+N120 dip3 W w buy   n   897   3.4/mo 54.1/39.9/32.2 R +0.067 +0.183 +0.274 halves +0.10 +0.24 stop 6.4ATR
+N120 dip3 W w sell  n   211   0.8/mo 48.8/33.6/21.8 R -0.044 -0.011 -0.148 halves +0.00 -0.21 stop 6.0ATR
+N120 dip4 P all     n  2301   8.7/mo 49.6/34.0/25.7 R -0.043 -0.016 -0.008 halves -0.09 +0.03 stop 2.1ATR
+N120 dip4 P with    n   840   3.2/mo 47.7/33.9/26.4 R -0.075 -0.012 +0.028 halves -0.12 +0.09 stop 2.2ATR
+N120 dip4 W all     n  2302   8.7/mo 51.0/34.5/26.3 R -0.004 +0.011 +0.028 halves -0.01 +0.03 stop 4.8ATR
+N120 dip4 W with    n   840   3.2/mo 51.3/37.3/28.6 R +0.008 +0.099 +0.124 halves +0.02 +0.14 stop 5.2ATR
+N120 dip6 P all     n  1292   4.9/mo 50.6/34.9/26.0 R -0.021 +0.014 +0.007 halves -0.02 +0.02 stop 2.3ATR
+N120 dip6 P with    n   494   1.9/mo 49.0/36.0/27.5 R -0.046 +0.055 +0.075 halves -0.06 +0.13 stop 2.3ATR
+N120 dip6 W all     n  1292   4.9/mo 50.5/34.1/25.5 R -0.019 -0.006 -0.009 halves -0.00 -0.02 stop 3.6ATR
+N120 dip6 W with    n   494   1.9/mo 50.0/35.8/27.3 R -0.022 +0.053 +0.071 halves +0.01 +0.06 stop 3.9ATR
+N360 dip1 P all     n  2383   9.0/mo 51.0/34.5/25.1 R -0.033 -0.018 -0.047 halves -0.07 +0.00 stop 1.7ATR
+N360 dip1 P with    n  1083   4.1/mo 53.5/37.4/29.4 R +0.026 +0.079 +0.131 halves +0.06 +0.10 stop 1.7ATR
+N360 dip1 W all     n  2386   9.0/mo 49.2/34.7/27.1 R -0.031 +0.026 +0.071 halves -0.01 +0.05 stop 8.5ATR
+N360 dip1 W with    n  1084   4.1/mo 54.8/41.1/32.9 R +0.084 +0.222 +0.305 halves +0.14 +0.27 stop 8.6ATR
+N360 dip2 P all     n  2157   8.2/mo 50.8/33.8/24.5 R -0.029 -0.032 -0.064 halves -0.10 +0.01 stop 1.8ATR
+N360 dip2 P with    n   971   3.7/mo 52.0/35.9/27.7 R +0.001 +0.039 +0.069 halves -0.02 +0.10 stop 1.8ATR
+N360 dip2 P against n   325   1.2/mo 54.2/34.2/20.6 R +0.043 -0.015 -0.215 halves -0.14 +0.03 stop 1.8ATR
+N360 dip2 P w buy   n   797   3.0/mo 51.4/35.6/27.7 R -0.009 +0.032 +0.072 halves -0.07 +0.13 stop 1.9ATR
+N360 dip2 P w sell  n   174   0.7/mo 54.6/37.4/27.6 R +0.046 +0.075 +0.058 halves +0.13 -0.08 stop 1.8ATR
+N360 dip2 W all     n  2158   8.2/mo 48.9/34.3/26.8 R -0.039 +0.013 +0.056 halves -0.02 +0.04 stop 7.7ATR
+N360 dip2 W with    n   971   3.7/mo 53.7/40.5/31.7 R +0.060 +0.201 +0.256 halves +0.10 +0.25 stop 8.0ATR
+N360 dip2 W against n   325   1.2/mo 44.6/27.4/20.0 R -0.122 -0.193 -0.214 halves -0.00 -0.39 stop 8.0ATR
+N360 dip2 W w buy   n   797   3.0/mo 53.8/40.8/32.4 R +0.065 +0.211 +0.283 halves +0.08 +0.29 stop 7.8ATR
+N360 dip2 W w sell  n   174   0.7/mo 52.9/39.1/28.7 R +0.040 +0.155 +0.132 halves +0.20 -0.06 stop 8.5ATR
+N360 dip3 P all     n  1748   6.6/mo 48.5/31.8/23.2 R -0.069 -0.086 -0.111 halves -0.13 -0.05 stop 2.0ATR
+N360 dip3 P with    n   776   2.9/mo 47.9/33.6/25.8 R -0.073 -0.023 -0.001 halves -0.11 +0.05 stop 2.1ATR
+N360 dip3 P against n   272   1.0/mo 52.2/32.4/19.5 R +0.006 -0.067 -0.258 halves -0.09 -0.13 stop 1.9ATR
+N360 dip3 P w buy   n   642   2.4/mo 47.5/33.0/25.7 R -0.080 -0.040 -0.002 halves -0.16 +0.07 stop 2.1ATR
+N360 dip3 P w sell  n   134   0.5/mo 50.0/36.6/26.1 R -0.039 +0.058 +0.006 halves +0.09 -0.14 stop 1.9ATR
+N360 dip3 W all     n  1748   6.6/mo 48.6/33.6/26.1 R -0.047 -0.010 +0.024 halves -0.03 +0.01 stop 6.1ATR
+N360 dip3 W with    n   776   2.9/mo 52.7/38.9/29.9 R +0.039 +0.152 +0.181 halves +0.07 +0.18 stop 6.5ATR
+N360 dip3 W against n   272   1.0/mo 44.9/27.2/19.9 R -0.122 -0.203 -0.225 halves -0.06 -0.34 stop 6.2ATR
+N360 dip3 W w buy   n   642   2.4/mo 53.3/39.3/31.0 R +0.051 +0.163 +0.226 halves +0.06 +0.23 stop 6.5ATR
+N360 dip3 W w sell  n   134   0.5/mo 50.0/37.3/24.6 R -0.020 +0.099 -0.035 halves +0.12 -0.19 stop 6.4ATR
+N360 dip4 P all     n  1433   5.4/mo 48.4/33.6/25.1 R -0.067 -0.025 -0.032 halves -0.13 +0.05 stop 2.2ATR
+N360 dip4 P with    n   625   2.4/mo 47.4/34.7/26.4 R -0.080 +0.014 +0.028 halves -0.15 +0.13 stop 2.2ATR
+N360 dip4 W all     n  1433   5.4/mo 49.5/34.3/26.4 R -0.032 +0.007 +0.032 halves -0.04 +0.04 stop 4.9ATR
+N360 dip4 W with    n   625   2.4/mo 51.5/37.6/28.2 R +0.013 +0.110 +0.109 halves -0.01 +0.17 stop 5.3ATR
+N360 dip6 P all     n  1004   3.8/mo 48.2/33.1/24.1 R -0.067 -0.040 -0.067 halves -0.14 +0.02 stop 2.3ATR
+N360 dip6 P with    n   426   1.6/mo 47.7/33.6/24.9 R -0.072 -0.018 -0.029 halves -0.15 +0.08 stop 2.4ATR
+N360 dip6 W all     n  1004   3.8/mo 48.7/33.1/24.5 R -0.054 -0.036 -0.048 halves -0.10 +0.00 stop 3.5ATR
+N360 dip6 W with    n   426   1.6/mo 49.5/34.0/25.4 R -0.031 -0.000 -0.007 halves -0.07 +0.05 stop 3.9ATR
+===== 60 min
+N120 dip1 P all     n  2123   8.0/mo 50.2/33.8/25.1 R -0.031 -0.021 -0.033 halves -0.03 -0.03 stop 1.7ATR
+N120 dip1 P with    n   846   3.2/mo 51.7/35.9/28.8 R +0.002 +0.047 +0.122 halves +0.01 +0.11 stop 1.7ATR
+N120 dip1 W all     n  2126   8.1/mo 51.3/35.0/27.4 R +0.016 +0.041 +0.084 halves +0.03 +0.06 stop 7.9ATR
+N120 dip1 W with    n   847   3.2/mo 55.7/39.9/32.9 R +0.106 +0.189 +0.309 halves +0.17 +0.24 stop 8.2ATR
+N120 dip2 P all     n  1943   7.4/mo 49.7/33.1/24.6 R -0.038 -0.038 -0.048 halves -0.06 -0.02 stop 1.8ATR
+N120 dip2 P with    n   775   2.9/mo 51.4/35.7/28.8 R -0.001 +0.044 +0.123 halves -0.01 +0.13 stop 1.9ATR
+N120 dip2 P against n   363   1.4/mo 50.4/30.6/21.5 R -0.021 -0.112 -0.170 halves -0.03 -0.18 stop 1.7ATR
+N120 dip2 P w buy   n   622   2.4/mo 50.5/34.2/28.6 R -0.017 +0.001 +0.118 halves -0.04 +0.10 stop 1.9ATR
+N120 dip2 P w sell  n   153   0.6/mo 54.9/41.8/29.4 R +0.064 +0.221 +0.143 halves +0.07 +0.28 stop 1.8ATR
+N120 dip2 W all     n  1946   7.4/mo 51.4/35.1/27.2 R +0.017 +0.044 +0.078 halves +0.06 +0.04 stop 7.5ATR
+N120 dip2 W with    n   776   2.9/mo 56.1/40.2/32.7 R +0.112 +0.198 +0.301 halves +0.21 +0.20 stop 7.9ATR
+N120 dip2 W against n   365   1.4/mo 48.9/28.0/19.0 R -0.032 -0.169 -0.250 halves -0.02 -0.28 stop 7.5ATR
+N120 dip2 W w buy   n   623   2.4/mo 56.8/40.4/33.5 R +0.128 +0.205 +0.334 halves +0.23 +0.22 stop 8.0ATR
+N120 dip2 W w sell  n   153   0.6/mo 52.9/39.2/29.4 R +0.047 +0.165 +0.165 halves +0.15 +0.07 stop 7.5ATR
+N120 dip3 P all     n  1612   6.1/mo 51.2/35.2/26.6 R -0.003 +0.030 +0.035 halves -0.00 +0.04 stop 2.0ATR
+N120 dip3 P with    n   638   2.4/mo 52.0/37.3/29.9 R +0.017 +0.095 +0.174 halves +0.06 +0.13 stop 2.0ATR
+N120 dip3 P against n   310   1.2/mo 51.9/32.3/23.5 R +0.013 -0.058 -0.084 halves +0.02 -0.11 stop 1.9ATR
+N120 dip3 P w buy   n   513   1.9/mo 50.7/36.1/29.8 R -0.009 +0.060 +0.171 halves +0.04 +0.11 stop 2.1ATR
+N120 dip3 P w sell  n   125   0.5/mo 57.6/42.4/30.4 R +0.122 +0.242 +0.186 halves +0.14 +0.26 stop 1.9ATR
+N120 dip3 W all     n  1614   6.1/mo 51.5/36.0/27.1 R +0.018 +0.067 +0.073 halves +0.08 +0.03 stop 6.5ATR
+N120 dip3 W with    n   639   2.4/mo 55.2/40.8/31.3 R +0.095 +0.215 +0.242 halves +0.23 +0.13 stop 6.9ATR
+N120 dip3 W against n   311   1.2/mo 47.6/28.3/20.3 R -0.060 -0.163 -0.199 halves +0.00 -0.29 stop 6.3ATR
+N120 dip3 W w buy   n   514   1.9/mo 56.0/40.9/32.1 R +0.111 +0.216 +0.275 halves +0.25 +0.15 stop 7.1ATR
+N120 dip3 W w sell  n   125   0.5/mo 52.0/40.8/28.0 R +0.027 +0.211 +0.107 halves +0.15 +0.04 stop 6.4ATR
+N120 dip4 P all     n  1263   4.8/mo 50.8/35.1/25.3 R -0.008 +0.027 -0.011 halves +0.00 +0.00 stop 2.2ATR
+N120 dip4 P with    n   497   1.9/mo 50.1/34.6/27.4 R -0.019 +0.017 +0.074 halves +0.01 +0.04 stop 2.2ATR
+N120 dip4 W all     n  1263   4.8/mo 51.7/35.6/26.5 R +0.019 +0.051 +0.043 halves +0.09 -0.01 stop 5.3ATR
+N120 dip4 W with    n   497   1.9/mo 53.9/38.4/30.8 R +0.067 +0.141 +0.220 halves +0.21 +0.07 stop 6.1ATR
+N120 dip6 P all     n   768   2.9/mo 51.0/35.7/25.5 R -0.003 +0.047 -0.003 halves +0.06 -0.03 stop 2.3ATR
+N120 dip6 P with    n   305   1.2/mo 50.5/34.1/25.6 R -0.009 +0.004 +0.004 halves +0.03 -0.03 stop 2.4ATR
+N120 dip6 W all     n   768   2.9/mo 52.1/35.5/27.0 R +0.022 +0.046 +0.058 halves +0.12 -0.03 stop 3.6ATR
+N120 dip6 W with    n   305   1.2/mo 52.8/35.1/28.2 R +0.041 +0.037 +0.113 halves +0.14 -0.02 stop 4.1ATR
+N360 dip1 P all     n  1226   4.6/mo 49.5/33.7/25.4 R -0.043 -0.023 -0.016 halves -0.04 -0.02 stop 1.7ATR
+N360 dip1 P with    n   580   2.2/mo 51.0/35.9/30.0 R -0.009 +0.046 +0.170 halves +0.04 +0.10 stop 1.8ATR
+N360 dip1 W all     n  1228   4.7/mo 52.1/36.5/28.6 R +0.033 +0.086 +0.135 halves +0.05 +0.12 stop 8.4ATR
+N360 dip1 W with    n   581   2.2/mo 57.0/42.5/34.1 R +0.131 +0.267 +0.355 halves +0.20 +0.31 stop 8.5ATR
+N360 dip2 P all     n  1127   4.3/mo 49.1/32.7/24.4 R -0.049 -0.051 -0.054 halves -0.08 -0.02 stop 1.9ATR
+N360 dip2 P with    n   535   2.0/mo 50.8/35.5/29.2 R -0.010 +0.039 +0.139 halves +0.01 +0.12 stop 1.9ATR
+N360 dip2 P against n   145   0.5/mo 49.7/31.7/22.1 R -0.034 -0.076 -0.145 halves -0.10 -0.06 stop 1.8ATR
+N360 dip2 P w buy   n   445   1.7/mo 49.0/33.3/27.6 R -0.046 -0.028 +0.080 halves -0.06 +0.07 stop 1.9ATR
+N360 dip2 P w sell  n    90   0.3/mo 60.0/46.7/36.7 R +0.168 +0.368 +0.435 halves +0.26 +0.46 stop 1.7ATR
+N360 dip2 W all     n  1129   4.3/mo 51.6/36.7/28.7 R +0.023 +0.091 +0.139 halves +0.08 +0.09 stop 8.0ATR
+N360 dip2 W with    n   536   2.0/mo 56.5/42.5/34.0 R +0.122 +0.268 +0.350 halves +0.24 +0.25 stop 8.3ATR
+N360 dip2 W against n   146   0.6/mo 49.7/29.0/22.2 R -0.017 -0.141 -0.121 halves +0.02 -0.25 stop 8.3ATR
+N360 dip2 W w buy   n   446   1.7/mo 56.7/42.2/34.5 R +0.127 +0.257 +0.373 halves +0.25 +0.26 stop 8.2ATR
+N360 dip2 W w sell  n    90   0.3/mo 55.6/44.4/31.1 R +0.100 +0.322 +0.233 halves +0.22 +0.22 stop 8.3ATR
+N360 dip3 P all     n   946   3.6/mo 50.2/34.7/26.4 R -0.022 +0.014 +0.031 halves -0.05 +0.06 stop 2.0ATR
+N360 dip3 P with    n   446   1.7/mo 50.9/36.8/29.8 R -0.005 +0.080 +0.170 halves +0.07 +0.09 stop 2.0ATR
+N360 dip3 P against n   129   0.5/mo 51.2/33.3/25.6 R -0.002 -0.025 -0.002 halves -0.06 +0.07 stop 2.0ATR
+N360 dip3 P w buy   n   372   1.4/mo 48.9/35.5/29.0 R -0.043 +0.043 +0.140 halves +0.03 +0.06 stop 2.0ATR
+N360 dip3 P w sell  n    74   0.3/mo 60.8/43.2/33.8 R +0.188 +0.269 +0.323 halves +0.23 +0.32 stop 1.8ATR
+N360 dip3 W all     n   947   3.6/mo 51.8/37.4/28.2 R +0.024 +0.110 +0.116 halves +0.08 +0.08 stop 6.8ATR
+N360 dip3 W with    n   447   1.7/mo 54.8/42.7/32.0 R +0.087 +0.272 +0.270 halves +0.25 +0.16 stop 7.2ATR
+N360 dip3 W against n   129   0.5/mo 48.8/31.0/23.4 R -0.035 -0.082 -0.075 halves +0.06 -0.24 stop 6.7ATR
+N360 dip3 W w buy   n   373   1.4/mo 55.2/42.1/32.4 R +0.096 +0.254 +0.289 halves +0.26 +0.16 stop 7.2ATR
+N360 dip3 W w sell  n    74   0.3/mo 52.7/45.9/29.7 R +0.041 +0.365 +0.176 halves +0.18 +0.22 stop 7.1ATR
+N360 dip4 P all     n   762   2.9/mo 49.1/35.0/25.6 R -0.042 +0.028 +0.000 halves -0.05 +0.04 stop 2.2ATR
+N360 dip4 P with    n   361   1.4/mo 48.5/35.2/28.3 R -0.051 +0.035 +0.110 halves +0.02 +0.04 stop 2.2ATR
+N360 dip4 W all     n   762   2.9/mo 51.2/36.1/27.2 R +0.009 +0.068 +0.073 halves +0.06 +0.04 stop 5.7ATR
+N360 dip4 W with    n   361   1.4/mo 52.4/39.6/31.6 R +0.036 +0.177 +0.252 halves +0.22 +0.08 stop 6.4ATR
+N360 dip6 P all     n   535   2.0/mo 48.4/33.5/24.9 R -0.054 -0.019 -0.028 halves -0.04 -0.03 stop 2.3ATR
+N360 dip6 P with    n   243   0.9/mo 49.0/33.3/26.3 R -0.039 -0.018 +0.035 halves -0.00 -0.01 stop 2.4ATR
+N360 dip6 W all     n   535   2.0/mo 50.1/34.4/26.5 R -0.018 +0.012 +0.042 halves +0.05 -0.02 stop 3.6ATR
+N360 dip6 W with    n   243   0.9/mo 51.0/35.0/28.4 R +0.006 +0.034 +0.121 halves +0.13 -0.03 stop 4.1ATR
+===== 120 min
+N120 dip1 P all     n  1139   4.3/mo 50.6/35.4/27.0 R -0.013 +0.037 +0.055 halves +0.06 -0.00 stop 1.8ATR
+N120 dip1 P with    n   488   1.8/mo 52.5/38.1/30.1 R +0.027 +0.121 +0.183 halves +0.11 +0.12 stop 1.8ATR
+N120 dip1 W all     n  1139   4.3/mo 50.0/35.2/28.5 R -0.008 +0.048 +0.132 halves +0.07 +0.05 stop 7.5ATR
+N120 dip1 W with    n   488   1.8/mo 53.9/39.3/33.0 R +0.072 +0.174 +0.314 halves +0.23 +0.13 stop 7.9ATR
+N120 dip2 P all     n  1077   4.1/mo 50.1/34.9/26.8 R -0.020 +0.025 +0.048 halves +0.06 -0.02 stop 1.8ATR
+N120 dip2 P with    n   462   1.8/mo 51.5/37.4/29.9 R +0.010 +0.103 +0.174 halves +0.11 +0.08 stop 1.8ATR
+N120 dip2 P against n   167   0.6/mo 49.7/32.3/22.2 R -0.026 -0.050 -0.134 halves +0.25 -0.50 stop 2.0ATR
+N120 dip2 P w buy   n   370   1.4/mo 48.4/35.7/30.0 R -0.052 +0.051 +0.180 halves +0.04 +0.08 stop 1.8ATR
+N120 dip2 P w sell  n    92   0.3/mo 64.1/44.6/29.3 R +0.259 +0.313 +0.150 halves +0.32 +0.10 stop 1.8ATR
+N120 dip2 W all     n  1077   4.1/mo 49.8/35.0/28.7 R -0.012 +0.044 +0.142 halves +0.08 +0.04 stop 7.3ATR
+N120 dip2 W with    n   462   1.8/mo 53.5/39.0/32.7 R +0.063 +0.163 +0.301 halves +0.21 +0.13 stop 7.8ATR
+N120 dip2 W against n   167   0.6/mo 43.1/27.9/20.0 R -0.145 -0.171 -0.207 halves +0.01 -0.42 stop 6.8ATR
+N120 dip2 W w buy   n   370   1.4/mo 53.8/40.5/35.4 R +0.070 +0.211 +0.411 halves +0.25 +0.21 stop 7.7ATR
+N120 dip2 W w sell  n    92   0.3/mo 52.2/32.6/21.7 R +0.036 -0.029 -0.138 halves +0.09 -0.29 stop 7.9ATR
+N120 dip3 P all     n   881   3.3/mo 51.3/36.7/27.8 R +0.007 +0.081 +0.095 halves +0.12 +0.00 stop 2.1ATR
+N120 dip3 P with    n   387   1.5/mo 51.9/39.3/31.5 R +0.022 +0.162 +0.244 halves +0.21 +0.07 stop 2.1ATR
+N120 dip3 P against n   147   0.6/mo 50.3/33.3/23.1 R -0.011 -0.018 -0.093 halves +0.33 -0.51 stop 2.2ATR
+N120 dip3 P w buy   n   312   1.2/mo 50.3/38.5/31.7 R -0.009 +0.138 +0.253 halves +0.15 +0.11 stop 2.1ATR
+N120 dip3 P w sell  n    75   0.3/mo 58.7/42.7/30.7 R +0.153 +0.259 +0.206 halves +0.40 -0.11 stop 2.0ATR
+N120 dip3 W all     n   881   3.3/mo 48.9/34.6/28.5 R -0.030 +0.029 +0.130 halves +0.12 -0.03 stop 6.4ATR
+N120 dip3 W with    n   387   1.5/mo 53.5/39.0/32.3 R +0.063 +0.163 +0.285 halves +0.27 +0.05 stop 6.8ATR
+N120 dip3 W against n   147   0.6/mo 43.5/29.0/22.1 R -0.137 -0.139 -0.126 halves +0.08 -0.41 stop 5.9ATR
+N120 dip3 W w buy   n   312   1.2/mo 53.5/39.4/34.0 R +0.064 +0.176 +0.352 halves +0.27 +0.12 stop 6.8ATR
+N120 dip3 W w sell  n    75   0.3/mo 53.3/37.3/25.3 R +0.058 +0.111 +0.005 halves +0.28 -0.30 stop 6.7ATR
+N120 dip4 P all     n   692   2.6/mo 52.5/36.4/28.5 R +0.033 +0.076 +0.124 halves +0.16 -0.00 stop 2.3ATR
+N120 dip4 P with    n   289   1.1/mo 51.9/38.4/31.1 R +0.024 +0.138 +0.232 halves +0.24 +0.02 stop 2.3ATR
+N120 dip4 W all     n   692   2.6/mo 50.1/36.2/29.6 R -0.009 +0.077 +0.174 halves +0.18 -0.02 stop 5.0ATR
+N120 dip4 W with    n   289   1.1/mo 53.3/40.1/32.5 R +0.058 +0.196 +0.293 halves +0.27 +0.09 stop 5.7ATR
+N120 dip6 P all     n   421   1.6/mo 51.1/34.4/26.4 R +0.005 +0.017 +0.041 halves +0.06 -0.01 stop 2.4ATR
+N120 dip6 P with    n   162   0.6/mo 53.1/39.5/29.6 R +0.049 +0.173 +0.173 halves +0.25 +0.02 stop 2.5ATR
+N120 dip6 W all     n   421   1.6/mo 50.6/35.2/26.7 R -0.003 +0.040 +0.052 halves +0.08 -0.02 stop 3.2ATR
+N120 dip6 W with    n   162   0.6/mo 51.2/37.7/29.0 R +0.014 +0.119 +0.150 halves +0.19 -0.00 stop 3.8ATR
+N360 dip1 P all     n   630   2.4/mo 50.3/35.4/26.0 R -0.017 +0.038 +0.018 halves +0.01 +0.02 stop 1.8ATR
+N360 dip1 P with    n   351   1.3/mo 53.0/38.2/28.8 R +0.039 +0.125 +0.130 halves +0.09 +0.10 stop 1.8ATR
+N360 dip1 W all     n   630   2.4/mo 51.1/35.8/29.1 R +0.016 +0.069 +0.158 halves +0.04 +0.13 stop 8.1ATR
+N360 dip1 W with    n   351   1.3/mo 55.8/40.2/33.0 R +0.111 +0.199 +0.316 halves +0.22 +0.19 stop 8.2ATR
+N360 dip2 P all     n   592   2.2/mo 49.5/34.3/25.3 R -0.031 +0.007 -0.008 halves -0.02 +0.00 stop 1.9ATR
+N360 dip2 P with    n   332   1.3/mo 52.4/37.3/28.3 R +0.029 +0.101 +0.113 halves +0.09 +0.07 stop 1.9ATR
+N360 dip2 P against n    39   0.1/mo 51.3/38.5/28.2 R +0.003 +0.132 +0.106 halves +0.34 -0.38 stop 2.0ATR
+N360 dip2 P w buy   n   275   1.0/mo 49.1/35.3/28.0 R -0.037 +0.039 +0.101 halves +0.02 +0.06 stop 1.9ATR
+N360 dip2 P w sell  n    57   0.2/mo 68.4/47.4/29.8 R +0.347 +0.400 +0.172 halves +0.37 +0.18 stop 1.9ATR
+N360 dip2 W all     n   592   2.2/mo 50.8/35.3/29.1 R +0.010 +0.051 +0.158 halves +0.03 +0.12 stop 7.9ATR
+N360 dip2 W with    n   332   1.3/mo 55.7/40.1/33.1 R +0.109 +0.196 +0.320 halves +0.22 +0.19 stop 8.1ATR
+N360 dip2 W against n    39   0.1/mo 48.7/34.2/18.4 R -0.033 +0.019 -0.271 halves -0.03 -0.21 stop 7.8ATR
+N360 dip2 W w buy   n   275   1.0/mo 56.0/41.8/36.0 R +0.115 +0.249 +0.435 halves +0.28 +0.25 stop 8.0ATR
+N360 dip2 W w sell  n    57   0.2/mo 54.4/31.6/19.3 R +0.080 -0.060 -0.236 halves -0.02 -0.18 stop 8.7ATR
+N360 dip3 P all     n   489   1.9/mo 50.9/36.8/26.0 R +0.001 +0.087 +0.021 halves +0.03 +0.05 stop 2.1ATR
+N360 dip3 P with    n   276   1.0/mo 53.6/39.9/30.1 R +0.057 +0.180 +0.187 halves +0.19 +0.08 stop 2.2ATR
+N360 dip3 P against n    39   0.1/mo 48.7/35.9/25.6 R -0.047 +0.056 +0.004 halves +0.24 -0.38 stop 2.1ATR
+N360 dip3 P w buy   n   231   0.9/mo 51.5/38.5/29.9 R +0.015 +0.141 +0.180 halves +0.14 +0.09 stop 2.2ATR
+N360 dip3 P w sell  n    45   0.2/mo 64.4/46.7/31.1 R +0.270 +0.381 +0.226 halves +0.41 +0.06 stop 2.1ATR
+N360 dip3 W all     n   489   1.9/mo 50.3/35.2/28.4 R -0.002 +0.048 +0.128 halves +0.09 +0.03 stop 6.9ATR
+N360 dip3 W with    n   276   1.0/mo 55.8/40.6/33.0 R +0.109 +0.211 +0.312 halves +0.31 +0.09 stop 7.1ATR
+N360 dip3 W against n    39   0.1/mo 48.7/34.2/26.3 R -0.034 +0.018 +0.044 halves -0.01 +0.04 stop 7.1ATR
+N360 dip3 W w buy   n   231   0.9/mo 55.4/40.7/34.6 R +0.102 +0.214 +0.379 halves +0.33 +0.12 stop 7.1ATR
+N360 dip3 W w sell  n    45   0.2/mo 57.8/40.0/24.4 R +0.147 +0.191 -0.031 halves +0.21 -0.12 stop 7.0ATR
+N360 dip4 P all     n   390   1.5/mo 51.3/35.6/26.7 R +0.010 +0.053 +0.051 halves +0.05 +0.03 stop 2.3ATR
+N360 dip4 P with    n   214   0.8/mo 53.3/37.9/29.9 R +0.052 +0.122 +0.183 halves +0.18 +0.05 stop 2.4ATR
+N360 dip4 W all     n   390   1.5/mo 49.6/36.0/28.5 R -0.018 +0.070 +0.131 halves +0.13 -0.02 stop 5.3ATR
+N360 dip4 W with    n   214   0.8/mo 54.2/39.7/31.8 R +0.076 +0.184 +0.263 halves +0.24 +0.09 stop 6.1ATR
+N360 dip6 P all     n   265   1.0/mo 53.2/35.1/25.7 R +0.049 +0.038 +0.011 halves +0.07 -0.00 stop 2.3ATR
+N360 dip6 P with    n   131   0.5/mo 57.3/38.9/27.5 R +0.133 +0.156 +0.088 halves +0.25 -0.03 stop 2.5ATR
+N360 dip6 W all     n   265   1.0/mo 52.8/34.7/25.7 R +0.043 +0.028 +0.013 halves +0.06 -0.00 stop 3.2ATR
+N360 dip6 W with    n   131   0.5/mo 55.7/36.6/27.5 R +0.105 +0.089 +0.089 halves +0.19 -0.02 stop 3.9ATR
+===== 180 min
+N120 dip1 P all     n   752   2.8/mo 50.8/35.0/25.4 R -0.003 +0.031 -0.003 halves -0.02 +0.04 stop 1.9ATR
+N120 dip1 P with    n   338   1.3/mo 55.3/40.5/30.2 R +0.090 +0.199 +0.190 halves +0.07 +0.28 stop 1.9ATR
+N120 dip1 W all     n   753   2.9/mo 51.6/36.6/30.6 R +0.026 +0.093 +0.217 halves +0.09 +0.13 stop 7.6ATR
+N120 dip1 W with    n   339   1.3/mo 55.5/41.9/36.6 R +0.104 +0.252 +0.458 halves +0.27 +0.28 stop 8.3ATR
+N120 dip2 P all     n   717   2.7/mo 50.8/35.1/25.7 R -0.002 +0.037 +0.009 halves +0.01 +0.02 stop 2.0ATR
+N120 dip2 P with    n   323   1.2/mo 55.4/41.5/30.7 R +0.093 +0.229 +0.210 halves +0.11 +0.26 stop 2.0ATR
+N120 dip2 P against n   111   0.4/mo 47.7/29.7/19.8 R -0.061 -0.124 -0.224 halves -0.12 -0.16 stop 2.1ATR
+N120 dip2 P w buy   n   263   1.0/mo 53.6/39.9/31.2 R +0.057 +0.183 +0.232 halves +0.07 +0.25 stop 2.0ATR
+N120 dip2 P w sell  n    60   0.2/mo 63.3/48.3/28.3 R +0.246 +0.430 +0.113 halves +0.25 +0.29 stop 1.8ATR
+N120 dip2 W all     n   718   2.7/mo 51.9/37.0/30.7 R +0.032 +0.105 +0.220 halves +0.09 +0.15 stop 7.3ATR
+N120 dip2 W with    n   324   1.2/mo 55.6/42.6/36.7 R +0.106 +0.273 +0.464 halves +0.27 +0.30 stop 8.2ATR
+N120 dip2 W against n   111   0.4/mo 42.7/28.4/22.9 R -0.152 -0.153 -0.089 halves -0.16 -0.09 stop 6.3ATR
+N120 dip2 W w buy   n   264   1.0/mo 56.4/46.2/40.5 R +0.124 +0.382 +0.617 halves +0.38 +0.37 stop 8.2ATR
+N120 dip2 W w sell  n    60   0.2/mo 51.7/26.7/20.0 R +0.027 -0.207 -0.207 halves -0.14 -0.10 stop 8.0ATR
+N120 dip3 P all     n   594   2.2/mo 51.2/35.9/26.9 R +0.009 +0.061 +0.063 halves +0.02 +0.06 stop 2.2ATR
+N120 dip3 P with    n   265   1.0/mo 55.1/40.8/30.6 R +0.089 +0.209 +0.209 halves +0.10 +0.24 stop 2.2ATR
+N120 dip3 P against n    96   0.4/mo 47.9/29.2/19.8 R -0.056 -0.139 -0.222 halves +0.03 -0.36 stop 2.3ATR
+N120 dip3 P w buy   n   216   0.8/mo 55.1/41.7/32.9 R +0.090 +0.238 +0.303 halves +0.15 +0.27 stop 2.2ATR
+N120 dip3 P w sell  n    49   0.2/mo 55.1/36.7/20.4 R +0.083 +0.083 -0.203 halves -0.08 +0.10 stop 2.0ATR
+N120 dip3 W all     n   594   2.2/mo 51.2/37.3/30.2 R +0.017 +0.112 +0.202 halves +0.06 +0.16 stop 6.3ATR
+N120 dip3 W with    n   265   1.0/mo 55.1/43.0/36.2 R +0.096 +0.285 +0.444 halves +0.21 +0.35 stop 7.3ATR
+N120 dip3 W against n    96   0.4/mo 40.0/28.7/24.5 R -0.208 -0.146 -0.029 halves -0.06 -0.21 stop 5.3ATR
+N120 dip3 W w buy   n   216   0.8/mo 56.0/47.2/40.3 R +0.115 +0.412 +0.606 halves +0.32 +0.44 stop 7.4ATR
+N120 dip3 W w sell  n    49   0.2/mo 51.0/24.5/18.4 R +0.013 -0.272 -0.272 halves -0.21 -0.12 stop 6.9ATR
+N120 dip4 P all     n   482   1.8/mo 49.8/35.9/28.4 R -0.018 +0.063 +0.123 halves +0.06 +0.05 stop 2.3ATR
+N120 dip4 P with    n   203   0.8/mo 58.1/42.4/33.5 R +0.152 +0.260 +0.329 halves +0.24 +0.26 stop 2.4ATR
+N120 dip4 W all     n   482   1.8/mo 50.9/37.7/30.8 R +0.010 +0.123 +0.225 halves +0.12 +0.12 stop 5.0ATR
+N120 dip4 W with    n   203   0.8/mo 56.2/43.3/35.5 R +0.117 +0.294 +0.412 halves +0.25 +0.30 stop 6.1ATR
+N120 dip6 P all     n   305   1.2/mo 47.2/32.1/24.9 R -0.069 -0.049 -0.017 halves -0.03 -0.06 stop 2.4ATR
+N120 dip6 P with    n   121   0.5/mo 51.2/33.1/27.3 R +0.015 -0.019 +0.081 halves +0.05 +0.00 stop 2.5ATR
+N120 dip6 W all     n   305   1.2/mo 47.9/32.6/26.3 R -0.054 -0.035 +0.041 halves -0.05 +0.02 stop 3.5ATR
+N120 dip6 W with    n   121   0.5/mo 48.8/33.1/27.3 R -0.033 -0.017 +0.082 halves -0.04 +0.08 stop 4.3ATR
+N360 dip1 P all     n   415   1.6/mo 50.6/34.7/25.5 R -0.006 +0.023 +0.004 halves -0.05 +0.06 stop 1.8ATR
+N360 dip1 P with    n   261   1.0/mo 54.4/38.3/28.0 R +0.072 +0.133 +0.103 halves +0.03 +0.20 stop 1.9ATR
+N360 dip1 W all     n   416   1.6/mo 54.8/39.9/32.6 R +0.091 +0.190 +0.299 halves +0.16 +0.23 stop 8.1ATR
+N360 dip1 W with    n   262   1.0/mo 57.6/42.4/37.0 R +0.148 +0.266 +0.476 halves +0.30 +0.29 stop 8.6ATR
+N360 dip2 P all     n   394   1.5/mo 50.5/34.3/25.4 R -0.007 +0.011 -0.002 halves -0.02 +0.03 stop 1.9ATR
+N360 dip2 P with    n   251   1.0/mo 55.0/39.4/28.7 R +0.084 +0.168 +0.132 halves +0.08 +0.19 stop 2.0ATR
+N360 dip2 P against n    20   0.1/mo 55.0/30.0/25.0 R +0.083 -0.117 -0.017 halves +0.14 -0.20 stop 1.7ATR
+N360 dip2 P w buy   n   208   0.8/mo 52.4/36.5/28.4 R +0.033 +0.081 +0.120 halves +0.01 +0.15 stop 2.0ATR
+N360 dip2 P w sell  n    43   0.2/mo 67.4/53.5/30.2 R +0.331 +0.586 +0.191 halves +0.32 +0.50 stop 1.9ATR
+N360 dip2 W all     n   395   1.5/mo 55.2/39.9/32.3 R +0.099 +0.193 +0.287 halves +0.15 +0.24 stop 7.9ATR
+N360 dip2 W with    n   252   1.0/mo 57.5/42.5/36.5 R +0.146 +0.269 +0.456 halves +0.30 +0.28 stop 8.5ATR
+N360 dip2 W against n    20   0.1/mo 63.2/57.9/42.1 R +0.257 +0.730 +0.678 halves +0.39 +0.78 stop 7.2ATR
+N360 dip2 W w buy   n   209   0.8/mo 56.9/45.5/39.7 R +0.134 +0.359 +0.584 halves +0.39 +0.33 stop 8.5ATR
+N360 dip2 W w sell  n    43   0.2/mo 60.5/27.9/20.9 R +0.203 -0.169 -0.169 halves -0.04 -0.06 stop 8.7ATR
+N360 dip3 P all     n   332   1.3/mo 51.2/35.2/26.8 R +0.010 +0.043 +0.058 halves -0.08 +0.16 stop 2.1ATR
+N360 dip3 P with    n   208   0.8/mo 54.8/39.4/29.3 R +0.083 +0.170 +0.160 halves +0.05 +0.24 stop 2.1ATR
+N360 dip3 P against n    16   0.1/mo 56.2/31.2/25.0 R +0.113 -0.075 -0.012 halves +0.07 -0.07 stop 2.2ATR
+N360 dip3 P w buy   n   173   0.7/mo 53.8/38.2/30.6 R +0.063 +0.132 +0.213 halves +0.04 +0.23 stop 2.2ATR
+N360 dip3 P w sell  n    35   0.1/mo 60.0/45.7/22.9 R +0.183 +0.354 -0.103 halves +0.07 +0.34 stop 2.0ATR
+N360 dip3 W all     n   332   1.3/mo 54.1/39.9/31.7 R +0.075 +0.190 +0.262 halves +0.09 +0.27 stop 6.9ATR
+N360 dip3 W with    n   208   0.8/mo 56.7/42.3/36.1 R +0.129 +0.264 +0.437 halves +0.21 +0.36 stop 7.6ATR
+N360 dip3 W against n    16   0.1/mo 53.3/53.3/46.7 R +0.059 +0.593 +0.859 halves +0.33 +0.77 stop 5.9ATR
+N360 dip3 W w buy   n   173   0.7/mo 56.1/45.7/39.3 R +0.116 +0.365 +0.567 halves +0.28 +0.42 stop 7.6ATR
+N360 dip3 W w sell  n    35   0.1/mo 60.0/25.7/20.0 R +0.193 -0.235 -0.207 halves -0.05 -0.18 stop 7.2ATR
+N360 dip4 P all     n   272   1.0/mo 54.4/35.3/28.7 R +0.075 +0.046 +0.134 halves +0.02 +0.15 stop 2.3ATR
+N360 dip4 P with    n   161   0.6/mo 59.6/40.4/32.3 R +0.182 +0.201 +0.281 halves +0.20 +0.25 stop 2.4ATR
+N360 dip4 W all     n   272   1.0/mo 53.9/38.7/31.4 R +0.069 +0.154 +0.247 halves +0.10 +0.22 stop 5.6ATR
+N360 dip4 W with    n   161   0.6/mo 56.5/41.6/35.4 R +0.124 +0.242 +0.410 halves +0.22 +0.30 stop 6.4ATR
+N360 dip6 P all     n   186   0.7/mo 50.0/30.6/23.1 R -0.012 -0.093 -0.087 halves -0.08 -0.04 stop 2.4ATR
+N360 dip6 P with    n   101   0.4/mo 52.5/31.7/25.7 R +0.040 -0.059 +0.020 halves +0.00 -0.00 stop 2.4ATR
+N360 dip6 W all     n   186   0.7/mo 47.8/30.6/23.7 R -0.054 -0.091 -0.065 halves -0.15 +0.02 stop 3.6ATR
+N360 dip6 W with    n   101   0.4/mo 49.5/31.7/26.7 R -0.018 -0.058 +0.061 halves -0.08 +0.09 stop 4.5ATR
+===== 240 min
+N120 dip1 P all     n   569   2.2/mo 51.5/35.9/28.5 R +0.013 +0.059 +0.122 halves +0.08 +0.05 stop 1.8ATR
+N120 dip1 P with    n   270   1.0/mo 54.1/40.0/31.9 R +0.066 +0.185 +0.259 halves +0.20 +0.13 stop 1.8ATR
+N120 dip1 W all     n   569   2.2/mo 51.6/37.1/29.5 R +0.027 +0.108 +0.174 halves +0.03 +0.18 stop 7.1ATR
+N120 dip1 W with    n   270   1.0/mo 53.0/40.4/35.2 R +0.055 +0.207 +0.403 halves +0.19 +0.27 stop 7.6ATR
+N120 dip2 P all     n   538   2.0/mo 51.7/35.7/28.3 R +0.018 +0.055 +0.115 halves +0.10 +0.02 stop 1.9ATR
+N120 dip2 P with    n   253   1.0/mo 53.4/39.5/31.6 R +0.053 +0.171 +0.250 halves +0.18 +0.13 stop 1.9ATR
+N120 dip2 P against n    73   0.3/mo 46.6/31.5/20.5 R -0.082 -0.068 -0.192 halves +0.12 -0.41 stop 2.1ATR
+N120 dip2 P w buy   n   208   0.8/mo 52.4/39.9/34.1 R +0.035 +0.184 +0.352 halves +0.20 +0.18 stop 1.9ATR
+N120 dip2 P w sell  n    45   0.2/mo 57.8/37.8/20.0 R +0.136 +0.114 -0.219 halves +0.09 -0.18 stop 1.8ATR
+N120 dip2 W all     n   538   2.0/mo 52.3/37.4/29.9 R +0.041 +0.116 +0.190 halves +0.05 +0.19 stop 6.8ATR
+N120 dip2 W with    n   253   1.0/mo 53.8/40.7/35.6 R +0.071 +0.217 +0.419 halves +0.21 +0.27 stop 7.4ATR
+N120 dip2 W against n    73   0.3/mo 48.6/36.1/25.0 R -0.033 +0.078 -0.006 halves -0.00 +0.04 stop 6.0ATR
+N120 dip2 W w buy   n   208   0.8/mo 54.8/44.2/39.4 R +0.092 +0.323 +0.573 halves +0.32 +0.34 stop 7.5ATR
+N120 dip2 W w sell  n    45   0.2/mo 48.9/24.4/17.8 R -0.028 -0.272 -0.294 halves -0.20 -0.20 stop 7.3ATR
+N120 dip3 P all     n   435   1.6/mo 49.8/35.7/28.1 R -0.017 +0.059 +0.112 halves +0.09 +0.01 stop 2.1ATR
+N120 dip3 P with    n   203   0.8/mo 55.2/43.3/34.5 R +0.092 +0.289 +0.368 halves +0.31 +0.18 stop 2.1ATR
+N120 dip3 P against n    67   0.3/mo 40.3/25.4/17.9 R -0.206 -0.251 -0.296 halves -0.13 -0.39 stop 2.2ATR
+N120 dip3 P w buy   n   168   0.6/mo 54.8/44.0/36.9 R +0.084 +0.311 +0.465 halves +0.38 +0.18 stop 2.1ATR
+N120 dip3 P w sell  n    35   0.1/mo 57.1/40.0/22.9 R +0.129 +0.186 -0.099 halves +0.04 +0.16 stop 2.0ATR
+N120 dip3 W all     n   435   1.6/mo 54.2/38.0/30.1 R +0.077 +0.133 +0.197 halves +0.07 +0.21 stop 5.9ATR
+N120 dip3 W with    n   203   0.8/mo 56.2/40.9/35.0 R +0.118 +0.222 +0.394 halves +0.20 +0.31 stop 6.8ATR
+N120 dip3 W against n    67   0.3/mo 47.0/34.8/24.2 R -0.067 +0.039 -0.037 halves -0.02 -0.03 stop 4.9ATR
+N120 dip3 W w buy   n   168   0.6/mo 56.5/44.0/39.3 R +0.126 +0.317 +0.567 halves +0.31 +0.36 stop 6.8ATR
+N120 dip3 W w sell  n    35   0.1/mo 54.3/25.7/14.3 R +0.079 -0.235 -0.435 halves -0.21 -0.16 stop 6.4ATR
+N120 dip4 P all     n   354   1.3/mo 48.0/33.9/26.8 R -0.051 +0.005 +0.062 halves -0.06 +0.07 stop 2.3ATR
+N120 dip4 P with    n   156   0.6/mo 53.8/39.7/32.1 R +0.067 +0.182 +0.272 halves +0.15 +0.20 stop 2.2ATR
+N120 dip4 W all     n   354   1.3/mo 52.7/35.7/27.3 R +0.046 +0.063 +0.083 halves -0.02 +0.15 stop 4.8ATR
+N120 dip4 W with    n   156   0.6/mo 53.2/37.8/32.7 R +0.059 +0.129 +0.302 halves +0.14 +0.19 stop 5.7ATR
+N120 dip6 P all     n   210   0.8/mo 44.3/29.5/22.9 R -0.125 -0.125 -0.097 halves -0.05 -0.18 stop 2.3ATR
+N120 dip6 P with    n    84   0.3/mo 42.9/27.4/25.0 R -0.152 -0.187 -0.009 halves -0.09 -0.14 stop 2.2ATR
+N120 dip6 W all     n   210   0.8/mo 44.8/31.4/23.3 R -0.115 -0.067 -0.077 halves -0.07 -0.10 stop 3.1ATR
+N120 dip6 W with    n    84   0.3/mo 41.7/29.8/25.0 R -0.174 -0.114 -0.007 halves -0.14 -0.05 stop 3.7ATR
+N360 dip1 P all     n   328   1.2/mo 52.1/36.6/30.2 R +0.027 +0.082 +0.192 halves +0.11 +0.10 stop 1.8ATR
+N360 dip1 P with    n   225   0.9/mo 54.2/40.4/32.4 R +0.070 +0.199 +0.283 halves +0.21 +0.15 stop 1.8ATR
+N360 dip1 W all     n   328   1.2/mo 52.0/37.0/31.2 R +0.035 +0.105 +0.243 halves +0.03 +0.22 stop 7.6ATR
+N360 dip1 W with    n   225   0.9/mo 53.8/40.4/35.6 R +0.071 +0.209 +0.418 halves +0.18 +0.30 stop 7.9ATR
+N360 dip2 P all     n   308   1.2/mo 51.3/36.0/29.5 R +0.011 +0.066 +0.167 halves +0.07 +0.09 stop 1.8ATR
+N360 dip2 P with    n   212   0.8/mo 53.8/40.6/32.5 R +0.062 +0.203 +0.288 halves +0.19 +0.18 stop 1.8ATR
+N360 dip2 P against n     5   0.0/mo 20.0/20.0/ 0.0 R -0.608 -0.408 -1.008 halves -0.46 -1.00 stop 1.4ATR
+N360 dip2 P w buy   n   176   0.7/mo 51.7/40.9/35.2 R +0.021 +0.214 +0.396 halves +0.23 +0.19 stop 1.8ATR
+N360 dip2 P w sell  n    36   0.1/mo 63.9/38.9/19.4 R +0.259 +0.148 -0.241 halves +0.06 +0.05 stop 1.8ATR
+N360 dip2 W all     n   308   1.2/mo 52.4/36.5/30.9 R +0.044 +0.089 +0.233 halves +0.02 +0.22 stop 7.3ATR
+N360 dip2 W with    n   212   0.8/mo 54.2/40.1/35.4 R +0.081 +0.199 +0.411 halves +0.18 +0.29 stop 7.6ATR
+N360 dip2 W against n     5   0.0/mo 50.0/50.0/25.0 R -0.005 +0.495 -0.005 halves +0.55 -1.00 stop 8.1ATR
+N360 dip2 W w buy   n   176   0.7/mo 54.5/43.2/38.6 R +0.087 +0.291 +0.541 halves +0.28 +0.33 stop 7.6ATR
+N360 dip2 W w sell  n    36   0.1/mo 52.8/25.0/19.4 R +0.050 -0.255 -0.228 halves -0.19 -0.04 stop 7.7ATR
+N360 dip3 P all     n   252   1.0/mo 50.4/36.5/29.8 R -0.004 +0.083 +0.178 halves +0.06 +0.11 stop 2.1ATR
+N360 dip3 P with    n   172   0.7/mo 55.2/43.0/34.9 R +0.094 +0.280 +0.384 halves +0.26 +0.24 stop 2.1ATR
+N360 dip3 P against n     6   0.0/mo 16.7/16.7/ 0.0 R -0.677 -0.511 -1.011 halves -0.46 -1.01 stop 1.4ATR
+N360 dip3 P w buy   n   143   0.5/mo 53.8/42.7/37.1 R +0.066 +0.269 +0.472 halves +0.32 +0.22 stop 2.1ATR
+N360 dip3 P w sell  n    29   0.1/mo 62.1/44.8/24.1 R +0.228 +0.332 -0.048 halves +0.07 +0.50 stop 2.1ATR
+N360 dip3 W all     n   252   1.0/mo 54.2/37.8/31.5 R +0.078 +0.130 +0.253 halves +0.07 +0.24 stop 6.4ATR
+N360 dip3 W with    n   172   0.7/mo 56.4/41.3/36.0 R +0.123 +0.234 +0.437 halves +0.22 +0.32 stop 6.9ATR
+N360 dip3 W against n     6   0.0/mo 40.0/40.0/20.0 R -0.208 +0.192 -0.208 halves +0.55 -1.01 stop 5.4ATR
+N360 dip3 W w buy   n   143   0.5/mo 56.6/44.1/39.9 R +0.128 +0.317 +0.590 halves +0.33 +0.36 stop 7.0ATR
+N360 dip3 W w sell  n    29   0.1/mo 55.2/27.6/17.2 R +0.098 -0.178 -0.316 halves -0.17 -0.01 stop 6.8ATR
+N360 dip4 P all     n   203   0.8/mo 49.3/35.0/27.6 R -0.026 +0.038 +0.092 halves -0.06 +0.13 stop 2.2ATR
+N360 dip4 P with    n   133   0.5/mo 54.1/39.1/30.8 R +0.073 +0.163 +0.223 halves +0.10 +0.21 stop 2.2ATR
+N360 dip4 W all     n   203   0.8/mo 51.5/35.6/29.2 R +0.023 +0.062 +0.161 halves -0.05 +0.21 stop 5.2ATR
+N360 dip4 W with    n   133   0.5/mo 52.6/39.1/34.6 R +0.047 +0.168 +0.378 halves +0.17 +0.23 stop 5.9ATR
+N360 dip6 P all     n   132   0.5/mo 44.7/29.5/23.5 R -0.117 -0.124 -0.071 halves -0.10 -0.11 stop 2.2ATR
+N360 dip6 P with    n    77   0.3/mo 46.8/32.5/28.6 R -0.073 -0.034 +0.134 halves -0.01 +0.03 stop 2.2ATR
+N360 dip6 W all     n   132   0.5/mo 45.5/32.6/24.2 R -0.100 -0.032 -0.040 halves -0.14 +0.03 stop 3.2ATR
+N360 dip6 W with    n    77   0.3/mo 45.5/36.4/28.6 R -0.098 +0.084 +0.136 halves -0.05 +0.16 stop 3.7ATR
