@@ -93,3 +93,7 @@ tests15/ (put next to gk/ m3/ ob/ of12/ fit/ and the files of tests13/ + tests/c
 - pic15.py = state per picture: 10 gold timeframes + BTC 30m / 1h / 4h as in the original; pics15.py = 56 of 57 arrows. No EURUSD candles here (network).
 - plant15.py / plant15b.py / both15.py = 30 planted mistakes, 30 caught (the last two look for / make the rare moments). cntx.py = how often a Major signal has no Minor arrow.
 - m5, score5 / 7 / 8 / 9, tfchk, trg = search of the trigger; px2.py = CONT BUY measured. Parser OK, declared before use OK, not compiled by TradingView.
+
+## v3.1 (2 Jan 2027)
+`Major_Minor_Signals_by_EnthraX_v3.1.txt` from v3.0, tests_v31/ (put next to the files of tests_v30/): build_v31.py; sig31.py = signs + MACD arrows against the study's separate engine; off31.py = new add-ons OFF = v3.0; live31.py = drawing limits;
+plant31.py = 14 planted mistakes (the volume one only shows with setting set 2 on 30m / 1m); order_both.py = which signal comes first does not matter.
