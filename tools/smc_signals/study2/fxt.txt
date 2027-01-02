@@ -1,0 +1,70 @@
+== mm bo1 noavg
+all                                      n 93680 49.3/32.9/24.8% -0.232R (before costs -0.014) 15m -0.259 1h -0.134 
+daily trend with                         n 19935 50.1/34.1/26.1% -0.192R (before costs +0.024) 15m -0.218 1h -0.076 better than the rest on 8 of 11
+volume surge 1.3x                        n 46623 48.4/32.5/24.7% -0.212R (before costs -0.025) 15m -0.231 1h -0.116 better than the rest on 8 of 11
+New York 08-12                           n 23411 48.7/32.5/24.4% -0.196R (before costs -0.026) 15m -0.223 1h -0.100 better than the rest on 8 of 11
+daily + surge                            n 10126 49.2/34.0/26.1% -0.166R (before costs +0.019) 15m -0.184 1h -0.053 better than the rest on 10 of 11
+pullback signal within 20                n  2880 49.8/32.7/24.7% -0.213R (before costs -0.020) 15m -0.235 1h -0.135 better than the rest on 7 of 11
+daily + pullback within 20               n   746 51.2/34.6/26.5% -0.154R (before costs +0.038) 15m -0.204 1h +0.044 better than the rest on 7 of 11
+== mm bo1
+all                                      n 58198 50.0/33.1/24.9% -0.148R (before costs -0.006) 15m -0.169 1h -0.068 
+daily trend with                         n 12778 51.1/34.7/26.2% -0.100R (before costs +0.040) 15m -0.124 1h +0.007 better than the rest on 9 of 11
+volume surge 1.3x                        n 22066 50.8/34.4/25.9% -0.083R (before costs +0.032) 15m -0.096 1h -0.009 better than the rest on 11 of 11
+New York 08-12                           n 12467 51.1/33.7/25.2% -0.099R (before costs +0.010) 15m -0.122 1h -0.007 better than the rest on 8 of 11
+daily + surge                            n  4886 51.0/35.0/26.1% -0.064R (before costs +0.049) 15m -0.084 1h +0.066 better than the rest on 9 of 11
+pullback signal within 20                n  2774 50.3/33.5/24.5% -0.123R (before costs +0.004) 15m -0.141 1h -0.047 better than the rest on 7 of 11
+daily + pullback within 20               n   744 51.9/37.0/26.9% -0.015R (before costs +0.109) 15m -0.056 1h +0.132 better than the rest on 8 of 11
+== mm bo2
+all                                      n 44662 50.3/33.5/25.3% -0.105R (before costs +0.004) 15m -0.121 1h -0.046 
+daily trend with                         n 10095 51.0/34.3/25.9% -0.078R (before costs +0.030) 15m -0.093 1h -0.010 better than the rest on 9 of 11
+volume surge 1.3x                        n 19677 50.8/34.4/25.9% -0.068R (before costs +0.032) 15m -0.079 1h -0.014 better than the rest on 10 of 11
+New York 08-12                           n 10553 51.3/34.0/25.4% -0.068R (before costs +0.021) 15m -0.086 1h -0.010 better than the rest on 8 of 11
+daily + surge                            n  4446 50.1/34.2/25.7% -0.072R (before costs +0.026) 15m -0.096 1h +0.065 better than the rest on 9 of 11
+pullback signal within 20                n  2191 51.2/34.6/24.9% -0.061R (before costs +0.038) 15m -0.064 1h -0.049 better than the rest on 8 of 11
+daily + pullback within 20               n   575 52.2/36.9/26.4% +0.011R (before costs +0.106) 15m -0.013 1h +0.098 better than the rest on 9 of 11
+== mm bo3
+all                                      n 29675 50.5/33.9/25.6% -0.064R (before costs +0.016) 15m -0.077 1h -0.014 
+daily trend with                         n  6922 50.8/34.2/25.9% -0.054R (before costs +0.025) 15m -0.061 1h -0.025 better than the rest on 7 of 11
+volume surge 1.3x                        n 12988 50.6/34.1/25.7% -0.058R (before costs +0.022) 15m -0.071 1h -0.001 better than the rest on 6 of 11
+New York 08-12                           n  6681 51.1/33.8/25.4% -0.053R (before costs +0.014) 15m -0.064 1h -0.022 better than the rest on 5 of 11
+daily + surge                            n  3003 49.3/33.0/25.2% -0.089R (before costs -0.009) 15m -0.103 1h -0.017 better than the rest on 3 of 11
+pullback signal within 20                n  1717 51.4/34.0/25.6% -0.058R (before costs +0.019) 15m -0.069 1h -0.014 better than the rest on 5 of 11
+daily + pullback within 20               n   423 52.5/35.2/27.7% -0.019R (before costs +0.057) 15m -0.043 1h +0.068 better than the rest on 5 of 11
+== T1 MACD cross
+all                                      n 53857 50.2/33.4/25.1% -0.138R (before costs +0.003) 15m -0.156 1h -0.070 
+daily trend with                         n 12002 51.1/34.6/26.0% -0.100R (before costs +0.038) 15m -0.116 1h -0.031 better than the rest on 9 of 11
+volume surge 1.3x                        n 21735 50.7/34.4/25.7% -0.086R (before costs +0.031) 15m -0.105 1h +0.021 better than the rest on 10 of 11
+New York 08-12                           n 11949 50.6/33.6/25.0% -0.106R (before costs +0.009) 15m -0.136 1h +0.028 better than the rest on 8 of 11
+daily + surge                            n  4828 51.1/35.1/25.9% -0.062R (before costs +0.054) 15m -0.083 1h +0.094 better than the rest on 9 of 11
+pullback signal within 20                n  2191 50.1/32.7/23.6% -0.134R (before costs -0.018) 15m -0.146 1h -0.085 better than the rest on 6 of 11
+daily + pullback within 20               n   568 53.5/35.6/26.1% -0.052R (before costs +0.067) 15m -0.088 1h +0.099 better than the rest on 6 of 11
+== T3 MACD cross
+all                                      n 24437 50.8/34.3/25.8% -0.043R (before costs +0.028) 15m -0.051 1h -0.010 
+daily trend with                         n  5825 50.9/34.6/25.9% -0.033R (before costs +0.038) 15m -0.032 1h -0.036 better than the rest on 7 of 11
+volume surge 1.3x                        n 11315 51.0/34.2/25.7% -0.045R (before costs +0.027) 15m -0.068 1h +0.063 better than the rest on 6 of 11
+New York 08-12                           n  5498 51.3/34.3/25.5% -0.032R (before costs +0.030) 15m -0.057 1h +0.040 better than the rest on 5 of 11
+daily + surge                            n  2660 50.4/34.5/25.5% -0.039R (before costs +0.034) 15m -0.063 1h +0.096 better than the rest on 6 of 11
+pullback signal within 20                n  1612 49.1/32.4/23.6% -0.095R (before costs -0.029) 15m -0.109 1h -0.037 better than the rest on 2 of 11
+daily + pullback within 20               n   370 50.3/32.2/23.0% -0.102R (before costs -0.035) 15m -0.093 1h -0.146 better than the rest on 5 of 11
+== T3 average 28
+all                                      n 30182 50.5/34.0/25.4% -0.062R (before costs +0.020) 15m -0.075 1h -0.013 
+daily trend with                         n  7031 50.9/34.2/25.3% -0.055R (before costs +0.025) 15m -0.062 1h -0.028 better than the rest on 5 of 11
+volume surge 1.3x                        n 14502 51.2/34.3/25.6% -0.050R (before costs +0.028) 15m -0.065 1h +0.018 better than the rest on 8 of 11
+New York 08-12                           n  7654 50.7/33.4/24.5% -0.065R (before costs +0.001) 15m -0.083 1h -0.011 better than the rest on 6 of 11
+daily + surge                            n  3353 51.3/34.2/25.3% -0.052R (before costs +0.025) 15m -0.073 1h +0.059 better than the rest on 6 of 11
+pullback signal within 20                n  1490 51.6/34.2/25.0% -0.050R (before costs +0.025) 15m -0.056 1h -0.029 better than the rest on 5 of 11
+daily + pullback within 20               n   386 52.3/37.8/26.7% +0.060R (before costs +0.135) 15m +0.041 1h +0.125 better than the rest on 8 of 11
+== smc
+all                                      n 24510 49.4/33.0/24.6% -0.085R (before costs -0.009) 15m -0.092 1h -0.059 
+daily trend with                         n  7072 49.1/33.2/24.5% -0.080R (before costs -0.004) 15m -0.092 1h -0.041 better than the rest on 7 of 11
+volume surge 1.3x                        n  9236 49.7/33.2/24.9% -0.077R (before costs -0.003) 15m -0.076 1h -0.084 better than the rest on 8 of 11
+New York 08-12                           n  5603 48.6/31.6/23.5% -0.118R (before costs -0.051) 15m -0.133 1h -0.055 better than the rest on 2 of 11
+daily + surge                            n  2793 47.6/32.5/24.4% -0.101R (before costs -0.026) 15m -0.101 1h -0.098 better than the rest on 4 of 11
+== rnd
+all                                      n348176 49.8/33.2/24.6% -0.066R (before costs -0.005) 15m -0.066 1h -0.069 
+daily trend with                         n103358 49.8/33.4/24.9% -0.055R (before costs +0.002) 15m -0.058 1h -0.047 better than the rest on 5 of 11
+volume surge 1.3x                        n106347 49.7/33.2/24.6% -0.067R (before costs -0.003) 15m -0.066 1h -0.072 better than the rest on 4 of 11
+New York 08-12                           n 58719 49.6/32.8/24.4% -0.075R (before costs -0.015) 15m -0.075 1h -0.077 better than the rest on 4 of 11
+daily + surge                            n 31877 49.4/33.2/24.7% -0.062R (before costs -0.003) 15m -0.066 1h -0.039 better than the rest on 3 of 11
+pullback signal within 20                n 49599 50.2/33.3/24.8% -0.090R (before costs -0.001) 15m -0.100 1h -0.050 better than the rest on 3 of 11
+daily + pullback within 20               n 14317 50.4/33.7/24.8% -0.076R (before costs +0.011) 15m -0.089 1h -0.029 better than the rest on 6 of 11

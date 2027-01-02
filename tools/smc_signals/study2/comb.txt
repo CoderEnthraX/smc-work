@@ -1,0 +1,67 @@
+##### mm bo1 ['big'] conditions 233
+base            n  7022 (100%) 52.1/36.4/28.2% +0.016R by tf -0.04 +0.06 +0.09 +0.12 | by block +0.01 -0.04 -0.06 -0.03 +0.04 +0.15
+##### smc [] conditions 249
+base            n 11929 (100%) 48.7/32.7/24.7% -0.063R by tf -0.08 -0.05 -0.02 -0.09 | by block -0.01 -0.17 -0.11 -0.05 -0.02 +0.00
+only daily      n  3625 (30%) 50.5/37.5/29.9% +0.088R by tf +0.01 +0.08 +0.24 +0.23 | by block +0.16 -0.04 -0.18 +0.22 +0.07 +0.26
+##### mm bo3 [] conditions 233
+base            n 16860 (100%) 51.9/35.3/27.2% +0.004R by tf -0.04 +0.04 +0.09 +0.01 | by block +0.07 +0.01 -0.03 +0.03 -0.06 +0.01
+only daily      n  4147 (25%) 54.2/39.2/30.7% +0.126R by tf +0.04 +0.18 +0.31 +0.17 | by block +0.22 +0.09 +0.02 +0.17 +0.06 +0.22
+##### mm bo1 [] conditions 235
+base            n 31170 (100%) 50.6/34.1/25.9% -0.064R by tf -0.12 -0.02 +0.01 +0.01 | by block +0.01 -0.08 -0.10 -0.07 -0.09 -0.04
+only daily      n  7022 (23%) 52.1/36.4/28.2% +0.016R by tf -0.04 +0.06 +0.09 +0.12 | by block +0.01 -0.04 -0.06 -0.03 +0.04 +0.15
+  block (2004, 2010) 3 seen +0.208 hidden +0.249 ['vol z-score 50 top third', 'straight move 20 bottom third', 'RSI divergence 20 below middle']
+  block (2004, 2010) 3 seen +0.180 hidden +0.114 ['vol last 5 / 50 above middle', 'vol z-score 50 above middle', 'daily trend with']
+  block (2004, 2010) 3 seen +0.186 hidden +0.071 ['ADX 14 below middle', 'daily trend with', 'daily trend not against']
+  block (2011, 2013) 3 seen +0.212 hidden -0.165 ['Bollinger place above middle', 'MFI 8 below middle', 'swing age below middle']
+  block (2011, 2013) 3 seen +0.239 hidden -0.033 ['place in 50 candles above middle', 'hour London 02-08 below middle', 'daily trend with']
+  block (2014, 2017) 3 seen +0.236 hidden -0.246 ['straight move 100 above middle', 'MFI 8 below middle', 'volume trend 20 / 100 below middle']
+  block (2004, 2010) 3 seen +0.100 hidden +0.054 ['MACD histogram bottom third', 'day range used / 14 days above middle', 'place in 50 candles above middle']
+  block (2011, 2013) 3 seen +0.189 hidden +0.105 ['vol now / same hour 20 days below middle', 'daily trend with', 'daily trend not against']
+  block (2014, 2017) 3 seen +0.239 hidden -0.271 ['ATR 14 / 100 (fast market) above middle', 'daily trend with', 'daily trend not against']
+  block (2018, 2021) 3 seen +0.264 hidden -0.175 ['vol last 5 / 50 above middle', 'MACD histogram below middle', 'variance ratio 5/1 (100) bottom third']
+  block (2018, 2021) 3 seen +0.202 hidden +0.291 ['ATR / price year rank top third', 'daily trend with', 'daily trend not against']
+  block (2014, 2017) 3 seen +0.207 hidden -0.037 ['Bollinger place below middle', 'daily trend with', 'daily trend not against']
+  block (2022, 2023) 3 seen +0.234 hidden +0.100 ['vol z-score 50 top third', 'straight move 20 bottom third', 'RSI divergence 20 below middle']
+  block (2011, 2013) 3 seen +0.130 hidden -0.002 ['vol last 5 / 50 top third', 'MACD histogram below middle', 'hour New York 08-12 above middle']
+  block (2024, 2026) 3 seen +0.252 hidden +0.200 ['buy/sell volume 14 above middle', 'ATR 5 / 50 top third', 'MACD histogram below middle']
+HIDDEN, 1 cond.  n  2862 (41%) 52.3/37.6/28.7% +0.062R by tf -0.01 +0.10 +0.14 +0.25 | by block +0.14 -0.08 +0.02 +0.04 +0.08 +0.16
+HIDDEN, 2 cond.  n   987 (14%) 53.5/37.6/28.7% +0.062R by tf +0.05 -0.04 +0.23 +0.34 | by block -0.14 -0.03 +0.11 -0.06 +0.10 +0.29
+HIDDEN, 3 cond.  n   938 (13%) 50.2/34.9/27.2% -0.030R by tf -0.11 +0.01 +0.05 +0.28 | by block +0.25 -0.17 -0.25 -0.18 +0.10 +0.20
+HIDDEN, 4 cond.  n   980 (14%) 49.9/34.9/26.0% -0.017R by tf -0.09 +0.01 +0.03 +0.35 | by block +0.03 -0.21 -0.02 -0.07 -0.04 +0.20
+  often chosen: [('ATR 5 / 50 top third', 5), ('vol now / same hour 20 days below middle', 4), ('MACD histogram below middle', 3), ('vol z-score 50 top third', 2), ('straight move 20 bottom third', 2), ('RSI divergence 20 below middle', 2), ('MFI 8 below middle', 2), ('variance ratio 5/1 (100) bottom third', 2), ('vol now / 14 below middle', 1), ('MACD / ATR above middle', 1), ('Bollinger place above middle', 1), ('swing age below middle', 1)]
+  block (2022, 2023) 3 seen +0.212 hidden +0.084 ['place in 50 candles above middle', 'hour London 02-08 below middle', 'daily trend with']
+  block (2018, 2021) 3 seen +0.175 hidden +0.069 ['volume trend 20 / 100 below middle', 'daily trend with', 'daily trend not against']
+  block (2024, 2026) 3 seen +0.168 hidden +0.290 ['ATR 14 / 100 (fast market) above middle', 'hour London 02-08 below middle', 'daily trend with']
+HIDDEN, 1 cond.  n  3625 (30%) 50.5/37.5/29.9% +0.088R by tf +0.01 +0.08 +0.24 +0.23 | by block +0.16 -0.04 -0.18 +0.22 +0.07 +0.26
+HIDDEN, 2 cond.  n  1946 (16%) 50.6/37.3/30.5% +0.089R by tf +0.03 +0.08 +0.26 +0.09 | by block +0.13 -0.07 -0.27 +0.29 +0.11 +0.26
+HIDDEN, 3 cond.  n  1591 (13%) 50.4/37.0/29.7% +0.077R by tf +0.01 +0.06 +0.22 +0.14 | by block +0.11 -0.03 -0.27 +0.29 +0.08 +0.29
+HIDDEN, 4 cond.  n  1537 (13%) 50.9/38.4/30.6% +0.121R by tf +0.07 +0.09 +0.28 +0.18 | by block +0.11 -0.03 -0.17 +0.40 +0.08 +0.29
+  often chosen: [('daily trend with', 12), ('hour London 02-08 below middle', 4), ('ATR 14 / 100 (fast market) above middle', 3), ('ATR / price year rank top third', 3), ('vol last 5 / 50 above middle', 2), ('place in 50 candles above middle', 2), ('daily trend not against', 2), ('vol z-score 50 above middle', 1), ('variance ratio 5/1 (100) above middle', 1)]
+  block (2022, 2023) 3 seen +0.142 hidden +0.014 ['hour late 12-17 below middle', 'daily trend with', 'daily trend not against']
+  block (2014, 2017) 3 seen +0.088 hidden +0.061 ['vol last 5 / 50 above middle', 'place in 50 candles top third', 'daily trend not against']
+  block (2024, 2026) 3 seen +0.195 hidden -0.104 ['vol last 5 / 50 top third', 'ATR 5 / 50 top third', 'from day open below middle']
+HIDDEN, 1 cond.  n  4147 (25%) 54.2/39.2/30.7% +0.126R by tf +0.04 +0.18 +0.31 +0.17 | by block +0.22 +0.09 +0.02 +0.17 +0.06 +0.22
+HIDDEN, 2 cond.  n  3063 (18%) 52.2/36.4/27.8% +0.034R by tf -0.01 +0.08 +0.14 +0.03 | by block +0.07 +0.09 +0.02 +0.07 +0.06 -0.12
+HIDDEN, 3 cond.  n  1947 (12%) 51.4/36.0/28.1% +0.023R by tf -0.08 +0.10 +0.21 +0.11 | by block +0.07 +0.11 -0.04 +0.07 +0.01 -0.10
+HIDDEN, 4 cond.  n  1731 (10%) 50.4/34.7/26.5% -0.012R by tf -0.07 +0.01 +0.11 +0.10 | by block +0.05 -0.05 -0.05 +0.15 -0.01 -0.17
+  often chosen: [('daily trend with', 10), ('daily trend not against', 8), ('ADX 14 below middle', 2), ('volume trend 20 / 100 below middle', 2), ('ATR 5 / 50 top third', 2), ('from day open below middle', 2), ('vol now / same hour 20 days below middle', 1), ('Bollinger place below middle', 1), ('hour late 12-17 below middle', 1), ('vol last 5 / 50 top third', 1)]
+  block (2018, 2021) 3 seen +0.117 hidden +0.080 ['vol last 5 / 50 top third', 'MACD / ATR above middle', 'hour New York 08-12 above middle']
+  block (2022, 2023) 3 seen +0.106 hidden -0.125 ['ATR 5 / 50 above middle', 'trend line slope 50 top third', 'hour London 02-08 below middle']
+  block (2024, 2026) 3 seen +0.124 hidden +0.001 ['vol last 5 / 50 top third', 'ATR / price year rank above middle', 'trend line slope 50 top third']
+HIDDEN, 1 cond.  n  9826 (32%) 51.7/35.3/27.0% -0.014R by tf -0.07 +0.03 +0.08 +0.07 | by block +0.01 +0.01 -0.00 +0.04 -0.08 -0.06
+HIDDEN, 2 cond.  n  6048 (19%) 51.9/35.3/26.9% -0.003R by tf -0.05 -0.01 +0.10 +0.09 | by block +0.10 -0.05 +0.01 +0.04 -0.07 -0.07
+HIDDEN, 3 cond.  n  4775 (15%) 52.4/35.9/27.3% +0.016R by tf -0.05 +0.05 +0.10 +0.11 | by block +0.05 -0.00 +0.06 +0.08 -0.12 +0.00
+HIDDEN, 4 cond.  n  4148 (13%) 53.2/37.0/28.2% +0.047R by tf -0.04 +0.07 +0.16 +0.22 | by block +0.14 -0.00 +0.08 +0.08 -0.11 +0.03
+  often chosen: [('vol last 5 / 50 top third', 5), ('day range used / 14 days above middle', 4), ('place in 50 candles top third', 4), ('hour New York 08-12 above middle', 3), ('trend line slope 50 top third', 3), ('MACD histogram bottom third', 2), ('daily trend not against', 2), ('place in 50 candles above middle', 1), ('MACD histogram below middle', 1), ('vol last 5 / 50 above middle', 1), ('MACD / ATR above middle', 1), ('ATR 5 / 50 above middle', 1)]
+MACHINE best 50% n  3517 (50%) 52.0/37.1/29.3% +0.046R by tf -0.01 +0.07 +0.18 +0.12 | by block +0.05 -0.04 -0.06 -0.01 +0.14 +0.19
+MACHINE best 30% n  2117 (30%) 51.2/35.6/27.6% +0.003R by tf -0.04 +0.01 +0.06 +0.21 | by block -0.04 -0.08 -0.08 +0.01 +0.12 +0.10
+MACHINE best 15% n  1063 (15%) 52.6/36.4/27.9% +0.032R by tf -0.02 +0.04 +0.13 +0.18 | by block -0.07 -0.05 -0.11 -0.06 +0.25 +0.21
+MACHINE best 50% n  5969 (50%) 49.7/34.7/26.9% +0.003R by tf -0.04 +0.01 +0.09 +0.03 | by block +0.09 -0.10 -0.09 +0.01 +0.05 +0.10
+MACHINE best 30% n  3589 (30%) 50.3/35.8/28.2% +0.038R by tf -0.02 +0.06 +0.13 +0.09 | by block +0.14 -0.08 -0.10 +0.10 +0.08 +0.13
+MACHINE best 15% n  1801 (15%) 51.2/35.9/29.1% +0.043R by tf -0.04 +0.04 +0.24 +0.15 | by block +0.17 -0.03 -0.16 +0.20 +0.09 +0.07
+MACHINE best 50% n  8435 (50%) 52.3/36.6/28.3% +0.049R by tf -0.03 +0.11 +0.13 +0.15 | by block +0.13 +0.06 +0.03 +0.05 -0.05 +0.08
+MACHINE best 30% n  5067 (30%) 52.1/36.6/28.2% +0.054R by tf -0.04 +0.11 +0.18 +0.18 | by block +0.10 +0.02 +0.03 +0.06 -0.03 +0.14
+MACHINE best 15% n  2539 (15%) 52.6/36.7/28.8% +0.062R by tf -0.04 +0.07 +0.32 +0.21 | by block +0.16 -0.01 -0.02 +0.11 +0.00 +0.16
+MACHINE best 50% n 15593 (50%) 51.9/35.7/27.4% +0.005R by tf -0.06 +0.06 +0.10 +0.08 | by block +0.08 +0.01 -0.01 +0.02 -0.05 -0.01
+MACHINE best 30% n  9361 (30%) 52.4/36.1/27.9% +0.025R by tf -0.05 +0.08 +0.15 +0.11 | by block +0.15 +0.01 +0.06 +0.03 -0.05 -0.05
+MACHINE best 15% n  4685 (15%) 52.8/37.1/28.6% +0.063R by tf -0.01 +0.09 +0.21 +0.20 | by block +0.15 +0.01 +0.11 +0.15 -0.04 -0.01

@@ -1,0 +1,1 @@
+for p in AUDJPY AUDUSD EURCHF EURGBP EURJPY EURUSD GBPJPY GBPUSD USDCAD USDCHF USDJPY; do for s in 900 3600; do echo $s $p; done; done | xargs -P4 -n2 python3 -W ignore ev.py > /tmp/claude-0/s/626716654269/scratchpad/st31/fxall.log 2>&1
